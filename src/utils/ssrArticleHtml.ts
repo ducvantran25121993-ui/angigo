@@ -473,6 +473,12 @@ export function buildFullArticleSsrHtml(
         <footer style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #e7e5e4; font-size: 0.9rem; color: #57534e;">
           ${tags.length > 0 ? `<p>Chủ đề: ${tags.map((t) => `#${escapeHtml(t)}`).join(', ')}</p>` : ''}
           <p><a href="/blog" style="color: #ea580c;">Xem thêm bài viết Blog Ẩm Thực</a> | <a href="/" style="color: #ea580c;">Gợi ý Hôm Nay Ăn Gì</a></p>
+          <nav aria-label="Liên kết chân trang" style="display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-top: 0.5rem; font-size: 0.85rem;">
+            <a href="/gioi-thieu" style="color: #57534e;">Giới Thiệu</a>
+            <a href="/lien-he" style="color: #57534e;">Liên Hệ</a>
+            <a href="/chinh-sach-bao-mat" style="color: #57534e;">Chính Sách Bảo Mật</a>
+            <a href="/dieu-khoan-su-dung" style="color: #57534e;">Điều Khoản Sử Dụng</a>
+          </nav>
         </footer>
       </article>`;
 }

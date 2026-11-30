@@ -99,6 +99,20 @@ function injectMeta(
           "@id": "https://angigio.com/#organization",
           "name": "Hôm Nay Ăn Gì",
           "url": "https://angigio.com/",
+          "email": "tranduc474@gmail.com",
+          "sameAs": [
+            "https://www.facebook.com/homnayanmongigio/",
+            "https://www.tiktok.com/@gocnhacuaduc",
+            "https://www.pinterest.com/homnayangigio/",
+            "https://www.instagram.com/homnayangigio/"
+          ],
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+84-385-522-474",
+            "contactType": "customer service",
+            "areaServed": "VN",
+            "availableLanguage": ["Vietnamese", "vi"]
+          },
           "logo": {
             "@type": "ImageObject",
             "@id": "https://angigio.com/#logo",
@@ -518,12 +532,15 @@ function injectMeta(
     }
   }
 
+  const staticTrustFooterSrOnly = `<footer class="sr-only"><nav aria-label="Liên kết chân trang"><a href="/blog">Blog Ẩm Thực</a> <a href="/gioi-thieu">Giới Thiệu</a> <a href="/lien-he">Liên Hệ</a> <a href="/chinh-sach-bao-mat">Chính Sách Bảo Mật</a> <a href="/dieu-khoan-su-dung">Điều Khoản Sử Dụng</a> <a href="https://www.facebook.com/homnayanmongigio/" rel="noopener noreferrer">Facebook</a> <a href="https://www.tiktok.com/@gocnhacuaduc" rel="noopener noreferrer">TikTok</a> <a href="https://www.pinterest.com/homnayangigio/" rel="noopener noreferrer">Pinterest</a> <a href="https://www.instagram.com/homnayangigio/" rel="noopener noreferrer">Instagram</a> <a href="https://zalo.me/0385522474" rel="noopener noreferrer">Zalo</a></nav><p>Liên hệ: <a href="mailto:tranduc474@gmail.com">tranduc474@gmail.com</a></p></footer>`;
+  const staticTrustFooterVisible = `<footer style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #e7e5e4; font-size: 0.85rem; color: #57534e;"><nav aria-label="Liên kết chân trang" style="display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem;"><a href="/" style="color: #ea580c;">Trang Chủ</a><a href="/blog" style="color: #ea580c;">Blog Ẩm Thực</a><a href="/gioi-thieu" style="color: #ea580c;">Giới Thiệu</a><a href="/lien-he" style="color: #ea580c;">Liên Hệ</a><a href="/chinh-sach-bao-mat" style="color: #ea580c;">Chính Sách Bảo Mật</a><a href="/dieu-khoan-su-dung" style="color: #ea580c;">Điều Khoản Sử Dụng</a></nav></footer>`;
+
   const pageDesc = effectiveDesc || '';
   const crawlerHeader = fullArticleHtmlWrapper
     ? fullArticleHtmlWrapper
     : isRecipeOrArticle
-      ? `<header id="prerender-content" style="max-width: 56rem; margin: 2rem auto; padding: 0 1rem; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #1c1917;"><h1 style="font-size: 1.75rem; font-weight: 800; line-height: 1.3; margin-bottom: 0.75rem; color: #0c0a09;">${escapeXml(pageH1)}</h1><p style="color: #57534e; font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.25rem;">${escapeXml(pageDesc)}</p>${extraContent}<div style="margin-top: 1.5rem; font-size: 0.8rem; color: #a8a29e;">Đang tải giao diện công thức...</div></header>`
-      : `<header class="sr-only"><h1>${escapeXml(pageH1)}</h1><p>${escapeXml(pageDesc)}</p>${extraContent}</header>`;
+      ? `<header id="prerender-content" style="max-width: 56rem; margin: 2rem auto; padding: 0 1rem; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #1c1917;"><h1 style="font-size: 1.75rem; font-weight: 800; line-height: 1.3; margin-bottom: 0.75rem; color: #0c0a09;">${escapeXml(pageH1)}</h1><p style="color: #57534e; font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.25rem;">${escapeXml(pageDesc)}</p>${extraContent}${staticTrustFooterVisible}<div style="margin-top: 1rem; font-size: 0.8rem; color: #a8a29e;">Đang tải giao diện công thức...</div></header>`
+      : `<header class="sr-only"><h1>${escapeXml(pageH1)}</h1><p>${escapeXml(pageDesc)}</p>${extraContent}</header>${staticTrustFooterSrOnly}`;
 
   if (updatedHtml.includes('<div id="root">')) {
     updatedHtml = updatedHtml.replace(

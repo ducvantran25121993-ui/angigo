@@ -199,6 +199,12 @@ export function buildAiAdvisorSsrHtml(): string {
             <a href="/quan-ngon" style="color: #ea580c;">Top Quán Ngon Gần Bạn</a>
             <a href="/blog" style="color: #ea580c;">Blog Ẩm Thực &amp; Mẹo Nhà Bếp</a>
           </nav>
+          <nav aria-label="Liên kết chân trang" style="display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-top: 0.75rem; font-size: 0.85rem;">
+            <a href="/gioi-thieu" style="color: #57534e;">Giới Thiệu</a>
+            <a href="/lien-he" style="color: #57534e;">Liên Hệ</a>
+            <a href="/chinh-sach-bao-mat" style="color: #57534e;">Chính Sách Bảo Mật</a>
+            <a href="/dieu-khoan-su-dung" style="color: #57534e;">Điều Khoản Sử Dụng</a>
+          </nav>
         </footer>
       </main>`;
 }
@@ -345,6 +351,12 @@ export function buildBlogIndexSsrHtml(posts: BlogSsrCardItem[]): string {
             <a href="/ai-goi-y-mon-an" style="color: #ea580c;">Trợ Lý AI Gợi Ý Món Ăn</a>
             <a href="/lich-an-theo-tuan" style="color: #ea580c;">Lịch Ăn Theo Tuần</a>
             <a href="/cach-nau-mon-ngon" style="color: #ea580c;">Công Thức Món Ngon</a>
+          </nav>
+          <nav aria-label="Liên kết chân trang" style="display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-top: 0.75rem; font-size: 0.85rem;">
+            <a href="/gioi-thieu" style="color: #57534e;">Giới Thiệu</a>
+            <a href="/lien-he" style="color: #57534e;">Liên Hệ</a>
+            <a href="/chinh-sach-bao-mat" style="color: #57534e;">Chính Sách Bảo Mật</a>
+            <a href="/dieu-khoan-su-dung" style="color: #57534e;">Điều Khoản Sử Dụng</a>
           </nav>
         </footer>
       </main>`;

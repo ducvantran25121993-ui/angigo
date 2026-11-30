@@ -500,6 +500,12 @@ function buildFullArticleSsrHtml(post: Record<string, any>, fullImageUrl: string
         <footer style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #e7e5e4; font-size: 0.9rem; color: #57534e;">
           ${tags.length > 0 ? `<p>Chủ đề: ${tags.map((t: string) => `#${escapeHtml(t)}`).join(', ')}</p>` : ''}
           <p><a href="/blog" style="color: #ea580c;">Xem thêm bài viết Blog Ẩm Thực</a> | <a href="/" style="color: #ea580c;">Gợi ý Hôm Nay Ăn Gì</a></p>
+          <nav aria-label="Liên kết chân trang" style="display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-top: 0.5rem; font-size: 0.85rem;">
+            <a href="/gioi-thieu" style="color: #57534e;">Giới Thiệu</a>
+            <a href="/lien-he" style="color: #57534e;">Liên Hệ</a>
+            <a href="/chinh-sach-bao-mat" style="color: #57534e;">Chính Sách Bảo Mật</a>
+            <a href="/dieu-khoan-su-dung" style="color: #57534e;">Điều Khoản Sử Dụng</a>
+          </nav>
         </footer>
       </article>`;
 }
@@ -611,6 +617,20 @@ function replaceHomepageGraphWithSiteIdentity(html: string): string {
         '@id': 'https://angigio.com/#organization',
         name: 'Hôm Nay Ăn Gì',
         url: 'https://angigio.com/',
+        email: 'tranduc474@gmail.com',
+        sameAs: [
+          'https://www.facebook.com/homnayanmongigio/',
+          'https://www.tiktok.com/@gocnhacuaduc',
+          'https://www.pinterest.com/homnayangigio/',
+          'https://www.instagram.com/homnayangigio/',
+        ],
+        contactPoint: {
+          '@type': 'ContactPoint',
+          telephone: '+84-385-522-474',
+          contactType: 'customer service',
+          areaServed: 'VN',
+          availableLanguage: ['Vietnamese', 'vi'],
+        },
         logo: {
           '@type': 'ImageObject',
           '@id': 'https://angigio.com/#logo',
@@ -1053,6 +1073,12 @@ function injectAiAdvisorSeo(baseHtml: string): string {
             <a href="/quan-ngon" style="color: #ea580c;">Top Quán Ngon Gần Bạn</a>
             <a href="/blog" style="color: #ea580c;">Blog Ẩm Thực &amp; Mẹo Nhà Bếp</a>
           </nav>
+          <nav aria-label="Liên kết chân trang" style="display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-top: 0.75rem; font-size: 0.85rem;">
+            <a href="/gioi-thieu" style="color: #57534e;">Giới Thiệu</a>
+            <a href="/lien-he" style="color: #57534e;">Liên Hệ</a>
+            <a href="/chinh-sach-bao-mat" style="color: #57534e;">Chính Sách Bảo Mật</a>
+            <a href="/dieu-khoan-su-dung" style="color: #57534e;">Điều Khoản Sử Dụng</a>
+          </nav>
         </footer>
       </main>`;
 
@@ -1229,6 +1255,14 @@ async function renderDynamicBlogPageHtml(baseHtml: string): Promise<string> {
         <ul id="blog-ssr-list" style="list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem;">
           ${cards}
         </ul>
+        <footer style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #e7e5e4; font-size: 0.85rem; color: #57534e;">
+          <nav aria-label="Liên kết chân trang" style="display: flex; flex-wrap: wrap; gap: 0.5rem 1rem;">
+            <a href="/gioi-thieu" style="color: #57534e;">Giới Thiệu</a>
+            <a href="/lien-he" style="color: #57534e;">Liên Hệ</a>
+            <a href="/chinh-sach-bao-mat" style="color: #57534e;">Chính Sách Bảo Mật</a>
+            <a href="/dieu-khoan-su-dung" style="color: #57534e;">Điều Khoản Sử Dụng</a>
+          </nav>
+        </footer>
       </main>`;
 
   let html = replaceHomepageGraphWithSiteIdentity(baseHtml)

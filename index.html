@@ -1,48 +1,15 @@
 <!doctype html>
 <html lang="vi">
   <head>
-    <script>
-      (function() {
-        var isBenign = function(args) {
-          try {
-            for (var i = 0; i < args.length; i++) {
-              var a = args[i];
-              if (!a) continue;
-              var s = typeof a === 'string' ? a : (a.message || a.stack || '');
-              if (typeof s === 'string' && (
-                s.indexOf('Disconnecting idle stream') !== -1 ||
-                s.indexOf('Timed out waiting for new targets') !== -1 ||
-                (s.indexOf('GrpcConnection') !== -1 && s.indexOf('CANCELLED') !== -1)
-              )) {
-                return true;
-              }
-            }
-          } catch (e) {}
-          return false;
-        };
-        var origErr = console.error;
-        var origWarn = console.warn;
-        console.error = function() {
-          if (isBenign(arguments)) return;
-          return origErr.apply(console, arguments);
-        };
-        console.warn = function() {
-          if (isBenign(arguments)) return;
-          return origWarn.apply(console, arguments);
-        };
-      })();
-    </script>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KHYNQTS8KL"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-KHYNQTS8KL');
-    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+    <link rel="preload" as="image" href="/logo.webp?v=8" type="image/webp" fetchpriority="high" />
+    <script>(function(){var f=function(a){try{for(var i=0;i<a.length;i++){var x=a[i];if(!x)continue;var s=typeof x==='string'?x:(x.message||x.stack||'');if(typeof s==='string'&&(s.indexOf('Disconnecting idle stream')!==-1||s.indexOf('Timed out waiting for new targets')!==-1||(s.indexOf('GrpcConnection')!==-1&&s.indexOf('CANCELLED')!==-1)))return true}}catch(e){}return false},e=console.error,w=console.warn;console.error=function(){if(!f(arguments))return e.apply(console,arguments)};console.warn=function(){if(!f(arguments))return w.apply(console,arguments)}})();</script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KHYNQTS8KL"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-KHYNQTS8KL');</script>
     <meta name="google-site-verification" content="46dc65AUPU8TdwgUM5AlULxU-wWO8Fik4C5aeys5onw" />
     <meta name="msvalidate.01" content="149C7981B16C035B95D859D5F31A28BC" />
     <meta name="p:domain_verify" content="02a0c485ee8ec757426198ad2152a3bb" />
@@ -99,12 +66,14 @@
     <meta name="twitter:image" content="https://angigio.com/og-home.jpg" />
     <meta name="twitter:image:alt" content="Hôm Nay Ăn Gì - Tarot Ẩm Thực 12 Cung Hoàng Đạo & Gợi Ý Món Chuẩn Vị" />
 
-    <!-- Fonts (Non-render-blocking via media swap) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" media="print" onload="this.media='all'">
+    <!-- Fonts (Preloaded & Non-render-blocking via media swap) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" media="print" onload="this.media='all'" />
     <noscript>
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" />
     </noscript>
 
     <!-- Schema.org Structured Data (JSON-LD) -->
@@ -351,32 +320,7 @@
     </script>
 
     <!-- Critical Inline Styles for Instant First Paint -->
-    <style>
-      html, body {
-        margin: 0;
-        padding: 0;
-        background-color: #fafaf9;
-        color: #1c1917;
-        font-family: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        -webkit-font-smoothing: antialiased;
-      }
-      #root {
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-      }
-      .sr-only {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        padding: 0;
-        margin: -1px;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        white-space: nowrap;
-        border-width: 0;
-      }
-    </style>
+    <style>html,body{margin:0;padding:0;background-color:#fafaf9;color:#1c1917;font-family:'Be Vietnam Pro',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased}#root{min-height:100vh;display:flex;flex-direction:column}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}</style>
   </head>
   <body>
     <div id="root">

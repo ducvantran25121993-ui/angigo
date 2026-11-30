@@ -1,0 +1,42 @@
+# Hôm Nay Ăn Gì (Ăn Gì Giờ)
+
+> Hôm Nay Ăn Gì (https://angigio.com) là nền tảng gợi ý món ăn, thực đơn gia đình, công thức nấu ăn chuẩn vị và khám phá ẩm thực Việt Nam 3 miền, giúp người dùng giải quyết nhanh câu hỏi "Hôm nay ăn gì?" qua Tarot Ẩm Thực 12 cung hoàng đạo, Vòng Quay Ăn Gì, Trợ Lý AI và Lịch Ăn Theo Tuần.
+
+## Công Cụ Gợi Ý Món Ăn
+
+- [Tarot Ẩm Thực 12 Cung Hoàng Đạo](https://angigio.com/): Trải bài Tarot ẩm thực theo 12 cung hoàng đạo, nhận gợi ý món ăn định mệnh và đặt món nhanh.
+- [Vòng Quay Ăn Gì Ngẫu Nhiên](https://angigio.com/vong-quay): Vòng quay may mắn giúp chọn món ăn sáng, trưa, tối hoặc nhóm văn phòng trong 3 giây.
+- [Trợ Lý AI Gợi Ý Món Ăn](https://angigio.com/ai-goi-y-mon-an): Gợi ý bữa ăn cá nhân hóa theo tâm trạng, thời tiết, ngân sách và chế độ ăn kiêng.
+- [Lịch Ăn Theo Tuần 7 Ngày](https://angigio.com/lich-an-theo-tuan): Lập thực đơn tự động 21 bữa từ Thứ 2 đến Chủ Nhật, chống trùng lặp món và ước tính calo.
+
+## Kho Ẩm Thực, Công Thức & Blog
+
+- [Thực Đơn 160+ Món Ngon](https://angigio.com/mon-ngon): Danh mục hơn 160 món ngon Việt Nam và quốc tế, lọc theo khẩu vị, nguyên liệu và mức giá.
+- [Cách Nấu Món Ngon](https://angigio.com/cach-nau-mon-ngon): Tổng hợp công thức nấu ăn chi tiết định lượng, thời gian và từng bước thực hiện tại nhà.
+- [Ẩm Thực Vùng Miền](https://angigio.com/am-thuc-vung-mien): Khám phá đặc sản 3 miền Bắc - Trung - Nam trên bản đồ ẩm thực Việt Nam.
+- [Thực Đơn Mỗi Ngày](https://angigio.com/thuc-don-moi-ngay): Gợi ý mâm cơm gia đình cân bằng dinh dưỡng theo bữa sáng, trưa, tối.
+- [Đồ Uống & Ăn Vặt](https://angigio.com/do-uong-an-vat): Gợi ý trà sữa, cà phê, chè, đồ ăn vặt chiều và khuya.
+- [Top Quán Ngon Gần Bạn](https://angigio.com/quan-ngon): Tìm quán ngon nổi tiếng và liên kết đặt giao đồ ăn ShopeeFood, GrabFood, BeFood.
+- [Blog Ẩm Thực & Mẹo Nhà Bếp](https://angigio.com/blog): Cẩm nang nấu ăn, mẹo sơ chế thực phẩm, thực đơn theo nguyên liệu và kiến thức dinh dưỡng.
+
+## Công Thức Tiêu Biểu Mới Cập Nhật
+
+- [Cách Làm Pizza Hawaiian Thơm Ngon](https://angigio.com/cach-lam-pizza-hawaiian-thom-ngon): Công thức Pizza dứa thịt nguội đế giòn kéo sợi chuẩn vị tại nhà.
+- [Cách Làm Pizza Gà Nấm BBQ Siêu Ngon](https://angigio.com/cach-lam-pizza-ga-nam-bbq): Công thức Pizza ức gà áp chảo, nấm hương và sốt BBQ đậm đà.
+- [Cách Làm Pizza 4 Loại Phô Mai](https://angigio.com/cach-lam-pizza-4-loai-pho-mai): Công thức Pizza Quattro Formaggi béo thơm chuẩn Ý.
+- [Cách Làm Pizza Pepperoni](https://angigio.com/cach-lam-pizza-pepperoni): Công thức Pizza xúc xích Pepperoni giòn viền, phô mai Mozzarella kéo sợi.
+
+## Thông Tin Thương Hiệu & Chính Sách
+
+- [Giới Thiệu Hôm Nay Ăn Gì](https://angigio.com/gioi-thieu): Câu chuyện thương hiệu, sứ mệnh và các tính năng cốt lõi của angigio.com.
+- [Liên Hệ](https://angigio.com/lien-he): Email tranduc474@gmail.com và kênh hỗ trợ hợp tác ẩm thực.
+- [Chính Sách Bảo Mật](https://angigio.com/chinh-sach-bao-mat): Cam kết bảo vệ quyền riêng tư và dữ liệu người dùng.
+- [Điều Khoản Sử Dụng](https://angigio.com/dieu-khoan-su-dung): Quy định sử dụng nền tảng Hôm Nay Ăn Gì.
+
+## Sơ Đồ & Kênh Chính Thức
+
+- [Sitemap XML](https://angigio.com/sitemap.xml): Danh sách toàn bộ URL chính tắc trên angigio.com.
+- [Facebook](https://www.facebook.com/homnayanmongigio/)
+- [TikTok](https://www.tiktok.com/@gocnhacuaduc)
+- [Instagram](https://www.instagram.com/homnayangigio/)
+- [Pinterest](https://www.pinterest.com/homnayangigio/)

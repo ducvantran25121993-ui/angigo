@@ -3228,6 +3228,18 @@ async function startServer() {
     }
   });
 
+  app.get("/llms.txt", (_req, res) => {
+    const distFile = path.join(process.cwd(), "dist", "llms.txt");
+    const pubFile = path.join(process.cwd(), "public", "llms.txt");
+    const target = fs.existsSync(distFile) ? distFile : pubFile;
+    if (fs.existsSync(target)) {
+      res.setHeader("Cache-Control", "public, max-age=86400, stale-while-revalidate=604800");
+      res.type("text/plain; charset=utf-8").sendFile(target);
+    } else {
+      res.status(404).type("text/plain; charset=utf-8").send("Not Found");
+    }
+  });
+
   app.all("/api/indexnow", (req, res) => {
     return indexNowHandler(req, res);
   });

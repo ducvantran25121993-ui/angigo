@@ -71,6 +71,7 @@ import {
   findDishByRecipeSlug,
   formatRecipeSeoTitle,
   getRecipeArticleTitle,
+  getRecipeRating,
 } from '../data/recipeSlugs';
 import { getFamilyMealDishRecipe, FamilyDishRecipe } from '../data/familyDishRecipes';
 
@@ -1191,25 +1192,10 @@ export const FoodDiscoveryPage: React.FC<FoodDiscoveryPageProps> = ({
     () => parseCaloriesToNumber(selectedRecipeDish.calories),
     [selectedRecipeDish.calories]
   );
-  const recipeRating = useMemo(() => {
-    if (currentRecipe && currentRecipe.ratingValue && currentRecipe.reviewCount) {
-      return {
-        ratingValue: currentRecipe.ratingValue,
-        reviewCount: currentRecipe.reviewCount,
-      };
-    }
-    const idStr = selectedRecipeDish.id || 'recipe';
-    let hash = 0;
-    for (let i = 0; i < idStr.length; i++) {
-      hash = (hash << 5) - hash + idStr.charCodeAt(i);
-      hash |= 0;
-    }
-    const absHash = Math.abs(hash);
-    const ratingScores = ['4.7', '4.8', '4.9', '4.6', '4.8', '4.9', '4.7', '5.0', '4.8', '4.9', '4.6', '4.8'];
-    const ratingValue = ratingScores[absHash % ratingScores.length];
-    const reviewCount = 115 + ((absHash * 17) % 365);
-    return { ratingValue, reviewCount };
-  }, [selectedRecipeDish.id, currentRecipe]);
+  const recipeRating = useMemo(
+    () => getRecipeRating(selectedRecipeDish.id, currentRecipe),
+    [selectedRecipeDish.id, currentRecipe]
+  );
 
   // Sync single Schema.org JSON-LD in <head> for client-side navigation (prevents duplicate aggregateRating scripts in body)
   useEffect(() => {

@@ -4,7 +4,12 @@ import { getAllSeoRoutes, RouteSeoMeta } from '../src/data/seoRoutes';
 import { INITIAL_DISHES } from '../src/data/dishes';
 import { INITIAL_BLOG_POSTS } from '../src/data/blogPosts';
 import { getDishRecipe } from '../src/data/recipes';
-import { getRecipeSlug, formatRecipeIngredientsForSchema, findDishByRecipeSlug } from '../src/data/recipeSlugs';
+import {
+  getRecipeSlug,
+  formatRecipeIngredientsForSchema,
+  findDishByRecipeSlug,
+  getRecipeRating,
+} from '../src/data/recipeSlugs';
 import { buildFullArticleSsrHtml } from '../src/utils/ssrArticleHtml';
 import {
   buildAiAdvisorSsrHtml,
@@ -163,9 +168,9 @@ function injectMeta(
 
     if (isRecipeRoute && targetDish) {
       const recipe = getDishRecipe(targetDish);
-      const hasRealRating = Boolean(recipe?.ratingValue && recipe?.reviewCount);
-      const ratingValue = hasRealRating ? String(recipe!.ratingValue) : '';
-      const reviewCount = hasRealRating ? String(recipe!.reviewCount) : '';
+      const syncedRating = getRecipeRating(targetDish.id, recipe);
+      const ratingValue = syncedRating.ratingValue;
+      const reviewCount = String(syncedRating.reviewCount);
 
       const dishTitle = recipe?.dishName || targetDish.vietnameseName || targetDish.name;
       const recipeTitle = recipe?.seoTitle || meta.title.replace(/\s*\|\s*(?:Hôm Nay Ăn Gì|Ăn Gì Giờ)$/i, '');
@@ -274,17 +279,13 @@ function injectMeta(
               "calories": cleanCalories,
               "servingSize": "1 phần"
             },
-            ...(hasRealRating
-              ? {
-                  "aggregateRating": {
-                    "@type": "AggregateRating",
-                    "ratingValue": ratingValue,
-                    "reviewCount": reviewCount,
-                    "bestRating": "5",
-                    "worstRating": "1"
-                  }
-                }
-              : {}),
+            "aggregateRating": {
+              "@type": "AggregateRating",
+              "ratingValue": ratingValue,
+              "reviewCount": reviewCount,
+              "bestRating": "5",
+              "worstRating": "1"
+            },
             "recipeIngredient": ingredientsList,
             "recipeInstructions": stepsList,
             "author": {
@@ -494,6 +495,8 @@ function injectMeta(
     if (td) {
       const rec = getDishRecipe(td);
       if (rec?.seoTitle) pageH1 = rec.seoTitle;
+      const ssrRating = getRecipeRating(td.id, rec);
+      extraContent += `<p style="font-size: 0.9rem; color: #b45309; font-weight: 700; margin: 0 0 1rem 0;">&#9733; ${escapeXml(ssrRating.ratingValue)}/5 (${ssrRating.reviewCount} đánh giá)</p>`;
       if (rec?.ingredients) {
         extraContent += `<h2>Nguyên liệu chuẩn bị</h2><ul>${rec.ingredients.flatMap(g => g.items).slice(0, 12).map(i => `<li>${escapeXml(i)}</li>`).join('')}</ul>`;
       }

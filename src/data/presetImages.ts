@@ -1426,5 +1426,15 @@ export const PRESET_FOOD_IMAGES: PresetFoodImage[] = [
     "name": "Không gian quán cà phê sân vườn nhiều cây xanh tại Quận 1",
     "url": "/images/khong-gian-cafe-san-vuon-quan-1.jpg",
     "category": "Cafe"
+  },
+  {
+    "name": "Quán cà phê sân vườn Thảo Điền Quận 2",
+    "url": "/images/review-cafe-quan-2-dep.jpg",
+    "category": "Cafe"
+  },
+  {
+    "name": "Không gian quán cà phê đẹp chill giữa Thảo Điền Quận 2",
+    "url": "/images/khong-gian-cafe-quan-2.jpg",
+    "category": "Cafe"
   }
 ];

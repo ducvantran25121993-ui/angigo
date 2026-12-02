@@ -39,6 +39,7 @@ import { INITIAL_DISHES } from '../data/dishes';
 import { findDishByRecipeSlug, getRecipePath } from '../data/recipeSlugs';
 import { Dish } from '../types';
 import { TabType } from '../utils/navigation';
+import { getRelatedDishesForPost, isDrinkFocusedPost } from '../utils/relatedDishes';
 
 interface BlogPageProps {
   onNavigate?: (tab: TabType) => void;
@@ -1438,25 +1439,14 @@ ${newContent}
     return elements;
   };
 
-  // Find related dishes for active post
+  // Find topic-matched related dishes / drinks for active post
   const relatedDishes = useMemo(() => {
-    if (!activePost) return [];
-    if (activePost.relatedDishIds && activePost.relatedDishIds.length > 0) {
-      const matched = INITIAL_DISHES.filter((d) => activePost.relatedDishIds?.includes(d.id));
-      if (matched.length > 0) return matched;
-    }
-    const slug = activePost.slug.toLowerCase();
-    if (slug.includes('thit-heo') || slug.includes('ba-chi') || slug.includes('suon')) {
-      return INITIAL_DISHES.filter((d) => ['com-thit-kho-tau', 'suon-nuong-bbq', 'heo-quay-banh-hoi'].includes(d.id));
-    }
-    if (slug.includes('ga')) {
-      return INITIAL_DISHES.filter((d) => ['pho-ga-ta-la-chanh', 'ga-nuong-com-lam'].includes(d.id));
-    }
-    if (slug.includes('bo')) {
-      return INITIAL_DISHES.filter((d) => ['pho-cuon-thit-bo', 'com-rang-dua-bo'].includes(d.id));
-    }
-    return INITIAL_DISHES.filter((d) => ['com-thit-kho-tau', 'suon-nuong-bbq'].includes(d.id));
+    return getRelatedDishesForPost(activePost, INITIAL_DISHES);
   }, [activePost]);
+
+  const isDrinkPost = useMemo(() => {
+    return activePost ? isDrinkFocusedPost(activePost, relatedDishes) : false;
+  }, [activePost, relatedDishes]);
 
   // Featured post for hero section: prioritize the most recently published/edited post at allPosts[0]
   const featuredPost = useMemo(() => {
@@ -1926,11 +1916,15 @@ ${newContent}
                   <ChefHat className="w-4 h-4" />
                 </div>
                 <h3 className="text-lg sm:text-xl font-black text-stone-900">
-                  Món Ngon & Công Thức Đề Xuất Trong Bài Viết
+                  {isDrinkPost
+                    ? 'Đồ Uống & Công Thức Pha Chế Gợi Ý'
+                    : 'Món Ngon & Công Thức Đề Xuất Trong Bài Viết'}
                 </h3>
               </div>
               <p className="text-xs sm:text-sm text-stone-600 mb-5">
-                Bấm vào món để xem ngay công thức nấu chuẩn vị và thông tin dinh dưỡng chi tiết:
+                {isDrinkPost
+                  ? 'Bấm vào đồ uống để xem ngay công thức pha chế chuẩn vị quán và thông tin dinh dưỡng chi tiết:'
+                  : 'Bấm vào món để xem ngay công thức nấu chuẩn vị và thông tin dinh dưỡng chi tiết:'}
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">

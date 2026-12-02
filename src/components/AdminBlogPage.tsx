@@ -379,6 +379,15 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
       currentTitle.includes('đậu')
     ) {
       matches = PRESET_FOOD_IMAGES.filter((img) => img.category === 'Món Chay & Rau');
+    } else if (
+      currentTitle.includes('cà phê') ||
+      currentTitle.includes('ca phe') ||
+      currentTitle.includes('cafe') ||
+      currentTitle.includes('coffee')
+    ) {
+      matches = PRESET_FOOD_IMAGES.filter(
+        (img) => img.category === 'Cafe' || img.category === 'Đồ Uống'
+      );
     } else if (currentTitle.includes('ngán') || currentTitle.includes('đổi vị')) {
       matches = PRESET_FOOD_IMAGES.filter(
         (img) => img.category === 'Món Ăn Vặt & Đổi Vị' || img.category === 'Lẩu, Canh & Cháo'

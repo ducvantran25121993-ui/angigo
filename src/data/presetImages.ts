@@ -17,6 +17,7 @@ export const PRESET_FOOD_CATEGORIES = [
   "Lẩu, Canh & Cháo",
   "Món Chay & Rau",
   "Đồ Uống",
+  "Cafe",
   "Món Ăn Vặt & Đổi Vị",
 ] as const;
 
@@ -1405,5 +1406,15 @@ export const PRESET_FOOD_IMAGES: PresetFoodImage[] = [
     "name": "Salad cá ngừ đơn giản ngô ngọt trứng luộc",
     "url": "/images/salad_ca_ngu_don_gian.jpg",
     "category": "Cá & Hải Sản"
+  },
+  {
+    "name": "Quán cà phê sân vườn chill Tân Phú",
+    "url": "/images/review-quan-ca-phe-tan-phu-dep.jpg",
+    "category": "Cafe"
+  },
+  {
+    "name": "Không gian quán cà phê đẹp ánh sáng tự nhiên",
+    "url": "/images/khong-gian-quan-ca-phe-tan-phu.jpg",
+    "category": "Cafe"
   }
 ];

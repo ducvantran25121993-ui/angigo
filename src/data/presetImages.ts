@@ -1436,5 +1436,15 @@ export const PRESET_FOOD_IMAGES: PresetFoodImage[] = [
     "name": "Không gian quán cà phê đẹp chill giữa Thảo Điền Quận 2",
     "url": "/images/khong-gian-cafe-quan-2.jpg",
     "category": "Cafe"
+  },
+  {
+    "name": "Quán cà phê biệt thự cổ sân vườn Quận 3",
+    "url": "/images/review-cafe-quan-3-dep.jpg",
+    "category": "Cafe"
+  },
+  {
+    "name": "Không gian quán cà phê đẹp chill trong hẻm yên tĩnh Quận 3",
+    "url": "/images/khong-gian-cafe-quan-3.jpg",
+    "category": "Cafe"
   }
 ];

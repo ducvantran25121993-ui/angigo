@@ -1416,5 +1416,15 @@ export const PRESET_FOOD_IMAGES: PresetFoodImage[] = [
     "name": "Không gian quán cà phê đẹp ánh sáng tự nhiên",
     "url": "/images/khong-gian-quan-ca-phe-tan-phu.jpg",
     "category": "Cafe"
+  },
+  {
+    "name": "Quán cà phê ban công chill Quận 1 Sài Gòn",
+    "url": "/images/review-cafe-quan-1-dep-chill.jpg",
+    "category": "Cafe"
+  },
+  {
+    "name": "Không gian quán cà phê sân vườn nhiều cây xanh tại Quận 1",
+    "url": "/images/khong-gian-cafe-san-vuon-quan-1.jpg",
+    "category": "Cafe"
   }
 ];

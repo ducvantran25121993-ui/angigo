@@ -1619,54 +1619,88 @@ ${newContent}
               </div>
             )}
 
-            {(activePost.slug === 'review-quan-ca-phe-tan-phu-dep' ||
-              activePost.id === 'review-quan-ca-phe-tan-phu-dep') && (
-              <section
-                aria-label="Bản đồ các quán cà phê Tân Phú"
-                className="not-prose mt-8 rounded-2xl border border-stone-200/90 bg-gradient-to-b from-orange-50/40 via-white to-stone-50/70 p-4 sm:p-5 shadow-xs"
-              >
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-orange-100/90 border border-orange-200/70 text-orange-600 flex items-center justify-center shrink-0">
-                    <MapPin className="w-5 h-5" />
-                  </div>
-                  <div className="min-w-0">
-                    <h3 className="text-base sm:text-lg font-extrabold text-stone-900 leading-snug m-0">
-                      Bản đồ các quán cà phê Tân Phú
-                    </h3>
-                    <p className="text-xs sm:text-sm text-stone-500 mt-0.5 mb-0 leading-relaxed">
-                      Khám phá những địa điểm cà phê đẹp, chill tại Tân Phú, TP.HCM
-                    </p>
-                  </div>
-                </div>
+            {(() => {
+              const postKey = activePost.slug || activePost.id;
+              const mapConfig =
+                postKey === 'review-quan-ca-phe-tan-phu-dep' ||
+                activePost.id === 'review-quan-ca-phe-tan-phu-dep'
+                  ? {
+                      ariaLabel: 'Bản đồ các quán cà phê Tân Phú',
+                      heading: 'Bản đồ các quán cà phê Tân Phú',
+                      subheading: 'Khám phá những địa điểm cà phê đẹp, chill tại Tân Phú, TP.HCM',
+                      embedSrc:
+                        'https://www.google.com/maps?q=qu%C3%A1n+c%C3%A0+ph%C3%AA+T%C3%A2n+Ph%C3%BA,+TP.+H%E1%BB%93+Ch%C3%AD+Minh&output=embed',
+                      iframeTitle: 'Bản đồ các quán cà phê Tân Phú, TP.HCM',
+                      footerLabel: 'Bản đồ các địa điểm cà phê tại Tân Phú',
+                      searchHref:
+                        'https://www.google.com/maps/search/?api=1&query=qu%C3%A1n+c%C3%A0+ph%C3%AA+T%C3%A2n+Ph%C3%BA+TP.HCM',
+                    }
+                  : postKey === 'review-cafe-quan-1-dep-chill' ||
+                      activePost.id === 'review-cafe-quan-1-dep-chill'
+                    ? {
+                        ariaLabel: 'Bản đồ các quán cà phê Quận 1',
+                        heading: 'Bản đồ các quán cà phê Quận 1',
+                        subheading:
+                          'Khám phá 25 địa điểm cà phê đẹp, chill tại Quận 1, TP.HCM',
+                        embedSrc:
+                          'https://www.google.com/maps?q=qu%C3%A1n+c%C3%A0+ph%C3%AA+Qu%E1%BA%ADn+1,+TP.+H%E1%BB%93+Ch%C3%AD+Minh&output=embed',
+                        iframeTitle: 'Bản đồ các quán cà phê Quận 1, TP.HCM',
+                        footerLabel: 'Bản đồ các địa điểm cà phê tại Quận 1',
+                        searchHref:
+                          'https://www.google.com/maps/search/?api=1&query=qu%C3%A1n+c%C3%A0+ph%C3%AA+Qu%E1%BA%ADn+1,+TP.HCM',
+                      }
+                    : null;
 
-                <div className="w-full overflow-hidden rounded-xl border border-stone-200/80 bg-stone-100 shadow-2xs">
-                  <iframe
-                    src="https://www.google.com/maps?q=qu%C3%A1n+c%C3%A0+ph%C3%AA+T%C3%A2n+Ph%C3%BA,+TP.+H%E1%BB%93+Ch%C3%AD+Minh&output=embed"
-                    title="Bản đồ các quán cà phê Tân Phú, TP.HCM"
-                    className="block w-full h-[340px] sm:h-[420px] md:h-[460px] border-0"
-                    allowFullScreen
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                  />
-                </div>
+              if (!mapConfig) return null;
 
-                <div className="mt-3.5 pt-3 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-stone-600">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" aria-hidden="true" />
-                    <span>Bản đồ các địa điểm cà phê tại Tân Phú</span>
+              return (
+                <section
+                  aria-label={mapConfig.ariaLabel}
+                  className="not-prose mt-8 rounded-2xl border border-stone-200/90 bg-gradient-to-b from-orange-50/40 via-white to-stone-50/70 p-4 sm:p-5 shadow-xs"
+                >
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-orange-100/90 border border-orange-200/70 text-orange-600 flex items-center justify-center shrink-0">
+                      <MapPin className="w-5 h-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="text-base sm:text-lg font-extrabold text-stone-900 leading-snug m-0">
+                        {mapConfig.heading}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-stone-500 mt-0.5 mb-0 leading-relaxed">
+                        {mapConfig.subheading}
+                      </p>
+                    </div>
                   </div>
-                  <a
-                    href="https://www.google.com/maps/search/?api=1&query=qu%C3%A1n+c%C3%A0+ph%C3%AA+T%C3%A2n+Ph%C3%BA+TP.HCM"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-orange-50 hover:bg-orange-100 text-orange-700 font-semibold transition-colors no-underline"
-                  >
-                    <span>Xem bản đồ lớn</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              </section>
-            )}
+
+                  <div className="w-full overflow-hidden rounded-xl border border-stone-200/80 bg-stone-100 shadow-2xs">
+                    <iframe
+                      src={mapConfig.embedSrc}
+                      title={mapConfig.iframeTitle}
+                      className="block w-full h-[340px] sm:h-[420px] md:h-[460px] border-0"
+                      allowFullScreen
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                    />
+                  </div>
+
+                  <div className="mt-3.5 pt-3 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-stone-600">
+                    <div className="flex items-center gap-2">
+                      <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" aria-hidden="true" />
+                      <span>{mapConfig.footerLabel}</span>
+                    </div>
+                    <a
+                      href={mapConfig.searchHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-orange-50 hover:bg-orange-100 text-orange-700 font-semibold transition-colors no-underline"
+                    >
+                      <span>Xem bản đồ lớn</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                </section>
+              );
+            })()}
 
             {/* Tags footer */}
             <div className="mt-10 pt-6 border-t border-stone-100">

@@ -1610,50 +1610,79 @@ ${newContent}
             )}
 
             {(() => {
-              const postKey = activePost.slug || activePost.id;
+              const CAFE_MAP_CONFIGS: Record<
+                string,
+                {
+                  ariaLabel: string;
+                  heading: string;
+                  subheading: string;
+                  embedSrc: string;
+                  iframeTitle: string;
+                  footerLabel: string;
+                  searchHref: string;
+                }
+              > = {
+                'review-quan-ca-phe-tan-phu-dep': {
+                  ariaLabel: 'Bản đồ các quán cà phê Tân Phú',
+                  heading: 'Bản đồ các quán cà phê Tân Phú',
+                  subheading: 'Khám phá những địa điểm cà phê đẹp, chill tại Tân Phú, TP.HCM',
+                  embedSrc:
+                    'https://www.google.com/maps?q=qu%C3%A1n+c%C3%A0+ph%C3%AA+T%C3%A2n+Ph%C3%BA,+TP.+H%E1%BB%93+Ch%C3%AD+Minh&output=embed',
+                  iframeTitle: 'Bản đồ các quán cà phê Tân Phú, TP.HCM',
+                  footerLabel: 'Bản đồ các địa điểm cà phê tại Tân Phú',
+                  searchHref:
+                    'https://www.google.com/maps/search/?api=1&query=qu%C3%A1n+c%C3%A0+ph%C3%AA+T%C3%A2n+Ph%C3%BA+TP.HCM',
+                },
+                'review-cafe-quan-1-dep-chill': {
+                  ariaLabel: 'Bản đồ các quán cà phê Quận 1',
+                  heading: 'Bản đồ các quán cà phê Quận 1',
+                  subheading: 'Khám phá 25 địa điểm cà phê đẹp, chill tại Quận 1, TP.HCM',
+                  embedSrc:
+                    'https://www.google.com/maps?q=qu%C3%A1n+c%C3%A0+ph%C3%AA+Qu%E1%BA%ADn+1,+TP.+H%E1%BB%93+Ch%C3%AD+Minh&output=embed',
+                  iframeTitle: 'Bản đồ các quán cà phê Quận 1, TP.HCM',
+                  footerLabel: 'Bản đồ các địa điểm cà phê tại Quận 1',
+                  searchHref:
+                    'https://www.google.com/maps/search/?api=1&query=qu%C3%A1n+c%C3%A0+ph%C3%AA+Qu%E1%BA%ADn+1,+TP.HCM',
+                },
+                'hot-nhung-quan-cafe-quan-2-dep-view-chill-dang-ghe': {
+                  ariaLabel: 'Bản đồ các quán cà phê Quận 2',
+                  heading: 'Bản đồ các quán cà phê Quận 2',
+                  subheading:
+                    'Khám phá các quán cafe đẹp, view chill tại Thảo Điền, An Phú, Quận 2, TP.HCM',
+                  embedSrc:
+                    'https://www.google.com/maps?q=qu%C3%A1n+c%C3%A0+ph%C3%AA+Qu%E1%BA%ADn+2,+Th%E1%BA%A3o+%C4%90i%E1%BB%81n,+TP.+H%E1%BB%93+Ch%C3%AD+Minh&output=embed',
+                  iframeTitle: 'Bản đồ các quán cà phê Quận 2, TP.HCM',
+                  footerLabel: 'Bản đồ các địa điểm cà phê tại Quận 2',
+                  searchHref:
+                    'https://www.google.com/maps/search/?api=1&query=qu%C3%A1n+c%C3%A0+ph%C3%AA+Qu%E1%BA%ADn+2,+TP.HCM',
+                },
+                  'top-quan-cafe-quan-3-dep-chill-va-dang-trai-nghiem': {
+                    ariaLabel: 'Bản đồ các quán cà phê Quận 3',
+                    heading: 'Bản đồ các quán cà phê Quận 3',
+                    subheading:
+                      'Khám phá các quán cafe sân vườn, biệt thự cổ và hẻm yên tĩnh tại Quận 3, TP.HCM',
+                    embedSrc:
+                      'https://www.google.com/maps?q=qu%C3%A1n+c%C3%A0+ph%C3%AA+Qu%E1%BA%ADn+3,+TP.+H%E1%BB%93+Ch%C3%AD+Minh&output=embed',
+                    iframeTitle: 'Bản đồ các quán cà phê Quận 3, TP.HCM',
+                    footerLabel: 'Bản đồ các địa điểm cà phê tại Quận 3',
+                    searchHref:
+                      'https://www.google.com/maps/search/?api=1&query=qu%C3%A1n+c%C3%A0+ph%C3%AA+Qu%E1%BA%ADn+3,+TP.HCM',
+                  },
+                  'tong-hop-quan-cafe-quan-4-dang-duoc-nhieu-nguoi-yeu-thich': {
+                    ariaLabel: 'Bản đồ các quán cà phê Quận 4',
+                    heading: 'Bản đồ các quán cà phê Quận 4',
+                    subheading:
+                      'Khám phá các quán cafe rooftop, view Bến Vân Đồn và không gian chill tại Quận 4, TP.HCM',
+                    embedSrc:
+                      'https://www.google.com/maps?q=qu%C3%A1n+c%C3%A0+ph%C3%AA+Qu%E1%BA%ADn+4,+TP.+H%E1%BB%93+Ch%C3%AD+Minh&output=embed',
+                    iframeTitle: 'Bản đồ các quán cà phê Quận 4, TP.HCM',
+                    footerLabel: 'Bản đồ các địa điểm cà phê tại Quận 4',
+                    searchHref:
+                      'https://www.google.com/maps/search/?api=1&query=qu%C3%A1n+c%C3%A0+ph%C3%AA+Qu%E1%BA%ADn+4,+TP.HCM',
+                  },
+                };
               const mapConfig =
-                postKey === 'review-quan-ca-phe-tan-phu-dep' ||
-                activePost.id === 'review-quan-ca-phe-tan-phu-dep'
-                  ? {
-                      ariaLabel: 'Bản đồ các quán cà phê Tân Phú',
-                      heading: 'Bản đồ các quán cà phê Tân Phú',
-                      subheading: 'Khám phá những địa điểm cà phê đẹp, chill tại Tân Phú, TP.HCM',
-                      embedSrc:
-                        'https://www.google.com/maps?q=qu%C3%A1n+c%C3%A0+ph%C3%AA+T%C3%A2n+Ph%C3%BA,+TP.+H%E1%BB%93+Ch%C3%AD+Minh&output=embed',
-                      iframeTitle: 'Bản đồ các quán cà phê Tân Phú, TP.HCM',
-                      footerLabel: 'Bản đồ các địa điểm cà phê tại Tân Phú',
-                      searchHref:
-                        'https://www.google.com/maps/search/?api=1&query=qu%C3%A1n+c%C3%A0+ph%C3%AA+T%C3%A2n+Ph%C3%BA+TP.HCM',
-                    }
-                  : postKey === 'review-cafe-quan-1-dep-chill' ||
-                      activePost.id === 'review-cafe-quan-1-dep-chill'
-                    ? {
-                        ariaLabel: 'Bản đồ các quán cà phê Quận 1',
-                        heading: 'Bản đồ các quán cà phê Quận 1',
-                        subheading:
-                          'Khám phá 25 địa điểm cà phê đẹp, chill tại Quận 1, TP.HCM',
-                        embedSrc:
-                          'https://www.google.com/maps?q=qu%C3%A1n+c%C3%A0+ph%C3%AA+Qu%E1%BA%ADn+1,+TP.+H%E1%BB%93+Ch%C3%AD+Minh&output=embed',
-                        iframeTitle: 'Bản đồ các quán cà phê Quận 1, TP.HCM',
-                        footerLabel: 'Bản đồ các địa điểm cà phê tại Quận 1',
-                      searchHref:
-                        'https://www.google.com/maps/search/?api=1&query=qu%C3%A1n+c%C3%A0+ph%C3%AA+Qu%E1%BA%ADn+1,+TP.HCM',
-                      }
-                    : postKey === 'hot-nhung-quan-cafe-quan-2-dep-view-chill-dang-ghe' ||
-                        activePost.id === 'hot-nhung-quan-cafe-quan-2-dep-view-chill-dang-ghe'
-                      ? {
-                          ariaLabel: 'Bản đồ các quán cà phê Quận 2',
-                          heading: 'Bản đồ các quán cà phê Quận 2',
-                          subheading:
-                            'Khám phá các quán cafe đẹp, view chill tại Thảo Điền, An Phú, Quận 2, TP.HCM',
-                          embedSrc:
-                            'https://www.google.com/maps?q=qu%C3%A1n+c%C3%A0+ph%C3%AA+Qu%E1%BA%ADn+2,+Th%E1%BA%A3o+%C4%90i%E1%BB%81n,+TP.+H%E1%BB%93+Ch%C3%AD+Minh&output=embed',
-                          iframeTitle: 'Bản đồ các quán cà phê Quận 2, TP.HCM',
-                          footerLabel: 'Bản đồ các địa điểm cà phê tại Quận 2',
-                          searchHref:
-                            'https://www.google.com/maps/search/?api=1&query=qu%C3%A1n+c%C3%A0+ph%C3%AA+Qu%E1%BA%ADn+2,+TP.HCM',
-                        }
-                      : null;
+                CAFE_MAP_CONFIGS[activePost.slug] || CAFE_MAP_CONFIGS[activePost.id] || null;
 
               if (!mapConfig) return null;
 

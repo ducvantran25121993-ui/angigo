@@ -1446,5 +1446,15 @@ export const PRESET_FOOD_IMAGES: PresetFoodImage[] = [
     "name": "Không gian quán cà phê đẹp chill trong hẻm yên tĩnh Quận 3",
     "url": "/images/khong-gian-cafe-quan-3.jpg",
     "category": "Cafe"
+  },
+  {
+    "name": "Quán cà phê sân vườn nắng đẹp Quận 4",
+    "url": "/images/review-cafe-quan-4-moi.jpg",
+    "category": "Cafe"
+  },
+  {
+    "name": "Không gian quán cà phê đẹp chill tại Quận 4",
+    "url": "/images/khong-gian-cafe-quan-4.jpg",
+    "category": "Cafe"
   }
 ];

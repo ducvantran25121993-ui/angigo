@@ -3183,13 +3183,13 @@ async function startServer() {
 
     const now = Date.now();
     if (cachedExpressBlogSync && now - cachedExpressBlogSync.ts < cachedExpressBlogSync.ttlMs) {
-      res.setHeader("Cache-Control", "public, max-age=60, s-maxage=300, stale-while-revalidate=3600");
+      res.setHeader("Cache-Control", "public, max-age=0, s-maxage=30, stale-while-revalidate=60");
       return res.json(cachedExpressBlogSync.payload);
     }
 
     const configPath = path.join(process.cwd(), "firebase-applet-config.json");
     if (!fs.existsSync(configPath)) {
-      res.setHeader("Cache-Control", "public, s-maxage=60");
+      res.setHeader("Cache-Control", "public, s-maxage=30");
       return res.json({ exists: false, posts: [], deletedSlugs: [] });
     }
 
@@ -3203,15 +3203,15 @@ async function startServer() {
 
         if (upstream.status === 429 || upstream.status === 403) {
           const payload = { exists: false, quotaLimited: true, posts: [], deletedSlugs: [] };
-          cachedExpressBlogSync = { ts: now, ttlMs: 60_000, payload };
-          res.setHeader("Cache-Control", "public, s-maxage=60, stale-while-revalidate=300");
+          cachedExpressBlogSync = { ts: now, ttlMs: 30_000, payload };
+          res.setHeader("Cache-Control", "public, s-maxage=30, stale-while-revalidate=60");
           return res.json(payload);
         }
 
         if (!upstream.ok) {
           const payload = { exists: false, posts: [], deletedSlugs: [] };
-          cachedExpressBlogSync = { ts: now, ttlMs: 60_000, payload };
-          res.setHeader("Cache-Control", "public, s-maxage=60");
+          cachedExpressBlogSync = { ts: now, ttlMs: 30_000, payload };
+          res.setHeader("Cache-Control", "public, s-maxage=30");
           return res.json(payload);
         }
 
@@ -3256,8 +3256,8 @@ async function startServer() {
         const posts = Array.isArray(rawPosts) ? rawPosts.filter((p: any) => p && typeof p === "object") : [];
 
         const payload = { exists: true, version, updatedAt, deletedSlugs, posts };
-        cachedExpressBlogSync = { ts: now, ttlMs: 3 * 60_000, payload };
-        res.setHeader("Cache-Control", "public, max-age=60, s-maxage=300, stale-while-revalidate=3600");
+        cachedExpressBlogSync = { ts: now, ttlMs: 15_000, payload };
+        res.setHeader("Cache-Control", "public, max-age=0, s-maxage=30, stale-while-revalidate=60");
         return res.json(payload);
       } finally {
         clearTimeout(timer);

@@ -39,6 +39,7 @@ export interface BlogPost {
   revision?: number;
   adminSaved?: boolean;
   isMetadataOnly?: boolean;
+  needsBodyRefresh?: boolean;
   seoTitle?: string;
   seoDescription?: string;
   focusKeyword?: string;
@@ -1150,6 +1151,7 @@ export function mergePostEntry(
         content: existing.content,
         htmlContent: existing.htmlContent,
         isMetadataOnly: false,
+        needsBodyRefresh: true,
       };
     }
     return existing;
@@ -1160,6 +1162,7 @@ export function mergePostEntry(
       ...existing,
       ...incoming,
       isMetadataOnly: false,
+      needsBodyRefresh: false,
     };
   }
 
@@ -1593,16 +1596,26 @@ export async function fetchAndSyncCustomPosts(forceRefresh = false): Promise<Blo
  * Helper to upsert a single fresh post into localStorage and window.__INITIAL_CUSTOM_POSTS__
  */
 function upsertFreshPostLocally(normalized: BlogPost, isAuthoritative = true): BlogPost {
-  if (typeof window === 'undefined') return normalized;
+  const cleanNormalized: BlogPost = {
+    ...normalized,
+    isMetadataOnly: false,
+    needsBodyRefresh: false,
+  };
+  if (typeof window === 'undefined') return cleanNormalized;
   try {
-    const cleanKey = (normalized.slug || normalized.id || '').toLowerCase().trim();
+    const cleanKey = (cleanNormalized.slug || cleanNormalized.id || '').toLowerCase().trim();
     const allCurrent = getCustomBlogPosts();
     const existing = allCurrent.find((p) => {
       const s = (p.slug || '').toLowerCase().trim();
       const id = (p.id || '').toLowerCase().trim();
       return s === cleanKey || id === cleanKey;
     });
-    if (existing && !shouldReplacePost(existing, normalized, isAuthoritative)) {
+    if (
+      existing &&
+      !existing.needsBodyRefresh &&
+      !existing.isMetadataOnly &&
+      !shouldReplacePost(existing, cleanNormalized, isAuthoritative)
+    ) {
       return existing;
     }
     const rest = allCurrent.filter((p) => {
@@ -1610,19 +1623,32 @@ function upsertFreshPostLocally(normalized: BlogPost, isAuthoritative = true): B
       const id = (p.id || '').toLowerCase().trim();
       return s !== cleanKey && id !== cleanKey;
     });
-    const updated = sortCustomPosts([normalized, ...rest]);
+    const updated = sortCustomPosts([cleanNormalized, ...rest]);
     (window as any).__INITIAL_CUSTOM_POSTS__ = updated;
     localStorage.setItem(LOCAL_STORAGE_CUSTOM_POSTS, JSON.stringify(updated));
     KNOWN_BLOG_SLUGS.add(cleanKey);
   } catch {}
-  return normalized;
+  return cleanNormalized;
+}
+
+/**
+ * Compare revision / updatedAt between two full-body posts (ignores isMetadataOnly flags).
+ */
+function hasNewerVersion(candidate: BlogPost, baseline: BlogPost): boolean {
+  const candRev = Number(candidate.revision || (candidate.adminSaved ? 1 : 0));
+  const baseRev = Number(baseline.revision || (baseline.adminSaved ? 1 : 0));
+  if (candRev > baseRev) return true;
+  if (candRev < baseRev) return false;
+  const candTime = candidate.updatedAt ? new Date(candidate.updatedAt).getTime() : 0;
+  const baseTime = baseline.updatedAt ? new Date(baseline.updatedAt).getTime() : 0;
+  return candTime > baseTime && candTime > 0;
 }
 
 /**
  * Fetch a single blog post directly by slug or ID, prioritizing live server API & Firestore
  * so edits to existing or new posts are always reflected immediately on every device.
  */
-export async function fetchSinglePost(slugOrId: string): Promise<BlogPost | null> {
+export async function fetchSinglePost(slugOrId: string, preferCloud = false): Promise<BlogPost | null> {
   if (!slugOrId) return null;
   const clean = slugOrId.toLowerCase().trim().replace(/^\//, '').replace(/\/$/, '');
   const aliasTarget = BLOG_SLUG_ALIASES[clean]?.toLowerCase();
@@ -1649,8 +1675,7 @@ export async function fetchSinglePost(slugOrId: string): Promise<BlogPost | null
           const data = await res.json();
           if (data?.post) {
             const normalized = normalizeBlogPost(data.post);
-            upsertFreshPostLocally(normalized);
-            return normalized;
+            return upsertFreshPostLocally(normalized, true);
           }
         }
       }
@@ -1658,9 +1683,41 @@ export async function fetchSinglePost(slugOrId: string): Promise<BlogPost | null
   }
 
   const existingLocal = getBlogPostBySlug(clean);
+  const localExpectsFresherBody = Boolean(existingLocal?.needsBodyRefresh || existingLocal?.isMetadataOnly);
+
+  // 2. When caller asks for guaranteed fresh cloud sync OR local/manifest knows body is newer than static JSON:
+  // Query Cloud Firestore directly BEFORE static /custom_blog_posts.json so multi-device image/content edits show immediately!
+  if (preferCloud || localExpectsFresherBody) {
+    if (isAdmin) {
+      try {
+        const { getSinglePostFromFirestore } = await import('../firebase');
+        const cloudPost = await Promise.race([
+          getSinglePostFromFirestore(clean),
+          new Promise<null>((resolve) => setTimeout(() => resolve(null), 2500)),
+        ]);
+        if (cloudPost) {
+          const normalized = normalizeBlogPost(cloudPost);
+          return upsertFreshPostLocally(normalized, true);
+        }
+      } catch {}
+    } else {
+      try {
+        const { fetchSinglePostViaFirestoreRest } = await import('./firestoreRest');
+        const cloudPost = await Promise.race([
+          fetchSinglePostViaFirestoreRest(clean),
+          new Promise<null>((resolve) => setTimeout(() => resolve(null), 2500)),
+        ]);
+        if (cloudPost) {
+          const normalized = normalizeBlogPost(cloudPost);
+          return upsertFreshPostLocally(normalized, true);
+        }
+      } catch {}
+    }
+  }
+
   let jsonFallback: BlogPost | null = null;
 
-  // 2. Try fetching from /custom_blog_posts.json (with standard 30-min HTTP cache)
+  // 3. Try fetching from /custom_blog_posts.json (with standard 30-min HTTP cache)
   if (typeof window !== 'undefined') {
     try {
       const res = await fetch('/custom_blog_posts.json');
@@ -1677,8 +1734,8 @@ export async function fetchSinglePost(slugOrId: string): Promise<BlogPost | null
             });
             if (matched) {
               const normalized = normalizeBlogPost(matched);
-              // If manifest/local does NOT have a newer revision, static JSON is already up-to-date (0 Firestore reads)
-              if (!existingLocal || !shouldReplacePost(normalized, existingLocal, false)) {
+              // Only return static JSON immediately if existingLocal is NOT newer by revision/timestamp
+              if (!existingLocal || (!localExpectsFresherBody && !hasNewerVersion(existingLocal, normalized))) {
                 return upsertFreshPostLocally(normalized, false);
               }
               jsonFallback = normalized;
@@ -1689,38 +1746,38 @@ export async function fetchSinglePost(slugOrId: string): Promise<BlogPost | null
     } catch {}
   }
 
-  // 3. Query Cloud Firestore:
-  // - Inside /admin: use Firebase SDK
-  // - For normal visitors: use lightweight 1-read Firestore REST lookup (no vendor-firebase SDK)
-  if (isAdmin) {
-    try {
-      const { getSinglePostFromFirestore } = await import('../firebase');
-      const cloudPost = await Promise.race([
-        getSinglePostFromFirestore(clean),
-        new Promise<null>((resolve) => setTimeout(() => resolve(null), 2000)),
-      ]);
-      if (cloudPost) {
-        const normalized = normalizeBlogPost(cloudPost);
-        return upsertFreshPostLocally(normalized, true);
-      }
-    } catch {}
-  } else {
-    try {
-      const { fetchSinglePostViaFirestoreRest } = await import('./firestoreRest');
-      const cloudPost = await Promise.race([
-        fetchSinglePostViaFirestoreRest(clean),
-        new Promise<null>((resolve) => setTimeout(() => resolve(null), 2000)),
-      ]);
-      if (cloudPost) {
-        const normalized = normalizeBlogPost(cloudPost);
-        return upsertFreshPostLocally(normalized, true);
-      }
-    } catch {}
+  // 4. Fallback Cloud Firestore lookup if preferCloud was false
+  if (!preferCloud && !localExpectsFresherBody) {
+    if (isAdmin) {
+      try {
+        const { getSinglePostFromFirestore } = await import('../firebase');
+        const cloudPost = await Promise.race([
+          getSinglePostFromFirestore(clean),
+          new Promise<null>((resolve) => setTimeout(() => resolve(null), 2500)),
+        ]);
+        if (cloudPost) {
+          const normalized = normalizeBlogPost(cloudPost);
+          return upsertFreshPostLocally(normalized, true);
+        }
+      } catch {}
+    } else {
+      try {
+        const { fetchSinglePostViaFirestoreRest } = await import('./firestoreRest');
+        const cloudPost = await Promise.race([
+          fetchSinglePostViaFirestoreRest(clean),
+          new Promise<null>((resolve) => setTimeout(() => resolve(null), 2500)),
+        ]);
+        if (cloudPost) {
+          const normalized = normalizeBlogPost(cloudPost);
+          return upsertFreshPostLocally(normalized, true);
+        }
+      } catch {}
+    }
   }
 
   if (jsonFallback) return upsertFreshPostLocally(jsonFallback, false);
 
-  // 4. Fallback to local memory / bundled posts
+  // 5. Fallback to local memory / bundled posts
   const found = getBlogPostBySlug(clean);
   if (found) return found;
 

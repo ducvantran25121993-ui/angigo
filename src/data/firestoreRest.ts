@@ -21,7 +21,7 @@ export interface BlogSyncManifestResult {
   version?: number;
 }
 
-const REST_CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes browser cache for visitors
+const REST_CACHE_TTL_MS = 60 * 1000; // 60 seconds browser cache for visitors so multi-device edits appear quickly
 const REST_QUOTA_COOLDOWN_MS = 5 * 60 * 1000; // 5 minutes cooldown on 429/quota
 const LS_POSTS_CACHE_KEY = 'angigio_rest_posts_cache_v1';
 const LS_DELETED_CACHE_KEY = 'angigio_rest_deleted_cache_v1';
@@ -85,12 +85,17 @@ export function invalidateFirestoreRestCache(): void {
   _restDeletedCacheTime = 0;
   _restManifestCache = null;
   _restManifestCacheTime = 0;
+  _singlePostMemCache.clear();
+  _singlePostInflight.clear();
   try {
     localStorage.removeItem(LS_POSTS_CACHE_KEY);
     localStorage.removeItem(LS_DELETED_CACHE_KEY);
     localStorage.removeItem(LS_MANIFEST_CACHE_KEY);
   } catch {}
 }
+
+const _singlePostMemCache = new Map<string, { post: BlogPost | null; ts: number }>();
+const _singlePostInflight = new Map<string, Promise<BlogPost | null>>();
 
 function isAutomatedCrawler(): boolean {
   if (typeof navigator === 'undefined') return true;
@@ -382,32 +387,50 @@ export async function fetchSinglePostViaFirestoreRest(slugOrId: string): Promise
   const clean = String(slugOrId).toLowerCase().trim().replace(/^\//, '').replace(/\/$/, '');
   if (!clean || EXCLUDED_BLOG_SLUGS.has(clean) || Date.now() < getQuotaCooldownUntil()) return null;
 
-  const docId = clean.replace(/[^a-zA-Z0-9_\-]/g, '-').slice(0, 120);
-  const candidates = docId !== clean ? [docId, clean] : [docId];
-
-  for (const id of candidates) {
-    try {
-      const url = `${FIRESTORE_REST_BASE}/posts/${encodeURIComponent(id)}?key=${encodeURIComponent(API_KEY)}`;
-      const res = await fetch(url);
-      if (res.status === 429 || res.status === 403) {
-        setQuotaCooldown();
-        return null;
-      }
-      if (res.ok) {
-        const rawDoc = await res.json();
-        const decoded = decodeFirestoreDoc(rawDoc);
-        if (decoded) {
-          const pSlug = String(decoded.data.slug || decoded.docId || '').toLowerCase().trim().replace(/^\//, '').replace(/\/$/, '');
-          const pId = String(decoded.data.id || decoded.docId || '').toLowerCase().trim();
-          if (EXCLUDED_BLOG_SLUGS.has(pSlug) || EXCLUDED_BLOG_SLUGS.has(pId)) return null;
-          return mapDocToBlogPost(decoded.docId, decoded.data);
-        }
-      }
-    } catch {
-      // Try next candidate
-    }
+  const memCached = _singlePostMemCache.get(clean);
+  if (memCached && Date.now() - memCached.ts < 10_000) {
+    return memCached.post;
   }
-  return null;
+  const existingPromise = _singlePostInflight.get(clean);
+  if (existingPromise) return existingPromise;
+
+  const promise = (async (): Promise<BlogPost | null> => {
+    const docId = clean.replace(/[^a-zA-Z0-9_\-]/g, '-').slice(0, 120);
+    const candidates = docId !== clean ? [docId, clean] : [docId];
+
+    for (const id of candidates) {
+      try {
+        const url = `${FIRESTORE_REST_BASE}/posts/${encodeURIComponent(id)}?key=${encodeURIComponent(API_KEY)}`;
+        const res = await fetch(url, { cache: 'no-store' });
+        if (res.status === 429 || res.status === 403) {
+          setQuotaCooldown();
+          return null;
+        }
+        if (res.ok) {
+          const rawDoc = await res.json();
+          const decoded = decodeFirestoreDoc(rawDoc);
+          if (decoded) {
+            const pSlug = String(decoded.data.slug || decoded.docId || '').toLowerCase().trim().replace(/^\//, '').replace(/\/$/, '');
+            const pId = String(decoded.data.id || decoded.docId || '').toLowerCase().trim();
+            if (EXCLUDED_BLOG_SLUGS.has(pSlug) || EXCLUDED_BLOG_SLUGS.has(pId)) return null;
+            const mapped = mapDocToBlogPost(decoded.docId, decoded.data);
+            _singlePostMemCache.set(clean, { post: mapped, ts: Date.now() });
+            return mapped;
+          }
+        }
+      } catch {
+        // Try next candidate
+      }
+    }
+    return null;
+  })();
+
+  _singlePostInflight.set(clean, promise);
+  try {
+    return await promise;
+  } finally {
+    _singlePostInflight.delete(clean);
+  }
 }
 
 export async function fetchDeletedPostsViaFirestoreRest(forceRefresh = false): Promise<string[]> {

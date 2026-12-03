@@ -138,13 +138,13 @@ export default async function handler(req: any, res: any) {
 
     if (upstream.status === 404) {
       res.setHeader('Content-Type', 'application/json; charset=utf-8');
-      res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=1800');
+      res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=30, stale-while-revalidate=60');
       return res.status(200).json({ exists: false, posts: [], deletedSlugs: [] });
     }
 
     if (!upstream.ok) {
       res.setHeader('Content-Type', 'application/json; charset=utf-8');
-      res.setHeader('Cache-Control', 'public, s-maxage=60');
+      res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=15');
       return res.status(200).json({ exists: false, posts: [], deletedSlugs: [] });
     }
 
@@ -168,7 +168,7 @@ export default async function handler(req: any, res: any) {
     const posts = Array.isArray(rawPosts) ? rawPosts.filter((p: any) => p && typeof p === 'object') : [];
 
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
-    res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=3600');
+    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=30, stale-while-revalidate=60');
     return res.status(200).json({
       exists: true,
       version,

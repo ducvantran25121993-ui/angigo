@@ -271,10 +271,14 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
             setActivePost(resolved);
             activePostRef.current = resolved;
           }
-          const missingBody = !resolved || Boolean(resolved.isMetadataOnly) || (!resolved.content && !resolved.htmlContent);
-          if (missingBody) {
+          const needsRefresh =
+            !resolved ||
+            Boolean(resolved.isMetadataOnly) ||
+            Boolean(resolved.needsBodyRefresh) ||
+            (!resolved.content && !resolved.htmlContent);
+          if (needsRefresh || Boolean(targetSlug)) {
             const { fetchSinglePost } = await import('../data/blogPosts');
-            const singleFresh = await fetchSinglePost(targetSlug);
+            const singleFresh = await fetchSinglePost(targetSlug, true);
             if (isMounted && singleFresh) {
               resolved = singleFresh;
               setActivePost(singleFresh);
@@ -327,11 +331,26 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
         setIsSyncingPost(false);
       } else {
         const resolved = resolvePostFromPath(pathname);
-        const missingBody = !resolved || Boolean(resolved.isMetadataOnly) || (!resolved.content && !resolved.htmlContent);
+        const missingBody =
+          !resolved ||
+          Boolean(resolved.isMetadataOnly) ||
+          Boolean(resolved.needsBodyRefresh) ||
+          (!resolved.content && !resolved.htmlContent);
+        const targetSlug = pathname.replace(/^\/?blog\//, '').replace(/^\//, '').toLowerCase().trim();
         if (resolved && !missingBody) {
           setActivePost(resolved);
           activePostRef.current = resolved;
           setIsSyncingPost(false);
+          if (targetSlug) {
+            import('../data/blogPosts').then(async ({ fetchSinglePost }) => {
+              const cloudFresh = await fetchSinglePost(targetSlug, true);
+              if (cloudFresh) {
+                setActivePost(cloudFresh);
+                activePostRef.current = cloudFresh;
+                setCustomPosts(getCustomBlogPosts().map(normalizeBlogPost));
+              }
+            }).catch(() => {});
+          }
         } else {
           if (resolved) {
             setActivePost(resolved);
@@ -341,15 +360,10 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
           fetchAndSyncCustomPosts(false).then(async (posts) => {
             if (posts && posts.length > 0) setCustomPosts(posts);
             let secondResolved = resolvePostFromPath(pathname);
-            const stillMissingBody =
-              !secondResolved || Boolean(secondResolved.isMetadataOnly) || (!secondResolved.content && !secondResolved.htmlContent);
-            if (stillMissingBody) {
-              const targetSlug = pathname.replace(/^\/?blog\//, '').replace(/^\//, '').toLowerCase().trim();
-              if (targetSlug) {
-                const { fetchSinglePost } = await import('../data/blogPosts');
-                const fetched = await fetchSinglePost(targetSlug);
-                if (fetched) secondResolved = fetched;
-              }
+            if (targetSlug) {
+              const { fetchSinglePost } = await import('../data/blogPosts');
+              const fetched = await fetchSinglePost(targetSlug, true);
+              if (fetched) secondResolved = fetched;
             }
             if (secondResolved) {
               setActivePost(secondResolved);
@@ -383,10 +397,12 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
           cur.slug !== resolved.slug ||
           cur.title !== resolved.title ||
           cur.content !== resolved.content ||
+          cur.htmlContent !== resolved.htmlContent ||
           cur.coverImage !== resolved.coverImage ||
           cur.excerpt !== resolved.excerpt ||
           cur.publishDate !== resolved.publishDate ||
-          cur.updatedAt !== resolved.updatedAt
+          cur.updatedAt !== resolved.updatedAt ||
+          cur.revision !== resolved.revision
         ) {
           setActivePost(resolved);
           activePostRef.current = resolved;

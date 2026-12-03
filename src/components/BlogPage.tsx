@@ -1680,6 +1680,18 @@ ${newContent}
                     searchHref:
                       'https://www.google.com/maps/search/?api=1&query=qu%C3%A1n+c%C3%A0+ph%C3%AA+Qu%E1%BA%ADn+4,+TP.HCM',
                   },
+                  '15-quan-cafe-quan-5-cuc-chill-hop-gu-nhat-cho-moi-tam-trang': {
+                    ariaLabel: 'Bản đồ các quán cà phê Quận 5',
+                    heading: 'Bản đồ các quán cà phê Quận 5',
+                    subheading:
+                      'Khám phá 15 quán cafe chill, sân vườn, học bài và hẻm yên tĩnh tại Quận 5, TP.HCM',
+                    embedSrc:
+                      'https://www.google.com/maps?q=qu%C3%A1n+c%C3%A0+ph%C3%AA+Qu%E1%BA%ADn+5,+TP.+H%E1%BB%93+Ch%C3%AD+Minh&output=embed',
+                    iframeTitle: 'Bản đồ các quán cà phê Quận 5, TP.HCM',
+                    footerLabel: 'Bản đồ các địa điểm cà phê tại Quận 5',
+                    searchHref:
+                      'https://www.google.com/maps/search/?api=1&query=qu%C3%A1n+c%C3%A0+ph%C3%AA+Qu%E1%BA%ADn+5,+TP.HCM',
+                  },
                 };
               const mapConfig =
                 CAFE_MAP_CONFIGS[activePost.slug] || CAFE_MAP_CONFIGS[activePost.id] || null;

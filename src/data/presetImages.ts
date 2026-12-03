@@ -1456,5 +1456,15 @@ export const PRESET_FOOD_IMAGES: PresetFoodImage[] = [
     "name": "Không gian quán cà phê đẹp chill tại Quận 4",
     "url": "/images/khong-gian-cafe-quan-4.jpg",
     "category": "Cafe"
+  },
+  {
+    "name": "Quán cà phê ban công hoài cổ Quận 5 Chợ Lớn",
+    "url": "/images/review-cafe-quan-5-dep.jpg",
+    "category": "Cafe"
+  },
+  {
+    "name": "Không gian quán cà phê đẹp chill mang nét hoài cổ tại Quận 5",
+    "url": "/images/khong-gian-cafe-quan-5.jpg",
+    "category": "Cafe"
   }
 ];

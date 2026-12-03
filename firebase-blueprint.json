@@ -157,6 +157,47 @@
       },
       "required": ["version", "updatedAt", "deletedSlugs", "posts"]
     },
+    "BlogImage": {
+      "title": "BlogImage",
+      "description": "Hình ảnh bài viết đã nén tối ưu SEO (50-60KB) lưu trữ trực tiếp trên Firestore để hiển thị tức thì mọi nơi",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Mã định danh duy nhất của ảnh",
+          "maxLength": 128
+        },
+        "mimeType": {
+          "type": "string",
+          "description": "Định dạng MIME của ảnh",
+          "enum": ["image/jpeg", "image/png", "image/webp"],
+          "maxLength": 32
+        },
+        "dataBase64": {
+          "type": "string",
+          "description": "Nội dung nhị phân ảnh mã hóa base64 (không chứa prefix data URI)",
+          "maxLength": 150000
+        },
+        "width": {
+          "type": "integer",
+          "description": "Chiều rộng ảnh tính bằng pixel"
+        },
+        "height": {
+          "type": "integer",
+          "description": "Chiều cao ảnh tính bằng pixel"
+        },
+        "byteSize": {
+          "type": "integer",
+          "description": "Dung lượng file ảnh sau nén (bytes)"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Thời gian tạo ảnh dạng ISO string",
+          "maxLength": 100
+        }
+      },
+      "required": ["id", "mimeType", "dataBase64", "width", "height", "byteSize"]
+    },
     "TestConnection": {
       "title": "TestConnection",
       "description": "Tài liệu kiểm tra kết nối kiểm thử Firestore",
@@ -181,6 +222,10 @@
     "/meta/{docId}": {
       "schema": "BlogSyncManifest",
       "description": "Tài liệu tổng hợp 1-read chứa metadata bài viết và danh sách slug đã xóa"
+    },
+    "/blog_images/{imageId}": {
+      "schema": "BlogImage",
+      "description": "Kho ảnh bài viết đã nén SEO 50-60KB phục vụ trực tiếp qua /api/blog-sync?img={imageId}"
     },
     "/test/{testId}": {
       "schema": "TestConnection",

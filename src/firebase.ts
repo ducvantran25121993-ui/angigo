@@ -632,6 +632,71 @@ export async function deletePostFromFirestore(postIdOrSlug: string, aliases: str
   return deletedRecordSaved;
 }
 
+export interface BlogImageUploadInput {
+  id: string;
+  mimeType: 'image/jpeg' | 'image/png' | 'image/webp';
+  dataBase64: string;
+  width: number;
+  height: number;
+  byteSize: number;
+}
+
+/**
+ * Save a compressed SEO image (50-60 KB) directly into Cloud Firestore `/blog_images/{imageId}`
+ * and return the permanent public serving URL `/api/blog-sync?img={imageId}`.
+ */
+export async function saveBlogImageToFirestore(input: BlogImageUploadInput): Promise<string> {
+  const cleanId = String(input.id || '')
+    .trim()
+    .replace(/[^a-zA-Z0-9_\-]/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '')
+    .slice(0, 128);
+  if (cleanId.length < 3) {
+    throw new Error('Mã ảnh không hợp lệ.');
+  }
+  const cleanBase64 = String(input.dataBase64 || '').replace(/^data:image\/[a-zA-Z0-9.+-]+;base64,/, '');
+  if (!cleanBase64 || cleanBase64.length > 150000) {
+    throw new Error('Dung lượng ảnh sau nén vượt quá giới hạn Cloud Firestore.');
+  }
+
+  const docPath = `blog_images/${cleanId}`;
+  try {
+    await setDoc(doc(db, 'blog_images', cleanId), {
+      id: cleanId,
+      mimeType: input.mimeType,
+      dataBase64: cleanBase64,
+      width: Math.max(1, Math.min(2000, Math.round(input.width))),
+      height: Math.max(1, Math.min(2000, Math.round(input.height))),
+      byteSize: Math.max(1, Math.min(110000, Math.round(input.byteSize))),
+      createdAt: new Date().toISOString(),
+    });
+    return `/api/blog-sync?img=${encodeURIComponent(cleanId)}`;
+  } catch (error) {
+    handleFirestoreError(error, OperationType.WRITE, docPath);
+    throw error;
+  }
+}
+
+/**
+ * Delete an uploaded blog image document from Cloud Firestore `/blog_images/{imageId}`
+ */
+export async function deleteBlogImageFromFirestore(imageId: string): Promise<boolean> {
+  const cleanId = String(imageId || '')
+    .trim()
+    .replace(/[^a-zA-Z0-9_\-]/g, '');
+  if (!cleanId || cleanId.length < 3 || cleanId.length > 128) return false;
+  const docPath = `blog_images/${cleanId}`;
+  try {
+    await deleteDoc(doc(db, 'blog_images', cleanId));
+    return true;
+  } catch (error) {
+    console.warn('Firestore deleteBlogImage error:', error);
+    handleFirestoreError(error, OperationType.DELETE, docPath);
+    return false;
+  }
+}
+
 /**
  * Authentication Helpers for Admin
  */

@@ -87,6 +87,8 @@ import {
   getPostsFromFirestoreWithMeta,
   syncBlogManifestToFirestore,
   syncBlogManifestSafely,
+  saveBlogImageToFirestore,
+  deleteBlogImageFromFirestore,
   logoutUser,
   onAuthStateChanged,
   auth,
@@ -2708,7 +2710,7 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
     );
   };
 
-  // Upload image handler with automatic sharp SEO compression (50-60KB)
+  // Upload image handler with browser-side SEO compression (50-60KB) & direct Cloud Firestore storage
   const handleUploadFile = async (file: File, autoSetCover = false) => {
     if (!file) return;
     if (!file.type.startsWith('image/')) {
@@ -2724,156 +2726,239 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
     setUploadError(null);
     setUploadedResult(null);
 
-    // Pre-compress large photos on client to accelerate transfer and prevent timeout
-    const preCompressImage = (inputFile: File): Promise<string> => {
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onerror = () => resolve('');
-        reader.onload = (e) => {
-          const raw = e.target?.result as string;
-          if (!raw) return resolve('');
-          const img = new Image();
-          img.onerror = () => resolve(raw);
-          img.onload = () => {
-            try {
-              const maxDim = 1200;
-              let w = img.width;
-              let h = img.height;
-              if (w > maxDim || h > maxDim) {
-                if (w > h) {
-                  h = Math.round((h * maxDim) / w);
-                  w = maxDim;
-                } else {
-                  w = Math.round((w * maxDim) / h);
-                  h = maxDim;
+    const compressImageToSeoTarget = (
+      inputFile: File
+    ): Promise<{
+      dataUrl: string;
+      base64: string;
+      mimeType: 'image/jpeg';
+      width: number;
+      height: number;
+      byteSize: number;
+    }> => {
+      return new Promise((resolve, reject) => {
+        const objectUrl = URL.createObjectURL(inputFile);
+        const img = new Image();
+
+        const cleanup = () => {
+          try {
+            URL.revokeObjectURL(objectUrl);
+          } catch {}
+        };
+
+        img.onerror = () => {
+          cleanup();
+          reject(new Error('Không thể giải mã hình ảnh.'));
+        };
+
+        img.onload = () => {
+          try {
+            const natW = img.naturalWidth || img.width || 680;
+            const natH = img.naturalHeight || img.height || 480;
+            const MIN_TARGET_BYTES = 51200; // 50 KB
+            const MAX_TARGET_BYTES = 61440; // 60 KB
+
+            const encodeAt = (maxW: number, quality: number) => {
+              const targetW = Math.max(1, Math.min(maxW, natW));
+              const targetH = Math.max(1, Math.round((natH * targetW) / natW));
+              const canvas = document.createElement('canvas');
+              canvas.width = targetW;
+              canvas.height = targetH;
+              const ctx = canvas.getContext('2d');
+              if (!ctx) {
+                throw new Error('Trình duyệt không hỗ trợ Canvas 2D.');
+              }
+              ctx.fillStyle = '#FFFFFF';
+              ctx.fillRect(0, 0, targetW, targetH);
+              ctx.drawImage(img, 0, 0, targetW, targetH);
+              const dataUrl = canvas.toDataURL('image/jpeg', quality);
+              const commaIdx = dataUrl.indexOf(',');
+              const base64 = commaIdx >= 0 ? dataUrl.slice(commaIdx + 1) : '';
+              const padding = base64.endsWith('==') ? 2 : base64.endsWith('=') ? 1 : 0;
+              const byteSize = Math.max(0, Math.floor((base64.length * 3) / 4) - padding);
+              return {
+                dataUrl,
+                base64,
+                mimeType: 'image/jpeg' as const,
+                width: targetW,
+                height: targetH,
+                byteSize,
+              };
+            };
+
+            const initial = encodeAt(680, 0.92);
+            let best = initial;
+
+            if (initial.byteSize > MAX_TARGET_BYTES) {
+              const widthCandidates = Array.from(
+                new Set([680, 640, 600, 560, 520, 480, 440, 400].map((w) => Math.min(w, natW)))
+              );
+              let foundInTarget = false;
+
+              for (const w of widthCandidates) {
+                const lowAttempt = encodeAt(w, 0.38);
+                if (lowAttempt.byteSize > MAX_TARGET_BYTES) {
+                  if (lowAttempt.byteSize < best.byteSize) best = lowAttempt;
+                  continue;
+                }
+
+                let lo = 0.38;
+                let hi = 0.92;
+                let widthBest = lowAttempt;
+
+                for (let iter = 0; iter < 7; iter++) {
+                  const mid = (lo + hi) / 2;
+                  const attempt = encodeAt(w, mid);
+                  if (attempt.byteSize <= MAX_TARGET_BYTES) {
+                    widthBest = attempt;
+                    lo = mid;
+                    if (attempt.byteSize >= MIN_TARGET_BYTES) {
+                      best = attempt;
+                      foundInTarget = true;
+                      break;
+                    }
+                  } else {
+                    hi = mid;
+                  }
+                }
+
+                if (foundInTarget) break;
+                if (
+                  widthBest.byteSize <= MAX_TARGET_BYTES &&
+                  (best.byteSize > MAX_TARGET_BYTES || widthBest.byteSize > best.byteSize)
+                ) {
+                  best = widthBest;
                 }
               }
-              const canvas = document.createElement('canvas');
-              canvas.width = w;
-              canvas.height = h;
-              const ctx = canvas.getContext('2d');
-              if (!ctx) return resolve(raw);
-              ctx.fillStyle = '#FFFFFF';
-              ctx.fillRect(0, 0, w, h);
-              ctx.drawImage(img, 0, 0, w, h);
-              const compressed = canvas.toDataURL('image/jpeg', 0.88);
-              resolve(compressed);
-            } catch {
-              resolve(raw);
             }
-          };
-          img.src = raw;
+
+            cleanup();
+            resolve(best);
+          } catch (err) {
+            cleanup();
+            reject(err);
+          }
         };
-        reader.readAsDataURL(inputFile);
+
+        img.src = objectUrl;
       });
     };
 
     try {
-      let base64Data = '';
-      try {
-        base64Data = await preCompressImage(file);
-      } catch {}
-
-      if (!base64Data) {
-        base64Data = await new Promise<string>((resolve) => {
-          const r = new FileReader();
-          r.onload = (e) => resolve((e.target?.result as string) || '');
-          r.onerror = () => resolve('');
-          r.readAsDataURL(file);
-        });
-      }
-
-      if (!base64Data) {
+      const compressed = await compressImageToSeoTarget(file);
+      if (!compressed.base64) {
         setIsUploadingImage(false);
-        setUploadError('Không thể đọc dữ liệu tệp ảnh.');
+        setUploadError('Không thể xử lý dữ liệu tệp ảnh.');
         return;
       }
 
-      let serverSuccess = false;
-      try {
-        const res = await fetch('/api/admin/upload-image', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            data: base64Data,
-            filename: file.name.replace(/\.[^/.]+$/, ''),
-          }),
-        });
+      const rawBaseName = file.name
+        .replace(/\.[^/.]+$/, '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[đĐ]/g, 'd')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/-+/g, '-')
+        .replace(/^-|-$/g, '')
+        .slice(0, 55);
+      const imageId = `${rawBaseName || 'image'}-${Date.now()}`;
+      const sizeKbStr = (compressed.byteSize / 1024).toFixed(1);
 
-        const text = await res.text();
-        let data: any = null;
+      let uploadedUrl = '';
+      let finalFilename = `${imageId}.jpg`;
+      let finalSizeKb = sizeKbStr;
+      let uploadSucceeded = false;
+
+      // 1. Primary path: Save directly to Cloud Firestore /blog_images/{imageId}
+      // Works seamlessly in BOTH live production (angigio.com) and AI Studio Preview without redeploying!
+      if (auth.currentUser && isAllowedAdminEmail(auth.currentUser.email)) {
         try {
-          data = JSON.parse(text);
-        } catch {}
-
-        if (data && data.success && data.url) {
-          serverSuccess = true;
-          const newImg: PresetFoodImage = {
-            name: file.name.replace(/\.[^/.]+$/, '').replace(/[-_]/g, ' '),
-            url: data.url,
-            category: 'Ảnh Của Bạn',
-          };
-          setUploadedResult(data);
-          setUserUploadedImages((prev) => {
-            const updated = [newImg, ...prev.filter((x) => x.url !== data.url)];
-            try {
-              localStorage.setItem('angigio_user_uploaded_images', JSON.stringify(updated));
-            } catch {}
-            return updated;
+          uploadedUrl = await saveBlogImageToFirestore({
+            id: imageId,
+            mimeType: compressed.mimeType,
+            dataBase64: compressed.base64,
+            width: compressed.width,
+            height: compressed.height,
+            byteSize: compressed.byteSize,
           });
-
-          if (autoSetCover || imagePickerMode === 'cover') {
-            await applyAndSaveCoverImage(
-              data.url,
-              `Đã tải lên và lưu ảnh đại diện mới (${data.sizeKb} KB chuẩn SEO)!`
-            );
-            if (autoSetCover) {
-              setIsImagePickerOpen(false);
-            }
-          } else {
-            showToast(`Đã tải lên và nén chuẩn SEO (${data.sizeKb} KB)!`, 'success');
-          }
+          uploadSucceeded = true;
+        } catch (fsErr) {
+          console.warn('Cloud Firestore image upload failed, trying local server fallback:', fsErr);
         }
-      } catch (fetchErr) {
-        console.warn('Server upload call failed, using client optimized fallback:', fetchErr);
       }
 
-      if (!serverSuccess) {
-        // Fallback gracefully so user is NEVER blocked:
-        // Use client-compressed image directly
-        const localUrl = base64Data;
-        const approxKb = (Math.round((base64Data.length * 0.75) / 1024)).toFixed(1);
-        const fallbackData = {
-          success: true,
-          url: localUrl,
-          filename: file.name,
-          sizeKb: approxKb,
-        };
-        const newImg: PresetFoodImage = {
-          name: file.name.replace(/\.[^/.]+$/, '').replace(/[-_]/g, ' '),
-          url: localUrl,
-          category: 'Ảnh Của Bạn',
-        };
-        setUploadedResult(fallbackData);
-        setUserUploadedImages((prev) => {
-          const updated = [newImg, ...prev.filter((x) => x.url !== localUrl)];
-          try {
-            localStorage.setItem('angigio_user_uploaded_images', JSON.stringify(updated));
-          } catch {}
-          return updated;
-        });
+      // 2. Fallback: Local Express endpoint (AI Studio dev environment)
+      if (!uploadSucceeded) {
+        try {
+          const res = await fetch('/api/admin/upload-image', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              data: compressed.dataUrl,
+              filename: rawBaseName || 'uploaded-image',
+            }),
+          });
 
-        if (autoSetCover || imagePickerMode === 'cover') {
-          await applyAndSaveCoverImage(
-            localUrl,
-            `Đã chọn và lưu ảnh đại diện (${approxKb} KB)!`
-          );
-          if (autoSetCover) {
-            setIsImagePickerOpen(false);
+          const text = await res.text();
+          let data: any = null;
+          try {
+            data = JSON.parse(text);
+          } catch {}
+
+          if (data && data.success && data.url) {
+            uploadedUrl = data.url;
+            finalFilename = data.filename || finalFilename;
+            finalSizeKb = data.sizeKb || finalSizeKb;
+            uploadSucceeded = true;
           }
-        } else {
-          showToast(`Đã tối ưu ảnh sẵn sàng chèn vào bài (${approxKb} KB)!`, 'success');
+        } catch (fetchErr) {
+          console.warn('Local server upload fallback failed:', fetchErr);
         }
+      }
+
+      // 3. Last resort offline preview fallback if neither Firestore nor local Express is reachable
+      if (!uploadSucceeded) {
+        uploadedUrl = compressed.dataUrl;
+        finalFilename = file.name;
+      }
+
+      const resultPayload = {
+        success: true,
+        url: uploadedUrl,
+        filename: finalFilename,
+        sizeKb: finalSizeKb,
+      };
+
+      const newImg: PresetFoodImage = {
+        name: file.name.replace(/\.[^/.]+$/, '').replace(/[-_]/g, ' '),
+        url: uploadedUrl,
+        category: 'Ảnh Của Bạn',
+      };
+      setUploadedResult(resultPayload);
+      setUserUploadedImages((prev) => {
+        const updated = [newImg, ...prev.filter((x) => x.url !== uploadedUrl)];
+        try {
+          localStorage.setItem('angigio_user_uploaded_images', JSON.stringify(updated));
+        } catch {}
+        return updated;
+      });
+
+      if (autoSetCover || imagePickerMode === 'cover') {
+        await applyAndSaveCoverImage(
+          uploadedUrl,
+          `Đã tải lên Cloud và lưu ảnh đại diện mới (${finalSizeKb} KB chuẩn SEO)!`
+        );
+        if (autoSetCover) {
+          setIsImagePickerOpen(false);
+        }
+      } else {
+        showToast(
+          uploadSucceeded
+            ? `Đã tải lên Cloud và nén chuẩn SEO (${finalSizeKb} KB)!`
+            : `Đã tối ưu ảnh (${finalSizeKb} KB). Hãy đăng nhập Admin để lưu lên Cloud!`,
+          'success'
+        );
       }
     } catch (err: any) {
       console.error('Upload processing error:', err);
@@ -2890,8 +2975,18 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
     }
 
     try {
-      // 1. Call server API to delete the physical image file if stored on server
-      if (imgUrl.startsWith('/images/')) {
+      // 1. Delete from Cloud Firestore if stored via /api/blog-sync?img=<id>, or local server if /images/*
+      if (imgUrl.includes('/api/blog-sync') && imgUrl.includes('img=')) {
+        try {
+          const parsed = new URL(imgUrl, window.location.origin);
+          const imgId = parsed.searchParams.get('img');
+          if (imgId) {
+            await deleteBlogImageFromFirestore(imgId).catch((err) =>
+              console.warn('Failed to delete cloud blog image:', err)
+            );
+          }
+        } catch {}
+      } else if (imgUrl.startsWith('/images/')) {
         await fetch('/api/admin/delete-image', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -5903,7 +5998,7 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
                 {isUploadingImage && (
                   <div className="p-4 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-center gap-3 text-orange-800 text-xs font-bold animate-pulse">
                     <RefreshCw className="w-4 h-4 animate-spin text-orange-600" />
-                    <span>Đang tải ảnh lên máy chủ và nén tối ưu chuẩn SEO 50KB - 60KB...</span>
+                    <span>Đang nén chuẩn SEO 50KB - 60KB và lưu trực tiếp lên Cloud...</span>
                   </div>
                 )}
 
@@ -5941,7 +6036,7 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
                           {uploadedResult.url}
                         </div>
                         <p className="text-[11px] text-stone-500">
-                          Hình ảnh đã được lưu vào máy chủ và sẵn sàng sử dụng.
+                          Hình ảnh đã nén chuẩn SEO và lưu trực tiếp lên Cloud, sẵn sàng hiển thị ngay trên web.
                         </p>
                           <div className="pt-1 flex items-center gap-2">
                             <button

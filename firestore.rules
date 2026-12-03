@@ -9,6 +9,10 @@ service cloud.firestore {
       return request.resource.data;
     }
 
+    function existing() {
+      return resource.data;
+    }
+
     function isSignedIn() {
       return request.auth != null;
     }
@@ -78,6 +82,19 @@ service cloud.firestore {
              (data.posts.size() == 0 || data.posts[0] is map);
     }
 
+    function isValidBlogImage(data, imageId) {
+      return data.keys().hasAll(['id', 'mimeType', 'dataBase64', 'width', 'height', 'byteSize']) &&
+             data.keys().hasOnly(['id', 'mimeType', 'dataBase64', 'width', 'height', 'byteSize', 'createdAt']) &&
+             data.id is string && data.id == imageId && data.id.size() >= 3 && data.id.size() <= 128 &&
+             data.mimeType is string && data.mimeType.size() <= 32 &&
+             (data.mimeType in ['image/jpeg', 'image/png', 'image/webp']) &&
+             data.dataBase64 is string && data.dataBase64.size() >= 10 && data.dataBase64.size() <= 150000 &&
+             data.width is int && data.width >= 1 && data.width <= 2000 &&
+             data.height is int && data.height >= 1 && data.height <= 2000 &&
+             data.byteSize is int && data.byteSize >= 1 && data.byteSize <= 110000 &&
+             (!('createdAt' in data) || (data.createdAt is string && data.createdAt.size() <= 100));
+    }
+
     match /posts/{postId} {
       allow read: if true;
       allow create: if isAdmin() && isValidId(postId) && isValidPost(incoming());
@@ -98,6 +115,16 @@ service cloud.firestore {
       allow create: if isAdmin() && isValidId(docId) && docId == 'blog_sync' && isValidBlogSyncManifest(incoming());
       allow update: if isAdmin() && isValidId(docId) && docId == 'blog_sync' && isValidBlogSyncManifest(incoming());
       allow delete: if false;
+    }
+
+    match /blog_images/{imageId} {
+      allow get: if isValidId(imageId);
+      allow list: if isAdmin();
+      allow create: if isAdmin() && isValidId(imageId) && isValidBlogImage(incoming(), imageId);
+      allow update: if isAdmin() && isValidId(imageId) && isValidBlogImage(incoming(), imageId) &&
+                       incoming().id == existing().id &&
+                       (!('createdAt' in existing()) || incoming().createdAt == existing().createdAt);
+      allow delete: if isAdmin() && isValidId(imageId);
     }
 
     match /test/{testId} {

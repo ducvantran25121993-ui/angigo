@@ -3116,7 +3116,71 @@ async function startServer() {
     }
   });
 
-  app.get("/api/blog-sync", async (_req, res) => {
+  const cachedExpressBlogImages = new Map<string, { buffer: Buffer; mimeType: string; ts: number }>();
+
+  app.get("/api/blog-sync", async (req, res) => {
+    const rawImgQuery = typeof req.query?.img === "string" ? req.query.img.trim() : "";
+    if (rawImgQuery) {
+      if (!/^[a-zA-Z0-9_-]{3,128}$/.test(rawImgQuery)) {
+        return res.status(400).json({ error: "Invalid image ID" });
+      }
+      const cachedImg = cachedExpressBlogImages.get(rawImgQuery);
+      if (cachedImg && Date.now() - cachedImg.ts < 10 * 60_000) {
+        res.setHeader("Content-Type", cachedImg.mimeType);
+        res.setHeader("Content-Length", String(cachedImg.buffer.length));
+        res.setHeader("Cache-Control", "public, max-age=31536000, s-maxage=31536000, immutable");
+        res.setHeader("X-Content-Type-Options", "nosniff");
+        return res.status(200).send(cachedImg.buffer);
+      }
+
+      const configPath = path.join(process.cwd(), "firebase-applet-config.json");
+      if (!fs.existsSync(configPath)) {
+        return res.status(503).json({ error: "Firebase configuration missing" });
+      }
+      try {
+        const cfg = JSON.parse(fs.readFileSync(configPath, "utf-8"));
+        const imgController = new AbortController();
+        const imgTimer = setTimeout(() => imgController.abort(), 5000);
+        try {
+          const imgUrl = `https://firestore.googleapis.com/v1/projects/${cfg.projectId}/databases/${cfg.firestoreDatabaseId}/documents/blog_images/${encodeURIComponent(rawImgQuery)}?key=${encodeURIComponent(cfg.apiKey)}`;
+          const upstream = await fetch(imgUrl, { signal: imgController.signal });
+          if (upstream.status === 404) {
+            res.setHeader("Cache-Control", "public, max-age=60, s-maxage=60");
+            return res.status(404).send("Image not found");
+          }
+          if (!upstream.ok) {
+            return res.status(502).send("Upstream error");
+          }
+          const docJson: any = await upstream.json();
+          const fields = docJson?.fields || {};
+          const dataBase64 = typeof fields.dataBase64?.stringValue === "string" ? fields.dataBase64.stringValue : "";
+          const rawMime = typeof fields.mimeType?.stringValue === "string" ? fields.mimeType.stringValue : "image/jpeg";
+          const mimeType =
+            rawMime === "image/png" || rawMime === "image/webp" || rawMime === "image/jpeg"
+              ? rawMime
+              : "image/jpeg";
+          if (!dataBase64) {
+            return res.status(404).send("Image data missing");
+          }
+          const buf = Buffer.from(dataBase64, "base64");
+          if (cachedExpressBlogImages.size >= 100) {
+            const firstKey = cachedExpressBlogImages.keys().next().value;
+            if (firstKey) cachedExpressBlogImages.delete(firstKey);
+          }
+          cachedExpressBlogImages.set(rawImgQuery, { buffer: buf, mimeType, ts: Date.now() });
+          res.setHeader("Content-Type", mimeType);
+          res.setHeader("Content-Length", String(buf.length));
+          res.setHeader("Cache-Control", "public, max-age=31536000, s-maxage=31536000, immutable");
+          res.setHeader("X-Content-Type-Options", "nosniff");
+          return res.status(200).send(buf);
+        } finally {
+          clearTimeout(imgTimer);
+        }
+      } catch {
+        return res.status(500).send("Failed to fetch image");
+      }
+    }
+
     const now = Date.now();
     if (cachedExpressBlogSync && now - cachedExpressBlogSync.ts < cachedExpressBlogSync.ttlMs) {
       res.setHeader("Cache-Control", "public, max-age=60, s-maxage=300, stale-while-revalidate=3600");

@@ -1466,5 +1466,10 @@ export const PRESET_FOOD_IMAGES: PresetFoodImage[] = [
     "name": "Không gian quán cà phê đẹp chill mang nét hoài cổ tại Quận 5",
     "url": "/images/khong-gian-cafe-quan-5.jpg",
     "category": "Cafe"
+  },
+  {
+    "name": "Quán cà phê đẹp chill gần đây tại TP.HCM",
+    "url": "/images/review-cafe-gan-day-hcm.jpg",
+    "category": "Cafe"
   }
 ];

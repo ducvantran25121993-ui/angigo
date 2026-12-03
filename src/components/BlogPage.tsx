@@ -1567,61 +1567,19 @@ ${newContent}
 
           {/* Main Article Content */}
           <div className="bg-white rounded-3xl p-6 sm:p-10 lg:p-12 border border-stone-200/80 shadow-xs mb-8 prose prose-stone max-w-none">
-            {(activePost.htmlContent || (activePost.content && /<[a-z][\s\S]*>/i.test(activePost.content) && !activePost.content.trim().startsWith('#'))) ? (
-              <div
-                className="blog-rich-content leading-relaxed text-stone-700 font-normal space-y-4"
-                dangerouslySetInnerHTML={{
-                  __html: (() => {
-                    let raw = activePost.htmlContent || activePost.content || '';
-                    // Convert markdown blockquotes in content if present
-                    raw = raw.replace(/^>\s+(.*)$/gm, '<blockquote class="border-l-4 border-orange-500 bg-orange-50/80 px-4 py-3 my-4 italic text-stone-700 rounded-r-xl shadow-2xs">$1</blockquote>');
-                    // Clean and style any HTML blockquotes that have browser execCommand inline styles (border: none, margin: 0 0 0 40px)
-                    raw = raw.replace(/<blockquote(?:\s+style="[^"]*")?(?:\s+class="[^"]*")?[^>]*>/gi, '<blockquote class="border-l-4 border-orange-500 bg-orange-50/80 px-4 py-3 my-4 italic text-stone-700 rounded-r-xl shadow-2xs">');
-                    // Format standard markdown if present
-                    raw = raw
-                      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-                      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="text-orange-600 underline font-semibold hover:text-orange-700">$1</a>')
-                      .replace(/^##\s+(.*)$/gm, '<h2 class="text-2xl sm:text-3xl font-black text-stone-900 mt-10 mb-4 pb-2 border-b border-stone-200">$1</h2>')
-                      .replace(/^###\s+(.*)$/gm, '<h3 class="text-xl sm:text-2xl font-bold text-stone-900 mt-8 mb-3 text-stone-800">$1</h3>');
-                    return raw;
-                  })()
-                }}
-                onClick={(e) => {
-                  const target = e.target as HTMLElement;
-                  const link = target.closest('a');
-                  if (link && link.href) {
-                    try {
-                      const url = new URL(link.href, window.location.origin);
-                      if (url.origin === window.location.origin) {
-                        e.preventDefault();
-                        const path = url.pathname + url.search + url.hash;
-                        window.history.pushState({}, '', path);
-                        window.dispatchEvent(new Event('popstate'));
-                        window.dispatchEvent(new Event('locationchange'));
-                      }
-                    } catch {}
-                  }
-                }}
-              />
-            ) : (
-              <div className="blog-rich-content leading-relaxed text-stone-700 font-normal space-y-4">
-                {renderFormattedContent(activePost.content)}
-              </div>
-            )}
-
             {(() => {
-              const CAFE_MAP_CONFIGS: Record<
-                string,
-                {
-                  ariaLabel: string;
-                  heading: string;
-                  subheading: string;
-                  embedSrc: string;
-                  iframeTitle: string;
-                  footerLabel: string;
-                  searchHref: string;
-                }
-              > = {
+              interface CafeMapConfig {
+                ariaLabel: string;
+                heading: string;
+                subheading: string;
+                embedSrc: string;
+                iframeTitle: string;
+                footerLabel: string;
+                searchHref: string;
+                inlineBeforeRegex?: RegExp;
+              }
+
+              const CAFE_MAP_CONFIGS: Record<string, CafeMapConfig> = {
                 'review-quan-ca-phe-tan-phu-dep': {
                   ariaLabel: 'Bản đồ các quán cà phê Tân Phú',
                   heading: 'Bản đồ các quán cà phê Tân Phú',
@@ -1656,52 +1614,64 @@ ${newContent}
                   searchHref:
                     'https://www.google.com/maps/search/?api=1&query=qu%C3%A1n+c%C3%A0+ph%C3%AA+Qu%E1%BA%ADn+2,+TP.HCM',
                 },
-                  'top-quan-cafe-quan-3-dep-chill-va-dang-trai-nghiem': {
-                    ariaLabel: 'Bản đồ các quán cà phê Quận 3',
-                    heading: 'Bản đồ các quán cà phê Quận 3',
-                    subheading:
-                      'Khám phá các quán cafe sân vườn, biệt thự cổ và hẻm yên tĩnh tại Quận 3, TP.HCM',
-                    embedSrc:
-                      'https://www.google.com/maps?q=qu%C3%A1n+c%C3%A0+ph%C3%AA+Qu%E1%BA%ADn+3,+TP.+H%E1%BB%93+Ch%C3%AD+Minh&output=embed',
-                    iframeTitle: 'Bản đồ các quán cà phê Quận 3, TP.HCM',
-                    footerLabel: 'Bản đồ các địa điểm cà phê tại Quận 3',
-                    searchHref:
-                      'https://www.google.com/maps/search/?api=1&query=qu%C3%A1n+c%C3%A0+ph%C3%AA+Qu%E1%BA%ADn+3,+TP.HCM',
-                  },
-                  'tong-hop-quan-cafe-quan-4-dang-duoc-nhieu-nguoi-yeu-thich': {
-                    ariaLabel: 'Bản đồ các quán cà phê Quận 4',
-                    heading: 'Bản đồ các quán cà phê Quận 4',
-                    subheading:
-                      'Khám phá các quán cafe rooftop, view Bến Vân Đồn và không gian chill tại Quận 4, TP.HCM',
-                    embedSrc:
-                      'https://www.google.com/maps?q=qu%C3%A1n+c%C3%A0+ph%C3%AA+Qu%E1%BA%ADn+4,+TP.+H%E1%BB%93+Ch%C3%AD+Minh&output=embed',
-                    iframeTitle: 'Bản đồ các quán cà phê Quận 4, TP.HCM',
-                    footerLabel: 'Bản đồ các địa điểm cà phê tại Quận 4',
-                    searchHref:
-                      'https://www.google.com/maps/search/?api=1&query=qu%C3%A1n+c%C3%A0+ph%C3%AA+Qu%E1%BA%ADn+4,+TP.HCM',
-                  },
-                  '15-quan-cafe-quan-5-cuc-chill-hop-gu-nhat-cho-moi-tam-trang': {
-                    ariaLabel: 'Bản đồ các quán cà phê Quận 5',
-                    heading: 'Bản đồ các quán cà phê Quận 5',
-                    subheading:
-                      'Khám phá 15 quán cafe chill, sân vườn, học bài và hẻm yên tĩnh tại Quận 5, TP.HCM',
-                    embedSrc:
-                      'https://www.google.com/maps?q=qu%C3%A1n+c%C3%A0+ph%C3%AA+Qu%E1%BA%ADn+5,+TP.+H%E1%BB%93+Ch%C3%AD+Minh&output=embed',
-                    iframeTitle: 'Bản đồ các quán cà phê Quận 5, TP.HCM',
-                    footerLabel: 'Bản đồ các địa điểm cà phê tại Quận 5',
-                    searchHref:
-                      'https://www.google.com/maps/search/?api=1&query=qu%C3%A1n+c%C3%A0+ph%C3%AA+Qu%E1%BA%ADn+5,+TP.HCM',
-                  },
-                };
+                'top-quan-cafe-quan-3-dep-chill-va-dang-trai-nghiem': {
+                  ariaLabel: 'Bản đồ các quán cà phê Quận 3',
+                  heading: 'Bản đồ các quán cà phê Quận 3',
+                  subheading:
+                    'Khám phá các quán cafe sân vườn, biệt thự cổ và hẻm yên tĩnh tại Quận 3, TP.HCM',
+                  embedSrc:
+                    'https://www.google.com/maps?q=qu%C3%A1n+c%C3%A0+ph%C3%AA+Qu%E1%BA%ADn+3,+TP.+H%E1%BB%93+Ch%C3%AD+Minh&output=embed',
+                  iframeTitle: 'Bản đồ các quán cà phê Quận 3, TP.HCM',
+                  footerLabel: 'Bản đồ các địa điểm cà phê tại Quận 3',
+                  searchHref:
+                    'https://www.google.com/maps/search/?api=1&query=qu%C3%A1n+c%C3%A0+ph%C3%AA+Qu%E1%BA%ADn+3,+TP.HCM',
+                },
+                'tong-hop-quan-cafe-quan-4-dang-duoc-nhieu-nguoi-yeu-thich': {
+                  ariaLabel: 'Bản đồ các quán cà phê Quận 4',
+                  heading: 'Bản đồ các quán cà phê Quận 4',
+                  subheading:
+                    'Khám phá các quán cafe rooftop, view Bến Vân Đồn và không gian chill tại Quận 4, TP.HCM',
+                  embedSrc:
+                    'https://www.google.com/maps?q=qu%C3%A1n+c%C3%A0+ph%C3%AA+Qu%E1%BA%ADn+4,+TP.+H%E1%BB%93+Ch%C3%AD+Minh&output=embed',
+                  iframeTitle: 'Bản đồ các quán cà phê Quận 4, TP.HCM',
+                  footerLabel: 'Bản đồ các địa điểm cà phê tại Quận 4',
+                  searchHref:
+                    'https://www.google.com/maps/search/?api=1&query=qu%C3%A1n+c%C3%A0+ph%C3%AA+Qu%E1%BA%ADn+4,+TP.HCM',
+                },
+                '15-quan-cafe-quan-5-cuc-chill-hop-gu-nhat-cho-moi-tam-trang': {
+                  ariaLabel: 'Bản đồ các quán cà phê Quận 5',
+                  heading: 'Bản đồ các quán cà phê Quận 5',
+                  subheading:
+                    'Khám phá 15 quán cafe chill, sân vườn, học bài và hẻm yên tĩnh tại Quận 5, TP.HCM',
+                  embedSrc:
+                    'https://www.google.com/maps?q=qu%C3%A1n+c%C3%A0+ph%C3%AA+Qu%E1%BA%ADn+5,+TP.+H%E1%BB%93+Ch%C3%AD+Minh&output=embed',
+                  iframeTitle: 'Bản đồ các quán cà phê Quận 5, TP.HCM',
+                  footerLabel: 'Bản đồ các địa điểm cà phê tại Quận 5',
+                  searchHref:
+                    'https://www.google.com/maps/search/?api=1&query=qu%C3%A1n+c%C3%A0+ph%C3%AA+Qu%E1%BA%ADn+5,+TP.HCM',
+                },
+                'goi-y-nhung-quan-cafe-gan-day-dep-dang-ghe-tai-hcm': {
+                  ariaLabel: 'Bản đồ các quán cafe gần đây tại TP.HCM',
+                  heading: 'Bản đồ các quán cafe gần đây tại TP.HCM',
+                  subheading:
+                    'Khám phá nhanh các quán cà phê đẹp, chill, yên tĩnh làm việc khắp TP.HCM',
+                  embedSrc:
+                    'https://www.google.com/maps?q=qu%C3%A1n+c%C3%A0+ph%C3%AA+TP.+H%E1%BB%93+Ch%C3%AD+Minh&output=embed',
+                  iframeTitle: 'Bản đồ các quán cafe gần đây tại TP.HCM',
+                  footerLabel: 'Bản đồ các quán cà phê nổi bật tại TP.HCM',
+                  searchHref:
+                    'https://www.google.com/maps/search/?api=1&query=qu%C3%A1n+c%C3%A0+ph%C3%AA+g%E1%BA%A7n+%C4%91%C3%A2y+TP.HCM',
+                  inlineBeforeRegex: /<h2[^>]*>(?:(?!<\/h2>)[\s\S])*?3\.\s*Gợi ý quán cafe/i,
+                },
+              };
+
               const mapConfig =
                 CAFE_MAP_CONFIGS[activePost.slug] || CAFE_MAP_CONFIGS[activePost.id] || null;
 
-              if (!mapConfig) return null;
-
-              return (
+              const renderCafeMapSection = (cfg: CafeMapConfig) => (
                 <section
-                  aria-label={mapConfig.ariaLabel}
-                  className="not-prose mt-8 rounded-2xl border border-stone-200/90 bg-gradient-to-b from-orange-50/40 via-white to-stone-50/70 p-4 sm:p-5 shadow-xs"
+                  aria-label={cfg.ariaLabel}
+                  className="not-prose my-6 rounded-2xl border border-stone-200/90 bg-gradient-to-b from-orange-50/40 via-white to-stone-50/70 p-4 sm:p-5 shadow-xs"
                 >
                   <div className="flex items-center gap-3 mb-4">
                     <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-orange-100/90 border border-orange-200/70 text-orange-600 flex items-center justify-center shrink-0">
@@ -1709,18 +1679,18 @@ ${newContent}
                     </div>
                     <div className="min-w-0">
                       <h3 className="text-base sm:text-lg font-extrabold text-stone-900 leading-snug m-0">
-                        {mapConfig.heading}
+                        {cfg.heading}
                       </h3>
                       <p className="text-xs sm:text-sm text-stone-500 mt-0.5 mb-0 leading-relaxed">
-                        {mapConfig.subheading}
+                        {cfg.subheading}
                       </p>
                     </div>
                   </div>
 
                   <div className="w-full overflow-hidden rounded-xl border border-stone-200/80 bg-stone-100 shadow-2xs">
                     <iframe
-                      src={mapConfig.embedSrc}
-                      title={mapConfig.iframeTitle}
+                      src={cfg.embedSrc}
+                      title={cfg.iframeTitle}
                       className="block w-full h-[340px] sm:h-[420px] md:h-[460px] border-0"
                       allowFullScreen
                       loading="lazy"
@@ -1731,10 +1701,10 @@ ${newContent}
                   <div className="mt-3.5 pt-3 border-t border-stone-100 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-stone-600">
                     <div className="flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" aria-hidden="true" />
-                      <span>{mapConfig.footerLabel}</span>
+                      <span>{cfg.footerLabel}</span>
                     </div>
                     <a
-                      href={mapConfig.searchHref}
+                      href={cfg.searchHref}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-orange-50 hover:bg-orange-100 text-orange-700 font-semibold transition-colors no-underline"
@@ -1744,6 +1714,100 @@ ${newContent}
                     </a>
                   </div>
                 </section>
+              );
+
+              const handleArticleLinkClick = (e: React.MouseEvent<HTMLDivElement>) => {
+                const target = e.target as HTMLElement;
+                const link = target.closest('a');
+                if (link && link.href) {
+                  try {
+                    const url = new URL(link.href, window.location.origin);
+                    if (url.origin === window.location.origin) {
+                      e.preventDefault();
+                      const path = url.pathname + url.search + url.hash;
+                      window.history.pushState({}, '', path);
+                      window.dispatchEvent(new Event('popstate'));
+                      window.dispatchEvent(new Event('locationchange'));
+                    }
+                  } catch {}
+                }
+              };
+
+              const isHtmlMode = Boolean(
+                activePost.htmlContent ||
+                  (activePost.content &&
+                    /<[a-z][\s\S]*>/i.test(activePost.content) &&
+                    !activePost.content.trim().startsWith('#'))
+              );
+
+              if (!isHtmlMode) {
+                return (
+                  <>
+                    <div className="blog-rich-content leading-relaxed text-stone-700 font-normal space-y-4">
+                      {renderFormattedContent(activePost.content)}
+                    </div>
+                    {mapConfig && renderCafeMapSection(mapConfig)}
+                  </>
+                );
+              }
+
+              let raw = activePost.htmlContent || activePost.content || '';
+              raw = raw.replace(
+                /^>\s+(.*)$/gm,
+                '<blockquote class="border-l-4 border-orange-500 bg-orange-50/80 px-4 py-3 my-4 italic text-stone-700 rounded-r-xl shadow-2xs">$1</blockquote>'
+              );
+              raw = raw.replace(
+                /<blockquote(?:\s+style="[^"]*")?(?:\s+class="[^"]*")?[^>]*>/gi,
+                '<blockquote class="border-l-4 border-orange-500 bg-orange-50/80 px-4 py-3 my-4 italic text-stone-700 rounded-r-xl shadow-2xs">'
+              );
+              raw = raw
+                .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+                .replace(
+                  /\[([^\]]+)\]\(([^)]+)\)/g,
+                  '<a href="$2" class="text-orange-600 underline font-semibold hover:text-orange-700">$1</a>'
+                )
+                .replace(
+                  /^##\s+(.*)$/gm,
+                  '<h2 class="text-2xl sm:text-3xl font-black text-stone-900 mt-10 mb-4 pb-2 border-b border-stone-200">$1</h2>'
+                )
+                .replace(
+                  /^###\s+(.*)$/gm,
+                  '<h3 class="text-xl sm:text-2xl font-bold text-stone-900 mt-8 mb-3 text-stone-800">$1</h3>'
+                );
+
+              const inlineMatch = mapConfig?.inlineBeforeRegex
+                ? raw.match(mapConfig.inlineBeforeRegex)
+                : null;
+
+              if (mapConfig && inlineMatch && typeof inlineMatch.index === 'number') {
+                const part1 = raw.slice(0, inlineMatch.index);
+                const part2 = raw.slice(inlineMatch.index);
+                return (
+                  <>
+                    <div
+                      className="blog-rich-content leading-relaxed text-stone-700 font-normal space-y-4"
+                      dangerouslySetInnerHTML={{ __html: part1 }}
+                      onClick={handleArticleLinkClick}
+                    />
+                    {renderCafeMapSection(mapConfig)}
+                    <div
+                      className="blog-rich-content leading-relaxed text-stone-700 font-normal space-y-4"
+                      dangerouslySetInnerHTML={{ __html: part2 }}
+                      onClick={handleArticleLinkClick}
+                    />
+                  </>
+                );
+              }
+
+              return (
+                <>
+                  <div
+                    className="blog-rich-content leading-relaxed text-stone-700 font-normal space-y-4"
+                    dangerouslySetInnerHTML={{ __html: raw }}
+                    onClick={handleArticleLinkClick}
+                  />
+                  {mapConfig && renderCafeMapSection(mapConfig)}
+                </>
               );
             })()}
 

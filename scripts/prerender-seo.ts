@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import sharp from 'sharp';
 import { getAllSeoRoutes, RouteSeoMeta } from '../src/data/seoRoutes';
 import { INITIAL_DISHES } from '../src/data/dishes';
 import { INITIAL_BLOG_POSTS } from '../src/data/blogPosts';
@@ -44,12 +45,79 @@ function escapeXml(unsafe: string) {
     .replace(/'/g, '&apos;');
 }
 
+interface CachedImageMeta {
+  width: number;
+  height: number;
+  mimeType: string;
+}
+
+async function loadImageMetadataCache(): Promise<Map<string, CachedImageMeta>> {
+  const cache = new Map<string, CachedImageMeta>();
+  const publicDir = path.resolve(process.cwd(), 'public');
+  if (!fs.existsSync(publicDir)) return cache;
+
+  const formatToMime = (fmt?: string): string => {
+    if (fmt === 'png') return 'image/png';
+    if (fmt === 'webp') return 'image/webp';
+    return 'image/jpeg';
+  };
+
+  const scanFile = async (filePath: string, keyPath: string) => {
+    try {
+      const meta = await sharp(filePath).metadata();
+      if (meta.width && meta.height) {
+        cache.set(keyPath.toLowerCase(), {
+          width: meta.width,
+          height: meta.height,
+          mimeType: formatToMime(meta.format),
+        });
+      }
+    } catch {}
+  };
+
+  const tasks: Promise<void>[] = [];
+  const imagesDir = path.join(publicDir, 'images');
+  if (fs.existsSync(imagesDir)) {
+    for (const file of fs.readdirSync(imagesDir)) {
+      if (/\.(jpe?g|png|webp)$/i.test(file) && !file.startsWith('.')) {
+        tasks.push(scanFile(path.join(imagesDir, file), `/images/${file}`));
+      }
+    }
+  }
+  for (const rootImg of ['og-home.jpg', 'logo.png']) {
+    const p = path.join(publicDir, rootImg);
+    if (fs.existsSync(p)) {
+      tasks.push(scanFile(p, `/${rootImg}`));
+    }
+  }
+  await Promise.all(tasks);
+  return cache;
+}
+
+function resolveCachedImageMeta(
+  rawImage: string,
+  cache?: Map<string, CachedImageMeta>
+): CachedImageMeta | undefined {
+  if (!cache || !rawImage) return undefined;
+  let key = rawImage.trim();
+  if (key.startsWith('http://') || key.startsWith('https://')) {
+    try {
+      key = new URL(key).pathname;
+    } catch {
+      return undefined;
+    }
+  }
+  if (!key.startsWith('/')) key = `/${key}`;
+  return cache.get(key.split('?')[0].toLowerCase());
+}
+
 function injectMeta(
   html: string,
   meta: RouteSeoMeta,
   matchedCustomPost?: any,
   compactDeletedJson?: string | null,
-  allActiveBlogPosts?: BlogSsrCardItem[]
+  allActiveBlogPosts?: BlogSsrCardItem[],
+  imageMetaCache?: Map<string, CachedImageMeta>
 ) {
   const fullUrl = `https://angigio.com${meta.path === "/" ? "/" : meta.path}`;
   const canonicalUrl = meta.canonicalPath
@@ -68,6 +136,11 @@ function injectMeta(
       ? 'https://angigio.com/images/default-dish.jpg'
       : `https://angigio.com${rawMetaImage.startsWith('/') ? '' : '/'}${rawMetaImage}`;
 
+  const cachedImgMeta = resolveCachedImageMeta(rawMetaImage, imageMetaCache);
+  const ogImgType = cachedImgMeta?.mimeType || (absMetaImage.toLowerCase().endsWith('.png') ? 'image/png' : absMetaImage.toLowerCase().endsWith('.webp') ? 'image/webp' : 'image/jpeg');
+  const ogImgWidth = String(cachedImgMeta?.width || 1200);
+  const ogImgHeight = String(cachedImgMeta?.height || 630);
+
   let updatedHtml = html
     .replace(/<title>.*?<\/title>/i, `<title>${safeTitle}</title>`)
     .replace(/<meta\s+name="title"\s+content=".*?"\s*\/?>/i, `<meta name="title" content="${safeTitle}" />`)
@@ -79,6 +152,9 @@ function injectMeta(
     .replace(/<meta\s+property="og:description"\s+content=".*?"\s*\/?>/i, `<meta property="og:description" content="${safeDesc}" />`)
     .replace(/<meta\s+property="og:url"\s+content=".*?"\s*\/?>/i, `<meta property="og:url" content="${canonicalUrl}" />`)
     .replace(/<meta\s+property="og:image"\s+content=".*?"\s*\/?>/i, `<meta property="og:image" content="${escapeXml(absMetaImage)}" />`)
+    .replace(/<meta\s+property="og:image:type"\s+content=".*?"\s*\/?>/i, `<meta property="og:image:type" content="${ogImgType}" />`)
+    .replace(/<meta\s+property="og:image:width"\s+content=".*?"\s*\/?>/i, `<meta property="og:image:width" content="${ogImgWidth}" />`)
+    .replace(/<meta\s+property="og:image:height"\s+content=".*?"\s*\/?>/i, `<meta property="og:image:height" content="${ogImgHeight}" />`)
     .replace(/<meta\s+property="og:image:alt"\s+content=".*?"\s*\/?>/i, `<meta property="og:image:alt" content="${safeImageAlt}" />`)
     .replace(/<meta\s+name="twitter:title"\s+content=".*?"\s*\/?>/i, `<meta name="twitter:title" content="${safeTitle}" />`)
     .replace(/<meta\s+name="twitter:description"\s+content=".*?"\s*\/?>/i, `<meta name="twitter:description" content="${safeDesc}" />`)
@@ -264,6 +340,7 @@ function injectMeta(
             "name": recipeTitle,
             "headline": `${recipeTitle} - Hướng dẫn chi tiết định lượng và các bước làm chuẩn vị`,
             "image": [imageUrl],
+            "thumbnailUrl": imageUrl,
             "description": meta.description,
             "keywords": recipeKeywords,
             "recipeCategory": recipeCategoryLabel,
@@ -496,6 +573,10 @@ function injectMeta(
       const rec = getDishRecipe(td);
       if (rec?.seoTitle) pageH1 = rec.seoTitle;
       const ssrRating = getRecipeRating(td.id, rec);
+      const dimAttrs = cachedImgMeta
+        ? ` width="${cachedImgMeta.width}" height="${cachedImgMeta.height}"`
+        : '';
+      extraContent += `<figure style="margin: 0 0 1.25rem 0;"><img src="${escapeXml(absMetaImage)}" alt="${safeImageAlt}"${dimAttrs} fetchpriority="high" decoding="async" style="width: 100%; max-width: 680px; height: auto; border-radius: 1rem; object-fit: cover;" /></figure>`;
       extraContent += `<p style="font-size: 0.9rem; color: #b45309; font-weight: 700; margin: 0 0 1rem 0;">&#9733; ${escapeXml(ssrRating.ratingValue)}/5 (${ssrRating.reviewCount} đánh giá)</p>`;
       if (rec?.ingredients) {
         extraContent += `<h2>Nguyên liệu chuẩn bị</h2><ul>${rec.ingredients.flatMap(g => g.items).slice(0, 12).map(i => `<li>${escapeXml(i)}</li>`).join('')}</ul>`;
@@ -598,7 +679,7 @@ ${urlEntries.join('\n')}
 `;
 }
 
-function generateStaticHtmlPages() {
+async function generateStaticHtmlPages() {
   const distDir = path.resolve(process.cwd(), 'dist');
   const indexHtmlPath = path.join(distDir, 'index.html');
 
@@ -607,6 +688,7 @@ function generateStaticHtmlPages() {
     return;
   }
 
+  const imageMetaCache = await loadImageMetadataCache();
   const baseHtml = fs.readFileSync(indexHtmlPath, 'utf-8');
   const routes: Record<string, RouteSeoMeta> = { ...getAllSeoRoutes() };
 
@@ -768,11 +850,11 @@ function generateStaticHtmlPages() {
     const matchedCustomPost = routePath !== '/' && routePath !== '/blog' ? customPostBySlug.get(cleanSlug) : undefined;
 
     if (routePath === '/') {
-      const customizedHtml = injectMeta(baseHtml, meta, undefined, compactDeletedJson, mergedActiveBlogPosts);
+      const customizedHtml = injectMeta(baseHtml, meta, undefined, compactDeletedJson, mergedActiveBlogPosts, imageMetaCache);
       fs.writeFileSync(indexHtmlPath, customizedHtml, 'utf-8');
       count++;
     } else if (routePath === '/blog') {
-      const customizedBlogHtml = injectMeta(baseHtml, meta, undefined, compactDeletedJson, mergedActiveBlogPosts);
+      const customizedBlogHtml = injectMeta(baseHtml, meta, undefined, compactDeletedJson, mergedActiveBlogPosts, imageMetaCache);
       fs.writeFileSync(path.join(distDir, 'blog-base.html'), customizedBlogHtml, 'utf-8');
       if (process.env.VERCEL || process.env.VERCEL_ENV) {
         // On Vercel, omit static dist/blog.html so /blog hits dynamic /api/seo-page?path=/blog
@@ -795,7 +877,7 @@ function generateStaticHtmlPages() {
       if (!fs.existsSync(subDir)) {
         fs.mkdirSync(subDir, { recursive: true });
       }
-      const customizedHtml = injectMeta(baseHtml, meta, matchedCustomPost, compactDeletedJson, mergedActiveBlogPosts);
+      const customizedHtml = injectMeta(baseHtml, meta, matchedCustomPost, compactDeletedJson, mergedActiveBlogPosts, imageMetaCache);
       fs.writeFileSync(path.join(subDir, 'index.html'), customizedHtml, 'utf-8');
       const htmlFlatPath = path.join(distDir, `${cleanSub}.html`);
       const htmlFlatDir = path.dirname(htmlFlatPath);

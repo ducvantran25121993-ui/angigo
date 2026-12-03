@@ -1303,6 +1303,7 @@ export const FoodDiscoveryPage: React.FC<FoodDiscoveryPageProps> = ({
             name: articleTitle,
             headline: `${articleTitle} - Hướng dẫn chi tiết định lượng và các bước làm chuẩn vị`,
             image: [fullImageUrl],
+            thumbnailUrl: fullImageUrl,
             description:
               currentRecipe.description ||
               selectedRecipeDish.description ||

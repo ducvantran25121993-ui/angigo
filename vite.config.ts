@@ -65,6 +65,44 @@ function aistudioMediaPlugin(): Plugin {
 }
 // LINT.ThenChange(//depot/google3/java/com/google/alkali/boq/makersuite/applet_dev_service/templates/initializers/react_theme/vite.config.ts:aistudio_media_plugin)
 
+function localPublicImagesPlugin(): Plugin {
+  return {
+    name: 'vite-plugin-local-public-images',
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        if (req.url && req.url.startsWith('/images/')) {
+          const rawPath = req.url.split('?')[0].split('#')[0];
+          try {
+            const decodedPath = decodeURIComponent(rawPath).replace(/^\/+/, '');
+            const imagesDir = path.resolve(__dirname, 'public', 'images');
+            const filePath = path.resolve(__dirname, 'public', decodedPath);
+            if (
+              filePath.startsWith(imagesDir + path.sep) &&
+              fs.existsSync(filePath) &&
+              fs.statSync(filePath).isFile()
+            ) {
+              const ext = path.extname(filePath).toLowerCase();
+              const mimeMap: Record<string, string> = {
+                '.jpg': 'image/jpeg',
+                '.jpeg': 'image/jpeg',
+                '.png': 'image/png',
+                '.webp': 'image/webp',
+                '.gif': 'image/gif',
+                '.svg': 'image/svg+xml',
+              };
+              res.setHeader('Content-Type', mimeMap[ext] || 'application/octet-stream');
+              res.setHeader('Cache-Control', 'no-cache');
+              fs.createReadStream(filePath).pipe(res);
+              return;
+            }
+          } catch {}
+        }
+        next();
+      });
+    },
+  };
+}
+
 function nonBlockingCssPlugin(): Plugin {
   return {
     name: 'non-blocking-css-plugin',
@@ -85,6 +123,7 @@ export default defineConfig(() => {
       tailwindcss(),
       nonBlockingCssPlugin(),
       aistudioMediaPlugin(),
+      localPublicImagesPlugin(),
       VitePWA({
         injectRegister: 'script-defer',
         registerType: 'autoUpdate',

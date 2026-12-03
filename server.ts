@@ -4265,6 +4265,54 @@ async function startServer() {
     next();
   });
 
+  // Serve /images/* directly from disk (public/images first, then dist/images) so newly uploaded images load immediately even when Vite watch is disabled
+  app.use("/images", (req, res, next) => {
+    if (req.method !== "GET" && req.method !== "HEAD") return next();
+    try {
+      const cleanRel = decodeURIComponent(req.path || "").replace(/^\/+/, "");
+      if (!cleanRel || cleanRel.includes("..")) return res.status(400).end();
+
+      const publicRoot = path.resolve(process.cwd(), "public", "images");
+      const distRoot = path.resolve(process.cwd(), "dist", "images");
+      const publicImgPath = path.resolve(publicRoot, cleanRel);
+      const distImgPath = path.resolve(distRoot, cleanRel);
+
+      let targetFile: string | null = null;
+      if (
+        publicImgPath.startsWith(publicRoot + path.sep) &&
+        fs.existsSync(publicImgPath) &&
+        fs.statSync(publicImgPath).isFile()
+      ) {
+        targetFile = publicImgPath;
+      } else if (
+        distImgPath.startsWith(distRoot + path.sep) &&
+        fs.existsSync(distImgPath) &&
+        fs.statSync(distImgPath).isFile()
+      ) {
+        targetFile = distImgPath;
+      }
+
+      if (!targetFile) {
+        return res.status(404).send("Image not found");
+      }
+
+      const ext = path.extname(targetFile).toLowerCase();
+      const mimeTypes: Record<string, string> = {
+        ".jpg": "image/jpeg",
+        ".jpeg": "image/jpeg",
+        ".png": "image/png",
+        ".webp": "image/webp",
+        ".gif": "image/gif",
+        ".svg": "image/svg+xml",
+      };
+      res.setHeader("Content-Type", mimeTypes[ext] || "application/octet-stream");
+      res.setHeader("Cache-Control", isProduction ? "public, max-age=31536000, immutable" : "no-cache");
+      return res.sendFile(targetFile);
+    } catch {
+      return res.status(400).end();
+    }
+  });
+
   const httpServer = http.createServer(app);
 
   if (!isProduction) {

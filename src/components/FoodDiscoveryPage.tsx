@@ -1317,13 +1317,19 @@ export const FoodDiscoveryPage: React.FC<FoodDiscoveryPageProps> = ({
             totalTime: totalDurationIso,
             datePublished: '2024-01-15T08:00:00+07:00',
             dateModified:
-              selectedRecipeDish.id === 'mi-y-bolognese' ||
-              selectedRecipeDish.id === 'mi-y-carbonara' ||
-              selectedRecipeDish.id === 'mi-y-aglio-olio' ||
-              selectedRecipeDish.id === 'mi-y-cua-sot-kem-ca' ||
-              selectedRecipeDish.id === 'lasagna-bo-dut-lo' ||
-              selectedRecipeDish.id === 'nui-xao-bo-sot-ca' ||
-              selectedRecipeDish.id === 'hamburger-bo-pho-mai'
+              selectedRecipeDish.id === 'com-chay-suon-non-kho-tieu' ||
+              selectedRecipeDish.id === 'bun-bo-hue-chay' ||
+              selectedRecipeDish.id === 'pho-chay-nam-dui-ga' ||
+              selectedRecipeDish.id === 'bun-rieu-chay' ||
+              selectedRecipeDish.id === 'hu-tieu-chay-rau-cu'
+                ? '2026-12-04T00:00:00+07:00'
+                : selectedRecipeDish.id === 'mi-y-bolognese' ||
+                  selectedRecipeDish.id === 'mi-y-carbonara' ||
+                  selectedRecipeDish.id === 'mi-y-aglio-olio' ||
+                  selectedRecipeDish.id === 'mi-y-cua-sot-kem-ca' ||
+                  selectedRecipeDish.id === 'lasagna-bo-dut-lo' ||
+                  selectedRecipeDish.id === 'nui-xao-bo-sot-ca' ||
+                  selectedRecipeDish.id === 'hamburger-bo-pho-mai'
                 ? '2026-12-03T00:00:00+07:00'
                 : '2026-11-26T00:00:00+07:00',
             nutrition: {

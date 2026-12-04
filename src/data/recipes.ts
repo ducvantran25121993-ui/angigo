@@ -9679,113 +9679,137 @@ export const CURATED_RECIPES: Record<string, DishRecipe> = {
 
   'bun-bo-hue-chay': {
     dishId: 'bun-bo-hue-chay',
-    dishName: 'Bún Bò Huế Chay Nấm Đậu Hũ Thơm Nồng',
-    seoTitle: 'Cách Nấu Bún Bò Huế Chay Thanh Đạm, Đậm Đà Chuẩn Vị Cơm Chay',
-    prepTime: '25 phút',
-    cookTime: '40 phút',
+    dishName: 'Bún Bò Huế Chay',
+    seoTitle: 'Cách Nấu Bún Bò Huế Chay Thanh Đạm Siêu Ngon',
+    description:
+      'Hướng dẫn chi tiết cách nấu bún bò Huế chay thanh đạm siêu ngon chuẩn vị Cố Đô: bí quyết hầm nước dùng rau củ quả trong ngọt tự nhiên cùng sả cây đập dập, khử mùi đậu cho bò lát chay, hòa quyện chao trắng và sa tế sả ớt dầu điều thơm nồng ăn kèm bún sợi to và rau ghém giòn mát.',
+    prepTime: '25 phút (sơ chế rau củ, ngâm vắt bò lát chay & pha sa tế sả ớt)',
+    cookTime: '40 phút (ninh nước dùng củ quả, xào nhân & nấu nước lèo thơm nồng)',
+    totalTime: '65 phút',
+    servings: '4 - 5 người ăn',
+    calories: '440 kcal',
     difficulty: 'Dễ',
-    servings: '4 - 5 người',
+    ratingValue: '4.9',
+    reviewCount: 534,
     ingredients: [
       {
-        category: 'Nước dùng rau củ quả ngọt thanh (Không dùng xương)',
+        category: 'Nước dùng rau củ quả ngọt thanh & hương sả Huế',
         items: [
-          '1 bắp ngô ngọt, 1 củ cải trắng, 1 củ sắn (củ đậu), 1 củ cà rốt, 1 quả lê (hoặc quả táo/mía lau ngọt lịm)',
-          '6 nhánh sả cây đập dập bó tròn (linh hồn tạo hương thơm nồng nàn của bún bò xứ Huế)',
-          '1 mẩu gừng nướng thơm đập dập, 1 củ hành boa-rô (tỏi tây) cắt khúc',
+          '1 trái bắp (ngô) ngọt; 1 củ cải trắng; 1 củ sắn (củ đậu); 1 củ cà rốt; 1 quả lê ngọt (hoặc 1/4 trái thơm/dứa tươi giúp ngọt thanh)',
+          '6 nhánh sả cây đập dập bó tròn (linh hồn tạo hương thơm nồng nàn chuẩn bún bò Huế)',
+          '1 mẩu gừng nướng thơm đập dập; 1 cây hành boa-rô (tỏi tây) cắt khúc phần gốc',
+          '2.5 lít nước lọc; 1 thìa cà phê muối hạt',
         ],
       },
       {
-        category: 'Nhân bún bò chay đậm đà',
+        category: 'Topping bún bò chay đậm đà thanh khiết',
         items: [
-          '2 miếng đậu hũ trắng cắt vuông chiên vàng giòn',
-          '150g nấm đùi gà (hoặc nấm rơm, nấm đông cô tươi) thái lát vừa ăn',
-          '50g bò lát chay ngâm nở mềm, vắt ráo nước, ướp tiêu hạt nêm chay rồi xào săn',
-          '100g chả lụa chay cắt lát tròn',
-          '50g tàu hũ ky (váng đậu) chiên phồng giòn rụm',
+          '2 miếng đậu hũ trắng cắt vuông chiên vàng giòn hai mặt (hoặc đậu hũ chiên sẵn)',
+          '150g nấm đùi gà (hoặc nấm bào ngư/nấm rơm tươi) rửa sạch cắt lát vừa ăn',
+          '50g bò lát chay khô (ngâm nước ấm nở mềm, rửa sạch vắt thật kiệt nước để hết mùi đậu nành)',
+          '100g chả lụa chay cắt khoanh dày vừa ăn; 50g tàu hũ ky (váng đậu) chiên phồng giòn rụm',
         ],
       },
       {
-        category: 'Sa tế sả ớt & Gia vị nước lèo',
+        category: 'Sa tế sả ớt, chao trắng & gia vị nước lèo',
         items: [
-          '2 thìa canh dầu màu điều óng ả',
-          '3 thìa canh sả băm nhuyễn, 1 thìa ớt bột Huế và ớt băm cay nồng',
-          '2 thìa canh chao trắng tán nhuyễn (bí quyết gia truyền tạo vị bùi béo và hậu vị đượm đà thay thế mắm ruốc chay)',
-          'Gia vị: 1.5 thìa canh đường phèn, 2 thìa cà phê hạt nêm nấm chay, muối hạt',
+          '2 thìa canh dầu màu điều óng đỏ; 3 thìa canh sả băm nhuyễn; 1 thìa canh gốc boa-rô băm',
+          '1 thìa cà phê ớt bột Huế + 1/2 thìa canh ớt tươi băm (điều chỉnh theo độ cay gia đình)',
+          '2 thìa canh chao trắng tán nhuyễn với 2 thìa nước dùng ấm (bí quyết tạo vị béo mặn thanh thay mắm ruốc Huế)',
+          'Gia vị nêm: 1.5 thìa canh đường phèn, 2 thìa canh hạt nêm chay từ nấm, 1 thìa canh nước tương, muối hạt vừa ăn',
         ],
       },
       {
-        category: 'Sợi bún & Rau ghém ăn kèm',
+        category: 'Bún sợi to & rau ghém ăn kèm chuẩn Huế',
         items: [
-          '1kg sợi bún bò Huế to dẻo dai',
-          'Bắp chuối bào, rau muống chẻ sợi, giá đỗ tươi, rau húng quế, ngò gai, chanh tươi',
+          '1kg bún tươi sợi to (kiểu bún bò Huế)',
+          'Bắp chuối bào mỏng (ngâm nước chanh loãng giữ trắng giòn), rau muống chẻ sợi, giá đỗ, húng quế, ngò gai, boa-rô lá xanh, chanh ớt tươi',
         ],
       },
     ],
     steps: [
       {
         step: 1,
-        title: 'Ninh nước dùng rau củ quả ngọt thanh tự nhiên cùng sả cây đập dập',
+        title: 'Ninh nước dùng rau củ quả trong ngọt & hớt bọt đúng thời điểm',
         time: '30 phút',
-        heat: 'Lửa vừa liu riu',
-        goal: 'Nước dùng trong veo, ngọt lịm tự nhiên từ củ quả tươi, dậy mùi sả thơm ngát',
+        heat: 'Đun sôi rồi hạ lửa nhỏ liu riu, mở hé vung',
+        goal: 'Nồi nước dùng trong veo màu hổ phách nhạt, ngọt thanh tự nhiên từ củ quả và thơm ngát hương sả gừng',
         actionPoints: [
-          'Ngô ngọt, củ sắn, củ cải, cà rốt và lê gọt vỏ rửa sạch cắt khúc lớn.',
-          'Cho tất cả củ quả vào nồi cùng 2.5 lít nước, thêm sả cây đập dập, gừng nướng và chút muối hạt.',
-          'Đun sôi bùng rồi hạ lửa nhỏ ninh liu riu trong 30 phút cho củ quả tiết trọn vị ngọt tự nhiên, sau đó vớt bỏ xác củ quả.',
+          'Bắp ngọt, củ sắn, củ cải trắng, cà rốt và lê gọt vỏ rửa sạch, cắt khúc lớn.',
+          'Cho tất cả củ quả vào nồi với 2.5 lít nước lọc, thả bó sả cây đập dập, gừng nướng thơm, gốc hành boa-rô và 1 thìa cà phê muối hạt.',
+          'Đun sôi bùng rồi hạ ngay xuống LỬA NHỎ liu riu (không đậy kín nắp để nước không bị đục), thường xuyên hớt sạch bọt nổi.',
+          'Sau 30 phút vớt bỏ xác củ quả (đặc biệt nhớ vớt củ cải trắng đúng giờ để nước dùng không bị chua nồng) rồi giữ nồi nước lèo nóng trên bếp.',
         ],
         description:
-          'Cắt khúc bắp ngọt, củ sắn, củ cải, cà rốt và lê cho vào nồi ninh cùng sả cây đập dập, gừng nướng trong 30 phút lấy nước dùng ngọt thanh tự nhiên, vớt bỏ xác.',
-        tip: 'Ninh củ quả trên lửa liu riu và hớt bọt để nước dùng trong vắt, có vị ngọt hậu sâu lắng mà không cần mì chính hay bột ngọt.',
+          'Cắt khúc bắp ngọt, củ sắn, củ cải trắng, cà rốt và lê cho vào nồi ninh cùng 2.5 lít nước, bó sả đập dập, gừng nướng thơm và boa-rô trong 30 phút ở lửa liu riu mở hé vung, hớt bọt kỹ rồi vớt bỏ xác củ quả.',
+        tip: 'Không ninh củ cải trắng quá 35 phút và không đậy kín nắp khi hầm giúp nước dùng bún bò Huế chay luôn trong veo, ngọt thanh chứ không bị đục hay hăng.',
       },
       {
         step: 2,
-        title: 'Xào sa tế sả ớt dầu điều và chao trắng dậy mùi thơm nức',
-        time: '5 phút',
-        heat: 'Lửa nhỏ',
-        goal: 'Sa tế sả ớt màu đỏ cam óng ả, thơm nồng quyện vị béo ngậy của chao trắng',
+        title: 'Sơ chế bò lát chay khử mùi đậu, nấm đùi gà & chần sạch đậu hũ',
+        time: '12 phút',
+        heat: 'Ngâm nước ấm & ướp nhiệt độ phòng',
+        goal: 'Bò lát chay mềm dai không còn mùi ngái đậu nành, ngấm gia vị thơm lừng',
         actionPoints: [
-          'Đun nóng dầu màu điều trên chảo, cho sả băm và boa-rô vào phi vàng thơm lừng.',
-          'Thêm ớt bột Huế và ớt băm vào đảo đều tạo màu đỏ đẹp mắt.',
-          'Cho 2 thìa chao trắng tán nhuyễn vào đảo đều trên lửa nhỏ trong 1 phút cho tan quyện.',
+          'Ngâm 50g bò lát chay trong nước ấm 15 phút cho nở mềm, xả qua 2 - 3 lần nước sạch rồi bóp vắt THẬT KIỆT NƯỚC để khử hoàn toàn mùi đậu.',
+          'Ướp bò lát chay với 1 thìa cà phê hạt nêm chay, 1/2 thìa canh nước tương và ít tiêu đen xay trong 10 phút.',
+          'Nấm đùi gà rửa nước muối loãng, thái lát vừa ăn; đậu hũ chiên cắt miếng vuông vừa gắp.',
         ],
         description:
-          'Phi thơm sả băm, boa-rô với dầu điều, thêm ớt bột Huế và 2 thìa chao trắng tán nhuyễn đảo đều tay tạo hỗn hợp sa tế màu đỏ cam béo bùi thơm nức.',
-        tip: 'Chao trắng tán nhuyễn xào cùng sa tế là tuyệt kỹ giúp nước lèo bún bò chay có độ béo ngậy và vị thơm mằn mặn đặc trưng y hệt mắm ruốc Cố Đô.',
+          'Ngâm nở bò lát chay, xả sạch và vắt thật kiệt nước để khử mùi đậu nành rồi ướp hạt nêm chay, nước tương, tiêu trong 10 phút. Nấm đùi gà thái lát, đậu hũ chiên cắt miếng vuông.',
+        tip: 'Vắt thật kiệt nước bò lát chay trước khi ướp giúp thớ đạm chay săn dai tự nhiên và hút trọn hương sả ớt khi xào.',
       },
       {
         step: 3,
-        title: 'Xào nấm, bò lát chay và nêm nếm nồi nước lèo đậm đà',
-        time: '10 phút',
-        heat: 'Lửa vừa',
-        goal: 'Nấm và bò lát chay ngấm vị đậm đà, nước lèo óng ả dậy mùi sả thơm nức',
+        title: 'Thắng sa tế sả ớt dầu điều & đánh tan chao trắng chuẩn vị Huế',
+        time: '6 phút',
+        heat: 'Lửa nhỏ vừa',
+        goal: 'Sa tế sả ớt đỏ cam óng ả thơm nức mùi đặc trưng, tách riêng một phần để gia giảm độ cay linh hoạt',
         actionPoints: [
-          'Trút bò lát chay và nấm vào chảo sa tế xào săn trong 3 phút với 1 thìa hạt nêm nấm chay.',
-          'Trút toàn bộ phần nhân xào và đậu hũ chiên vào nồi nước dùng củ quả đang sôi lăn tăn.',
-          'Nêm đường phèn, muối hạt và hạt nêm chay cho vị nước lèo thanh đạm, đậm đà vừa vặn.',
+          'Đun nóng 2 thìa canh dầu màu điều trên chảo ở lửa nhỏ, cho 3 thìa canh sả băm và boa-rô băm vào phi vàng thơm lừng.',
+          'Thêm ớt bột Huế và ớt băm vào đảo nhanh tay 30 giây cho ra màu đỏ cam đẹp mắt, múc riêng ra 1 chén nhỏ khoảng 1/3 lượng sa tế để khách ăn kèm.',
+          'Hòa tan 2 thìa canh chao trắng với 2 thìa canh nước dùng ấm cho thật mịn mượt (giúp chao không vón cục hay khét khi tiếp xúc nhiệt).',
         ],
         description:
-          'Xào săn bò lát chay và nấm cùng sa tế, rồi trút vào nồi nước dùng củ quả cùng đậu hũ chiên. Nêm đường phèn, muối và hạt nêm nấm cho nước lèo đậm đà vừa miệng.',
+          'Phi thơm sả băm và boa-rô với dầu màu điều, thêm ớt bột Huế đảo đều tạo sa tế đỏ cam óng ả rồi múc riêng 1/3 ra chén. Đánh tan chao trắng cùng chút nước dùng ấm cho mịn mượt.',
+        tip: 'Hòa tan chao trắng với nước dùng ấm trước khi nêm vào nồi giúp hương vị béo bùi quyện đều mà không bị lợn cợn hay gắt mùi.',
       },
       {
         step: 4,
-        title: 'Trụng sợi bún to, xếp nhân chả nấm và chan nước lèo nóng hổi',
-        time: '5 phút',
-        heat: 'Nước dùng sôi sùng sục',
-        goal: 'Tô bún bò chay bốc khói ngùn ngụt, màu sắc đỏ cam rực rỡ, vị thanh ngọt đậm đà đánh thức mọi giác quan',
+        title: 'Xào săn nấm, bò lát chay & hoàn thiện nồi nước lèo thanh đạm',
+        time: '8 phút',
+        heat: 'Lửa vừa rồi sôi lăn tăn',
+        goal: 'Nồi nước lèo sánh hương sả ớt màu điều, vị thanh ngọt đậm đà hòa quyện chao trắng và topping thấm vị',
         actionPoints: [
-          'Chần sợi bún to qua nước sôi cho nóng dẻo rồi xếp vào tô.',
-          'Gắp đậu hũ chiên, nấm, bò lát chay, lát chả lụa chay và miếng tàu hũ ky giòn rụm xếp lên mặt tô.',
-          'Rắc hành boa-rô, ngò gai thái nhỏ và chan ngập nước lèo sa tế đang sôi sùng sục.',
-          'Vắt chút chanh tươi, ăn kèm đĩa rau bắp chuối bào, rau muống chẻ giòn mát thưởng thức nóng hổi!',
+          'Cho bò lát chay đã ướp và nấm đùi gà vào phần sa tế còn lại trên chảo, đảo lửa vừa 3 - 4 phút cho săn thơm ngấm màu điều.',
+          'Trút toàn bộ nhân nấm, bò lát chay xào, đậu hũ chiên và chén chao trắng đánh tan vào nồi nước dùng củ quả đang sôi lăn tăn.',
+          'Nêm 1.5 thìa canh đường phèn, hạt nêm nấm chay, nước tương và muối hạt vừa khẩu vị thanh đạm, đun thêm 5 phút rồi hớt sạch bọt dầu nếu cần.',
         ],
         description:
-          'Trụng bún xếp vào tô, bày đậu hũ, nấm, bò lát chay, chả lụa chay và tàu hũ ky giòn rụm lên trên. Rắc ngò gai boa-rô rồi chan ngập nước lèo sôi sùng sục. Thưởng thức nóng cùng bắp chuối bào và chanh ớt.',
+          'Xào săn bò lát chay và nấm đùi gà với phần sa tế trong chảo 3 - 4 phút, sau đó trút cùng đậu hũ chiên và chao trắng đánh tan vào nồi nước dùng. Nêm đường phèn, hạt nêm chay, nước tương và muối vừa ăn rồi đun lăn tăn thêm 5 phút.',
+        tip: 'Dùng đường phèn thay đường cát trắng giúp nước lèo bún bò Huế chay có vị ngọt dịu thanh tao, hậu vị không bị gắt cổ.',
+      },
+      {
+        step: 5,
+        title: 'Trụng bún sợi to, bày topping giòn dai & chan nước lèo nóng hổi',
+        time: '5 phút',
+        heat: 'Nước dùng sôi sùng sục',
+        goal: 'Tô bún bò Huế chay nóng bốc khói, đủ sắc đỏ cam óng ả, sợi bún dẻo dai cùng rau ghém tươi mát',
+        actionPoints: [
+          'Trụng nhanh bún sợi to qua nồi nước sôi 30 giây, xóc thật ráo rồi xếp vào tô sâu lòng.',
+          'Xếp lần lượt đậu hũ chiên, nấm đùi gà, bò lát chay, khoanh chả lụa chay và miếng tàu hũ ky chiên phồng giòn rụm lên mặt tô.',
+          'Rắc hành boa-rô lá xanh thái nhỏ và ngò gai cắt nhuyễn rồi chan ngập nước lèo đang sôi sùng sục.',
+          'Dọn kèm đĩa bắp chuối bào trắng giòn, rau muống chẻ, giá đỗ, húng quế, chanh tươi và chén sa tế sả ớt để thưởng thức ngay khi còn nóng!',
+        ],
+        description:
+          'Trụng bún sợi to cho ráo xếp vào tô, bày đậu hũ, nấm đùi gà, bò lát chay, chả lụa chay và tàu hũ ky giòn lên trên. Rắc boa-rô ngò gai, chan ngập nước lèo sôi và ăn nóng cùng rau ghém chanh ớt.',
+        tip: 'Chỉ đặt tàu hũ ky chiên lên tô ngay lúc chuẩn bị ăn để giữ trọn độ giòn tan vui miệng khi chan nước lèo nóng.',
       },
     ],
     chefSecret:
-      'Nấu bún bò Huế chay đậm đà không hề khó: 1. Nước dùng nấu từ bắp ngọt, củ sắn, lê và sả cây đập dập tạo vị ngọt thanh khiết tự nhiên; 2. Chao trắng tán nhuyễn xào cùng sa tế sả ớt dầu điều tạo nên vị béo ngậy, thơm nồng mằn mặn thay thế trọn vẹn cho mắm ruốc Huế truyền thống.',
+      '4 bí quyết nấu Bún Bò Huế Chay thanh đạm siêu ngon chuẩn vị Cố Đô: 1. Ninh nước dùng từ bắp ngọt, củ sắn, lê và sả cây đập dập trong 30 phút (vớt củ cải đúng giờ và mở hé vung) để nước ngọt thanh trong veo; 2. Bóp vắt kiệt nước bò lát chay trước khi ướp xào để sạch mùi đậu nành; 3. Đánh tan chao trắng với nước dùng ấm kết hợp sa tế sả ớt dầu điều tạo vị đậm đà thay mắm ruốc Huế; 4. Nêm đường phèn để hậu vị thanh khiết đúng chuẩn cơm chay.',
     recommendedSauce:
-      'Chén sa tế sả ớt rim dầu điều cay tê lưỡi cùng chanh tươi vắt vào tô bún bốc khói ngùn ngụt.',
+      'Chấm topping chả chay, đậu hũ cùng nước tương ớt xắt lát hoặc thêm 1 thìa sa tế sả ớt dầu điều và vắt lát chanh tươi trực tiếp vào tô bún nóng.',
   },
 
   'muc-mot-nang-nuong-sa-te': {
@@ -18514,6 +18538,500 @@ export const CURATED_RECIPES: Record<string, DishRecipe> = {
       '4 bí quyết làm Hamburger Bò Phô Mai siêu ngon chuẩn quán Mỹ: 1. Chọn thịt bò xay tỷ lệ 80% nạc – 20% mỡ, giữ lạnh và KHÔNG nhồi kỹ hay trộn trứng bột để giữ kết cấu tơi mọng; 2. Nặn patty rộng hơn vỏ bánh 1.5cm và ấn lõm nhẹ ở tâm để miếng thịt phẳng đều sau khi áp chảo; 3. Rắc muối tiêu ở mặt ngoài ngay trước khi đặt lên chảo thật nóng và tuyệt đối không dùng xẻng ép thịt; 4. Nướng bơ mặt trong vỏ bánh Brioche rồi kẹp đúng thứ tự chống ướt bánh.',
     recommendedSauce:
       'Dùng kèm phần sốt burger đặc biệt còn dư, tương cà, tương ớt hoặc mù tạt vàng; ngon nhất khi ăn chung khoai tây chiên giòn và một ly trà chanh hoặc soda mát lạnh.',
+  },
+  'com-chay-suon-non-kho-tieu': {
+    dishId: 'com-chay-suon-non-kho-tieu',
+    dishName: 'Cơm Chay Sườn Non Kho Tiêu',
+    seoTitle: 'Cách Nấu Cơm Chay Sườn Non Thanh Đạm, Chuẩn Cơm Chay',
+    description:
+      'Hướng dẫn chi tiết cách nấu cơm chay sườn non thanh đạm, chuẩn cơm chay tại nhà: bí quyết ngâm bóp kiệt nước khử mùi đậu nành, chiên vàng giữ độ dai giòn cho sườn non chay rồi rim kho tiêu sánh óng cùng nấm rơm, nước dừa tươi và hành boa-rô thơm nức, ăn kèm cơm trắng dẻo và dưa leo mát lành.',
+    prepTime: '25 phút (ngâm nở & bóp xả sườn non chay, sơ chế nấm rơm, pha sốt kho thuần chay)',
+    cookTime: '20 phút (chiên vàng sườn non, kho rim nấm rơm tiêu xanh & nấu cơm trắng dẻo)',
+    totalTime: '45 phút',
+    servings: '2 - 3 người ăn',
+    calories: '480 kcal',
+    difficulty: 'Dễ',
+    ratingValue: '4.9',
+    reviewCount: 476,
+    ingredients: [
+      {
+        category: 'Sườn non chay, nấm rơm & cơm trắng ăn kèm',
+        items: [
+          '100g sườn non chay khô (khoảng 3 - 4 miếng bản lớn, chọn loại lát mỏng đều màu vàng ngà tự nhiên)',
+          '150g nấm rơm búp tươi (hoặc nấm đùi gà cắt khúc vừa ăn); 200g gạo tẻ ngon nấu cơm trắng dẻo',
+          '1 nhánh hành boa-rô (tỏi tây) băm nhuyễn phần gốc trắng, phần lá xanh thái nhỏ (dùng thay hành tỏi mặn đúng chuẩn thuần chay)',
+          'Dưa leo tươi thái lát, cà chua và 1 ít đậu bắp/cải thìa luộc ăn kèm cho tròn vị thanh đạm',
+        ],
+      },
+      {
+        category: 'Gia vị pha sốt kho tiêu thuần chay sánh óng',
+        items: [
+          '3 thìa canh nước tương (xì dầu) ngon; 1 thìa canh dầu hào chay từ nấm đông cô',
+          '1/2 thìa canh hạt nêm chay từ nấm và rong biển; 1.5 thìa canh đường thốt nốt hoặc đường vàng',
+          '100ml nước dừa xiêm tươi (giúp vị kho ngọt thanh tự nhiên, không bị gắt muối)',
+          '1 thìa cà phê dầu màu điều (hoặc thắng nước màu đường); 1 thìa cà phê tiêu đen xay thô + 2 nhánh tiêu xanh đập dập + 1 quả ớt tươi',
+          'Dầu ăn thực vật (dùng chiên sơ sườn non chay)',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Ngâm mềm, bóp xả kiệt nước khử mùi đậu & xé miếng sườn non chay',
+        time: '20 phút',
+        heat: 'Ngâm nước ấm nhiệt độ thường',
+        goal: 'Sườn non chay mềm nở hoàn toàn từ lõi, hết hẳn mùi hăng đậu nành và ráo khô để hút đẫm sốt kho',
+        actionPoints: [
+          'Cho 100g sườn non chay vào âu nước ấm (hoặc nước lọc) ngâm 20 - 25 phút cho đến khi sờ thấy mềm đều từ ngoài vào trong, không còn lõi cứng.',
+          'Xả lại qua 2 - 3 lần nước sạch, vừa xả vừa dùng hai bàn tay bóp nhẹ cho hết nước đục rồi vắt THẬT RÁO KIỆT NƯỚC (làm kỹ bước này giúp hết mùi đậu và tránh bắn dầu khi chiên).',
+          'Xé sườn non theo thớ dọc thành từng thanh vừa ăn khoảng 2 x 5cm (hoặc cắt miếng vuông vừa gắp).',
+        ],
+        description:
+          'Ngâm sườn non chay trong nước khoảng 20 - 25 phút cho nở mềm hoàn toàn. Rửa sạch qua nhiều lần nước rồi bóp vắt thật kiệt nước để khử mùi đậu nành, sau đó xé hoặc cắt thành miếng vừa ăn.',
+        tip: 'Vắt kiệt nước là bí quyết số 1 giúp sườn non chay vừa không bị mùi ngái đậu nành, vừa chiên nhanh giòn mà lại thấm sốt kho gấp đôi.',
+      },
+      {
+        step: 2,
+        title: 'Chiên sơ sườn non chay vàng cạnh giúp giữ độ dai giòn không bở nát',
+        time: '6 phút',
+        heat: 'Lửa vừa đến lớn',
+        goal: 'Từng miếng sườn non chay khoác lớp vỏ vàng giòn nhẹ, dai bùi mà không hút ngấm nhiều dầu',
+        actionPoints: [
+          'Làm nóng chảo với lượng dầu thực vật vừa phải (chỉ cần ngập khoảng 1/3 miếng sườn), đợi dầu nóng già.',
+          'Thả từng miếng sườn non chay đã vắt khô vào áp chiên ở lửa vừa 3 - 4 phút mỗi mặt cho đến khi hai mặt vàng ruộm giòn nhẹ.',
+          'Gắp ra đĩa có lót giấy thấm dầu để loại bỏ dầu thừa; bước chiên sơ giúp miếng sườn không bị bở rục khi đem kho rim.',
+        ],
+        description:
+          'Đun nóng dầu thực vật, cho sườn non chay đã vắt kiệt nước vào chiên vàng giòn hai mặt ở lửa vừa rồi vớt ra giấy thấm dầu để miếng sườn dai chắc khi kho.',
+        tip: 'Tuyệt đối đừng bỏ qua bước chiên sơ: nếu đem sườn non ngâm nước vào kho trực tiếp, thớ sườn rất dễ bị nhũn nát và nhạt nhẽo.',
+      },
+      {
+        step: 3,
+        title: 'Sơ chế nấm rơm, pha sốt kho thuần chay & nấu cơm trắng dẻo',
+        time: '10 phút',
+        heat: 'Nấu cơm bằng nồi cơm điện',
+        goal: 'Cơm trắng chín dẻo thơm đồng thời nấm rơm sạch thơm, nước sốt kho tiêu đậm đà sẵn sàng',
+        actionPoints: [
+          'Vo sạch 200g gạo tẻ ngon và bật nồi nấu cơm trắng như bình thường để kịp chín nóng cùng lúc xong món kho.',
+          'Gọt sạch phần chân đen của 150g nấm rơm, ngâm nước muối loãng 5 phút rồi rửa nhẹ, để ráo nước và chẻ đôi những tai nấm to.',
+          'Khuấy đều trong chén: 3 thìa canh nước tương, 1 thìa canh dầu hào chay, 1/2 thìa canh hạt nêm chay, 1 thìa canh đường vàng, 100ml nước dừa tươi và 1/2 thìa cà phê tiêu đen xay.',
+        ],
+        description:
+          'Bật nấu cơm trắng dẻo. Gọt sạch chân nấm rơm, rửa qua nước muối loãng rồi để ráo (chẻ đôi nếu tai nấm lớn). Pha sẵn chén sốt kho gồm nước tương, dầu hào chay, hạt nêm chay, đường, nước dừa tươi và tiêu xay.',
+        tip: 'Dùng nước dừa tươi kết hợp dầu hào chay từ nấm đông cô giúp món kho chay có vị ngọt hậu tự nhiên sâu vị mà không cần bột ngọt hay nước mắm mặn.',
+      },
+      {
+        step: 4,
+        title: 'Thắng màu cánh gián, xào nấm & rim kho sườn non tiêu đen sền sệt',
+        time: '10 phút',
+        heat: 'Lửa vừa rồi hạ lửa nhỏ liu riu',
+        goal: 'Sốt kho kẹo sánh màu nâu hổ phách óng ánh, áo đều sườn non dai giòn và nấm rơm ngọt thanh cay thơm mùi tiêu',
+        actionPoints: [
+          'Cho 1 thìa canh dầu ăn vào nồi đất (hoặc chảo sâu lòng) cùng 1/2 thìa canh đường vàng đun lửa nhỏ đến khi đường chuyển màu cánh gián thì cho 1 thìa cà phê dầu điều và gốc hành boa-rô băm vào phi thơm.',
+          'Trút nấm rơm vào đảo nhanh trên lửa vừa 2 phút cho săn lại, rồi cho toàn bộ sườn non chay đã chiên vàng vào đảo đều.',
+          'Đổ chén nước sốt kho tiêu vào nồi, thêm nhánh tiêu xanh đập dập và quả ớt tươi. Đun sôi bùng rồi hạ LỬA NHỎ liu riu kho rim khoảng 7 - 8 phút (lật nhẹ vài lần) đến khi nước kho rút sền sệt óng ánh bám kín sườn và nấm.',
+          'Rắc thêm 1/2 thìa cà phê tiêu đen xay thơm nồng và hành boa-rô lá xanh rồi tắt bếp.',
+        ],
+        description:
+          'Thắng đường cánh gián với chút dầu điều, phi thơm gốc hành boa-rô rồi xào săn nấm rơm. Cho sườn non chay chiên vàng và chén sốt kho dừa tươi vào rim lửa nhỏ 7 - 8 phút cho sánh kẹo, rắc tiêu đen xay và hành boa-rô lá xanh rồi tắt bếp.',
+        tip: 'Kho bằng nồi đất hoặc chảo đáy dày ở lửa liu riu giúp sốt sền sệt bám bóng vào từng thớ sườn non chay mà vẫn giữ nguyên độ giòn dai bên ngoài.',
+      },
+      {
+        step: 5,
+        title: 'Đơm cơm trắng, xếp sườn non nấm kho tiêu & thưởng thức nóng',
+        time: '3 phút',
+        heat: 'Thưởng thức khi còn nóng hổi',
+        goal: 'Đĩa cơm chay hài hòa sắc màu thanh đạm, chuẩn cơm chay ngon miệng đủ dưỡng chất cho cả gia đình',
+        actionPoints: [
+          'Xới cơm trắng dẻo nóng ra chén, ép nhẹ úp ra đĩa cho gọn đẹp rồi rắc thêm chút mè trắng rang nếu thích.',
+          'Gắp sườn non chay và nấm rơm kho tiêu xếp cạnh cơm, chan thêm 1 - 2 thìa nước sốt kho tiêu sền sệt óng ả lên trên.',
+          'Bày thêm vài lát dưa leo giòn mát, cà chua hoặc đĩa đậu bắp/cải thìa luộc để chấm cùng nước kho tiêu. Thưởng thức ngay khi cơm và sườn kho còn nóng ấm!',
+        ],
+        description:
+          'Úp cơm trắng dẻo ra đĩa, xếp sườn non chay và nấm rơm kho tiêu lên cạnh cùng chút nước sốt kho sền sệt, bày thêm dưa leo và rau củ luộc xanh mướt rồi thưởng thức ngay khi còn nóng.',
+        tip: 'Nước sốt sườn non nấm kho tiêu chấm cùng đậu bắp hoặc cải thìa luộc vô cùng bắt cơm, tạo nên bữa cơm chay thanh đạm mà đậm đà trọn vị.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết nấu Cơm Chay Sườn Non thanh đạm chuẩn cơm chay: 1. Ngâm mềm rồi vắt thật ráo kiệt nước để khử sạch mùi đậu nành và giúp sườn non thấm gia vị đậm đà; 2. Chiên sơ sườn non cho vàng giòn cạnh trước khi kho để sườn giữ được độ dai bùi, không bở nhũn; 3. Dùng hành boa-rô, nước tương, dầu hào chay nấm đông cô và nước dừa xiêm thay cho gia vị mặn để giữ trọn tính thanh khiết thuần chay; 4. Kho rim ở lửa nhỏ đến khi sốt sánh óng ánh, ăn nóng cùng cơm dẻo và rau củ luộc.',
+    recommendedSauce:
+      'Chấm trực tiếp rau củ luộc và dưa leo vào nước sốt sườn non kho tiêu sền sệt; có thể kèm thêm chén nước tương dầm ớt xắt lát hoặc ăn cùng chén canh rong biển/canh chua chay thanh mát.',
+  },
+  'pho-chay-nam-dui-ga': {
+    dishId: 'pho-chay-nam-dui-ga',
+    dishName: 'Phở Chay Nấm Đùi Gà',
+    seoTitle: 'Cách Nấu Phở Chay Nấm Đùi Gà Thanh Đạm',
+    description:
+      'Hướng dẫn chi tiết cách nấu phở chay nấm đùi gà thanh đạm chuẩn vị tại nhà: bí quyết hầm nước dùng từ rau củ, mía lau và nấm đông cô khô trong veo ngọt hậu, rang thơm túi thảo mộc hồi quế thảo quả thả đúng thời điểm, kết hợp nấm đùi gà áp chảo săn giòn đậm đà.',
+    prepTime: '25 phút (ngâm nấm đông cô, gọt củ quả, rang thảo mộc & sơ chế nấm đùi gà)',
+    cookTime: '45 phút (hầm nước dùng củ quả trong ngọt, áp chảo nấm & nấu nước phở)',
+    totalTime: '70 phút',
+    servings: '4 người ăn',
+    calories: '410 kcal',
+    difficulty: 'Dễ',
+    ratingValue: '4.9',
+    reviewCount: 492,
+    ingredients: [
+      {
+        category: 'Nước dùng củ quả thanh ngọt & túi thảo mộc Phở truyền thống',
+        items: [
+          '1 củ cải trắng; 1 củ cà rốt; 1 củ sắn (củ đậu); 1 trái bắp ngọt; 2 khúc mía lau chẻ đôi (hoặc 1 quả lê ngọt)',
+          '5 tai nấm đông cô khô (rửa sạch ngâm nước ấm 20 phút cho nở mềm, giữ lại phần nước ngâm trong)',
+          '1 mẩu gừng già (khoảng 30g) + 1 gốc hành boa-rô nướng xém thơm đập dập',
+          'Thảo mộc rang thơm cho vào túi lọc: 2 hoa hồi, 1 thanh quế nhỏ (5g), 1 quả thảo quả đập dập, 3 nụ đinh hương, 1 thìa cà phê hạt ngò',
+          '2.5 lít nước lọc; 1 thìa cà phê muối hạt; 1.5 thìa canh đường phèn; 1.5 thìa canh hạt nêm chay từ nấm; 1 thìa canh nước tương nhẹ màu',
+        ],
+      },
+      {
+        category: 'Nấm đùi gà áp chảo & topping phở chay',
+        items: [
+          '250g nấm đùi gà tươi (chọn cây nấm chắc thịt, bổ dọc rồi khía nhẹ caro hoặc xé sợi dày vừa ăn)',
+          '2 miếng đậu hũ trắng chiên vàng giòn cắt lát vừa gắp; 100g chả lụa chay thái lát mỏng',
+          'Gia vị xào nấm: 1 thìa canh nước tương, 1/2 thìa canh dầu hào chay nấm đông cô, 1/2 thìa cà phê hạt nêm chay, 1/2 thìa cà phê tiêu đen xay, 1 thìa canh gốc hành boa-rô băm',
+        ],
+      },
+      {
+        category: 'Bánh phở & rau thơm ăn kèm chuẩn Phở Việt',
+        items: [
+          '800g bánh phở tươi sợi mềm dai',
+          'Hành boa-rô lá xanh thái nhỏ, ngò rí, ngò gai (mùi tàu), húng quế, giá đỗ tươi, chanh tươi, ớt xắt lát, tương đen & tương ớt chay',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Ninh nước dùng rau củ quả, mía lau & nấm đông cô trong ngọt tự nhiên',
+        time: '35 phút',
+        heat: 'Đun sôi rồi hạ lửa nhỏ liu riu, mở hé vung',
+        goal: 'Nước dùng phở chay trong vắt màu vàng hổ phách nhẹ, vị ngọt thanh tự nhiên từ mía lau, củ quả và nấm đông cô',
+        actionPoints: [
+          'Ngâm 5 tai nấm đông cô khô với nước ấm 20 phút cho nở mềm, rửa sạch giữ nguyên tai nấm (hoặc thái lát), chắt lấy phần nước ngâm trong bỏ cặn dưới đáy.',
+          'Bắp ngọt, củ sắn, củ cải trắng, cà rốt và mía lau chẻ đôi rửa sạch cắt khúc lớn cho vào nồi cùng 2.5 lít nước lọc, nước ngâm nấm đông cô và 1 thìa cà phê muối hạt.',
+          'Áp chảo không dầu (hoặc nướng) củ gừng già và đoạn gốc hành boa-rô đến khi xém thơm cạnh, cạo sạch phần cháy đen ở gừng, đập dập rồi thả vào nồi hầm.',
+          'Đun sôi rồi hạ LỬA NHỎ liu riu mở hé vung 30 - 35 phút, hớt bọt thường xuyên; sau đó vớt bỏ xác củ quả (nhớ vớt củ cải đúng lúc để nước không bị chua nồng).',
+        ],
+        description:
+          'Ninh bắp ngọt, củ sắn, củ cải trắng, cà rốt, mía lau và nước ngâm nấm đông cô cùng gừng và gốc boa-rô nướng thơm trong 30 - 35 phút ở lửa liu riu mở hé vung, hớt bọt kỹ rồi vớt bỏ xác củ quả.',
+        tip: 'Nướng xém thơm gừng cùng gốc hành boa-rô và giữ nước ngâm nấm đông cô lắng trong là bí quyết tạo hương vị sâu lắng như phở truyền thống mà hoàn toàn thuần chay.',
+      },
+      {
+        step: 2,
+        title: 'Rang thơm thảo mộc Phở & ủ túi hương vào nước dùng đúng thời gian',
+        time: '15 phút',
+        heat: 'Lửa nhỏ trên chảo khô rồi lửa liu riu trong nồi',
+        goal: 'Nước phở thoang thoảng mùi thơm đặc trưng của hồi, quế, thảo quả mà không bị đắng gắt hay sẫm màu',
+        actionPoints: [
+          'Đặt chảo khô lên bếp ở lửa thật nhỏ, cho 2 hoa hồi, 1 thanh quế nhỏ, 1 quả thảo quả đập dập, 3 nụ đinh hương và 1 thìa cà phê hạt ngò vào rang đảo nhẹ 2 - 3 phút đến khi dậy hương thơm dịu.',
+          'Cho toàn bộ thảo mộc vừa rang vào túi lọc vải sạch (hoặc quả lọc trà inox) buộc kín.',
+          'Thả túi thảo mộc cùng tai nấm đông cô đã ngâm nở vào nồi nước dùng vừa vớt củ quả, đun liu riu thêm 12 - 15 phút rồi VỚT TÚI THẢO MỘC RA ngay.',
+        ],
+        description:
+          'Rang khô hồi, quế, thảo quả, đinh hương và hạt ngò trên lửa nhỏ 2 - 3 phút cho dậy mùi rồi bọc vào túi lọc thả vào nồi nước dùng cùng tai nấm đông cô 12 - 15 phút, sau đó vớt túi gia vị ra.',
+        tip: 'Chỉ ủ túi thảo mộc trong nước dùng khoảng 12 - 15 phút cuối rồi vớt bỏ giúp nước phở thơm thanh tao, không bị hắc mùi thuốc bắc hay chuyển màu đen sậm.',
+      },
+      {
+        step: 3,
+        title: 'Áp chảo nấm đùi gà săn giòn đậm vị & chuẩn bị topping đậu hũ, chả chay',
+        time: '8 phút',
+        heat: 'Lửa vừa đến lớn',
+        goal: 'Nấm đùi gà cháy cạnh thơm nức, dai giòn sần sật bên ngoài và thấm đậm gia vị mà không ra nước nhạt',
+        actionPoints: [
+          'Rửa nhanh 250g nấm đùi gà qua nước muối loãng, thấm thật khô, bổ dọc làm đôi rồi khía nhẹ đường caro trên mặt cắt (hoặc thái lát dày 0.6cm).',
+          'Đun nóng 1 thìa canh dầu ăn trên chảo ở lửa vừa lớn, phi thơm 1 thìa canh gốc hành boa-rô băm rồi cho nấm đùi gà vào áp chảo 3 - 4 phút cho xém vàng nhẹ các cạnh.',
+          'Hạ lửa nhỏ, rưới 1 thìa canh nước tương, 1/2 thìa canh dầu hào chay nấm đông cô, 1/2 thìa cà phê hạt nêm chay và chút tiêu đen vào đảo nhanh 1 phút cho nấm áo sốt bóng mượt rồi tắt bếp.',
+        ],
+        description:
+          'Thấm khô nấm đùi gà, cắt lát dày hoặc bổ dọc khía caro rồi áp chảo lửa vừa lớn với boa-rô phi thơm cho xém cạnh. Nêm nước tương, dầu hào chay và hạt nêm chay đảo nhanh 1 phút cho đậm đà.',
+        tip: 'Áp chảo nấm đùi gà trên lửa lớn trước khi nêm nước tương và dầu hào chay giúp nấm săn ngọt, giữ độ giòn sần sật thay vì bị ra nước nhũn.',
+      },
+      {
+        step: 4,
+        title: 'Nêm nếm hoàn thiện nồi nước dùng Phở Chay thanh khiết',
+        time: '5 phút',
+        heat: 'Sôi lăn tăn',
+        goal: 'Nước dùng phở trong veo ngọt thanh đậm đà vừa miệng, hương thơm hồi quế cân bằng',
+        actionPoints: [
+          'Nêm vào nồi nước dùng 1.5 thìa canh đường phèn, 1.5 thìa canh hạt nêm chay từ nấm, 1 thìa canh nước tương nhẹ màu và chút muối hạt cho hài hòa vị ngọt thanh.',
+          'Giữ nồi nước dùng sôi lăn tăn liên tục trên bếp đến khi chan bánh phở.',
+        ],
+        description:
+          'Nêm đường phèn, hạt nêm nấm chay, chút nước tương nhẹ màu và muối hạt vào nồi nước dùng, điều chỉnh cho vừa khẩu vị thanh đạm rồi giữ nóng sôi lăn tăn.',
+        tip: 'Nên nêm muối và đường phèn ở bước cuối để dễ cân chỉnh chuẩn độ ngọt thanh của rau củ và hạn chế nước tương quá nhiều làm sậm màu nước phở.',
+      },
+      {
+        step: 5,
+        title: 'Trụng bánh phở, xếp nấm đùi gà & chan nước dùng nóng hổi',
+        time: '4 phút',
+        heat: 'Nước dùng sôi sùng sục',
+        goal: 'Tô phở chay nóng hổi thơm ngát mùi quế hồi, bánh phở mềm mượt quyện nấm đùi gà giòn ngọt',
+        actionPoints: [
+          'Đun nồi nước sôi riêng, trụng nhanh 800g bánh phở tươi khoảng 10 - 15 giây cho mềm tơi rồi xóc thật ráo và chia đều vào 4 tô.',
+          'Xếp lần lượt nấm đùi gà áp chảo, tai nấm đông cô, đậu hũ chiên vàng và chả lụa chay cắt lát lên mặt tô phở.',
+          'Rắc hành boa-rô lá xanh thái nhỏ, ngò rí, ngò gai và chút tiêu xay rồi chan ngập nước phở đang sôi sùng sục.',
+          'Thưởng thức ngay khi còn nóng cùng giá đỗ, rau húng quế, chanh tươi, ớt xắt lát và tương đen/tương ớt chay!',
+        ],
+        description:
+          'Trụng nhanh bánh phở tươi cho ráo rồi xếp ra tô, bày nấm đùi gà áp chảo, nấm đông cô, đậu hũ chiên và chả chay lên trên. Rắc boa-rô ngò gai, chan ngập nước dùng sôi và dùng nóng kèm rau thơm chanh ớt.',
+        tip: 'Trụng bánh phở ở nồi nước riêng thay vì nhúng trực tiếp vào nồi nước dùng giúp nước phở trong tô không bị đục tinh bột.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết nấu Phở Chay Nấm Đùi Gà thanh đạm chuẩn vị: 1. Nướng xém thơm gừng và gốc boa-rô kết hợp hầm mía lau, củ sắn, lê và nước ngâm nấm đông cô cho nước dùng trong veo ngọt hậu; 2. Rang khô hồi, quế, thảo quả, đinh hương, hạt ngò rồi bọc túi lọc ủ 12 - 15 phút cuối để thơm dịu không đắng chát; 3. Áp chảo nấm đùi gà xém cạnh với dầu hào chay trước khi bày tô giúp nấm dai giòn đậm vị; 4. Trụng bánh phở ở nồi nước riêng để tô phở luôn trong vắt.',
+    recommendedSauce:
+      'Dọn kèm đĩa giá trụng/giá tươi, húng quế, ngò gai, chanh ớt tươi cùng chén tương đen (tương Hoisin) và tương ớt pha chút nước phở nóng để chấm nấm đùi gà và chả chay.',
+  },
+  'bun-rieu-chay': {
+    dishId: 'bun-rieu-chay',
+    dishName: 'Bún Riêu Chay',
+    seoTitle: 'Cách Nấu Bún Riêu Chay Thơm Ngon',
+    description:
+      'Hướng dẫn chi tiết cách nấu bún riêu chay thơm ngon thanh đạm tại nhà: bí quyết kết tủa sữa đậu nành không đường với giấm bỗng và đậu hũ non tạo riêu cua chay mềm béo đóng tảng, nấu nước dùng rau củ chua thanh cùng cà chua dầu điều, chao trắng và đậu hũ chiên giòn.',
+    prepTime: '25 phút (ninh củ quả, kết tủa riêu đậu nành, cắt đậu hũ & sơ chế rau ghém)',
+    cookTime: '35 phút (chiên đậu hũ, xào cà chua màu điều & hoàn thiện nồi bún riêu chay)',
+    totalTime: '60 phút',
+    servings: '4 người ăn',
+    calories: '420 kcal',
+    difficulty: 'Dễ',
+    ratingValue: '4.9',
+    reviewCount: 468,
+    ingredients: [
+      {
+        category: 'Nước dùng rau củ ngọt thanh & gia vị tạo chua chuẩn Bún Riêu',
+        items: [
+          '1 củ sắn (củ đậu); 1 củ cải trắng; 1 củ cà rốt; 1/4 trái thơm (dứa) cắt lát; 2 lít nước lọc',
+          '4 quả cà chua chín đỏ (1 quả băm nhỏ để tạo nền sốt đỏ au, 3 quả thái múi cau)',
+          '2 thìa canh giấm bỗng (hoặc nước cốt me chua dịu để tạo vị chua thanh đặc trưng của bún riêu)',
+          '1 thìa canh chao trắng tán nhuyễn với 2 thìa nước ấm (bí quyết dậy hậu vị đậm đà thay thế mắm tôm truyền thống)',
+          '2 thìa canh dầu màu điều; 1 nhánh hành boa-rô (tỏi tây) phần gốc băm nhỏ; hạt nêm chay từ nấm, đường phèn, muối hạt',
+        ],
+      },
+      {
+        category: 'Làm riêu cua chay đóng tảng từ sữa đậu nành & đậu hũ non (100% thuần chay)',
+        items: [
+          '500ml sữa đậu nành nguyên chất KHÔNG đường',
+          '1 thìa canh nước cốt me chua (hoặc giấm gạo) pha với 2 thìa canh nước lọc dùng kết tủa sữa đậu nành',
+          '1 bìa đậu hũ trắng mềm (hoặc 1 hộp đậu hũ non 150g) nghiền nhuyễn ráo nước + 50g nấm rơm (hoặc nấm đùi gà) băm nhỏ',
+          '1 thìa cà phê dầu màu điều + 1/2 thìa cà phê hạt nêm chay + chút tiêu xay xào làm gạch cua chay',
+        ],
+      },
+      {
+        category: 'Topping, bún tươi & rau ghém ăn kèm',
+        items: [
+          '2 bìa đậu hũ trắng cắt vuông chiên vàng phồng giòn; 100g chả lụa chay thái lát xéo; 100g nấm rơm cắt đôi',
+          '800g bún tươi sợi vừa',
+          'Rau muống chẻ sợi, hoa chuối bào ngâm nước chanh loãng, kinh giới, tía tô, xà lách thái rối, giá đỗ, chanh tươi, ớt xắt lát & sa tế chay',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Ninh nước dùng rau củ quả thanh ngọt tự nhiên & chiên vàng đậu hũ',
+        time: '25 phút',
+        heat: 'Lửa nhỏ liu riu mở hé vung (hầm nước) & lửa vừa (chiên đậu)',
+        goal: 'Nước dùng trong ngọt thanh không cần xương; miếng đậu hũ vàng xốp hút đẫm nước riêu mà không bị nát',
+        actionPoints: [
+          'Gọt vỏ rửa sạch củ sắn, củ cải trắng, cà rốt và 1/4 trái thơm, cắt khúc lớn cho vào nồi với 2 lít nước lọc và 1 thìa cà phê muối hạt.',
+          'Đun sôi rồi hạ lửa nhỏ liu riu mở hé vung 25 - 30 phút, hớt bọt kỹ rồi vớt bỏ xác củ quả (lấy củ cải ra đúng giờ để nước không bị nồng).',
+          'Trong lúc hầm nước, cắt 2 bìa đậu hũ trắng thành miếng vuông vừa ăn, thấm ráo nước rồi chiên vàng phồng đều các mặt, vớt ra giấy thấm dầu.',
+        ],
+        description:
+          'Ninh củ sắn, củ cải trắng, cà rốt và thơm trong 2 lít nước ở lửa liu riu 25 - 30 phút rồi vớt bỏ xác củ quả. Đồng thời cắt vuông đậu hũ trắng đem chiên vàng giòn các mặt và để ráo dầu.',
+        tip: 'Thêm 1/4 trái thơm vào nồi hầm giúp nước dùng bún riêu chay có vị chua ngọt tự nhiên hài hòa, tôn vị cà chua lên gấp bội.',
+      },
+      {
+        step: 2,
+        title: 'Kết tủa sữa đậu nành & làm riêu cua chay béo mềm đóng tảng',
+        time: '10 phút',
+        heat: 'Lửa nhỏ (khoảng 80°C, không để sữa sôi trào)',
+        goal: 'Từng mảng riêu đậu nành kết tủa trắng mịn bồng bềnh hòa quyện gạch nấm màu điều đỏ cam bắt mắt',
+        actionPoints: [
+          'Đổ 500ml sữa đậu nành không đường vào nồi nhỏ, đun lửa thật nhỏ đến khi sữa nóng già bốc khói nhẹ quanh thành nồi (~80°C, tránh sôi bùng).',
+          'Rưới từ từ hỗn hợp nước cốt me (hoặc giấm gạo) pha loãng vào, khuấy nhẹ đúng 1 vòng rồi tắt bếp đậy nắp chờ 3 phút cho sữa kết tủa thành mảng óc đậu mềm mịn.',
+          'Đặt rây có lót khăn vải thưa đổ nhẹ cho ráo bớt nước trong (giữ nước này trút vào nồi nước dùng), trộn nhẹ phần óc đậu với đậu hũ non nghiền ráo.',
+          'Phi thơm 1/2 phần boa-rô với 1 thìa dầu màu điều, xào săn 50g nấm băm với 1/2 thìa hạt nêm chay và tiêu xay rồi trộn nhẹ vào khối riêu để tạo màu gạch cua vàng cam tự nhiên.',
+        ],
+        description:
+          'Đun ấm sữa đậu nành không đường đến ~80°C rồi rưới nhẹ nước cốt me pha loãng cho kết tủa thành óc đậu. Vớt ráo trộn nhẹ cùng đậu hũ non nghiền và nấm băm xào dầu màu điều tạo phần riêu cua chay đóng tảng.',
+        tip: 'Không khuấy mạnh tay và không đun sữa sôi bùng lúc kết tủa giúp từng mảng riêu đậu nành kết thành tảng mềm béo chứ không bị vụn nát.',
+      },
+      {
+        step: 3,
+        title: 'Xào cà chua màu điều & tạo nền nước dùng đỏ cam quyến rũ',
+        time: '6 phút',
+        heat: 'Lửa vừa',
+        goal: 'Cà chua băm nhừ ra màu đỏ tự nhiên quyện dầu điều và chao trắng thơm béo',
+        actionPoints: [
+          'Làm nóng chảo với 2 thìa canh dầu màu điều, phi thơm phần gốc hành boa-rô băm còn lại.',
+          'Cho 1 quả cà chua băm nhỏ vào đảo 2 phút cho nhừ thành sốt đỏ mịn, tiếp tục cho 3 quả cà chua bổ múi cau và 100g nấm rơm cắt đôi vào xào nhanh 2 phút (nêm nhẹ 1/2 thìa cà phê muối cho cà chua nhanh thấm mà không nát).',
+          'Đánh tan 1 thìa canh chao trắng với 2 thìa nước dùng nóng cho thật mịn.',
+        ],
+        description:
+          'Phi thơm boa-rô với dầu màu điều, xào nhừ 1 quả cà chua băm rồi đảo nhanh cà chua múi cau cùng nấm rơm trong 2 phút. Đánh tan chao trắng với chút nước dùng ấm.',
+        tip: 'Xào riêng 1 quả cà chua băm trước khi xào cà chua múi cau giúp nước dùng có sắc đỏ cam tự nhiên đậm đà mà miếng cà chua bày tô vẫn nguyên vẹn đẹp mắt.',
+      },
+      {
+        step: 4,
+        title: 'Nấu nước riêu chua thanh & thả gạch riêu đóng tảng bồng bềnh',
+        time: '8 phút',
+        heat: 'Lửa vừa rồi lửa nhỏ giữ nguyên khối riêu',
+        goal: 'Nước dùng bún riêu chay chua thanh dịu nhẹ, thơm mùi giấm bỗng và chao trắng, nổi từng mảng riêu đẹp mắt',
+        actionPoints: [
+          'Trút chảo cà chua nấm rơm, đậu hũ chiên vàng và chén chao trắng đánh tan vào nồi nước dùng củ quả (kèm phần nước trong lọc từ sữa đậu nành).',
+          'Nêm đường phèn, hạt nêm chay từ nấm, muối hạt cho cân bằng, sau đó cho từ từ 2 thìa canh giấm bỗng (hoặc nước cốt me) để đạt độ chua dịu thanh thoát chuẩn bún riêu.',
+          'Hạ LỬA NHỎ lăn tăn, múc từng muôi hỗn hợp riêu cua chay thả nhẹ lên mặt nồi, tuyệt đối không khuấy đảo mạnh trong 3 phút để các tảng riêu định hình nổi bồng bềnh.',
+        ],
+        description:
+          'Cho cà chua xào, đậu hũ chiên và chao trắng vào nồi nước dùng. Nêm đường phèn, hạt nêm chay, muối và giấm bỗng tạo vị chua thanh, hạ lửa nhỏ rồi thả nhẹ từng muôi riêu cua chay lên trên cho nổi tảng đẹp mắt.',
+        tip: 'Chỉ cho giấm bỗng hoặc nước cốt me vào sau khi nước dùng đã đủ vị ngọt và nêm nhẹ tay từ từ để giữ trọn vị chua thanh dịu tự nhiên.',
+      },
+      {
+        step: 5,
+        title: 'Trụng bún, xếp topping đậu chiên chả chay & thưởng thức nóng với rau ghém',
+        time: '4 phút',
+        heat: 'Nước riêu nóng hổi',
+        goal: 'Tô bún riêu chay đỏ cam rực rỡ, riêu béo mềm tan, đậu chiên thấm nước dùng cùng rau ghém tươi mát',
+        actionPoints: [
+          'Trụng nhanh 800g bún tươi qua nước sôi cho mềm tơi rồi chia vào 4 tô.',
+          'Xếp đậu hũ chiên vàng, nấm rơm, lát chả lụa chay, vài múi cà chua đỏ và nhẹ nhàng múc các tảng riêu cua chay béo ngậy đặt lên trên mặt tô.',
+          'Rắc hành boa-rô lá xanh và ngò rí thái nhỏ, chan ngập nước dùng riêu chua thanh đang bốc khói.',
+          'Dọn kèm đĩa rau muống chẻ, hoa chuối bào, kinh giới, tía tô, giá đỗ, chanh ớt và chút sa tế chay để thưởng thức ngay khi còn nóng!',
+        ],
+        description:
+          'Trụng bún xếp vào tô, bày đậu hũ chiên, nấm rơm, chả chay, cà chua múi cau và tảng riêu cua chay lên trên. Rắc boa-rô ngò rí, chan ngập nước dùng nóng và dùng kèm rau ghém tía tô kinh giới.',
+        tip: 'Múc nhẹ nhàng phần tảng riêu đặt lên mặt tô sau cùng để tô bún riêu chay giữ nguyên vẻ đầy đặn hấp dẫn chuẩn hàng quán.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết nấu Bún Riêu Chay thơm ngon chuẩn vị: 1. Kết tủa sữa đậu nành không đường ở ~80°C bằng nước cốt me/giấm pha loãng rồi trộn nhẹ cùng đậu hũ non nghiền và nấm xào dầu điều để tạo tảng riêu cua chay béo bùi mà 100% thuần chay; 2. Xào nhừ 1 quả cà chua băm với dầu màu điều trước giúp nước dùng đỏ cam óng đẹp; 3. Dùng 1 thìa chao trắng đánh tan tạo hậu vị đượm đà thay mắm tôm; 4. Nêm giấm bỗng sau cùng để vị chua dịu thanh mát.',
+    recommendedSauce:
+      'Chấm đậu hũ chiên và chả chay với chén chao trắng pha ớt tỏi (hoặc nước tương ớt xắt lát), thêm 1 thìa sa tế sả ớt chay và vắt lát chanh tươi vào tô bún nóng.',
+  },
+  'hu-tieu-chay-rau-cu': {
+    dishId: 'hu-tieu-chay-rau-cu',
+    dishName: 'Hủ Tiếu Chay Rau Củ',
+    seoTitle: 'Cách Nấu Hủ Tiếu Chay Rau Củ Thanh Đạm Siêu Ngon',
+    description:
+      'Hướng dẫn chi tiết cách nấu hủ tiếu chay rau củ thanh đạm siêu ngon chuẩn vị Nam Bộ: bí quyết hầm nước dùng củ cải trắng, củ sắn, mía lau, nấm đông cô và xá bấu ngọt trong veo, làm hoành thánh chay giòn rụm, giữ nấm tuyết giòn sần sật và trộn sợi hủ tiếu dầu boa-rô bóng tơi không bết.',
+    prepTime: '25 phút (ngâm nấm tuyết – nấm đông cô, sơ chế củ quả & gói hoành thánh chay)',
+    cookTime: '40 phút (ninh nước dùng trong ngọt, chiên hoành thánh – đậu hũ & trụng hủ tiếu)',
+    totalTime: '65 phút',
+    servings: '4 người ăn',
+    calories: '400 kcal',
+    difficulty: 'Dễ',
+    ratingValue: '4.9',
+    reviewCount: 445,
+    ingredients: [
+      {
+        category: 'Nước dùng rau củ ngọt thanh & bí quyết xá bấu chuẩn Hủ Tiếu',
+        items: [
+          '1 củ cải trắng; 1 củ cà rốt (giữ lại vài khoanh tỉa hoa bày tô); 1 củ sắn (củ đậu); 1 trái bắp ngọt; 2 khúc mía lau chẻ đôi',
+          '30g củ cải muối ngọt (xá bấu) rửa sạch ngâm nước ấm 10 phút cho nhả bớt mặn (tạo hương thơm hủ tiếu đặc trưng)',
+          '4 tai nấm đông cô khô (ngâm nước ấm nở mềm, giữ lại phần nước ngâm trong); 1 mẩu gừng nướng thơm đập dập',
+          '2.5 lít nước lọc; 1.5 thìa canh đường phèn; 1.5 thìa canh hạt nêm chay từ nấm; 1 thìa canh nước tương nhẹ màu; muối hạt vừa ăn',
+        ],
+      },
+      {
+        category: 'Nấm tuyết, hoành thánh chay giòn rụm & topping thuần chay',
+        items: [
+          '15g nấm tuyết (ngân nhĩ) khô ngâm nở mềm, cắt bỏ chân vàng cứng và xé miếng vừa ăn',
+          '150g nấm rơm hoặc nấm đùi gà cắt lát vừa ăn; 2 miếng đậu hũ trắng cắt vuông chiên vàng giòn; 100g chả lụa chay cắt lát',
+          '12 lá hoành thánh chay (gói nhân đậu xanh tán + nấm mèo/cà rốt băm nhỏ ướp hạt nêm chay & tiêu, chiên vàng giòn rụm)',
+          '1 cây hành boa-rô (tỏi tây): phần gốc trắng băm nhuyễn phi vàng với 2 thìa canh dầu ăn; phần lá xanh thái nhỏ',
+        ],
+      },
+      {
+        category: 'Sợi hủ tiếu & rau ăn kèm chuẩn vị',
+        items: [
+          '600g sợi hủ tiếu dai (hoặc hủ tiếu khô ngâm nước ấm 15 phút trước khi trụng)',
+          'Giá đỗ, xà lách, tần ô (cải cúc), cần tây cắt khúc (hoặc hẹ lá tùy khẩu vị ăn chay), ngò rí, chanh tươi, ớt xắt lát & nước tương ngon',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Ninh nước dùng rau củ, mía lau & củ cải muối trong veo ngọt lịm',
+        time: '35 phút',
+        heat: 'Đun sôi rồi hạ lửa nhỏ liu riu, mở hé vung',
+        goal: 'Nồi nước dùng trong vắt không cặn đục, mang vị ngọt thanh tự nhiên từ củ quả và mùi thơm riêng có của xá bấu',
+        actionPoints: [
+          'Rửa sạch xá bấu (củ cải muối) và ngâm nước ấm 10 phút rồi vắt ráo để giảm vị mặn gắt; ngâm nấm đông cô khô lấy nước trong bỏ cặn.',
+          'Cho củ sắn, củ cải trắng, bắp ngọt, mía lau chẻ đôi, nửa củ cà rốt cắt khúc (nửa còn lại thái khoanh tròn dày 0.5cm để riêng), xá bấu, gừng nướng thơm và nước ngâm nấm đông cô vào nồi với 2.5 lít nước.',
+          'Đun sôi bùng rồi hạ LỬA NHỎ liu riu mở hé vung 30 - 35 phút, thường xuyên hớt sạch bọt để nước dùng thật trong.',
+          'Vớt bỏ hết xác củ quả đã ninh ra (riêng vài khoanh cà rốt thái đẹp thì cho vào nấu 10 phút cuối cho mềm ngọt nguyên vẹn).',
+        ],
+        description:
+          'Ninh củ sắn, củ cải trắng, bắp ngọt, mía lau, xá bấu đã xả nhạt, gừng nướng và nước ngâm nấm đông cô trong 2.5 lít nước ở lửa liu riu mở hé vung 30 - 35 phút, hớt bọt kỹ rồi vớt bỏ xác củ quả.',
+        tip: 'Thêm chút củ cải muối (xá bấu) đã xả nhạt và mở hé vung khi hầm là bí quyết giúp nước dùng hủ tiếu chay thơm đúng điệu mà vẫn trong veo không đục.',
+      },
+      {
+        step: 2,
+        title: 'Phi thơm dầu hành boa-rô, chiên hoành thánh & xào sơ nấm rơm',
+        time: '15 phút',
+        heat: 'Lửa vừa',
+        goal: 'Hoành thánh chay giòn tan không ngấy, boa-rô phi vàng thơm nức và phần dầu thơm dùng trộn hủ tiếu',
+        actionPoints: [
+          'Làm nóng chảo với 2 thìa canh dầu ăn, cho gốc hành boa-rô băm vào phi lửa vừa đến khi vàng thơm thì vớt riêng xác boa-rô phi, giữ lại phần dầu thơm trong chén.',
+          'Gói nhân đậu xanh nấm mèo vào lá hoành thánh chay (hoặc gấp hình nơ) rồi thả vào chảo dầu chiên vàng giòn rụm hai mặt, vớt ra giấy thấm dầu.',
+          'Dùng chảo với 1 thìa dầu boa-rô phi xào săn nhanh nấm rơm (hoặc nấm đùi gà) và tai nấm đông cô với 1/2 thìa cà phê hạt nêm chay trong 2 phút.',
+        ],
+        description:
+          'Phi vàng gốc hành boa-rô rồi chắt riêng xác phi và dầu thơm. Chiên vàng giòn hoành thánh chay cùng đậu hũ trắng, sau đó xào săn nấm rơm và nấm đông cô với chút hạt nêm chay.',
+        tip: 'Chắt riêng xác boa-rô phi vàng ngay khi còn hơi hanh vàng vì boa-rô sẽ tiếp tục chín sậm thêm nhờ nhiệt dư, tránh bị đắng cháy.',
+      },
+      {
+        step: 3,
+        title: 'Nêm hoàn thiện nồi nước dùng & thả nấm tuyết đúng thời điểm giữ độ giòn',
+        time: '8 phút',
+        heat: 'Sôi lăn tăn',
+        goal: 'Nước dùng thanh ngọt đậm đà chuẩn vị; từng tai nấm tuyết giòn sần sật, cà rốt mềm ngọt đẹp mắt',
+        actionPoints: [
+          'Cho cà rốt thái khoanh, nấm rơm nấm đông cô xào và đậu hũ chiên vào nồi nước dùng.',
+          'Nêm 1.5 thìa canh đường phèn, 1.5 thìa canh hạt nêm chay từ nấm, 1 thìa canh nước tương nhẹ màu và muối hạt cho hài hòa vị ngọt thanh.',
+          'Đun thêm 5 phút cho cà rốt vừa chín tới, sau đó thả 15g nấm tuyết đã ngâm nở xé miếng vào nấu sôi lại 2 - 3 phút rồi giữ lửa lăn tăn.',
+        ],
+        description:
+          'Thả cà rốt tỉa hoa, nấm xào và đậu hũ chiên vào nồi nước dùng. Nêm đường phèn, hạt nêm chay, chút nước tương và muối vừa ăn; đun 5 phút rồi mới cho nấm tuyết vào nấu 2 - 3 phút cuối để giữ độ giòn.',
+        tip: 'Nấm tuyết chín rất nhanh, chỉ thả vào nồi nước dùng 2 - 3 phút cuối trước khi ăn giúp giữ nguyên độ giòn sần sật thanh mát mà không bị mềm nhũn.',
+      },
+      {
+        step: 4,
+        title: 'Trụng sợi hủ tiếu tơi bóng với dầu boa-rô phi thơm',
+        time: '5 phút',
+        heat: 'Nước sôi già ở nồi riêng',
+        goal: 'Sợi hủ tiếu chín mềm dai mượt mà, tơi rời từng sợi thơm mùi dầu boa-rô không bị vón cục hay nát',
+        actionPoints: [
+          'Nếu dùng hủ tiếu khô thì ngâm nước ấm 15 phút cho mềm rồi vớt ráo; đun một nồi nước sôi riêng trên bếp.',
+          'Thả từng vắt hủ tiếu vào vợt trụng nhanh 15 - 20 giây cho sợi vừa chín mềm dai rồi nhấc ra xóc thật ráo nước.',
+          'Cho hủ tiếu vào âu/tô, rưới 1 thìa cà phê dầu phi hành boa-rô vào xóc trộn đều tay để sợi hủ tiếu bóng mượt, thơm nức và không dính bết.',
+        ],
+        description:
+          'Trụng nhanh sợi hủ tiếu trong nồi nước sôi riêng khoảng 15 - 20 giây cho vừa chín mềm dai, xóc ráo rồi trộn ngay với chút dầu phi hành boa-rô cho sợi tơi bóng không dính chùm.',
+        tip: 'Trộn sợi hủ tiếu với dầu phi boa-rô ngay sau khi trụng vừa giúp tô hủ tiếu thơm dậy mùi như ngoài tiệm, vừa giữ sợi dai mượt lâu.',
+      },
+      {
+        step: 5,
+        title: 'Xếp topping nấm tuyết – hoành thánh, chan nước dùng nóng & thưởng thức',
+        time: '3 phút',
+        heat: 'Nước dùng sôi sùng sục',
+        goal: 'Tô hủ tiếu chay trong veo hấp dẫn, quyện giữa sợi hủ tiếu dai mượt, nước dùng ngọt thanh và hoành thánh giòn rụm',
+        actionPoints: [
+          'Chia hủ tiếu đã trộn dầu thơm ra 4 tô, xếp giá đỗ hoặc cần tây/tần ô xuống đáy hoặc bên cạnh tùy sở thích.',
+          'Bày cà rốt khoanh, nấm tuyết giòn, nấm đông cô, đậu hũ chiên và chả lụa chay lên trên mặt.',
+          'Rắc boa-rô phi vàng giòn, hành boa-rô lá xanh, ngò rí và chút tiêu xay rồi chan ngập nước dùng đang sôi nóng hổi.',
+          'Đặt thêm 2 - 3 miếng hoành thánh chay chiên giòn lên trên cùng (giúp vỏ hoành thánh không bị mềm sớm), dọn kèm đĩa xà lách, chanh ớt và chén nước tương ớt xắt lát thưởng thức nóng!',
+        ],
+        description:
+          'Xếp cà rốt, nấm tuyết, nấm đông cô, đậu hũ chiên và chả chay lên trên tô hủ tiếu; rắc boa-rô phi, ngò rí, tiêu xay rồi chan ngập nước dùng sôi. Đặt hoành thánh chay chiên giòn lên trên và ăn nóng cùng rau tươi, chanh ớt.',
+        tip: 'Chỉ đặt hoành thánh chay chiên giòn lên tô ngay lúc thưởng thức để vừa cảm nhận được tiếng giòn rụm vui tai vừa húp trọn vị nước dùng rau củ ngọt thanh.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết nấu Hủ Tiếu Chay Rau Củ thanh đạm siêu ngon chuẩn Nam Bộ: 1. Ninh nước dùng với củ cải trắng, củ sắn, mía lau, nấm đông cô và chút xá bấu đã xả nhạt (mở hé vung, hớt bọt) cho vị ngọt thanh sâu mà trong vắt; 2. Chỉ thả nấm tuyết vào nồi 2 - 3 phút cuối để giữ nguyên độ giòn sần sật; 3. Trụng hủ tiếu ở nồi riêng rồi trộn ngay với dầu hành boa-rô phi giúp sợi bóng tơi không dính bết; 4. Xếp hoành thánh chiên sau cùng để giữ trọn độ giòn tan.',
+    recommendedSauce:
+      'Chấm đậu hũ, chả chay và hoành thánh với chén nước tương (xì dầu) ngon dầm ớt xắt lát; thêm vài giọt chanh tươi, tương ớt hoặc sa tế sả ớt chay vào tô hủ tiếu nóng.',
   },
 };
 

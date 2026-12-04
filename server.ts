@@ -3793,6 +3793,100 @@ async function startServer() {
     return res.redirect(301, "/cach-lam-hamburger-bo-pho-mai");
   });
 
+  // 301 Permanent Redirect for com chay suon non kho tieu
+  app.get([
+    "/com-chay-suon-non-kho-tieu",
+    "/com-chay-suon-non-kho-tieu/",
+    "/cach-lam-com-chay-suon-non-kho-tieu",
+    "/cach-lam-com-chay-suon-non-kho-tieu/",
+    "/com-chay-suon-non",
+    "/com-chay-suon-non/",
+    "/cach-nau-com-chay-suon-non",
+    "/cach-nau-com-chay-suon-non/",
+    "/cach-lam-com-chay-suon-non",
+    "/cach-lam-com-chay-suon-non/",
+    "/cach-lam-com-chay-suon-non-thanh-dam-dam-da-chuan-com-chay",
+    "/cach-lam-com-chay-suon-non-thanh-dam-dam-da-chuan-com-chay/",
+    "/cach-nau-com-chay-suon-non-thanh-dam-chuan-com-chay",
+    "/cach-nau-com-chay-suon-non-thanh-dam-chuan-com-chay/",
+  ], (_req, res) => {
+    return res.redirect(301, "/cach-nau-com-chay-suon-non-kho-tieu");
+  });
+
+  // 301 Permanent Redirect for bun bo hue chay
+  app.get([
+    "/bun-bo-hue-chay",
+    "/bun-bo-hue-chay/",
+    "/cach-lam-bun-bo-hue-chay",
+    "/cach-lam-bun-bo-hue-chay/",
+    "/cach-nau-bun-bo-hue-chay-thanh-dam-sieu-ngon",
+    "/cach-nau-bun-bo-hue-chay-thanh-dam-sieu-ngon/",
+    "/cach-nau-bun-bo-hue-chay-thanh-dam-dam-da-chuan-vi-com-chay",
+    "/cach-nau-bun-bo-hue-chay-thanh-dam-dam-da-chuan-vi-com-chay/",
+  ], (_req, res) => {
+    return res.redirect(301, "/cach-nau-bun-bo-hue-chay");
+  });
+
+  // 301 Permanent Redirect for pho chay nam dui ga
+  app.get([
+    "/pho-chay-nam-dui-ga",
+    "/pho-chay-nam-dui-ga/",
+    "/cach-lam-pho-chay-nam-dui-ga",
+    "/cach-lam-pho-chay-nam-dui-ga/",
+    "/pho-chay-nam",
+    "/pho-chay-nam/",
+    "/cach-nau-pho-chay-nam",
+    "/cach-nau-pho-chay-nam/",
+    "/cach-lam-pho-chay-nam",
+    "/cach-lam-pho-chay-nam/",
+    "/cach-nau-pho-chay-nam-dui-ga-thanh-dam",
+    "/cach-nau-pho-chay-nam-dui-ga-thanh-dam/",
+    "/cach-lam-pho-chay-nam-thanh-dam-dam-da-chuan-com-chay",
+    "/cach-lam-pho-chay-nam-thanh-dam-dam-da-chuan-com-chay/",
+    "/cach-nau-pho-chay-nam-thanh-dam-dam-da-chuan-com-chay",
+    "/cach-nau-pho-chay-nam-thanh-dam-dam-da-chuan-com-chay/",
+  ], (_req, res) => {
+    return res.redirect(301, "/cach-nau-pho-chay-nam-dui-ga");
+  });
+
+  // 301 Permanent Redirect for bun rieu chay
+  app.get([
+    "/bun-rieu-chay",
+    "/bun-rieu-chay/",
+    "/cach-lam-bun-rieu-chay",
+    "/cach-lam-bun-rieu-chay/",
+    "/cach-nau-bun-rieu-chay-thom-ngon",
+    "/cach-nau-bun-rieu-chay-thom-ngon/",
+    "/cach-lam-bun-rieu-chay-thanh-dam-dam-da-chuan-com-chay",
+    "/cach-lam-bun-rieu-chay-thanh-dam-dam-da-chuan-com-chay/",
+    "/cach-nau-bun-rieu-chay-thanh-dam-dam-da-chuan-com-chay",
+    "/cach-nau-bun-rieu-chay-thanh-dam-dam-da-chuan-com-chay/",
+  ], (_req, res) => {
+    return res.redirect(301, "/cach-nau-bun-rieu-chay");
+  });
+
+  // 301 Permanent Redirect for hu tieu chay rau cu
+  app.get([
+    "/hu-tieu-chay-rau-cu",
+    "/hu-tieu-chay-rau-cu/",
+    "/cach-lam-hu-tieu-chay-rau-cu",
+    "/cach-lam-hu-tieu-chay-rau-cu/",
+    "/hu-tieu-chay",
+    "/hu-tieu-chay/",
+    "/cach-nau-hu-tieu-chay",
+    "/cach-nau-hu-tieu-chay/",
+    "/cach-lam-hu-tieu-chay",
+    "/cach-lam-hu-tieu-chay/",
+    "/cach-nau-hu-tieu-chay-rau-cu-thanh-dam-sieu-ngon",
+    "/cach-nau-hu-tieu-chay-rau-cu-thanh-dam-sieu-ngon/",
+    "/cach-lam-hu-tieu-chay-thanh-dam-dam-da-chuan-com-chay",
+    "/cach-lam-hu-tieu-chay-thanh-dam-dam-da-chuan-com-chay/",
+    "/cach-nau-hu-tieu-chay-thanh-dam-dam-da-chuan-com-chay",
+    "/cach-nau-hu-tieu-chay-thanh-dam-dam-da-chuan-com-chay/",
+  ], (_req, res) => {
+    return res.redirect(301, "/cach-nau-hu-tieu-chay-rau-cu");
+  });
+
   // 301 Permanent Redirect for banh mi cha ca nong
   app.get([
     "/cach-nau-banh-mi-cha-ca-nong",

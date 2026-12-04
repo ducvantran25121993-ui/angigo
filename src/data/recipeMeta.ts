@@ -419,9 +419,9 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
     "seoTitle": "Cách Làm Bánh Tráng Nướng Đà Lạt Giòn Rụm Chuẩn Vị Pizza Việt Nam"
   },
   "bun-bo-hue-chay": {
-    "cookTime": "40 phút",
+    "cookTime": "40 phút (ninh nước dùng củ quả, xào nhân & nấu nước lèo thơm nồng)",
     "difficulty": "Dễ",
-    "seoTitle": "Cách Nấu Bún Bò Huế Chay Thanh Đạm, Đậm Đà Chuẩn Vị Cơm Chay"
+    "seoTitle": "Cách Nấu Bún Bò Huế Chay Thanh Đạm Siêu Ngon"
   },
   "muc-mot-nang-nuong-sa-te": {
     "cookTime": "15 phút",
@@ -772,6 +772,26 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
     "cookTime": "12 phút (nướng bơ vỏ bánh & áp chảo nhân bò phô mai chảy)",
     "difficulty": "Dễ",
     "seoTitle": "Cách Làm Hamburger Bò Phô Mai Siêu Ngon"
+  },
+  "com-chay-suon-non-kho-tieu": {
+    "cookTime": "20 phút (chiên vàng sườn non, kho rim nấm rơm tiêu xanh & nấu cơm trắng dẻo)",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Nấu Cơm Chay Sườn Non Thanh Đạm, Chuẩn Cơm Chay"
+  },
+  "pho-chay-nam-dui-ga": {
+    "cookTime": "45 phút (hầm nước dùng củ quả trong ngọt, áp chảo nấm & nấu nước phở)",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Nấu Phở Chay Nấm Đùi Gà Thanh Đạm"
+  },
+  "bun-rieu-chay": {
+    "cookTime": "35 phút (chiên đậu hũ, xào cà chua màu điều & hoàn thiện nồi bún riêu chay)",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Nấu Bún Riêu Chay Thơm Ngon"
+  },
+  "hu-tieu-chay-rau-cu": {
+    "cookTime": "40 phút (ninh nước dùng trong ngọt, chiên hoành thánh – đậu hũ & trụng hủ tiếu)",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Nấu Hủ Tiếu Chay Rau Củ Thanh Đạm Siêu Ngon"
   }
 };
 

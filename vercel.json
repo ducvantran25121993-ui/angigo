@@ -507,6 +507,156 @@
       "permanent": true
     },
     {
+      "source": "/cach-nau-nui-xao-bo-sot-ca",
+      "destination": "/cach-lam-nui-xao-bo-mem-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-nui-xao-bo-sot-ca/",
+      "destination": "/cach-lam-nui-xao-bo-mem-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-nui-xao-bo-sot-ca",
+      "destination": "/cach-lam-nui-xao-bo-mem-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-nui-xao-bo-sot-ca/",
+      "destination": "/cach-lam-nui-xao-bo-mem-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/nui-xao-bo-sot-ca",
+      "destination": "/cach-lam-nui-xao-bo-mem-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/nui-xao-bo-sot-ca/",
+      "destination": "/cach-lam-nui-xao-bo-mem-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-nui-xao-bo-mem-ngon",
+      "destination": "/cach-lam-nui-xao-bo-mem-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-nui-xao-bo-mem-ngon/",
+      "destination": "/cach-lam-nui-xao-bo-mem-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-nui-xao-bo-mem-ngon-dam-da",
+      "destination": "/cach-lam-nui-xao-bo-mem-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-nui-xao-bo-mem-ngon-dam-da/",
+      "destination": "/cach-lam-nui-xao-bo-mem-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-nui-xao-bo-mem-ngon-dam-da",
+      "destination": "/cach-lam-nui-xao-bo-mem-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-nui-xao-bo-mem-ngon-dam-da/",
+      "destination": "/cach-lam-nui-xao-bo-mem-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-nui-xao-bo-gion-ngon-xanh-muot-chuan-bep-truong",
+      "destination": "/cach-lam-nui-xao-bo-mem-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-nui-xao-bo-gion-ngon-xanh-muot-chuan-bep-truong/",
+      "destination": "/cach-lam-nui-xao-bo-mem-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-hamburger-bo-pho-mai",
+      "destination": "/cach-lam-hamburger-bo-pho-mai",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-hamburger-bo-pho-mai/",
+      "destination": "/cach-lam-hamburger-bo-pho-mai",
+      "permanent": true
+    },
+    {
+      "source": "/hamburger-bo-pho-mai",
+      "destination": "/cach-lam-hamburger-bo-pho-mai",
+      "permanent": true
+    },
+    {
+      "source": "/hamburger-bo-pho-mai/",
+      "destination": "/cach-lam-hamburger-bo-pho-mai",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-hamburger",
+      "destination": "/cach-lam-hamburger-bo-pho-mai",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-hamburger/",
+      "destination": "/cach-lam-hamburger-bo-pho-mai",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-hamburger",
+      "destination": "/cach-lam-hamburger-bo-pho-mai",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-hamburger/",
+      "destination": "/cach-lam-hamburger-bo-pho-mai",
+      "permanent": true
+    },
+    {
+      "source": "/hamburger",
+      "destination": "/cach-lam-hamburger-bo-pho-mai",
+      "permanent": true
+    },
+    {
+      "source": "/hamburger/",
+      "destination": "/cach-lam-hamburger-bo-pho-mai",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-hamburger-bo-pho-mai-sieu-ngon",
+      "destination": "/cach-lam-hamburger-bo-pho-mai",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-hamburger-bo-pho-mai-sieu-ngon/",
+      "destination": "/cach-lam-hamburger-bo-pho-mai",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-hamburger-thom-ngon-chuan-vi-gia-dinh",
+      "destination": "/cach-lam-hamburger-bo-pho-mai",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-hamburger-thom-ngon-chuan-vi-gia-dinh/",
+      "destination": "/cach-lam-hamburger-bo-pho-mai",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-hamburger-thom-ngon-chuan-vi-gia-dinh",
+      "destination": "/cach-lam-hamburger-bo-pho-mai",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-hamburger-thom-ngon-chuan-vi-gia-dinh/",
+      "destination": "/cach-lam-hamburger-bo-pho-mai",
+      "permanent": true
+    },
+    {
       "source": "/cach-nau-pizza-ga-nam-bbq",
       "destination": "/cach-lam-pizza-ga-nam-bbq",
       "permanent": true

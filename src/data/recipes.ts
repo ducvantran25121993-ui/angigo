@@ -18262,6 +18262,259 @@ export const CURATED_RECIPES: Record<string, DishRecipe> = {
     recommendedSauce:
       'Thưởng thức cùng salad rau xanh trộn dầu giấm Balsamic thanh mát để cân bằng độ béo ngậy của sốt Béchamel và phô mai; có thể rắc thêm chút ớt bột khô (Chili Flakes) hoặc dùng kèm bánh mì bơ tỏi nướng.',
   },
+  'nui-xao-bo-sot-ca': {
+    dishId: 'nui-xao-bo-sot-ca',
+    dishName: 'Nui Xào Bò Sốt Cà Chua',
+    seoTitle: 'Cách Làm Nui Xào Bò Mềm Ngon Đậm Đà',
+    description:
+      'Hướng dẫn chi tiết cách làm nui xào bò mềm ngon đậm đà chuẩn vị Sài Gòn: bí quyết thái bò ngang thớ ướp bột năng xào lửa lớn mềm mọng không dai, xào nui ống áo bơ tương cà bóng mượt không dính bết, quyện sốt cà chua sánh đậm và trứng ốp la lòng đào béo thơm.',
+    prepTime: '15 phút (thái ướp thịt bò mềm, luộc nui vừa tới & sơ chế rau củ)',
+    cookTime: '15 phút (chiên ốp la, xào nui áo bơ, áp chảo bò tái & xào sốt cà chua)',
+    totalTime: '30 phút',
+    servings: '2 - 3 người ăn',
+    calories: '560 kcal',
+    difficulty: 'Dễ',
+    ratingValue: '4.9',
+    reviewCount: 512,
+    ingredients: [
+      {
+        category: 'Thịt thăn bò mềm mọng & gia vị ướp khóa ẩm',
+        items: [
+          '250g thịt thăn bò hoặc lõi vai bò tươi (chú ý thái lát mỏng ngang thớ để khi xào mềm tan)',
+          '1 thìa canh dầu hào; 1/2 thìa canh nước tương; 1/2 thìa cà phê hạt nêm; 1/2 thìa cà phê đường',
+          '1/2 thìa cà phê tiêu đen xay; 1 thìa cà phê tỏi băm nhuyễn; 1 thìa cà phê dầu ăn',
+          '1/2 thìa cà phê bột năng (tạo màng khóa ẩm giúp bò mềm mọng, không ra nước khi xào)',
+        ],
+      },
+      {
+        category: 'Nui ống vàng, bơ thơm & trứng ốp la',
+        items: [
+          '220g nui ống vàng (hoặc nui xoắn/nui sò tùy sở thích)',
+          '1.5 lít nước lọc; 1 thìa cà phê muối hạt; 1 thìa cà phê dầu ăn (dùng luộc nui tơi không dính)',
+          '15g bơ lạt (hoặc bơ thực vật thơm kiểu Sài Gòn) + 1.5 thìa canh tương cà (Ketchup) xào áo nui',
+          '2 quả trứng gà tươi để chiên ốp la lòng đào ăn kèm chuẩn quán',
+        ],
+      },
+      {
+        category: 'Sốt cà chua sánh đậm & rau củ xào giòn ngọt',
+        items: [
+          '2 quả cà chua chín đỏ (1 quả băm nhuyễn để nấu nền sốt sánh đỏ, 1 quả thái múi cau xào kèm)',
+          '1/2 củ hành tây thái múi cau; 1/2 củ cà rốt nhỏ thái lát mỏng; 2 nhánh cải thìa (hoặc cần tây) cắt khúc; 2 tép tỏi băm',
+          'Gia vị pha sốt: 2 thìa canh tương cà (Ketchup), 1 thìa canh tương ớt, 1 thìa canh dầu hào, 1/2 thìa canh nước tương, 1 thìa cà phê đường, 3 thìa canh nước lọc',
+          'Ít ngò rí tươi và tiêu xay hoàn thiện',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Thái thịt bò ngang thớ & ướp bột năng giữ độ mềm mọng',
+        time: '15 phút',
+        heat: 'Ướp nhiệt độ phòng',
+        goal: 'Thớ thịt bò thấm gia vị đậm đà, được bao phủ lớp bột năng và dầu ăn mỏng giúp chín nhanh mà vẫn mềm ngọt',
+        actionPoints: [
+          'Rửa sạch 250g thịt thăn bò, thấm thật khô bằng khăn giấy rồi thái lát mỏng đều theo chiều NGANG thớ thịt.',
+          'Trộn thịt bò với 1 thìa canh dầu hào, 1/2 thìa canh nước tương, 1/2 thìa cà phê hạt nêm, 1/2 thìa cà phê đường, tiêu xay và 1 thìa cà phê tỏi băm.',
+          'Thêm 1 thìa cà phê dầu ăn và 1/2 thìa cà phê bột năng vào bóp trộn đều, ướp 15 phút cho thịt ngấm vị và giữ trọn độ ẩm mọng.',
+        ],
+        description:
+          'Thấm khô thịt thăn bò, thái lát mỏng ngang thớ rồi ướp 15 phút với dầu hào, nước tương, hạt nêm, đường, tiêu, tỏi băm, chút dầu ăn và 1/2 thìa cà phê bột năng để giữ thịt luôn mềm mọng.',
+        tip: 'Thái bò ngang thớ kết hợp chút bột năng và dầu ăn là bí quyết vàng giúp miếng bò khi xào luôn mềm ngọt, tuyệt đối không bị dai xác hay tiết nước.',
+      },
+      {
+        step: 2,
+        title: 'Luộc nui vừa chín dẻo & xào lướt bơ tương cà bóng mượt',
+        time: '12 phút',
+        heat: 'Nước sôi vừa rồi lửa vừa trên chảo',
+        goal: 'Từng ống nui chín mềm dẻo bên trong, tơi ráo bên ngoài và khoác lớp áo bơ tương cà màu cam đỏ óng ả',
+        actionPoints: [
+          'Đun sôi 1.5 lít nước với 1 thìa cà phê muối và 1 thìa cà phê dầu ăn, trút 220g nui vào luộc lửa vừa 8 - 9 phút (hoặc theo bao bì) đến khi nui chín mềm dẻo vừa tới nhưng không bị nứt nhũn.',
+          'Vớt nui ra xả nhanh qua nước mát để ngưng quá trình chín và loại bỏ nhớt tinh bột, sau đó xóc thật ráo nước.',
+          'Làm nóng chảo với 15g bơ lạt, cho nui vào đảo nhanh ở lửa vừa cùng 1.5 thìa canh tương cà trong 2 phút cho nui tơi săn, thấm hương bơ thơm ngậy rồi trút ra đĩa riêng.',
+        ],
+        description:
+          'Luộc nui chín mềm dẻo vừa tới (8 - 9 phút) với nước sôi pha muối và chút dầu ăn, xả nhanh nước mát để ráo. Làm tan 15g bơ lạt và xào lướt nui với 1.5 thìa canh tương cà trong 2 phút rồi trút riêng ra đĩa.',
+        tip: 'Xào lướt nui riêng với bơ và tương cà trước giúp nui thơm ngậy đúng điệu Sài Gòn, tơi từng hạt mà không bị bết dính khi trộn sốt.',
+      },
+      {
+        step: 3,
+        title: 'Chiên trứng ốp la lòng đào & xào bò lửa lớn chín tái',
+        time: '5 phút',
+        heat: 'Lửa vừa (chiên trứng) rồi lửa cực lớn (xào bò)',
+        goal: 'Trứng ốp la lòng đào béo mịn; thịt bò chín tái 85% thơm mùi tỏi phi và giữ trọn nước ngọt',
+        actionPoints: [
+          'Đặt chảo nhỏ với ít dầu ăn ở lửa vừa, đập 2 quả trứng gà vào chiên ốp la đến khi lòng trắng chín viền giòn nhẹ mà lòng đỏ vẫn dẻo mềm (lòng đào) rồi gắp ra đĩa.',
+          'Chuyển sang chảo sâu lòng, đun nóng 1 thìa canh dầu ăn và phi thơm 1/2 phần tỏi băm trên LỬA LỚN.',
+          'Trút thịt bò đã ướp vào dàn đều và đảo nhanh tay liên tục 60 - 90 giây đến khi thịt vừa chín tái chuyển màu hồng nhạt thì trút ngay ra đĩa riêng.',
+        ],
+        description:
+          'Chiên sẵn 2 quả trứng ốp la lòng đào để riêng. Đun nóng chảo sâu lòng trên lửa lớn với tỏi phi thơm, trút bò vào đảo nhanh 60 - 90 giây cho vừa chín tái mềm mọng rồi gắp ngay ra đĩa.',
+        tip: 'Luôn xào bò trên lửa thật lớn và lấy ra ngay khi vừa chín tái; bước cuối mới trút lại vào chảo trộn nhanh giúp thịt bò đạt độ mềm hoàn hảo.',
+      },
+      {
+        step: 4,
+        title: 'Nấu sốt cà chua sánh đậm, xào rau củ & đảo quyện nui bò',
+        time: '5 phút',
+        heat: 'Lửa vừa đến lửa lớn',
+        goal: 'Nước sốt cà chua sánh óng bám đều từng ống nui, rau củ giòn ngọt xanh mướt và thịt bò mềm thơm thấm vị',
+        actionPoints: [
+          'Hòa tan sẵn chén hỗn hợp sốt gồm: 2 thìa canh tương cà, 1 thìa canh tương ớt, 1 thìa canh dầu hào, 1/2 thìa canh nước tương, 1 thìa cà phê đường và 3 thìa canh nước lọc.',
+          'Dùng lại chảo xào bò, thêm chút dầu phi thơm phần tỏi băm còn lại, cho 1 quả cà chua băm nhỏ vào đảo 1 - 2 phút cho nhừ ra màu đỏ đẹp rồi đổ chén nước sốt vào đun sôi sánh nhẹ.',
+          'Cho cà rốt lát mỏng, hành tây múi cau, cải thìa/cần tây và cà chua múi cau vào đảo lửa lớn 1 - 2 phút cho rau củ chín tới xanh giòn.',
+          'Trút toàn bộ đĩa nui xào bơ và thịt bò tái (kèm nước thịt tiết ra) vào chảo, đảo xóc đều tay 30 - 45 giây cho nước sốt cà chua quyện kín nui và thịt bò rồi tắt bếp ngay.',
+        ],
+        description:
+          'Phi thơm tỏi, xào nhừ 1 quả cà chua băm rồi đổ hỗn hợp sốt tương cà – dầu hào vào nấu sánh. Xào nhanh cà rốt, hành tây, cải thìa/cần tây và cà chua múi cau trên lửa lớn, sau đó trút nui và bò tái vào đảo xóc 45 giây cho thấm đều sốt.',
+        tip: 'Xào một phần cà chua băm nhuyễn trước khi đổ nước sốt giúp sốt cà chua có độ sánh tự nhiên và màu sắc bắt mắt thay vì chỉ dùng tương cà công nghiệp.',
+      },
+      {
+        step: 5,
+        title: 'Bày đĩa kèm trứng ốp la lòng đào, rắc tiêu ngò & thưởng thức nóng',
+        time: '2 phút',
+        heat: 'Thưởng thức ngay khi còn nóng',
+        goal: 'Đĩa nui xào bò nóng hổi bốc khói, sốt cà chua đỏ óng quyện bơ thơm, trứng ốp la béo ngậy hài hòa',
+        actionPoints: [
+          'Múc nui xào bò đẫm sốt cà chua ra đĩa sâu lòng, gắp thịt bò và rau củ xếp nổi đẹp mắt lên trên.',
+          'Đặt nhẹ quả trứng ốp la lòng đào lên cạnh đĩa, rắc thêm chút tiêu đen xay thơm nồng và vài cọng ngò rí tươi.',
+          'Dọn kèm chén nước tương (xì dầu) tỏi ớt xắt lát và chút tương ớt, thưởng thức ngay khi còn nóng hổi!',
+        ],
+        description:
+          'Múc nui xào bò ra đĩa nóng, đặt trứng ốp la lòng đào lên trên, rắc tiêu xay và ngò rí tươi. Thưởng thức ngay khi còn nóng cùng nước tương tỏi ớt.',
+        tip: 'Chọc nhẹ lòng đỏ trứng ốp la cho chảy hòa quyện cùng sợi nui áo sốt cà chua và thịt bò mềm ngọt mang lại hương vị béo thơm khó cưỡng chuẩn quán Sài Gòn.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết làm Nui Xào Bò mềm ngon đậm đà chuẩn quán Sài Gòn: 1. Thái bò mỏng ngang thớ và ướp 1/2 thìa cà phê bột năng + dầu ăn để xào lửa lớn bò luôn mềm mọng không chảy nước; 2. Luộc nui vừa chín dẻo tới, xả nước mát cho ráo rồi xào lướt với bơ và tương cà giúp nui bóng tơi không dính chùm; 3. Xào cà chua băm nhuyễn lấy nền sốt sánh rồi mới trút nui và bò tái vào đảo nhanh 45 giây ở bước cuối; 4. Ăn kèm trứng ốp la lòng đào và nước tương tỏi ớt giúp hương vị bùng nổ tròn vẹn.',
+    recommendedSauce:
+      'Chấm hoặc chan nhẹ nước tương (xì dầu) pha tỏi ớt tươi xắt lát và tương ớt cay dịu; có thể ăn kèm ít dưa leo thái lát thanh mát.',
+  },
+  'hamburger-bo-pho-mai': {
+    dishId: 'hamburger-bo-pho-mai',
+    dishName: 'Hamburger Bò Phô Mai',
+    seoTitle: 'Cách Làm Hamburger Bò Phô Mai Siêu Ngon',
+    description:
+      'Hướng dẫn chi tiết cách làm hamburger bò phô mai siêu ngon chuẩn vị nhà hàng: bí quyết chọn thịt bò xay tỷ lệ 80% nạc 20% mỡ giữ nhân patty mọng nước không bở khô, nướng vỏ bánh Brioche với bơ chống ướt, pha sốt burger đặc biệt chua béo và phủ phô mai Cheddar tan chảy béo ngậy.',
+    prepTime: '15 phút (pha sốt burger, sơ chế rau & tạo hình nhân bò giữ lạnh)',
+    cookTime: '12 phút (nướng bơ vỏ bánh & áp chảo nhân bò phô mai chảy)',
+    totalTime: '27 phút',
+    servings: '3 - 4 chiếc burger',
+    calories: '640 kcal',
+    difficulty: 'Dễ',
+    ratingValue: '4.9',
+    reviewCount: 648,
+    ingredients: [
+      {
+        category: 'Nhân bò xay mọng nước (Beef Patty 80/20)',
+        items: [
+          '500g thịt bò xay tỷ lệ chuẩn 80% nạc vai/nạm bò – 20% mỡ bò (giữ lạnh trong ngăn mát đến lúc nấu để patty ngọt mọng)',
+          '1 thìa cà phê muối biển hạt mịn + 1 thìa cà phê tiêu đen xay thô (rắc ngoài bề mặt ngay trước khi áp chảo)',
+          '1/2 thìa canh sốt Worcestershire (tùy chọn giúp dậy vị umami đậm đà đặc trưng của thịt bò nướng)',
+          '1 thìa canh dầu ăn có điểm khói cao (dầu hạt cải/hướng dương) + 15g bơ lạt để phết bánh',
+        ],
+      },
+      {
+        category: 'Vỏ bánh, phô mai Cheddar & rau củ ăn kèm',
+        items: [
+          '3 - 4 chiếc vỏ bánh Hamburger Brioche hoặc bánh mì mè mềm (cắt đôi theo chiều ngang)',
+          '3 - 4 lát phô mai Cheddar vàng (loại dễ chảy) + 3 - 4 lá xà lách giòn (Iceberg hoặc Romaine) rửa sạch để ráo hoàn toàn',
+          '1 quả cà chua chín cắt khoanh dày 0.5cm (thấm bớt nước bề mặt); 1/2 củ hành tây tím thái khoanh mỏng',
+          '8 - 10 lát dưa chuột muối chua (Pickles/Gherkins) giòn thanh giải ngấy',
+        ],
+      },
+      {
+        category: 'Sốt Burger Đặc Biệt chua béo kiểu Mỹ',
+        items: [
+          '4 thìa canh sốt Mayonnaise; 1.5 thìa canh tương cà (Ketchup); 1 thìa canh mù tạt vàng (Yellow Mustard)',
+          '1.5 thìa canh dưa chuột muối băm thật nhuyễn + 1 thìa cà phê nước ngâm dưa chuột muối',
+          '1/2 thìa cà phê ớt bột Paprika ngọt + 1/2 thìa cà phê tỏi bột + 1/4 thìa cà phê tiêu xay',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Pha sốt Burger Đặc Biệt & sơ chế rau củ ráo nước',
+        time: '7 phút',
+        heat: 'Không dùng nhiệt',
+        goal: 'Sốt burger sánh mịn hài hòa chua ngọt béo nhẹ; xà lách cà chua thật ráo để không làm nhũn vỏ bánh',
+        actionPoints: [
+          'Trộn đều 4 thìa canh Mayonnaise, 1.5 thìa canh tương cà, 1 thìa canh mù tạt vàng, 1.5 thìa canh dưa chuột muối băm nhuyễn, 1 thìa cà phê nước dưa chuột muối, ớt bột Paprika, tỏi bột và chút tiêu đến khi sánh mịn rồi cho vào ngăn mát.',
+          'Rửa sạch xà lách, vẩy ráo hoàn toàn và dùng khăn giấy thấm khô từng lá.',
+          'Cắt cà chua thành khoanh tròn dày khoảng 0.5cm (đặt lên khăn giấy cho thấm bớt nước), thái mỏng hành tây tím và cắt lát dưa chuột muối.',
+        ],
+        description:
+          'Khuấy đều Mayonnaise, tương cà, mù tạt vàng, dưa chuột muối băm cùng chút nước dưa muối, Paprika và tỏi bột thành sốt burger đặc biệt. Rửa sạch và thấm thật khô xà lách, cà chua thái khoanh và dưa chuột muối.',
+        tip: 'Thấm khô rau xà lách và cà chua trước khi kẹp là mẹo nhỏ giúp chiếc hamburger giữ nguyên độ giòn xốp đến miếng cuối cùng.',
+      },
+      {
+        step: 2,
+        title: 'Tạo hình nhân bò patty chuẩn kích thước & ấn lõm tâm thịt',
+        time: '8 phút',
+        heat: 'Giữ thịt lạnh ở ngăn mát',
+        goal: 'Miếng bò xay kết dính tự nhiên, không bị phồng tròn như viên thịt và giữ nguyên nước ngọt khi áp chảo',
+        actionPoints: [
+          'Lấy 500g thịt bò xay 80/20 lạnh ra, chia nhẹ nhàng thành 3 - 4 phần bằng nhau (khoảng 125 - 160g/miếng). Tuyệt đối KHÔNG bóp nhồi mạnh tay và KHÔNG trộn thêm bột mì hay trứng.',
+          'Nặn thành khối tròn dẹt có đường kính RỘNG hơn vỏ bánh khoảng 1.5cm (khoảng 11 - 12cm, dày 1.5cm) vì thịt sẽ co lại khi chín.',
+          'Dùng ngón tay cái ấn nhẹ một vết lõm nông (khoảng 0.5cm) ngay chính giữa mỗi miếng thịt để khi áp chảo miếng patty phẳng đẹp, không bị vồng lên ở tâm.',
+          'Đặt khay patty vào tủ lạnh 5 - 10 phút trong lúc làm nóng chảo để mỡ bò không bị chảy sớm.',
+        ],
+        description:
+          'Chia nhẹ 500g bò xay 80/20 lạnh thành 3 - 4 phần, nặn dẹt đường kính rộng hơn vỏ bánh khoảng 1.5cm (dày 1.5cm) mà không nhồi chặt tay. Ấn một vết lõm nông ở giữa tâm mỗi miếng thịt rồi giữ lạnh 5 - 10 phút.',
+        tip: 'Không trộn muối trực tiếp vào trong thịt sống quá sớm vì muối sẽ rút ẩm làm nhân bò bị dai như chả; chỉ rắc muối tiêu lên hai mặt ngay trước lúc đặt vào chảo nóng.',
+      },
+      {
+        step: 3,
+        title: 'Áp chảo nướng bơ vỏ bánh Brioche vàng giòn thơm',
+        time: '3 phút',
+        heat: 'Lửa vừa',
+        goal: 'Mặt cắt vỏ bánh vàng giòn rụm thơm mùi bơ lạt, tạo lớp màng chắn không bị thấm nước sốt',
+        actionPoints: [
+          'Cắt đôi ngang các vỏ bánh mì Hamburger Brioche.',
+          'Đun tan 15g bơ lạt trên chảo gang hoặc chảo chống dính ở lửa vừa.',
+          'Úp mặt cắt của vỏ bánh xuống chảo áp 60 - 90 giây đến khi vàng nâu giòn thơm mùi bơ thì gắp ra đĩa.',
+        ],
+        description:
+          'Cắt đôi vỏ bánh Brioche, làm tan 15g bơ lạt trên chảo lửa vừa rồi úp mặt cắt xuống áp vàng giòn trong 60 - 90 giây để tạo lớp vỏ thơm giòn chống thấm sốt.',
+        tip: 'Áp bơ mặt trong vỏ bánh là bước bắt buộc giúp bánh mì giữ được kết cấu mềm ngoài giòn trong mà không bị nhão khi kẹp nhân nóng.',
+      },
+      {
+        step: 4,
+        title: 'Áp chảo nhân bò lửa lớn & phủ phô mai Cheddar tan chảy',
+        time: '8 phút',
+        heat: 'Lửa lớn áp chảo',
+        goal: 'Hai mặt patty cháy cạnh thơm lừng phản ứng Maillard, bên trong chín mọng nước và phô mai Cheddar chảy phủ kín bề mặt',
+        actionPoints: [
+          'Đặt chảo gang (hoặc chảo đáy dày) lên bếp ở LỬA LỚN với 1 thìa canh dầu ăn đến khi mặt chảo bốc khói nhẹ.',
+          'Lấy patty lạnh ra, rắc đều muối biển, tiêu đen xay và phết nhẹ vài giọt sốt Worcestershire lên hai mặt rồi đặt ngay vào chảo (tạo khoảng trống giữa các miếng để thịt áp cạnh chứ không bị hấp hơi).',
+          'Áp chảo yên trong 2.5 - 3 phút đến khi mặt dưới sém nâu đậm thơm nức. TUYỆT ĐỐI KHÔNG dùng xẻng ép mạnh xuống miếng thịt khiến nước ngọt chảy hết ra ngoài.',
+          'Lật mặt thịt, đặt ngay 1 lát phô mai Cheddar lên trên mỗi miếng, rắc vài giọt nước vào góc chảo rồi đậy vung kín 30 - 45 giây cho phô mai tan chảy ôm lấy miếng bò. Gắp ra đĩa cho thịt nghỉ 2 phút.',
+        ],
+        description:
+          'Làm thật nóng chảo đáy dày với 1 thìa canh dầu ăn. Rắc muối tiêu lên mặt ngoài patty lạnh rồi áp chảo lửa lớn 2.5 - 3 phút mỗi mặt (không ấn ép thịt). Sau khi lật, đặt lát phô mai Cheddar lên trên, đậy nắp 30 - 45 giây cho tan chảy rồi cho thịt nghỉ 2 phút.',
+        tip: 'Tuyệt đối không dùng xẻng ấn đè miếng thịt bò khi đang áp chảo vì hành động này làm mất toàn bộ phần mỡ và nước thịt ngọt khiến burger bị khô xác.',
+      },
+      {
+        step: 5,
+        title: 'Kẹp tầng Hamburger chuẩn thứ tự chống ướt bánh & thưởng thức nóng',
+        time: '2 phút',
+        heat: 'Dùng nóng ngay',
+        goal: 'Chiếc Hamburger đứng form chắc đẹp, cân bằng giữa vỏ bánh giòn thơm, bò phô mai béo mọng và rau sốt tươi mát',
+        actionPoints: [
+          'Phết 1 lớp sốt burger đặc biệt lên mặt đế bánh đã nướng bơ, đặt lá xà lách lên trên để tạo lớp đệm.',
+          'Đặt miếng nhân bò phô mai Cheddar tan chảy còn nóng hổi lên trên xà lách.',
+          'Xếp lần lượt dưa chuột muối lát, vài khoanh hành tây tím và 1 - 2 lát cà chua (rắc thêm nhúm muối tiêu nhỏ lên cà chua cho đậm vị).',
+          'Phết phần sốt burger còn lại vào mặt trong của nắp bánh, đậy nắp bánh ấn nhẹ cố định và thưởng thức ngay khi nhân bò phô mai còn nóng chảy!',
+        ],
+        description:
+          'Xếp lần lượt từ dưới lên: đế bánh nướng bơ -> sốt burger -> xà lách giòn -> nhân bò phô mai chảy -> dưa chuột muối, hành tây, cà chua -> nắp bánh phết sốt. Ấn nhẹ và thưởng thức ngay khi còn nóng.',
+        tip: 'Đặt xà lách bên dưới miếng thịt bò nóng và cà chua lên trên tầng phô mai giúp bảo vệ đế bánh khỏi hơi nóng và nước thịt, giữ chiếc burger chắc tay gọn gàng.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết làm Hamburger Bò Phô Mai siêu ngon chuẩn quán Mỹ: 1. Chọn thịt bò xay tỷ lệ 80% nạc – 20% mỡ, giữ lạnh và KHÔNG nhồi kỹ hay trộn trứng bột để giữ kết cấu tơi mọng; 2. Nặn patty rộng hơn vỏ bánh 1.5cm và ấn lõm nhẹ ở tâm để miếng thịt phẳng đều sau khi áp chảo; 3. Rắc muối tiêu ở mặt ngoài ngay trước khi đặt lên chảo thật nóng và tuyệt đối không dùng xẻng ép thịt; 4. Nướng bơ mặt trong vỏ bánh Brioche rồi kẹp đúng thứ tự chống ướt bánh.',
+    recommendedSauce:
+      'Dùng kèm phần sốt burger đặc biệt còn dư, tương cà, tương ớt hoặc mù tạt vàng; ngon nhất khi ăn chung khoai tây chiên giòn và một ly trà chanh hoặc soda mát lạnh.',
+  },
 };
 
 /**

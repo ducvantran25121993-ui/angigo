@@ -152,7 +152,9 @@ export const CURATED_RECIPE_SEO_TITLES: Record<string, string> = {
   "mi-y-carbonara": "Cách Làm Mì Ý Carbonara Hấp Dẫn Tại Nhà",
   "mi-y-aglio-olio": "Cách Làm Mì Ý Aglio e Olio Siêu Ngon Tại Nhà",
   "mi-y-cua-sot-kem-ca": "Cách Làm Mì Ý Sốt Cua Kem Cà Chua Siêu Ngon Tại Nhà",
-  "lasagna-bo-dut-lo": "Cách Làm Lasagna Bò Đút Lò Thơm Ngon Tại Nhà"
+  "lasagna-bo-dut-lo": "Cách Làm Lasagna Bò Đút Lò Thơm Ngon Tại Nhà",
+  "nui-xao-bo-sot-ca": "Cách Làm Nui Xào Bò Mềm Ngon Đậm Đà",
+  "hamburger-bo-pho-mai": "Cách Làm Hamburger Bò Phô Mai Siêu Ngon"
 };
 
 /**
@@ -574,6 +576,8 @@ export const CUSTOM_RECIPE_SLUGS: Record<string, string> = {
   'mi-y-sot-cua': 'cach-lam-mi-y-cua-sot-kem-ca-chua',
   'lasagna-bo-dut-lo': 'cach-lam-lasagna-bo-dut-lo',
   'lasagna-bo': 'cach-lam-lasagna-bo-dut-lo',
+  'nui-xao-bo-sot-ca': 'cach-lam-nui-xao-bo-mem-ngon',
+  'hamburger-bo-pho-mai': 'cach-lam-hamburger-bo-pho-mai',
 };
 
 /**
@@ -1590,6 +1594,25 @@ export const RECIPE_SLUG_ALIASES: Record<string, string> = {
   'cach-nau-lasagna-bo': 'lasagna-bo-dut-lo',
   'cach-lam-mi-y-lasagna': 'lasagna-bo-dut-lo',
   'cach-nau-mi-y-lasagna': 'lasagna-bo-dut-lo',
+  'nui-xao-bo-sot-ca': 'nui-xao-bo-sot-ca',
+  'cach-lam-nui-xao-bo-mem-ngon': 'nui-xao-bo-sot-ca',
+  'cach-nau-nui-xao-bo-mem-ngon': 'nui-xao-bo-sot-ca',
+  'cach-lam-nui-xao-bo-mem-ngon-dam-da': 'nui-xao-bo-sot-ca',
+  'cach-nau-nui-xao-bo-mem-ngon-dam-da': 'nui-xao-bo-sot-ca',
+  'cach-nau-nui-xao-bo-sot-ca': 'nui-xao-bo-sot-ca',
+  'cach-lam-nui-xao-bo-sot-ca': 'nui-xao-bo-sot-ca',
+  'cach-lam-nui-xao-bo-gion-ngon-xanh-muot-chuan-bep-truong': 'nui-xao-bo-sot-ca',
+  'cach-nau-nui-xao-bo-gion-ngon-xanh-muot-chuan-bep-truong': 'nui-xao-bo-sot-ca',
+  'hamburger-bo-pho-mai': 'hamburger-bo-pho-mai',
+  'cach-lam-hamburger-bo-pho-mai': 'hamburger-bo-pho-mai',
+  'cach-nau-hamburger-bo-pho-mai': 'hamburger-bo-pho-mai',
+  'cach-lam-hamburger-bo-pho-mai-sieu-ngon': 'hamburger-bo-pho-mai',
+  'cach-nau-hamburger-bo-pho-mai-sieu-ngon': 'hamburger-bo-pho-mai',
+  'cach-lam-hamburger': 'hamburger-bo-pho-mai',
+  'cach-nau-hamburger': 'hamburger-bo-pho-mai',
+  'hamburger': 'hamburger-bo-pho-mai',
+  'cach-nau-hamburger-thom-ngon-chuan-vi-gia-dinh': 'hamburger-bo-pho-mai',
+  'cach-lam-hamburger-thom-ngon-chuan-vi-gia-dinh': 'hamburger-bo-pho-mai',
 };
 
 /**

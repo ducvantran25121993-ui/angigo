@@ -1321,7 +1321,9 @@ export const FoodDiscoveryPage: React.FC<FoodDiscoveryPageProps> = ({
               selectedRecipeDish.id === 'mi-y-carbonara' ||
               selectedRecipeDish.id === 'mi-y-aglio-olio' ||
               selectedRecipeDish.id === 'mi-y-cua-sot-kem-ca' ||
-              selectedRecipeDish.id === 'lasagna-bo-dut-lo'
+              selectedRecipeDish.id === 'lasagna-bo-dut-lo' ||
+              selectedRecipeDish.id === 'nui-xao-bo-sot-ca' ||
+              selectedRecipeDish.id === 'hamburger-bo-pho-mai'
                 ? '2026-12-03T00:00:00+07:00'
                 : '2026-11-26T00:00:00+07:00',
             nutrition: {

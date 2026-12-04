@@ -286,6 +286,29 @@ export default function App() {
         pathname === '/cach-nau-mi-y-lasagna'
       ) {
         window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-lam-lasagna-bo-dut-lo');
+      } else if (
+        pathname === '/cach-nau-nui-xao-bo-sot-ca' ||
+        pathname === '/cach-lam-nui-xao-bo-sot-ca' ||
+        pathname === '/nui-xao-bo-sot-ca' ||
+        pathname === '/cach-nau-nui-xao-bo-mem-ngon' ||
+        pathname === '/cach-lam-nui-xao-bo-mem-ngon-dam-da' ||
+        pathname === '/cach-nau-nui-xao-bo-mem-ngon-dam-da' ||
+        pathname === '/cach-lam-nui-xao-bo-gion-ngon-xanh-muot-chuan-bep-truong' ||
+        pathname === '/cach-nau-nui-xao-bo-gion-ngon-xanh-muot-chuan-bep-truong'
+      ) {
+        window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-lam-nui-xao-bo-mem-ngon');
+      } else if (
+        pathname === '/cach-nau-hamburger-bo-pho-mai' ||
+        pathname === '/hamburger-bo-pho-mai' ||
+        pathname === '/cach-nau-hamburger' ||
+        pathname === '/cach-lam-hamburger' ||
+        pathname === '/hamburger' ||
+        pathname === '/cach-lam-hamburger-bo-pho-mai-sieu-ngon' ||
+        pathname === '/cach-nau-hamburger-bo-pho-mai-sieu-ngon' ||
+        pathname === '/cach-nau-hamburger-thom-ngon-chuan-vi-gia-dinh' ||
+        pathname === '/cach-lam-hamburger-thom-ngon-chuan-vi-gia-dinh'
+      ) {
+        window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-lam-hamburger-bo-pho-mai');
       } else if (pathname === '/cach-nau-banh-mi-doner-kebab' || pathname === '/cach-lam-banh-mi-kebab' || pathname === '/cach-nau-banh-mi-kebab' || pathname === '/cach-lam-banh-mi-doner-kebab-gion-rum-dam-da-chuan-vi-duong-pho' || pathname === '/cach-nau-banh-mi-doner-kebab-gion-rum-dam-da-chuan-vi-duong-pho') {
         window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-lam-banh-mi-doner-kebab');
       } else if (pathname === '/cach-nau-banh-mi-cha-ca-nong') {

@@ -295,7 +295,9 @@ export function getAllSeoRoutes(): Record<string, RouteSeoMeta> {
         dish.id === 'mi-y-carbonara' ||
         dish.id === 'mi-y-aglio-olio' ||
         dish.id === 'mi-y-cua-sot-kem-ca' ||
-        dish.id === 'lasagna-bo-dut-lo'
+        dish.id === 'lasagna-bo-dut-lo' ||
+        dish.id === 'nui-xao-bo-sot-ca' ||
+        dish.id === 'hamburger-bo-pho-mai'
           ? '2026-12-03'
           : dish.id === 'pizza-hai-san-pesto' ||
             dish.id === 'pizza-pepperoni' ||

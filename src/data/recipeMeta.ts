@@ -762,6 +762,16 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
     "cookTime": "55 phút (hầm sốt bò sánh đặc, chần lá mì & đút lò 190 - 200°C)",
     "difficulty": "Trung bình",
     "seoTitle": "Cách Làm Lasagna Bò Đút Lò Thơm Ngon Tại Nhà"
+  },
+  "nui-xao-bo-sot-ca": {
+    "cookTime": "15 phút (chiên ốp la, xào nui áo bơ, áp chảo bò tái & xào sốt cà chua)",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Làm Nui Xào Bò Mềm Ngon Đậm Đà"
+  },
+  "hamburger-bo-pho-mai": {
+    "cookTime": "12 phút (nướng bơ vỏ bánh & áp chảo nhân bò phô mai chảy)",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Làm Hamburger Bò Phô Mai Siêu Ngon"
   }
 };
 

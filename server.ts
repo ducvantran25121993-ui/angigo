@@ -3749,6 +3749,50 @@ async function startServer() {
     return res.redirect(301, "/cach-lam-lasagna-bo-dut-lo");
   });
 
+  // 301 Permanent Redirect for nui xao bo sot ca chua (mem ngon)
+  app.get([
+    "/cach-nau-nui-xao-bo-sot-ca",
+    "/cach-nau-nui-xao-bo-sot-ca/",
+    "/cach-lam-nui-xao-bo-sot-ca",
+    "/cach-lam-nui-xao-bo-sot-ca/",
+    "/nui-xao-bo-sot-ca",
+    "/nui-xao-bo-sot-ca/",
+    "/cach-nau-nui-xao-bo-mem-ngon",
+    "/cach-nau-nui-xao-bo-mem-ngon/",
+    "/cach-lam-nui-xao-bo-mem-ngon-dam-da",
+    "/cach-lam-nui-xao-bo-mem-ngon-dam-da/",
+    "/cach-nau-nui-xao-bo-mem-ngon-dam-da",
+    "/cach-nau-nui-xao-bo-mem-ngon-dam-da/",
+    "/cach-lam-nui-xao-bo-gion-ngon-xanh-muot-chuan-bep-truong",
+    "/cach-lam-nui-xao-bo-gion-ngon-xanh-muot-chuan-bep-truong/",
+  ], (_req, res) => {
+    return res.redirect(301, "/cach-lam-nui-xao-bo-mem-ngon");
+  });
+
+  // 301 Permanent Redirect for hamburger bo pho mai
+  app.get([
+    "/cach-nau-hamburger-bo-pho-mai",
+    "/cach-nau-hamburger-bo-pho-mai/",
+    "/hamburger-bo-pho-mai",
+    "/hamburger-bo-pho-mai/",
+    "/cach-nau-hamburger",
+    "/cach-nau-hamburger/",
+    "/cach-lam-hamburger",
+    "/cach-lam-hamburger/",
+    "/hamburger",
+    "/hamburger/",
+    "/cach-lam-hamburger-bo-pho-mai-sieu-ngon",
+    "/cach-lam-hamburger-bo-pho-mai-sieu-ngon/",
+    "/cach-nau-hamburger-bo-pho-mai-sieu-ngon",
+    "/cach-nau-hamburger-bo-pho-mai-sieu-ngon/",
+    "/cach-nau-hamburger-thom-ngon-chuan-vi-gia-dinh",
+    "/cach-nau-hamburger-thom-ngon-chuan-vi-gia-dinh/",
+    "/cach-lam-hamburger-thom-ngon-chuan-vi-gia-dinh",
+    "/cach-lam-hamburger-thom-ngon-chuan-vi-gia-dinh/",
+  ], (_req, res) => {
+    return res.redirect(301, "/cach-lam-hamburger-bo-pho-mai");
+  });
+
   // 301 Permanent Redirect for banh mi cha ca nong
   app.get([
     "/cach-nau-banh-mi-cha-ca-nong",

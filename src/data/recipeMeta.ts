@@ -163,6 +163,11 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
     "difficulty": "Dễ",
     "seoTitle": "Cách Làm Ốc Hương Xào Bơ Tỏi Giòn Ngon, Xanh Mướt Chuẩn Bếp Trưởng"
   },
+  "oc-huong-sot-trung-muoi": {
+    "cookTime": "18 phút",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Làm Ốc Hương Sốt Trứng Muối Đậm Đà, Bén Mồi"
+  },
   "ca-vien-chien-nuoc-mam": {
     "cookTime": "20 phút",
     "difficulty": "Dễ",
@@ -256,7 +261,7 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
   "cha-ca-la-vong-ha-noi": {
     "cookTime": "20 phút",
     "difficulty": "Trung bình",
-    "seoTitle": "Cách Làm Chả Cá Lã Vọng Hà Nội Nướng Than Hoa, Xèo Xèo Chảo Mỡ Chuẩn Vị Phố Cổ"
+    "seoTitle": "Cách Làm Chả Cá Lã Vọng Hà Nội Chuẩn Vị Phố Cổ"
   },
   "banh-cuon-nong-thit-bam": {
     "cookTime": "25 phút",
@@ -289,9 +294,9 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
     "seoTitle": "Cách Nấu Thịt Kho Tàu Nước Dừa Trứng Cút Mềm Rục, Màu Cánh Gián Óng Ả"
   },
   "nem-nuong-nha-trang": {
-    "cookTime": "25 phút",
+    "cookTime": "30 phút",
     "difficulty": "Trung bình",
-    "seoTitle": "Cách Làm Nem Nướng Nha Trang Cuốn Bánh Tráng & Nước Sốt Tương Gan Chuẩn Vị"
+    "seoTitle": "Cách Làm Nem Nướng Nha Trang Cuốn Bánh Tráng & Nước Sốt Tương"
   },
   "nem-lui-nuong-cuon": {
     "cookTime": "20 phút",
@@ -309,14 +314,14 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
     "seoTitle": "Cách Làm Bánh Đập Mắm Nêm Miền Trung Giòn Dẻo & Bí Quyết Pha Mắm Nêm Thơm Lừng"
   },
   "canh-chua-ca-loc": {
-    "cookTime": "20 phút",
+    "cookTime": "20 phút (nấu nước me, luộc cá & thả rau ghém)",
     "difficulty": "Dễ",
-    "seoTitle": "Cách Nấu Canh Chua Cá Lóc Nam Bộ Thanh Mát, Đậm Đà Không Tanh"
+    "seoTitle": "Cách Nấu Canh Chua Cá Lóc Chuẩn Vị Nam Bộ"
   },
   "bao-tu-ham-tieu": {
-    "cookTime": "45 - 60 phút",
+    "cookTime": "45 phút (xào săn & hầm nước dừa tươi tiêu xanh)",
     "difficulty": "Trung bình",
-    "seoTitle": "Cách Nấu Bao Tử Hầm Tiêu Xanh Giòn Sần Sật, Nước Dùng Cay Nồng Ngọt Thanh"
+    "seoTitle": "Cách Nấu Bao Tử Hầm Tiêu Xanh Giòn Sần Sật"
   },
   "long-nuong": {
     "cookTime": "15 - 20 phút nướng than hoa",
@@ -474,9 +479,9 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
     "seoTitle": "Cách Nấu Cháo Cá Lóc Bổ Dưỡng, Thơm Ngon Cho Cả Nhà"
   },
   "lau-ca-keo-la-giang": {
-    "cookTime": "30 phút",
+    "cookTime": "30 phút (nấu nước lẩu lá giang & pha sốt mắm me)",
     "difficulty": "Trung bình",
-    "seoTitle": "Cách Nấu Lẩu Cá Kèo Lá Giang Chua Cay Đậm Đà Chuẩn Vị Gia Đình"
+    "seoTitle": "Cách Nấu Lẩu Cá Kèo Lá Giang Chua Cay Đậm Đà"
   },
   "vit-nau-chao-can-tho": {
     "cookTime": "40 phút",
@@ -652,6 +657,111 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
     "cookTime": "15 phút (xào thịt cua gạch cua thơm lừng & xào miến dong tơi săn không bị vón nát)",
     "difficulty": "Dễ",
     "seoTitle": "Cách Làm Miến Xào Cua Mềm Mượt, Tơi Săn"
+  },
+  "salad-uc-ga-ap-chao": {
+    "cookTime": "12 phút",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Làm Salad Ức Gà Healthy Chua Ngọt"
+  },
+  "salad-ca-ngu-ngo-ngot": {
+    "cookTime": "5 phút (luộc trứng & chần ngô)",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Làm Salad Cá Ngừ Đơn Giản Siêu Ngon"
+  },
+  "poke-bowl-ca-hoi": {
+    "cookTime": "15 phút (nấu cơm Nhật/gạo lứt)",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Làm Poke Bowl Cá Hồi Đơn Giản Tại Nhà"
+  },
+  "salad-bo-trung-long-dao": {
+    "cookTime": "7 phút (luộc trứng lòng đào)",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Làm Salad Bơ Trứng Ngon Miệng Bổ Dưỡng"
+  },
+  "salad-rau-mam-bo-xao": {
+    "cookTime": "5 phút (xào thịt bò lửa lớn 60 giây & trộn sốt)",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Làm Salad Rau Mầm Bò Xào Đậm Vị Thơm Ngon"
+  },
+  "lau-thai-hai-san": {
+    "cookTime": "45 phút (ninh nước dùng xương & nấu nước lẩu Tom Yum)",
+    "difficulty": "Trung bình",
+    "seoTitle": "Cách Nấu Lẩu Thái Chua Cay Siêu Ngon Tại Nhà"
+  },
+  "lau-bo-nhung-dam": {
+    "cookTime": "20 phút (nấu nồi nước dấm dừa xiêm sả thơm)",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Nấu Bò Nhúng Dấm Chua Dịu Thơm Ngon"
+  },
+  "chao-ech-singapore": {
+    "cookTime": "40 phút (ninh cháo trắng lá dứa & kho ếch niêu đất)",
+    "difficulty": "Trung bình",
+    "seoTitle": "Cách Nấu Cháo Ếch Singapore Chuẩn Vị Thơm Ngon"
+  },
+  "chao-long-doi-nong": {
+    "cookTime": "55 phút (ninh nước xương, luộc lòng giòn & nấu cháo)",
+    "difficulty": "Trung bình",
+    "seoTitle": "Cách Nấu Cháo Lòng Thơm Ngon Chuẩn Vị"
+  },
+  "lau-ech-mang-cay": {
+    "cookTime": "45 phút (ninh nước xương, xào ếch măng & nấu nước lẩu)",
+    "difficulty": "Trung bình",
+    "seoTitle": "Cách Nấu Lẩu Ếch Măng Chua Cay Đậm Đà"
+  },
+  "lau-ga-ot-hiem": {
+    "cookTime": "45 phút (chiên sơ gà vàng da & tiềm nước dừa ớt hiểm)",
+    "difficulty": "Trung bình",
+    "seoTitle": "Cách Nấu Lẩu Gà Ớt Hiểm Siêu Ngon"
+  },
+  "pizza-hai-san-pesto": {
+    "cookTime": "20 phút (xào khô tôm mực & nướng bánh phô mai kéo sợi)",
+    "difficulty": "Trung bình",
+    "seoTitle": "Cách Làm Pizza Hải Sản Phô Mai Thơm Ngon"
+  },
+  "pizza-pepperoni": {
+    "cookTime": "20 phút (sên sốt & nướng bánh)",
+    "difficulty": "Trung bình",
+    "seoTitle": "Cách Làm Pizza Pepperoni Thơm Ngon"
+  },
+  "pizza-4-cheese": {
+    "cookTime": "15 phút (làm nóng lò & nướng bánh)",
+    "difficulty": "Trung bình",
+    "seoTitle": "Cách Làm Pizza 4 Loại Phô Mai Thơm Ngon"
+  },
+  "pizza-hawaiian": {
+    "cookTime": "20 phút (nấu sốt, áp chảo dứa & nướng bánh)",
+    "difficulty": "Trung bình",
+    "seoTitle": "Cách Làm Pizza Hawaiian Thơm Ngon"
+  },
+  "pizza-ga-nam-bbq": {
+    "cookTime": "22 phút (áp chảo gà, xào khô nấm & nướng bánh)",
+    "difficulty": "Trung bình",
+    "seoTitle": "Cách Làm Pizza Gà Nấm BBQ Siêu Ngon"
+  },
+  "mi-y-bolognese": {
+    "cookTime": "35 phút (xào bò băm tơi thơm, hầm sốt cà chua sánh đậm & luộc mì Al Dente)",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Nấu Mì Ý Sốt Bò Băm Siêu Ngon Tại Nhà"
+  },
+  "mi-y-carbonara": {
+    "cookTime": "18 phút (áp chảo thịt xông khói giòn, luộc mì Al Dente & nhũ hóa sốt trên chảo nguội)",
+    "difficulty": "Trung bình",
+    "seoTitle": "Cách Làm Mì Ý Carbonara Hấp Dẫn Tại Nhà"
+  },
+  "mi-y-aglio-olio": {
+    "cookTime": "15 phút (luộc mì Al Dente, áp chảo tôm, phi tỏi dầu ô liu & nhũ hóa sốt)",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Làm Mì Ý Aglio e Olio Siêu Ngon Tại Nhà"
+  },
+  "mi-y-cua-sot-kem-ca": {
+    "cookTime": "22 phút (xào cua thơm ngọt, nấu sốt kem cà chua hồng, luộc mì Al Dente & trộn sốt)",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Làm Mì Ý Sốt Cua Kem Cà Chua Siêu Ngon Tại Nhà"
+  },
+  "lasagna-bo-dut-lo": {
+    "cookTime": "55 phút (hầm sốt bò sánh đặc, chần lá mì & đút lò 190 - 200°C)",
+    "difficulty": "Trung bình",
+    "seoTitle": "Cách Làm Lasagna Bò Đút Lò Thơm Ngon Tại Nhà"
   }
 };
 

@@ -217,6 +217,75 @@ export default function App() {
         pathname === '/cach-nau-pizza-ga-nuong-bbq'
       ) {
         window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-lam-pizza-ga-nam-bbq');
+      } else if (
+        pathname === '/cach-nau-mi-y-bolognese' ||
+        pathname === '/cach-lam-mi-y-bolognese' ||
+        pathname === '/mi-y-bolognese' ||
+        pathname === '/cach-nau-mi-y-sot-bo-bam-sieu-ngon-tai-nha' ||
+        pathname === '/mi-y-bo-bam' ||
+        pathname === '/cach-nau-mi-y-bo-bam' ||
+        pathname === '/cach-lam-mi-y-bo-bam' ||
+        pathname === '/mi-y-sot-bo-bam' ||
+        pathname === '/cach-nau-mi-y-sot-bo-bam' ||
+        pathname === '/cach-lam-mi-y-sot-bo-bam' ||
+        pathname === '/cach-nau-mi-y-bo-bam-nuoc-dung-thanh-ngot-chuan-vi-gia-dinh' ||
+        pathname === '/cach-lam-mi-y-bo-bam-nuoc-dung-thanh-ngot-chuan-vi-gia-dinh'
+      ) {
+        window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-lam-mi-y-sot-bo-bam-sieu-ngon-tai-nha');
+      } else if (
+        pathname === '/cach-nau-mi-y-carbonara' ||
+        pathname === '/cach-lam-mi-y-carbonara' ||
+        pathname === '/mi-y-carbonara' ||
+        pathname === '/cach-nau-mi-y-carbonara-hap-dan' ||
+        pathname === '/cach-lam-mi-y-carbonara-hap-dan-tai-nha' ||
+        pathname === '/cach-nau-mi-y-carbonara-hap-dan-tai-nha' ||
+        pathname === '/mi-y-sot-kem-carbonara' ||
+        pathname === '/cach-nau-mi-y-sot-kem-carbonara' ||
+        pathname === '/cach-lam-mi-y-sot-kem-carbonara' ||
+        pathname === '/cach-nau-mi-y-carbonara-nuoc-dung-thanh-ngot-chuan-vi-gia-dinh' ||
+        pathname === '/cach-lam-mi-y-carbonara-nuoc-dung-thanh-ngot-chuan-vi-gia-dinh'
+      ) {
+        window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-lam-mi-y-carbonara-hap-dan');
+      } else if (
+        pathname === '/cach-nau-mi-y-aglio-olio' ||
+        pathname === '/mi-y-aglio-olio' ||
+        pathname === '/cach-lam-mi-y-aglio-olio-sieu-ngon-tai-nha' ||
+        pathname === '/cach-nau-mi-y-aglio-olio-sieu-ngon-tai-nha' ||
+        pathname === '/mi-y-tom-toi-ot' ||
+        pathname === '/cach-lam-mi-y-tom-toi-ot' ||
+        pathname === '/cach-nau-mi-y-tom-toi-ot' ||
+        pathname === '/cach-nau-mi-y-aglio-olio-nuoc-dung-thanh-ngot-chuan-vi-gia-dinh' ||
+        pathname === '/cach-lam-mi-y-aglio-olio-nuoc-dung-thanh-ngot-chuan-vi-gia-dinh'
+      ) {
+        window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-lam-mi-y-aglio-olio');
+      } else if (
+        pathname === '/cach-nau-mi-y-cua-sot-kem-ca' ||
+        pathname === '/cach-lam-mi-y-cua-sot-kem-ca' ||
+        pathname === '/mi-y-cua-sot-kem-ca' ||
+        pathname === '/cach-nau-mi-y-cua-sot-kem-ca-chua' ||
+        pathname === '/cach-lam-mi-y-cua-sot-kem-ca-chua-sieu-ngon-tai-nha' ||
+        pathname === '/cach-nau-mi-y-cua-sot-kem-ca-chua-sieu-ngon-tai-nha' ||
+        pathname === '/mi-y-sot-cua' ||
+        pathname === '/cach-lam-mi-y-sot-cua' ||
+        pathname === '/cach-nau-mi-y-sot-cua' ||
+        pathname === '/cach-nau-mi-y-sot-cua-nuoc-dung-thanh-ngot-chuan-vi-gia-dinh' ||
+        pathname === '/cach-lam-mi-y-sot-cua-nuoc-dung-thanh-ngot-chuan-vi-gia-dinh'
+      ) {
+        window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-lam-mi-y-cua-sot-kem-ca-chua');
+      } else if (
+        pathname === '/cach-nau-lasagna-bo-dut-lo' ||
+        pathname === '/lasagna-bo-dut-lo' ||
+        pathname === '/cach-lam-lasagna-bo-dut-lo-thom-ngon-tai-nha' ||
+        pathname === '/cach-nau-lasagna-bo-dut-lo-thom-ngon-tai-nha' ||
+        pathname === '/cach-nau-lasagna-bo-dut-lo-thom-ngon-chuan-vi-gia-dinh' ||
+        pathname === '/cach-lam-lasagna-bo-dut-lo-thom-ngon-chuan-vi-gia-dinh' ||
+        pathname === '/lasagna-bo' ||
+        pathname === '/cach-lam-lasagna-bo' ||
+        pathname === '/cach-nau-lasagna-bo' ||
+        pathname === '/cach-lam-mi-y-lasagna' ||
+        pathname === '/cach-nau-mi-y-lasagna'
+      ) {
+        window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-lam-lasagna-bo-dut-lo');
       } else if (pathname === '/cach-nau-banh-mi-doner-kebab' || pathname === '/cach-lam-banh-mi-kebab' || pathname === '/cach-nau-banh-mi-kebab' || pathname === '/cach-lam-banh-mi-doner-kebab-gion-rum-dam-da-chuan-vi-duong-pho' || pathname === '/cach-nau-banh-mi-doner-kebab-gion-rum-dam-da-chuan-vi-duong-pho') {
         window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-lam-banh-mi-doner-kebab');
       } else if (pathname === '/cach-nau-banh-mi-cha-ca-nong') {

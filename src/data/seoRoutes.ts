@@ -291,12 +291,18 @@ export function getAllSeoRoutes(): Record<string, RouteSeoMeta> {
       priority: 0.85,
       changefreq: 'weekly',
       lastmod:
-        dish.id === 'pizza-hai-san-pesto' ||
-        dish.id === 'pizza-pepperoni' ||
-        dish.id === 'pizza-4-cheese' ||
-        dish.id === 'pizza-hawaiian' ||
-        dish.id === 'pizza-ga-nam-bbq' ||
-        dish.id === 'nem-nuong-nha-trang-cuon'
+        dish.id === 'mi-y-bolognese' ||
+        dish.id === 'mi-y-carbonara' ||
+        dish.id === 'mi-y-aglio-olio' ||
+        dish.id === 'mi-y-cua-sot-kem-ca' ||
+        dish.id === 'lasagna-bo-dut-lo'
+          ? '2026-12-03'
+          : dish.id === 'pizza-hai-san-pesto' ||
+            dish.id === 'pizza-pepperoni' ||
+            dish.id === 'pizza-4-cheese' ||
+            dish.id === 'pizza-hawaiian' ||
+            dish.id === 'pizza-ga-nam-bbq' ||
+            dish.id === 'nem-nuong-nha-trang-cuon'
           ? '2026-11-26'
           : '2026-09-24',
       isArticle: true,

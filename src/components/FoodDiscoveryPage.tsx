@@ -1316,7 +1316,14 @@ export const FoodDiscoveryPage: React.FC<FoodDiscoveryPageProps> = ({
             cookTime: cookDurationIso,
             totalTime: totalDurationIso,
             datePublished: '2024-01-15T08:00:00+07:00',
-            dateModified: '2026-11-26T00:00:00+07:00',
+            dateModified:
+              selectedRecipeDish.id === 'mi-y-bolognese' ||
+              selectedRecipeDish.id === 'mi-y-carbonara' ||
+              selectedRecipeDish.id === 'mi-y-aglio-olio' ||
+              selectedRecipeDish.id === 'mi-y-cua-sot-kem-ca' ||
+              selectedRecipeDish.id === 'lasagna-bo-dut-lo'
+                ? '2026-12-03T00:00:00+07:00'
+                : '2026-11-26T00:00:00+07:00',
             nutrition: {
               '@type': 'NutritionInformation',
               calories: `${recipeCaloriesNumber || 480} calories`,

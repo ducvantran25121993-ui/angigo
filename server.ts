@@ -3621,6 +3621,134 @@ async function startServer() {
     return res.redirect(301, "/cach-lam-pizza-ga-nam-bbq");
   });
 
+  // 301 Permanent Redirect for mi y sot bo bam
+  app.get([
+    "/cach-nau-mi-y-bolognese",
+    "/cach-nau-mi-y-bolognese/",
+    "/cach-lam-mi-y-bolognese",
+    "/cach-lam-mi-y-bolognese/",
+    "/mi-y-bolognese",
+    "/mi-y-bolognese/",
+    "/cach-nau-mi-y-sot-bo-bam-sieu-ngon-tai-nha",
+    "/cach-nau-mi-y-sot-bo-bam-sieu-ngon-tai-nha/",
+    "/mi-y-bo-bam",
+    "/mi-y-bo-bam/",
+    "/cach-nau-mi-y-bo-bam",
+    "/cach-nau-mi-y-bo-bam/",
+    "/cach-lam-mi-y-bo-bam",
+    "/cach-lam-mi-y-bo-bam/",
+    "/mi-y-sot-bo-bam",
+    "/mi-y-sot-bo-bam/",
+    "/cach-nau-mi-y-sot-bo-bam",
+    "/cach-nau-mi-y-sot-bo-bam/",
+    "/cach-lam-mi-y-sot-bo-bam",
+    "/cach-lam-mi-y-sot-bo-bam/",
+    "/cach-nau-mi-y-bo-bam-nuoc-dung-thanh-ngot-chuan-vi-gia-dinh",
+    "/cach-nau-mi-y-bo-bam-nuoc-dung-thanh-ngot-chuan-vi-gia-dinh/",
+  ], (_req, res) => {
+    return res.redirect(301, "/cach-lam-mi-y-sot-bo-bam-sieu-ngon-tai-nha");
+  });
+
+  // 301 Permanent Redirect for mi y carbonara
+  app.get([
+    "/cach-nau-mi-y-carbonara",
+    "/cach-nau-mi-y-carbonara/",
+    "/cach-lam-mi-y-carbonara",
+    "/cach-lam-mi-y-carbonara/",
+    "/mi-y-carbonara",
+    "/mi-y-carbonara/",
+    "/cach-nau-mi-y-carbonara-hap-dan",
+    "/cach-nau-mi-y-carbonara-hap-dan/",
+    "/cach-lam-mi-y-carbonara-hap-dan-tai-nha",
+    "/cach-lam-mi-y-carbonara-hap-dan-tai-nha/",
+    "/cach-nau-mi-y-carbonara-hap-dan-tai-nha",
+    "/cach-nau-mi-y-carbonara-hap-dan-tai-nha/",
+    "/mi-y-sot-kem-carbonara",
+    "/mi-y-sot-kem-carbonara/",
+    "/cach-nau-mi-y-sot-kem-carbonara",
+    "/cach-nau-mi-y-sot-kem-carbonara/",
+    "/cach-lam-mi-y-sot-kem-carbonara",
+    "/cach-lam-mi-y-sot-kem-carbonara/",
+    "/cach-nau-mi-y-carbonara-nuoc-dung-thanh-ngot-chuan-vi-gia-dinh",
+    "/cach-nau-mi-y-carbonara-nuoc-dung-thanh-ngot-chuan-vi-gia-dinh/",
+  ], (_req, res) => {
+    return res.redirect(301, "/cach-lam-mi-y-carbonara-hap-dan");
+  });
+
+  // 301 Permanent Redirect for mi y aglio olio
+  app.get([
+    "/cach-nau-mi-y-aglio-olio",
+    "/cach-nau-mi-y-aglio-olio/",
+    "/mi-y-aglio-olio",
+    "/mi-y-aglio-olio/",
+    "/cach-lam-mi-y-aglio-olio-sieu-ngon-tai-nha",
+    "/cach-lam-mi-y-aglio-olio-sieu-ngon-tai-nha/",
+    "/cach-nau-mi-y-aglio-olio-sieu-ngon-tai-nha",
+    "/cach-nau-mi-y-aglio-olio-sieu-ngon-tai-nha/",
+    "/mi-y-tom-toi-ot",
+    "/mi-y-tom-toi-ot/",
+    "/cach-lam-mi-y-tom-toi-ot",
+    "/cach-lam-mi-y-tom-toi-ot/",
+    "/cach-nau-mi-y-tom-toi-ot",
+    "/cach-nau-mi-y-tom-toi-ot/",
+    "/cach-nau-mi-y-aglio-olio-nuoc-dung-thanh-ngot-chuan-vi-gia-dinh",
+    "/cach-nau-mi-y-aglio-olio-nuoc-dung-thanh-ngot-chuan-vi-gia-dinh/",
+  ], (_req, res) => {
+    return res.redirect(301, "/cach-lam-mi-y-aglio-olio");
+  });
+
+  // 301 Permanent Redirect for mi y cua sot kem ca chua
+  app.get([
+    "/cach-nau-mi-y-cua-sot-kem-ca",
+    "/cach-nau-mi-y-cua-sot-kem-ca/",
+    "/cach-lam-mi-y-cua-sot-kem-ca",
+    "/cach-lam-mi-y-cua-sot-kem-ca/",
+    "/mi-y-cua-sot-kem-ca",
+    "/mi-y-cua-sot-kem-ca/",
+    "/cach-nau-mi-y-cua-sot-kem-ca-chua",
+    "/cach-nau-mi-y-cua-sot-kem-ca-chua/",
+    "/cach-lam-mi-y-cua-sot-kem-ca-chua-sieu-ngon-tai-nha",
+    "/cach-lam-mi-y-cua-sot-kem-ca-chua-sieu-ngon-tai-nha/",
+    "/cach-nau-mi-y-cua-sot-kem-ca-chua-sieu-ngon-tai-nha",
+    "/cach-nau-mi-y-cua-sot-kem-ca-chua-sieu-ngon-tai-nha/",
+    "/mi-y-sot-cua",
+    "/mi-y-sot-cua/",
+    "/cach-lam-mi-y-sot-cua",
+    "/cach-lam-mi-y-sot-cua/",
+    "/cach-nau-mi-y-sot-cua",
+    "/cach-nau-mi-y-sot-cua/",
+    "/cach-nau-mi-y-sot-cua-nuoc-dung-thanh-ngot-chuan-vi-gia-dinh",
+    "/cach-nau-mi-y-sot-cua-nuoc-dung-thanh-ngot-chuan-vi-gia-dinh/",
+  ], (_req, res) => {
+    return res.redirect(301, "/cach-lam-mi-y-cua-sot-kem-ca-chua");
+  });
+
+  // 301 Permanent Redirect for lasagna bo dut lo
+  app.get([
+    "/cach-nau-lasagna-bo-dut-lo",
+    "/cach-nau-lasagna-bo-dut-lo/",
+    "/lasagna-bo-dut-lo",
+    "/lasagna-bo-dut-lo/",
+    "/cach-lam-lasagna-bo-dut-lo-thom-ngon-tai-nha",
+    "/cach-lam-lasagna-bo-dut-lo-thom-ngon-tai-nha/",
+    "/cach-nau-lasagna-bo-dut-lo-thom-ngon-tai-nha",
+    "/cach-nau-lasagna-bo-dut-lo-thom-ngon-tai-nha/",
+    "/cach-nau-lasagna-bo-dut-lo-thom-ngon-chuan-vi-gia-dinh",
+    "/cach-nau-lasagna-bo-dut-lo-thom-ngon-chuan-vi-gia-dinh/",
+    "/lasagna-bo",
+    "/lasagna-bo/",
+    "/cach-lam-lasagna-bo",
+    "/cach-lam-lasagna-bo/",
+    "/cach-nau-lasagna-bo",
+    "/cach-nau-lasagna-bo/",
+    "/cach-lam-mi-y-lasagna",
+    "/cach-lam-mi-y-lasagna/",
+    "/cach-nau-mi-y-lasagna",
+    "/cach-nau-mi-y-lasagna/",
+  ], (_req, res) => {
+    return res.redirect(301, "/cach-lam-lasagna-bo-dut-lo");
+  });
+
   // 301 Permanent Redirect for banh mi cha ca nong
   app.get([
     "/cach-nau-banh-mi-cha-ca-nong",

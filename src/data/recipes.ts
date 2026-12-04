@@ -17631,6 +17631,637 @@ export const CURATED_RECIPES: Record<string, DishRecipe> = {
     recommendedSauce:
       'Chấm kèm sốt BBQ khói, tương ớt, tương cà hoặc sốt mayonnaise bơ tỏi (ranch/garlic mayo); rắc thêm chút ớt bột khô (chili flakes) nếu thích vị cay nồng.',
   },
+  'mi-y-bolognese': {
+    dishId: 'mi-y-bolognese',
+    dishName: 'Mì Ý Sốt Bò Băm',
+    seoTitle: 'Cách Nấu Mì Ý Sốt Bò Băm Siêu Ngon Tại Nhà',
+    description:
+      'Hướng dẫn chi tiết cách nấu mì Ý sốt bò băm siêu ngon tại nhà: bí quyết luộc sợi Spaghetti Al Dente dai vừa, xào bò băm tơi xém thơm không vón cục hay ra nước, hầm sốt cà chua Bolognese sánh óng quyện bơ tỏi, lá thơm Oregano và phô mai Parmesan.',
+    prepTime: '20 phút (sơ chế băm nhỏ hành tây, cà rốt, cần tây & cà chua)',
+    cookTime: '35 phút (xào bò băm tơi thơm, hầm sốt cà chua sánh đậm & luộc mì Al Dente)',
+    totalTime: '55 phút',
+    servings: '3 - 4 người ăn',
+    calories: '620 kcal',
+    difficulty: 'Dễ',
+    ratingValue: '4.9',
+    reviewCount: 528,
+    ingredients: [
+      {
+        category: 'Sợi mì Spaghetti & nước luộc mì chuẩn Al Dente',
+        items: [
+          '300g mì Ý Spaghetti khô (ưu tiên loại số 5 làm từ lúa mì cứng Durum Semolina)',
+          '2.5 - 3 lít nước lọc để luộc mì ngập đều không bị dính',
+          '15g muối hạt (khoảng 1 thìa canh gạt — giúp sợi mì đậm đà từ bên trong)',
+          'Giữ lại 120ml nước luộc mì giàu tinh bột để làm sánh và quyện sốt (không cho dầu ăn vào nước luộc)',
+        ],
+      },
+      {
+        category: 'Thịt bò băm & rau củ nền Mirepoix (tạo ngọt tự nhiên)',
+        items: [
+          '350g thịt bò băm (chọn phần thăn vai hoặc nạc dăm có 15 - 20% mỡ để thịt mềm mọng, không bị khô xác)',
+          '1/2 củ hành tây (khoảng 70g) băm hạt lựu thật nhỏ',
+          '1/2 củ cà rốt nhỏ (khoảng 50g) băm nhuyễn giúp sốt ngọt thanh, dịu vị chua',
+          '1 nhánh cần tây nhỏ (khoảng 30g, tùy chọn chuẩn vị Bolognese) tước xơ băm nhuyễn',
+          '4 tép tỏi băm nhuyễn; 1/2 thìa cà phê tiêu đen xay; 1 thìa cà phê dầu ô liu trộn bò (chưa ướp muối)',
+        ],
+      },
+      {
+        category: 'Sốt cà chua Bolognese, gia vị thảo mộc & phô mai hoàn thiện',
+        items: [
+          '400g cà chua chín đỏ (bỏ vỏ bỏ hạt, băm nhuyễn hoặc 1 lon cà chua nghiền Passata/Crushed Tomatoes 400g)',
+          '2 thìa canh tương cà chua cô đặc (Tomato Paste — giúp sốt lên màu đỏ cam óng đẹp và đậm vị)',
+          '150ml nước dùng bò hoặc nước lọc (có thể thêm 60ml rượu vang đỏ nấu bếp cho chuẩn vị nhà hàng Ý)',
+          '2 thìa canh dầu ô liu nguyên chất; 15g bơ lạt (cho ở bước cuối giúp sốt bóng mượt)',
+          '1 thìa cà phê lá Oregano khô; 1/2 thìa cà phê lá húng quế Tây (Basil khô hoặc vài lá tươi)',
+          'Gia vị nêm: 1/2 - 1 thìa cà phê muối, 1 - 1.5 thìa cà phê đường, 30g phô mai Parmesan bào sợi',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Sơ chế rau củ nền Mirepoix & xử lý thịt bò băm không ra nước',
+        time: '15 phút',
+        heat: 'Sơ chế nguội',
+        goal: 'Rau củ thái hạt lựu nhỏ đều để tan quyện vào sốt; thịt bò giữ nguyên độ ẩm ngọt và tơi rời khi xào',
+        actionPoints: [
+          'Khía chữ thập lên đáy 400g cà chua chín, chần nước sôi 30 giây rồi ngâm nước lạnh, lột vỏ, bỏ hạt và băm nhuyễn phần thịt cà chua (hoặc mở sẵn 1 lon cà chua nghiền 400g).',
+          'Hành tây, cà rốt và cần tây rửa sạch, băm hạt lựu thật nhỏ (bộ ba Mirepoix tạo nền ngọt thanh chuẩn Ý); băm nhuyễn 4 tép tỏi.',
+          'Trộn nhẹ 350g thịt bò băm với 1 thìa cà phê dầu ô liu và 1/2 thìa cà phê tiêu đen xay. Tuyệt đối KHÔNG ướp muối hay nước mắm lúc này vì muối sẽ rút nước làm bò bị chảy nước và bở khi xào.',
+        ],
+        description:
+          'Chần lột vỏ, bỏ hạt và băm nhuyễn 400g cà chua chín; băm hạt lựu thật nhỏ hành tây, cà rốt, cần tây và tỏi. Trộn thịt bò băm với chút dầu ô liu và tiêu đen, không ướp muối sớm để tránh bò tiết nước.',
+        tip: 'Nếu tự mua thịt thăn vai hoặc nạc dăm bò về xay/băm vừa phải (không xay nhuyễn mịn như giò), món mì Ý sốt bò băm sẽ giữ được kết cấu bùi ngọt ngon hơn hẳn.',
+      },
+      {
+        step: 2,
+        title: 'Xào thịt bò băm lửa lớn cho tơi săn, xém thơm không vón cục',
+        time: '7 phút',
+        heat: 'Lửa lớn',
+        goal: 'Thịt bò băm chín tơi từng hạt, hơi xém cạnh dậy mùi thơm đặc trưng và cạn hoàn toàn nước thừa',
+        actionPoints: [
+          'Đặt chảo sâu lòng lên bếp, làm nóng 1 thìa canh dầu ô liu trên lửa lớn.',
+          'Cho thịt bò băm vào, dàn phẳng đều khắp mặt chảo và giữ yên khoảng 1 phút cho mặt dưới se nâu tạo hương thơm phản ứng Maillard, sau đó mới dùng muỗng gỗ dằm nhanh tay cho thịt tơi rời.',
+          'Đảo tiếp 2 - 3 phút ở lửa lớn đến khi thịt bò săn tơi hoàn toàn và bốc hết nước thừa (nếu bò tiết nước, tiếp tục mở vung đảo lửa lớn cho cạn ráo), rồi trút riêng ra đĩa.',
+        ],
+        description:
+          'Làm nóng chảo sâu lòng với 1 thìa canh dầu ô liu trên lửa lớn, cho bò băm vào dàn đều 1 phút rồi dằm tơi, đảo săn xém cạnh cho cạn hết nước và trút riêng ra đĩa.',
+        tip: 'Xào riêng thịt bò ở lửa lớn trước giúp thịt tơi đều, không bị vón cục và không làm sũng nước phần rau củ xào ở bước tiếp theo.',
+      },
+      {
+        step: 3,
+        title: 'Xào rau củ nền, khử hăng Tomato Paste & hầm sốt cà chua Bolognese sánh quyện',
+        time: '25 phút',
+        heat: 'Lửa vừa rồi hạ lửa nhỏ liu riu',
+        goal: 'Sốt cà chua Bolognese đỏ cam óng ánh, sánh sệt đậm đà, dịu vị chua và ngọt thanh tự nhiên từ bò cùng rau củ',
+        actionPoints: [
+          'Dùng lại chảo vừa xào bò, thêm 1 thìa canh dầu ô liu ở lửa vừa. Cho hành tây, cà rốt và cần tây băm nhuyễn vào xào 4 - 5 phút đến khi mềm thơm và hành tây trong lại, tiếp tục cho tỏi băm vào phi thơm 30 giây.',
+          'Cho 2 thìa canh tương cà chua cô đặc (Tomato Paste) vào đảo đều 1 - 2 phút cho dậy mùi và lên màu đỏ gạch đẹp (nếu dùng 60ml rượu vang đỏ, rót vào đảo 1 - 2 phút cho bay hết cồn).',
+          'Trút phần thịt bò đã xào vào đảo chung, thêm 400g cà chua băm nhuyễn và 150ml nước dùng bò (hoặc nước lọc) khuấy đều.',
+          'Khi sốt sôi nhẹ thì hạ lửa nhỏ liu riu, mở hé vung hầm 18 - 20 phút cho cà chua và cà rốt nhừ quyện thành nước sốt sánh bóng. Nêm 1/2 - 1 thìa cà phê muối, 1 - 1.5 thìa cà phê đường cân bằng vị chua, 1 thìa cà phê lá Oregano và 1/2 thìa cà phê Basil khô rồi nếm lại vừa miệng.',
+        ],
+        description:
+          'Xào thơm hành tây, cà rốt, cần tây và tỏi; đảo 2 thìa tương cà cô đặc 1 - 2 phút cho hết mùi hăng rồi trút thịt bò, cà chua băm và nước dùng vào hầm liu riu 18 - 20 phút. Nêm muối, chút đường, lá Oregano và Basil cho sốt sánh đậm vừa ăn.',
+        tip: 'Hầm sốt đủ 18 - 20 phút ở lửa nhỏ giúp vị chua gắt của cà chua chín dịu hoàn toàn, đồng thời cà rốt băm tan ra tạo độ ngọt thanh tự nhiên chuẩn sốt Bolognese.',
+      },
+      {
+        step: 4,
+        title: 'Luộc mì Spaghetti đúng chuẩn Al Dente (không cho dầu ăn)',
+        time: '10 phút',
+        heat: 'Nước sôi bùng trên lửa lớn',
+        goal: 'Sợi mì chín đều bên ngoài, lõi giữa dai nhẹ (Al Dente) và bề mặt giữ được lớp tinh bột tự nhiên để bám sốt',
+        actionPoints: [
+          'Đun sôi bùng 2.5 - 3 lít nước trong nồi lớn, cho 15g muối hạt (1 thìa canh gạt) vào khuấy tan — tuyệt đối KHÔNG cho dầu ăn vào nước luộc vì lớp dầu sẽ làm sợi mì trơn tuột không bám được sốt.',
+          'Cầm bó mì Spaghetti dựng thẳng giữa nồi rồi xòe nhẹ cho sợi mì tỏa hình cánh quạt xuống nước sôi; sau 20 - 30 giây sợi mì mềm xuống thì nhấn ngập toàn bộ và đảo nhẹ tránh dính đáy.',
+          'Luộc mở vung theo thời gian ghi trên bao bì trừ đi 1 - 2 phút (thường 7 - 8 phút) đến khi sợi mì đạt độ Al Dente (bên ngoài mềm mượt, cắn vào tâm còn hơi dai nhẹ).',
+          'Múc giữ lại 120ml nước luộc mì (màu hơi đục giàu tinh bột), sau đó vớt mì ra rổ để ráo, KHÔNG xả lại qua nước lạnh.',
+        ],
+        description:
+          'Đun sôi 2.5 - 3 lít nước với 1 thìa canh muối (không thêm dầu ăn), thả mì Spaghetti vào luộc 7 - 8 phút (trừ 1 - 2 phút so với bao bì) để đạt độ Al Dente. Múc giữ lại 120ml nước luộc mì và vớt mì ra ráo, không xả nước lạnh.',
+        tip: 'Nước luộc mì chứa tinh bột tự nhiên là bí quyết giúp nước sốt nhũ hóa sánh mượt và ôm chặt từng sợi Spaghetti mà không bị tách nước.',
+      },
+      {
+        step: 5,
+        title: 'Đảo mì trực tiếp trong chảo sốt với bơ lạt & thưởng thức nóng',
+        time: '4 phút',
+        heat: 'Lửa nhỏ',
+        goal: 'Sốt bò băm áo bóng mượt quanh từng sợi mì Spaghetti nóng hổi, thơm béo phô mai Parmesan và lá thảo mộc',
+        actionPoints: [
+          'Cho mì Spaghetti vừa vớt vào thẳng chảo sốt bò băm đang ấm trên lửa nhỏ (hoặc chia từng phần vào chảo), rưới thêm khoảng 60 - 80ml nước luộc mì đã giữ lại và cho 15g bơ lạt vào.',
+          'Dùng kẹp gắp đảo trộn đều tay liên tục trong 1 - 2 phút đến khi sốt kết hợp cùng nước luộc mì và bơ lạt tạo độ sánh óng, bám phủ trọn vẹn từng sợi mì.',
+          'Tắt bếp, cuộn mì bằng nĩa hoặc kẹp gắp xếp vào đĩa sâu lòng thành chóp cao đẹp mắt, múc thêm thịt bò băm sốt đậm đà phủ lên đỉnh.',
+          'Bào phô mai Parmesan tuyết phủ lên trên, rắc chút tiêu đen mới xay và trang trí lá húng quế tươi (hoặc mùi tây) rồi thưởng thức ngay khi còn nóng.',
+        ],
+        description:
+          'Trút mì Spaghetti vào chảo sốt bò băm trên lửa nhỏ cùng 60 - 80ml nước luộc mì và 15g bơ lạt, đảo đều 1 - 2 phút cho sốt áo bóng mượt từng sợi mì. Cho ra đĩa, rắc phô mai Parmesan bào sợi, tiêu đen và lá thơm rồi dùng nóng.',
+        tip: 'Tránh dội sốt lên đĩa mì trắng trơn rồi mới ăn; đảo mì 1 - 2 phút ngay trong chảo sốt giúp sợi mì hút trọn hương vị đậm đà từ trong ra ngoài.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết nấu Mì Ý sốt bò băm siêu ngon chuẩn nhà hàng Ý: 1. Không cho dầu ăn vào nước luộc mì và không xả mì qua nước lạnh để giữ lớp tinh bột giúp sốt bám chặt sợi mì; 2. Không ướp muối vào thịt bò trước khi xào và luôn xào bò trên lửa lớn để thịt tơi xém thơm, không chảy nước; 3. Dùng bộ ba rau củ Mirepoix (hành tây, cà rốt, cần tây) cùng Tomato Paste và hầm liu riu 20 phút giúp sốt ngọt thanh tự nhiên, dịu vị chua và đỏ óng; 4. Đảo mì trực tiếp trên chảo sốt với chút nước luộc mì và bơ lạt ở bước cuối cho sợi mì bóng mượt, đậm đà.',
+    recommendedSauce:
+      'Phủ thêm phô mai Parmesan bào sợi, rắc chút lá Oregano hoặc ớt bột khô (chili flakes) nếu thích cay nhẹ; dùng kèm bánh mì bơ tỏi nướng giòn và trà đào cam sả hoặc soda chanh mát lạnh.',
+  },
+  'mi-y-carbonara': {
+    dishId: 'mi-y-carbonara',
+    dishName: 'Mì Ý Carbonara',
+    seoTitle: 'Cách Làm Mì Ý Carbonara Hấp Dẫn Tại Nhà',
+    description:
+      'Hướng dẫn chi tiết cách làm mì Ý Carbonara hấp dẫn tại nhà chuẩn vị Rome: bí quyết đánh sốt trứng gà kết hợp phô mai Pecorino/Parmesan và nước luộc mì giàu tinh bột giúp sốt kem vàng óng sánh mượt, không bị vón cục hay tách nước, cùng thịt xông khói giòn thơm và tiêu đen giã dập.',
+    prepTime: '12 phút (cắt thịt xông khói, bào mịn phô mai, rang giã tiêu & đánh sốt trứng)',
+    cookTime: '18 phút (áp chảo thịt xông khói giòn, luộc mì Al Dente & nhũ hóa sốt trên chảo nguội)',
+    totalTime: '30 phút',
+    servings: '2 - 3 người ăn',
+    calories: '680 kcal',
+    difficulty: 'Trung bình',
+    ratingValue: '4.9',
+    reviewCount: 465,
+    ingredients: [
+      {
+        category: 'Sợi mì Spaghetti & nước luộc mì chuẩn Al Dente',
+        items: [
+          '250g - 300g mì Ý Spaghetti khô (ưu tiên sợi làm từ lúa mì cứng Durum Semolina có bề mặt hơi nhám để bám sốt tốt)',
+          '2.5 - 3 lít nước lọc để luộc mì ngập đều',
+          '12g muối hạt (khoảng 2 thìa cà phê — lượng muối vừa phải hơn thường lệ vì thịt xông khói và phô mai đã có vị mặn sẵn)',
+          'Giữ lại 150ml nước luộc mì nóng giàu tinh bột để nhũ hóa sốt (không cho dầu ăn vào nước luộc)',
+        ],
+      },
+      {
+        category: 'Sốt trứng phô mai sánh mịn (chuẩn Ý — không dùng kem tươi whipping cream)',
+        items: [
+          '3 lòng đỏ trứng gà tươi + 1 quả trứng gà nguyên quả (dùng trứng sạch chất lượng tốt, để ở nhiệt độ phòng)',
+          '60g - 70g phô mai Pecorino Romano bào thật mịn (hoặc trộn 50% Pecorino Romano + 50% Parmesan; nếu chỉ có Parmesan dùng 70g Parmesan)',
+          '1.5 thìa cà phê tiêu đen nguyên hạt rang thơm nhẹ rồi giã dập vừa (linh hồn hương thơm của Carbonara)',
+        ],
+      },
+      {
+        category: 'Thịt xông khói giòn thơm & hoàn thiện',
+        items: [
+          '150g thịt má heo muối Ý (Guanciale), thịt ba chỉ muối Pancetta hoặc thịt xông khói (Bacon) cắt thanh nhỏ dày 0.5cm',
+          '1 thìa cà phê dầu ô liu nguyên chất (chỉ thêm nếu dùng thịt xông khói ít mỡ)',
+          '15g phô mai bào mịn thêm để rắc phủ mặt đĩa khi thưởng thức',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Rang giã tiêu đen & pha hỗn hợp sốt trứng phô mai sánh sệt',
+        time: '8 phút',
+        heat: 'Rang khô tiêu 1 phút lửa nhỏ; pha sốt nguội',
+        goal: 'Tiêu đen dậy hương thơm nồng đặc trưng; hỗn hợp trứng và phô mai hòa quyện mịn sệt không lợn cợn',
+        actionPoints: [
+          'Bắc chảo khô lên bếp ở lửa nhỏ, cho 1.5 thìa cà phê tiêu đen nguyên hạt vào rang khoảng 45 - 60 giây đến khi dậy mùi thơm cay nồng rồi trút ra cối giã dập vừa (chừa lại 1/3 để rắc lên đĩa sau cùng).',
+          'Trong âu lớn, cho 3 lòng đỏ trứng + 1 quả trứng nguyên quả (đã để nhiệt độ phòng) vào đánh tan đều bằng phới lồng.',
+          'Trộn 60g - 70g phô mai Pecorino Romano/Parmesan bào thật mịn và 2/3 phần tiêu đen giã dập vào âu trứng, khuấy đều đến khi thu được hỗn hợp sệt vàng óng như kem đặc.',
+        ],
+        description:
+          'Rang nhanh tiêu đen nguyên hạt trên chảo khô cho thơm rồi giã dập. Đánh tan 3 lòng đỏ + 1 quả trứng nguyên quả với 60 - 70g phô mai bào thật mịn và 2/3 lượng tiêu đen giã dập thành hỗn hợp sệt vàng óng.',
+        tip: 'Mì Ý Carbonara truyền thống chuẩn Ý hoàn toàn KHÔNG dùng kem tươi (whipping cream), hành tây hay tỏi; độ béo ngậy và sánh mịn đến từ lòng đỏ trứng nhũ hóa cùng phô mai bào mịn và nước luộc mì.',
+      },
+      {
+        step: 2,
+        title: 'Áp chảo thịt xông khói lửa nhỏ vừa cho giòn rụm & tiết mỡ vàng thơm',
+        time: '8 phút',
+        heat: 'Lửa nhỏ vừa',
+        goal: 'Thịt xông khói xém vàng giòn bên ngoài, giữ được độ mềm bên trong và tiết hết phần mỡ thơm tạo nền cho sốt',
+        actionPoints: [
+          'Cho 150g thịt Guanciale / Pancetta / Bacon cắt thanh dày 0.5cm vào chảo sâu lòng (cho vào từ lúc chảo còn nguội, thêm 1 thìa cà phê dầu ô liu nếu là bacon ít mỡ).',
+          'Bật lửa nhỏ vừa, áp chảo từ từ 6 - 8 phút cho mỡ từ thịt tiết ra dần và các miếng thịt chín vàng giòn đều các mặt mà không bị cháy khét.',
+          'Vớt 2/3 phần thịt giòn ra đĩa lót giấy thấm dầu để giữ độ giòn khi rắc lên mặt mì, giữ lại khoảng 2 - 3 thìa canh mỡ thơm vàng và 1/3 thịt trong chảo rồi tắt bếp.',
+        ],
+        description:
+          'Đặt thịt xông khói cắt thanh vào chảo nguội, áp chảo lửa nhỏ vừa 6 - 8 phút cho thịt tiết mỡ thơm và vàng giòn đều. Vớt bớt 2/3 phần thịt giòn để riêng giữ giòn, giữ lại khoảng 2 - 3 thìa canh mỡ thịt trong chảo rồi tắt bếp.',
+        tip: 'Bắt đầu áp chảo từ chảo nguội ở lửa nhỏ vừa giúp mỡ tiết ra từ từ và miếng thịt giòn đều từ trong ra ngoài mà không bị cháy sém bên ngoài.',
+      },
+      {
+        step: 3,
+        title: 'Luộc mì Spaghetti chuẩn Al Dente & giữ lại nước luộc mì giàu tinh bột',
+        time: '10 phút',
+        heat: 'Nước sôi bùng trên lửa lớn',
+        goal: 'Sợi mì dai mềm vừa chín tới (Al Dente), không quá mặn và nước luộc đục giàu tinh bột để làm chất kết dính sốt',
+        actionPoints: [
+          'Đun sôi bùng 2.5 - 3 lít nước lọc, hòa tan 12g muối hạt (ít muối hơn bình thường vì phô mai và thịt xông khói đã mặn; tuyệt đối không cho dầu ăn vào nước luộc).',
+          'Thả 250g - 300g mì Spaghetti theo hình cánh quạt vào nồi, đảo nhẹ để sợi mì tơi rời và luộc mở vung 7 - 8 phút (ít hơn hướng dẫn bao bì 1 - 2 phút) đến khi đạt độ Al Dente.',
+          'Múc giữ lại ngay 150ml nước luộc mì nóng giàu tinh bột. Dùng kẹp gắp vớt mì trực tiếp sang chảo thịt xông khói đã tắt bếp (KHÔNG xả mì qua nước lạnh).',
+        ],
+        description:
+          'Luộc Spaghetti với 2.5 - 3 lít nước và 12g muối (không dầu ăn) trong 7 - 8 phút để đạt độ Al Dente. Múc giữ lại 150ml nước luộc mì nóng giàu tinh bột rồi gắp mì trực tiếp vào chảo mỡ thịt xông khói.',
+        tip: 'Giảm lượng muối trong nước luộc mì khoảng 20 - 30% so với các món sốt cà chua để tổng thể món Carbonara hòa quyện đậm đà vừa miệng, không bị gắt mặn.',
+      },
+      {
+        step: 4,
+        title: 'Tắt bếp, đảo mì & nhũ hóa sốt trứng phô mai mượt mà không vón cục',
+        time: '4 phút',
+        heat: 'TẮT BẾP HOÀN TOÀN (nhiệt độ lý tưởng ~65 - 70°C)',
+        goal: 'Trứng và phô mai tan chảy nhũ hóa thành lớp sốt kem vàng óng sánh mượt áo kín sợi mì, tuyệt đối không bị lợn cợn trứng bác',
+        actionPoints: [
+          'Đảm bảo chảo đã TẮT BẾP hoàn toàn và không còn sôi xèo gắt. Đảo mì với mỡ thịt xông khói và thêm ngay 60ml nước luộc mì ấm để hạ nhiệt mặt chảo xuống khoảng 65 - 70°C.',
+          'Vừa rưới từ từ hỗn hợp sốt trứng phô mai vào chảo vừa dùng kẹp gắp đảo nhanh tay liên tục (hoặc lắc đều chảo) để nhiệt ấm nhẹ từ sợi mì làm chín tiệt trùng và nhũ hóa trứng.',
+          'Rưới thêm từng thìa nhỏ nước luộc mì ấm nếu sốt còn đặc cho đến khi thu được lớp sốt kem vàng óng mượt mà, sánh đặc vừa phải bám chặt vào từng sợi mì.',
+        ],
+        description:
+          'Chắc chắn đã TẮT BẾP hoàn toàn, đảo mì trong chảo mỡ thịt với 60ml nước luộc mì ấm cho dịu nhiệt. Rưới từ từ hỗn hợp trứng phô mai vào, đảo nhanh liên tục và thêm từng chút nước luộc mì đến khi sốt kem vàng óng sánh mịn áo đều sợi mì.',
+        tip: 'Đây là bước quyết định thành công: KHÔNG BAO GIỜ bật lửa khi đổ sốt trứng vào chảo! Nếu chảo quá nóng trên 75°C trứng sẽ đông đặc thành trứng bác; nếu muốn giữ ấm an toàn tuyệt đối, bạn có thể đặt chảo mì lên trên nồi nước ấm đã tắt bếp (cách thủy nhẹ).',
+      },
+      {
+        step: 5,
+        title: 'Cuộn mì ra đĩa sâu lòng, rắc thịt xông khói giòn, tiêu đen & dùng nóng',
+        time: '2 phút',
+        heat: 'Thưởng thức ngay khi vừa xong',
+        goal: 'Đĩa mì Ý Carbonara nóng ấm, béo ngậy thanh thoát, sợi mì óng ả xen lẫn thịt xông khói giòn rụm và hương tiêu đen thơm nức',
+        actionPoints: [
+          'Dùng kẹp gắp và vá sâu lòng cuộn mì thành tháp tròn đẹp mắt đặt vào đĩa (nên tráng ấm đĩa trước để giữ sốt sánh mượt lâu hơn), rưới nốt phần sốt kem còn lại trong chảo lên trên.',
+          'Rắc phần thịt xông khói giòn đã để riêng lên đỉnh, bào thêm 15g phô mai Pecorino/Parmesan mịn như tuyết và rắc nốt phần tiêu đen giã dập.',
+          'Thưởng thức ngay lập tức khi món ăn còn ấm nóng để cảm nhận độ sánh mượt tan chảy của sốt kem trứng phô mai (Carbonara nguội sẽ nhanh đặc lại).',
+        ],
+        description:
+          'Cuộn mì ra đĩa sâu lòng, rưới phần sốt kem vàng óng còn lại, rắc thịt xông khói giòn, phô mai bào mịn và tiêu đen giã dập rồi thưởng thức ngay khi còn ấm nóng.',
+        tip: 'Mì Ý Carbonara ngon nhất trong 5 phút đầu sau khi hoàn thành; nếu để hơi nguội sốt bị đặc lại, bạn chỉ cần rưới 1 thìa nước luộc mì nóng đảo nhẹ là sốt lại bóng mượt như mới.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết làm Mì Ý Carbonara hấp dẫn chuẩn vị nhà hàng Ý: 1. Không dùng kem tươi whipping cream mà nhũ hóa từ lòng đỏ trứng gà + phô mai bào thật mịn + nước luộc mì giàu tinh bột để sốt béo thơm thanh thoát, không ngấy; 2. Luôn TẮT BẾP hoàn toàn và làm dịu chảo bằng chút nước luộc mì trước khi rưới trứng phô mai để tránh trứng bị chín vón cục; 3. Rang tiêu đen nguyên hạt rồi giã dập để giải phóng tinh dầu thơm cay đặc trưng; 4. Vớt 2/3 thịt xông khói giòn để riêng rắc sau cùng giúp từng miếng ăn có độ giòn rụm tương phản với sợi mì sánh mịn.',
+    recommendedSauce:
+      'Rắc thêm phô mai Pecorino Romano/Parmesan bào mịn và tiêu đen mới xay; dùng kèm salad dầu giấm thanh mát hoặc soda chanh bạc hà giúp cân bằng vị béo thơm hoàn hảo.',
+  },
+  'mi-y-aglio-olio': {
+    dishId: 'mi-y-aglio-olio',
+    dishName: 'Mì Ý Aglio e Olio',
+    seoTitle: 'Cách Làm Mì Ý Aglio e Olio Siêu Ngon Tại Nhà',
+    description:
+      'Hướng dẫn chi tiết cách làm mì Ý Aglio e Olio siêu ngon tại nhà chuẩn vị Napoli – Ý: bí quyết thái lát và phi tỏi vàng rơm trên lửa nhỏ để thơm ngọt không đắng, xào tôm sú giòn ngọt và nhũ hóa dầu ô liu Extra Virgin cùng nước luộc mì giàu tinh bột thành lớp sốt sánh mượt thanh nhẹ.',
+    prepTime: '10 phút (thái lát tỏi mỏng đều, bóc vỏ tôm & băm mùi tây)',
+    cookTime: '15 phút (luộc mì Al Dente, áp chảo tôm, phi tỏi dầu ô liu & nhũ hóa sốt)',
+    totalTime: '25 phút',
+    servings: '2 - 3 người ăn',
+    calories: '510 kcal',
+    difficulty: 'Dễ',
+    ratingValue: '4.9',
+    reviewCount: 412,
+    ingredients: [
+      {
+        category: 'Sợi mì Spaghetti & nước luộc mì chuẩn Al Dente',
+        items: [
+          '250g - 300g mì Ý Spaghetti khô (ưu tiên loại làm từ lúa mì cứng Durum Semolina có bề mặt hơi nhám)',
+          '2.5 - 3 lít nước lọc để luộc mì ngập đều',
+          '15g muối hạt (khoảng 1 thìa canh gạt — giúp sợi mì đậm đà từ bên trong)',
+          'Giữ lại 150ml nước luộc mì nóng giàu tinh bột để nhũ hóa dầu ô liu thành sốt sánh bóng (tuyệt đối không cho dầu ăn vào nước luộc)',
+        ],
+      },
+      {
+        category: 'Dầu ô liu tỏi ớt Aglio e Olio (linh hồn món ăn)',
+        items: [
+          '60ml (4 thìa canh) dầu ô liu nguyên chất Extra Virgin (EVOO)',
+          '6 - 8 tép tỏi lớn bóc vỏ, thái lát thật mỏng đều nhau (không băm nhuyễn để tránh cháy đắng)',
+          '1 - 1.5 thìa cà phê ớt khô bào mảnh (Chili Flakes) hoặc 1 trái ớt sừng bỏ hạt thái lát',
+          '1 nắm nhỏ lá mùi tây Ý (Parsley tươi) rửa sạch, vẩy ráo băm nhỏ',
+        ],
+      },
+      {
+        category: 'Tôm sú tươi ngọt & gia vị hoàn thiện',
+        items: [
+          '250g tôm sú tươi (hoặc tôm thẻ size vừa) bóc vỏ, rút chỉ lưng, giữ đuôi cho đẹp (có thể bỏ tôm nếu làm bản Aglio e Olio thuần chay cổ điển)',
+          'Gia vị ướp tôm: 1/4 thìa cà phê muối, 1/4 thìa cà phê tiêu đen xay, 1 thìa cà phê dầu ô liu',
+          '1 thìa cà phê nước cốt chanh vàng + chút vỏ chanh vàng bào mỏng (tùy chọn giúp dậy hương thanh mát khi ăn kèm tôm)',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Thái lát tỏi đều tay, sơ chế tôm sú & băm lá mùi tây',
+        time: '10 phút',
+        heat: 'Sơ chế nguội',
+        goal: 'Các lát tỏi mỏng đều giúp chín vàng cùng lúc không bị cháy khét; tôm ráo nước để áp chảo săn ngọt',
+        actionPoints: [
+          'Tỏi bóc vỏ, bỏ mầm xanh giữa tép tỏi (nếu có) rồi dùng dao bén thái lát mỏng đều ~1mm. Không nên băm nhuyễn vì tỏi băm rất nhanh cháy đắng khi phi với dầu ô liu.',
+          'Tôm sú bóc vỏ, rút chỉ đen dọc lưng, thấm thật khô bằng giấy bếp rồi ướp nhẹ với 1/4 thìa cà phê muối, 1/4 thìa cà phê tiêu đen và 1 thìa cà phê dầu ô liu.',
+          'Rửa sạch nắm lá mùi tây tươi, vẩy ráo nước rồi thái nhỏ (tách riêng phần cọng non băm nhỏ để phi thơm và phần lá băm để trộn sau cùng).',
+        ],
+        description:
+          'Thái lát mỏng đều 6 - 8 tép tỏi (tránh băm nhuyễn dễ cháy đắng). Sơ chế 250g tôm sú sạch chỉ lưng, thấm khô và ướp nhẹ với chút muối, tiêu, dầu ô liu; thái nhỏ lá mùi tây tươi.',
+        tip: 'Bỏ lõi mầm xanh trong tép tỏi và thái lát mỏng đều nhau là hai mẹo nhỏ giúp dầu tỏi luôn thơm dịu ngọt bùi, không hề bị hăng hay đắng.',
+      },
+      {
+        step: 2,
+        title: 'Luộc mì Spaghetti chuẩn Al Dente & giữ lại nước luộc mì giàu tinh bột',
+        time: '10 phút',
+        heat: 'Nước sôi bùng trên lửa lớn',
+        goal: 'Sợi mì dai vừa chín tới (Al Dente) và thu được nước luộc mì giàu tinh bột để làm chất nhũ hóa dầu ô liu',
+        actionPoints: [
+          'Đun sôi bùng 2.5 - 3 lít nước lọc, hòa tan 15g muối hạt (tuyệt đối không thêm dầu ăn vào nước luộc).',
+          'Thả 250g - 300g Spaghetti vào nồi, đảo nhẹ chống dính và luộc mở vung 7 - 8 phút (ít hơn hướng dẫn bao bì 1 - 2 phút) để đạt độ Al Dente.',
+          'Trước khi tắt bếp vớt mì, múc giữ lại 150ml nước luộc mì nóng hơi đục giàu tinh bột. Vớt mì ra rổ để ráo nhẹ (không xả nước lạnh) hoặc canh thời gian luộc xong đúng lúc chảo dầu tỏi vừa hoàn tất.',
+        ],
+        description:
+          'Luộc Spaghetti trong 2.5 - 3 lít nước pha 15g muối (không dầu ăn) khoảng 7 - 8 phút để đạt độ Al Dente. Múc giữ lại 150ml nước luộc mì nóng giàu tinh bột và không xả mì qua nước lạnh.',
+        tip: 'Mẹo canh thời gian chuẩn nhà hàng: thả mì vào luộc ngay khi bắt đầu bắc chảo xào tôm và phi tỏi; khi mì đạt Al Dente cũng là lúc chảo dầu tỏi sẵn sàng để cho mì vào đảo trực tiếp.',
+      },
+      {
+        step: 3,
+        title: 'Áp chảo nhanh tôm sú lửa vừa lớn cho săn hồng giòn ngọt',
+        time: '3 phút',
+        heat: 'Lửa vừa lớn',
+        goal: 'Tôm sú chín cong vừa tới, vỏ đỏ cam đẹp mắt, thịt giòn ngọt mọng nước không bị dai khô',
+        actionPoints: [
+          'Làm nóng chảo rộng đáy với 1 thìa canh dầu ô liu (trích từ 4 thìa đã chuẩn bị) trên lửa vừa lớn.',
+          'Xếp tôm sú dàn thành một lớp trên mặt chảo, áp chảo khoảng 60 - 90 giây mỗi mặt đến khi tôm chuyển màu đỏ hồng cong nhẹ hình chữ C là chín tới.',
+          'Gắp ngay tôm ra đĩa để riêng nhằm tránh tôm bị chín quá lửa và dai khô trong lúc phi thơm tỏi.',
+        ],
+        description:
+          'Làm nóng 1 thìa canh dầu ô liu trên lửa vừa lớn, xếp tôm dàn đều mặt chảo áp chảo nhanh 60 - 90 giây mỗi mặt cho chín hồng giòn ngọt rồi gắp tạm ra đĩa.',
+        tip: 'Không xào tôm chung quá lâu với tỏi; tách riêng bước áp chảo nhanh tôm giúp tôm vừa săn thơm vừa giữ độ ngọt giòn mọng nước.',
+      },
+      {
+        step: 4,
+        title: 'Phi tỏi thái lát & ớt khô trong dầu ô liu ở lửa nhỏ (Infuse Oil)',
+        time: '4 phút',
+        heat: 'Lửa nhỏ (tuyệt đối không dùng lửa lớn)',
+        goal: 'Tinh dầu tỏi và ớt khô hòa quyện vào dầu ô liu thành nền dầu thơm nức, lát tỏi vàng rơm dịu ngọt không cháy đen',
+        actionPoints: [
+          'Hạ bếp xuống lửa nhỏ (hoặc để chảo dịu nhiệt 20 giây), rót 3 thìa canh dầu ô liu Extra Virgin còn lại vào chảo.',
+          'Cho toàn bộ tỏi thái lát (và chút cọng mùi tây băm nếu có) vào đảo nhẹ nhàng liên tục trong 2 - 3 phút để tỏi tiết hết hương thơm vào dầu và chuyển sang màu vàng rơm nhạt nhẹ nhàng.',
+          'Thêm 1 - 1.5 thìa cà phê ớt khô bào mảnh (Chili Flakes) vào đảo khoảng 15 - 20 giây cho dầu lên màu cam óng thơm cay nồng rồi nhấc chảo khỏi bếp hoặc hạ lửa mức thấp nhất nếu mì chưa kịp vớt.',
+        ],
+        description:
+          'Rót 3 thìa canh dầu ô liu Extra Virgin vào chảo ở lửa nhỏ, phi từ từ tỏi thái lát 2 - 3 phút đến khi vàng rơm nhạt dậy mùi thơm ngọt. Cho ớt khô Chili Flakes vào đảo nhanh 15 - 20 giây cho dầu dậy hương cay nhẹ.',
+        tip: 'Chú ý canh màu tỏi rất kỹ: hãy cho ớt khô và chuẩn bị đổ nước luộc mì ngay khi viền lát tỏi vừa chuyển vàng rơm nhạt vì tỏi tiếp tục chín thêm bởi nhiệt dư của dầu; tỏi quá nâu sẽ bị đắng.',
+      },
+      {
+        step: 5,
+        title: 'Nhũ hóa dầu ô liu cùng nước luộc mì, đảo tôm & mùi tây thưởng thức nóng',
+        time: '3 phút',
+        heat: 'Lửa nhỏ vừa',
+        goal: 'Dầu ô liu và nước luộc mì nhũ hóa thành lớp sốt sánh bóng áo đều sợi mì, hoàn toàn không bị đọng dầu ngấy',
+        actionPoints: [
+          'Cho mì Spaghetti Al Dente vừa vớt vào thẳng chảo dầu tỏi ớt, rót ngay 80 - 100ml nước luộc mì nóng giàu tinh bột vào chảo.',
+          'Đảo xóc nhanh tay liên tục trên lửa nhỏ vừa 1 - 2 phút cho đến khi nước luộc mì hòa quyện với dầu ô liu thành lớp sốt hơi sánh bóng ôm trọn từng sợi mì (bổ sung thêm 1 - 2 thìa nước luộc mì nếu thấy khô).',
+          'Trút tôm sú đã áp chảo, lá mùi tây băm nhỏ, 1 thìa cà phê nước cốt chanh vàng (và chút vỏ chanh bào nếu thích) vào đảo đều 30 giây, nêm thêm muối tiêu vừa miệng rồi tắt bếp.',
+          'Cuộn mì ra đĩa, xếp tôm sú và lát tỏi vàng thơm lên trên, rắc thêm chút mùi tây tươi rồi thưởng thức ngay khi còn nóng.',
+        ],
+        description:
+          'Cho mì Spaghetti vào chảo dầu tỏi ớt cùng 80 - 100ml nước luộc mì nóng, đảo xóc nhanh 1 - 2 phút để nhũ hóa thành sốt sánh bóng. Trút tôm sú, lá mùi tây băm và chút nước cốt chanh vàng vào đảo đều 30 giây, nêm vừa ăn rồi bày đĩa dùng nóng.',
+        tip: 'Nhũ hóa dầu ô liu với nước luộc mì giàu tinh bột chính là bí quyết biến dầu ăn lỏng lẻo thành nước sốt mượt mà bám dính sợi mì mà ăn không hề bị ngán dầu.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết làm Mì Ý Aglio e Olio siêu ngon chuẩn vị Ý: 1. Thái tỏi thành lát mỏng đều (không băm nhuyễn) và luôn phi ở lửa nhỏ đến khi vừa vàng rơm nhạt để dầu ô liu thơm ngọt dịu, tuyệt đối không bị cháy đắng; 2. Bắt buộc giữ lại nước luộc mì giàu tinh bột (không cho dầu ăn vào nước luộc) để nhũ hóa cùng dầu ô liu Extra Virgin tạo độ sánh óng thanh thoát; 3. Áp chảo nhanh tôm sú riêng và vớt ra trước giúp tôm luôn giòn ngọt không bị dai; 4. Thêm một chút nước cốt chanh vàng và lá mùi tây tươi ở giây cuối giúp món ăn dậy hương tươi mát bùng vị.',
+    recommendedSauce:
+      'Vắt thêm vài giọt chanh vàng tươi hoặc rắc nhẹ ớt bột khô (Chili Flakes) nếu ăn cay; có thể rắc ít phô mai Parmesan bào sợi tùy thích và thưởng thức cùng trà đào cam sả hoặc nước ép táo mát lạnh.',
+  },
+  'mi-y-cua-sot-kem-ca': {
+    dishId: 'mi-y-cua-sot-kem-ca',
+    dishName: 'Mì Ý Sốt Cua Kem Cà Chua',
+    seoTitle: 'Cách Làm Mì Ý Sốt Cua Kem Cà Chua Siêu Ngon Tại Nhà',
+    description:
+      'Hướng dẫn chi tiết cách làm mì Ý sốt cua kem cà chua siêu ngon tại nhà chuẩn vị Ý: bí quyết xào thịt cua biển với bơ tỏi và chút rượu vang trắng để dậy ngọt không tanh, kết hợp sốt cà chua nghiền và kem tươi trên lửa nhỏ tạo màu hồng Pink Sauce sánh mịn, không tách béo.',
+    prepTime: '15 phút (rà sạch sụn cua, chần lột vỏ băm cà chua & băm nhuyễn hành tỏi)',
+    cookTime: '22 phút (xào cua thơm ngọt, nấu sốt kem cà chua hồng, luộc mì Al Dente & trộn sốt)',
+    totalTime: '37 phút',
+    servings: '2 - 3 người ăn',
+    calories: '640 kcal',
+    difficulty: 'Dễ',
+    ratingValue: '4.9',
+    reviewCount: 384,
+    ingredients: [
+      {
+        category: 'Sợi mì Spaghetti (hoặc Linguine) & nước luộc mì Al Dente',
+        items: [
+          '250g - 300g mì Ý Spaghetti khô (hoặc Linguine bản dẹt nhẹ giúp bám sốt kem cà chua cực tốt)',
+          '2.5 - 3 lít nước lọc để luộc mì ngập đều',
+          '15g muối hạt (1 thìa canh gạt — tuyệt đối không cho dầu ăn vào nước luộc mì)',
+          'Giữ lại 120ml nước luộc mì nóng giàu tinh bột để điều chỉnh độ sánh mượt của sốt',
+        ],
+      },
+      {
+        category: 'Thịt cua biển tươi ngọt & gia vị khử tanh',
+        items: [
+          '220g thịt cua biển tươi gỡ sẵn (chọn phần thịt đùi, thịt càng cua chắc ngọt và chút gạch cua nếu có)',
+          '1 thìa canh hành tím (hoặc hành tây trắng) băm thật nhuyễn; 3 tép tỏi băm nhuyễn',
+          '30ml rượu vang trắng nấu bếp (hoặc 1 thìa cà phê rượu trắng/nước gừng gạn nhẹ — giúp cua sạch mùi tanh, dậy vị thanh sang)',
+          '15g bơ lạt; 1 thìa canh dầu ô liu nguyên chất; 1/3 thìa cà phê tiêu đen xay',
+        ],
+      },
+      {
+        category: 'Sốt kem cà chua hồng (Pink Sauce) & hoàn thiện',
+        items: [
+          '300g cà chua chín đỏ (bỏ vỏ bỏ hạt, băm nhuyễn hoặc dùng cà chua hộp nghiền Passata/Crushed Tomatoes cho màu đẹp mịn)',
+          '1.5 thìa canh tương cà chua cô đặc (Tomato Paste — tạo nền đỏ cam đậm vị)',
+          '180ml kem tươi nấu bếp (Cooking Cream hoặc Whipping Cream không đường)',
+          '1 thìa cà phê lá húng quế Tây khô (Basil) hoặc Oregano; vài lá mùi tây/húng quế tươi trang trí',
+          'Gia vị nêm: 1/2 - 1 thìa cà phê muối, 1 thìa cà phê đường (cân bằng độ chua cà chua), 25g phô mai Parmesan bào mịn (lượng vừa phải để không lấn át vị ngọt cua)',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Kiểm tra sạch sụn cua, sơ chế cà chua & băm nhuyễn hành tỏi',
+        time: '15 phút',
+        heat: 'Sơ chế nguội',
+        goal: 'Thịt cua sạch hoàn toàn mảnh vỏ cứng và giữ nguyên thớ ngọt; cà chua mịn nhuyễn giúp sốt không bị lợn cợn vỏ hạt',
+        actionPoints: [
+          'Đổ 220g thịt cua ra khay rộng, dùng ngón tay rà nhẹ nhàng để nhặt sạch hoàn toàn các mảnh vỏ, sụn cua còn sót lại mà không làm nát vụn thớ thịt cua.',
+          'Khía chữ thập đáy 300g cà chua chín, chần nước sôi 30 giây rồi ngâm nước đá, bóc vỏ, bỏ hạt và băm/xay nhuyễn (nếu dùng cà chua hộp nghiền sẵn Passata thì bỏ qua bước này).',
+          'Băm thật nhuyễn hành tím (hoặc hành tây) và 3 tép tỏi để phi thơm mượt mà trong sốt.',
+        ],
+        description:
+          'Rà sạch sụn và mảnh vỏ trong 220g thịt cua biển (giữ nguyên thớ). Chần lột vỏ, bỏ hạt và băm nhuyễn 300g cà chua chín; băm nhuyễn hành tím và tỏi.',
+        tip: 'Nên ưu tiên thịt cua tươi hấp chín tự gỡ hoặc thịt cua tươi bảo quản mát (tránh cua đóng hộp ngâm muối lâu ngày) để món Mì Ý giữ được vị ngọt thanh tự nhiên của hải sản.',
+      },
+      {
+        step: 2,
+        title: 'Xào thơm thịt cua với bơ tỏi & rượu vang trắng khử tanh',
+        time: '5 phút',
+        heat: 'Lửa vừa',
+        goal: 'Thịt cua săn thơm mùi bơ tỏi, ngọt thịt đậm vị và hoàn toàn không còn mùi tanh biển',
+        actionPoints: [
+          'Làm nóng chảo rộng với 1 thìa canh dầu ô liu và 15g bơ lạt ở lửa vừa, cho 1/2 phần hành tỏi băm vào phi thơm dậy mùi (không để cháy vàng sậm).',
+          'Cho thịt cua vào chảo đảo nhẹ nhàng bằng phới dẹt để giữ nguyên miếng thịt cua đẹp mắt, nêm 1/4 thìa cà phê muối và 1/3 thìa cà phê tiêu đen.',
+          'Rưới đều 30ml rượu vang trắng vào chảo, đảo thêm khoảng 1 - 2 phút cho hơi cồn bay hết chỉ còn hương thơm thanh ngọt rồi gắp cua ra đĩa riêng (chừa 1/3 thớ cua đẹp nhất để đặt lên đỉnh đĩa sau cùng).',
+        ],
+        description:
+          'Phi thơm 1/2 hành tỏi với dầu ô liu và 15g bơ lạt, cho thịt cua vào đảo nhẹ tay kèm chút muối tiêu và 30ml rượu vang trắng trong 1 - 2 phút cho sạch mùi tanh và dậy vị ngọt rồi trút riêng ra đĩa.',
+        tip: 'Đảo nhẹ tay bằng phới silicon hoặc thìa gỗ dẹt khi xào cua để thớ thịt cua không bị vỡ nát vụn.',
+      },
+      {
+        step: 3,
+        title: 'Nấu nền sốt cà chua & hòa kem tươi tạo sốt hồng Pink Sauce sánh mịn',
+        time: '12 phút',
+        heat: 'Lửa vừa rồi hạ lửa nhỏ nhất khi cho kem',
+        goal: 'Sốt có màu hồng cam mộng mơ óng mượt, vị chua thanh của cà chua hòa quyện độ béo dịu của kem tươi, tuyệt đối không bị tách dầu',
+        actionPoints: [
+          'Dùng lại chảo vừa xào cua, thêm chút dầu ô liu nếu chảo khô, phi thơm phần hành tỏi băm còn lại rồi cho 1.5 thìa canh Tomato Paste vào đảo 1 phút cho dậy màu đỏ đẹp.',
+          'Đổ 300g cà chua băm nhuyễn (hoặc Passata) vào nấu trên lửa vừa nhỏ 6 - 8 phút cho sốt sánh đặc bớt nước và dịu vị chua gắt.',
+          'Hạ bếp về lửa NHỎ NHẤT (tuyệt đối không để sốt sôi bùng), rót từ từ 180ml kem tươi Cooking/Whipping Cream vào khuấy đều liên tục đến khi thu được hỗn hợp sốt hồng Pink Sauce sánh mượt đồng nhất.',
+          'Nêm 1/2 thìa cà phê muối, 1 thìa cà phê đường cân bằng vị và 1 thìa cà phê lá Basil/Oregano khô, khuấy nhẹ giữ ấm trên lửa liu riu.',
+        ],
+        description:
+          'Phi thơm hành tỏi còn lại với Tomato Paste, đổ cà chua băm vào nấu sánh 6 - 8 phút. Hạ lửa thật nhỏ rồi rót từ từ 180ml kem tươi vào khuấy đều cho sốt chuyển màu hồng Pink Sauce mịn mượt; nêm muối, đường và lá thơm vừa ăn.',
+        tip: 'Bí quyết chống tách dầu vón cục khi làm sốt hồng (Pink Sauce): luôn nấu cà chua cho bớt acid chua và sệt lại trước, sau đó hạ lửa thật nhỏ mới đổ kem tươi vào khuấy nhẹ, không đun sôi mạnh lại lần nữa.',
+      },
+      {
+        step: 4,
+        title: 'Luộc mì Spaghetti chuẩn Al Dente & giữ lại nước luộc mì',
+        time: '10 phút',
+        heat: 'Nước sôi bùng trên lửa lớn',
+        goal: 'Sợi mì dai mềm vừa chín tới (Al Dente) và bề mặt có độ nhám tự nhiên giúp bám quyện trọn vẹn lớp sốt kem cua',
+        actionPoints: [
+          'Đun sôi bùng 2.5 - 3 lít nước lọc, hòa tan 15g muối hạt (1 thìa canh gạt; không cho dầu ăn vào nước luộc).',
+          'Thả 250g - 300g Spaghetti vào nồi, đảo nhẹ chống dính và luộc mở vung 7 - 8 phút (ít hơn hướng dẫn bao bì 1 - 2 phút) đến khi đạt độ Al Dente.',
+          'Múc giữ lại 120ml nước luộc mì nóng giàu tinh bột, sau đó vớt mì ráo nước (không xả nước lạnh) cho thẳng sang chảo sốt.',
+        ],
+        description:
+          'Luộc Spaghetti với 2.5 - 3 lít nước và 15g muối (không dầu ăn) trong 7 - 8 phút cho đạt độ Al Dente. Múc giữ lại 120ml nước luộc mì nóng rồi vớt mì cho thẳng vào chảo sốt.',
+        tip: 'Bạn có thể bắc nồi nước luộc mì song song từ đầu Bước 3 để khi sốt hồng vừa hoàn thành cũng là lúc mì chín tới Al Dente, không bị nguội dính.',
+      },
+      {
+        step: 5,
+        title: 'Trộn mì cùng sốt cua kem cà chua hồng & thưởng thức nóng hổi',
+        time: '3 phút',
+        heat: 'Lửa thật nhỏ',
+        goal: 'Từng sợi mì óng ả quyện đều sốt hồng sánh mịn và thịt cua ngọt đậm, béo ngậy mà vẫn thanh thoát không ngán',
+        actionPoints: [
+          'Cho mì Spaghetti vừa vớt vào chảo sốt hồng trên lửa nhỏ nhất, trút 2/3 lượng thịt cua đã xào và rưới thêm 50 - 70ml nước luộc mì vào đảo đều tay 1 - 2 phút cho sốt sánh bóng ôm chặt từng sợi mì.',
+          'Tắt bếp, rắc thêm 25g phô mai Parmesan bào mịn (nếu thích, tránh cho quá nhiều làm át hương cua) và đảo nhanh 1 lượt cho phô mai tan quyện vào sốt.',
+          'Cuộn mì ra đĩa sâu lòng, xếp 1/3 phần thịt cua nguyên thớ lên đỉnh đĩa, rắc chút tiêu đen mới xay, lá mùi tây/Basil tươi (thêm chút vỏ chanh vàng bào mỏng nếu có) rồi thưởng thức ngay khi còn nóng.',
+        ],
+        description:
+          'Đảo mì cùng 2/3 thịt cua và 50 - 70ml nước luộc mì trong chảo sốt hồng trên lửa nhỏ 1 - 2 phút cho sốt áo đều sợi mì. Tắt bếp, cuộn ra đĩa, xếp phần cua nguyên thớ lên đỉnh, rắc nhẹ Parmesan, tiêu đen và lá thơm rồi dùng nóng.',
+        tip: 'Một chút vỏ chanh vàng bào thật mỏng rắc lên sau cùng giúp khử hoàn toàn cảm giác ngấy của kem tươi và tôn lên vị ngọt tươi mát của thịt cua biển.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết làm Mì Ý sốt cua kem cà chua (Pink Sauce) siêu ngon chuẩn nhà hàng Ý: 1. Rà sạch sụn cua và xào nhanh cua với bơ tỏi + chút rượu vang trắng để giữ nguyên thớ thịt ngọt thơm, sạch mùi tanh; 2. Luôn nấu cô đặc sốt cà chua trước rồi hạ lửa thật nhỏ mới cho kem tươi vào khuấy đều giúp sốt hồng mịn mượt, không bị tách béo; 3. Dùng nước luộc mì giàu tinh bột (không cho dầu ăn khi luộc) để điều chỉnh độ sánh óng hoàn hảo khi đảo mì; 4. Chỉ dùng lượng phô mai Parmesan vừa phải kết hợp chút vỏ chanh vàng bào hoặc tiêu đen mới xay để làm nổi bật vị ngọt thanh của cua biển.',
+    recommendedSauce:
+      'Dùng kèm bánh mì bơ tỏi nướng giòn để quẹt phần sốt cua kem cà chua béo thơm còn lại trên đĩa; rắc thêm chút ớt bột khô (Chili Flakes) nếu thích vị cay nhẹ và thưởng thức cùng trà trái cây hoặc soda chanh mát lạnh.',
+  },
+  'lasagna-bo-dut-lo': {
+    dishId: 'lasagna-bo-dut-lo',
+    dishName: 'Lasagna Bò Đút Lò',
+    seoTitle: 'Cách Làm Lasagna Bò Đút Lò Thơm Ngon Tại Nhà',
+    description:
+      'Hướng dẫn chi tiết cách làm Lasagna bò đút lò thơm ngon tại nhà chuẩn vị Ý: cách nấu sốt bò băm Bolognese sánh đậm không chảy nước, bí quyết làm sốt kem trắng Béchamel mịn mượt không vón cục, xếp tầng lá mì cùng Mozzarella & Parmesan nướng vàng óng kéo sợi.',
+    prepTime: '25 phút (băm nhỏ rau củ, nấu sốt Bolognese, nấu sốt Béchamel & xếp tầng)',
+    cookTime: '55 phút (hầm sốt bò sánh đặc, chần lá mì & đút lò 190 - 200°C)',
+    totalTime: '80 phút',
+    servings: '4 - 5 người ăn (1 khuôn 20x25cm)',
+    calories: '780 kcal',
+    difficulty: 'Trung bình',
+    ratingValue: '4.9',
+    reviewCount: 446,
+    ingredients: [
+      {
+        category: 'Lá mì Lasagna & bộ đôi phô mai kéo sợi',
+        items: [
+          '9 - 12 lá mì Lasagna khô (khoảng 250g — dùng loại thường cần chần sơ hoặc loại No-Boil nướng trực tiếp)',
+          '200g phô mai Mozzarella bào sợi (giúp kéo sợi dẻo béo hấp dẫn)',
+          '60g phô mai Parmesan bào mịn (tạo hương béo mặn đậm đà giữa các tầng và lớp mặt vàng thơm)',
+        ],
+      },
+      {
+        category: 'Sốt thịt bò băm Bolognese đậm đà (không chảy nước)',
+        items: [
+          '450g thịt bò băm (thăn vai hoặc nạc dăm có 15 - 20% mỡ để nhân mềm ngọt, chưa ướp muối sớm)',
+          '1 củ hành tây nhỏ (80g), 1/2 củ cà rốt (50g), 1 nhánh cần tây (30g) băm hạt lựu nhỏ; 4 tép tỏi băm nhuyễn',
+          '400g cà chua chín bỏ vỏ bỏ hạt băm nhuyễn (hoặc 1 lon cà chua nghiền Crushed Tomatoes 400g) + 2 thìa canh tương cà cô đặc (Tomato Paste)',
+          '150ml nước dùng bò hoặc nước lọc (có thể thêm 60ml rượu vang đỏ nấu bếp)',
+          '2 thìa canh dầu ô liu; 1 thìa cà phê lá Oregano khô; 1/2 thìa cà phê Basil khô; 1/2 thìa cà phê muối; 1 thìa cà phê đường; 1/2 thìa cà phê tiêu đen',
+        ],
+      },
+      {
+        category: 'Sốt kem trắng Béchamel mịn mượt (tỷ lệ Roux chuẩn)',
+        items: [
+          '40g bơ lạt + 40g bột mì đa dụng (tỷ lệ 1:1 chuẩn sốt Béchamel)',
+          '500ml sữa tươi không đường (hâm ấm nhẹ trước khi khuấy để tuyệt đối không vón cục)',
+          '1/2 thìa cà phê muối; 1/4 thìa cà phê tiêu trắng xay; 1 nhúm nhỏ bột nhục đậu khấu (Nutmeg — tùy chọn cho mùi thơm chuẩn Ý)',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Nấu sốt thịt bò băm Bolognese sánh đặc, không loãng nước',
+        time: '25 phút',
+        heat: 'Lửa lớn khi xào bò rồi hạ lửa nhỏ liu riu',
+        goal: 'Sốt bò băm thơm lừng, thịt tơi mềm, vị chua ngọt hài hòa và sánh đặc vừa phải để khi nướng không làm sũng khuôn bánh',
+        actionPoints: [
+          'Làm nóng 1 thìa canh dầu ô liu trên lửa lớn, cho 450g thịt bò băm dàn đều mặt chảo 1 phút rồi dằm tơi, xào cho đến khi bò săn xém và cạn hoàn toàn nước thừa rồi trút riêng ra đĩa.',
+          'Thêm 1 thìa canh dầu ô liu vào chảo ở lửa vừa, xào thơm hành tây, cà rốt, cần tây băm nhỏ trong 4 - 5 phút rồi phi tỏi 30 giây; tiếp tục cho 2 thìa canh Tomato Paste đảo 1 phút cho lên màu đỏ đẹp.',
+          'Trút thịt bò vào đảo cùng 400g cà chua nghiền/băm và 150ml nước dùng bò (hoặc nước lọc), hạ lửa nhỏ liu riu hầm 15 - 18 phút đến khi sốt cạn bớt nước và sánh đặc. Nêm muối, đường, tiêu đen, Oregano và Basil khô vừa miệng.',
+        ],
+        description:
+          'Xào bò băm lửa lớn cho tơi cạn nước rồi để riêng. Xào thơm hành tây, cà rốt, cần tây, tỏi và Tomato Paste; trút bò cùng cà chua nghiền và nước dùng vào hầm liu riu 15 - 18 phút đến khi sốt sánh đặc, nêm lá thơm và gia vị vừa ăn.',
+        tip: 'Sốt Bolognese cho Lasagna cần sánh đặc hơn một chút so với sốt trộn Spaghetti thường để khi cắt miếng Lasagna đứng tầng đẹp mắt, không bị chảy nước.',
+      },
+      {
+        step: 2,
+        title: 'Nấu sốt kem trắng Béchamel béo mịn, không vón cục',
+        time: '10 phút',
+        heat: 'Lửa nhỏ vừa',
+        goal: 'Sốt Béchamel trắng ngà mịn mượt như lụa, đủ độ sánh phủ lưng muỗng và không hề có cợn bột sống',
+        actionPoints: [
+          'Đun chảy 40g bơ lạt trong nồi/chảo sâu lòng ở lửa nhỏ vừa, rây 40g bột mì đa dụng vào khuấy đều bằng phới lồng trong 1 - 2 phút đến khi hỗn hợp sủi bọt nhẹ và thơm mùi bánh quy bơ (không để bột chuyển màu nâu).',
+          'Giữ lửa nhỏ, rót từ từ từng chút 500ml sữa tươi không đường đã hâm ấm vào nồi, vừa rót vừa đánh liên tục bằng phới lồng (đặc biệt khuấy thật mịn 100ml sữa đầu tiên trước khi rót tiếp).',
+          'Khuấy đều thêm 4 - 5 phút ở lửa nhỏ cho sốt sôi lăn tăn và sánh mượt vừa phủ kín lưng muỗng. Nêm 1/2 thìa cà phê muối, tiêu trắng và chút bột nhục đậu khấu rồi tắt bếp.',
+        ],
+        description:
+          'Đun chảy 40g bơ lạt, khuấy cùng 40g bột mì trong 1 - 2 phút trên lửa nhỏ. Rót từ từ 500ml sữa tươi ấm vào vừa rót vừa đánh liên tục bằng phới lồng đến khi sốt Béchamel sánh mịn, nêm muối, tiêu trắng và nhúm nhục đậu khấu.',
+        tip: 'Làm ấm sữa tươi trước khi rót vào bột bơ (Roux) là bí quyết giúp sốt Béchamel tan mịn hoàn hảo chỉ trong vài phút mà không bị lợn cợn.',
+      },
+      {
+        step: 3,
+        title: 'Chần sơ lá mì Lasagna khô (nếu không dùng loại No-Boil)',
+        time: '6 phút',
+        heat: 'Nước sôi vừa',
+        goal: 'Lá mì mềm dẻo khoảng 70%, không bị rách nát và không dính chồng lên nhau',
+        actionPoints: [
+          'Nếu dùng lá mì Lasagna loại làm sẵn không cần luộc (Oven-Ready / No-Boil), bạn bỏ qua bước luộc này và dùng trực tiếp ở Bước 4.',
+          'Nếu dùng lá mì Lasagna khô truyền thống: đun sôi nồi nước rộng với 1 thìa cà phê muối và 1 thìa cà phê dầu ô liu (riêng lá mì bản rộng nên thêm chút dầu giúp lá không dính dính chặt vào nhau).',
+          'Thả mỗi lần 3 - 4 lá mì vào chần 2 - 3 phút cho hơi mềm dẻo rồi vớt ngay sang thau nước mát, đặt từng lá tách rời lên khăn sạch hoặc khay quét dầu mỏng.',
+        ],
+        description:
+          'Nếu dùng lá mì khô truyền thống, chần mỗi lượt 3 - 4 lá trong nước sôi pha chút muối và dầu ô liu khoảng 2 - 3 phút cho mềm dẻo 70%, nhúng nhanh nước mát rồi xếp tách rời cho ráo (bỏ qua nếu dùng lá mì No-Boil).',
+        tip: 'Không luộc lá mì chín nhừ hoàn toàn vì mì sẽ còn tiếp tục hút ẩm từ sốt Béchamel và sốt cà chua suốt 35 - 40 phút trong lò nướng.',
+      },
+      {
+        step: 4,
+        title: 'Xếp tầng Lasagna bò – sốt Béchamel – phô mai vào khuôn nướng',
+        time: '8 phút',
+        heat: 'Làm nóng lò nướng trước ở 190°C',
+        goal: 'Các tầng nhân phân bổ cân đối 3 - 4 lớp, mặt trên phủ đầy sốt Béchamel và phô mai để nướng không bị khô cứng mép mì',
+        actionPoints: [
+          'Làm nóng lò nướng trước 10 - 15 phút ở 190°C. Phết 1 lớp mỏng sốt Béchamel và chút sốt bò xuống đáy khuôn chữ nhật (~20x25cm) để chống dính và làm mềm lớp mì đáy.',
+          'Xếp kín 1 lớp lá mì Lasagna (có thể bẻ gọn mép cho vừa khuôn), tiếp theo dàn đều 1/3 sốt bò Bolognese, rưới 1/4 sốt trắng Béchamel và rắc Mozzarella cùng Parmesan.',
+          'Lặp lại trình tự `Lá mì -> Sốt bò -> Sốt Béchamel -> Phô mai` thêm 2 - 3 tầng nữa cho hết phần sốt bò.',
+          'Tầng trên cùng đặt lớp lá mì cuối, phủ kín phần sốt Béchamel còn lại (che kín hết các mép lá mì để không bị cháy khô) rồi rải dày phô mai Mozzarella và Parmesan lên mặt.',
+        ],
+        description:
+          'Phết lớp mỏng sốt dưới đáy khuôn 20x25cm, lần lượt xếp 3 - 4 tầng theo thứ tự: lá mì Lasagna, sốt bò Bolognese, sốt trắng Béchamel và phô mai Mozzarella – Parmesan. Lớp trên cùng phủ kín sốt Béchamel và rải dày hai loại phô mai.',
+        tip: 'Luôn đảm bảo sốt Béchamel và phô mai phủ kín 4 góc lá mì trên cùng để khi đút lò mép mì luôn mềm béo, không bị khô cứng.',
+      },
+      {
+        step: 5,
+        title: 'Đút lò 2 giai đoạn vàng ươm kéo sợi & ĐỂ NGHỈ 15 PHÚT trước khi cắt',
+        time: '55 phút (40 phút nướng + 15 phút nghỉ)',
+        heat: 'Lò nướng 190°C (25 phút bọc bạc) rồi 200°C (15 phút mở mặt)',
+        goal: 'Nhân bò và các lớp mì chín mềm quyện đều, mặt phô mai vàng nâu sôi lăn tăn, cắt miếng vuông vức đứng tầng đẹp mắt',
+        actionPoints: [
+          'Bọc kín miệng khuôn bằng giấy bạc (chú ý nâng nhẹ phần giữa để giấy bạc không dính vào lớp phô mai), cho vào rãnh giữa lò nướng ở 190°C trong 25 phút.',
+          'Lấy khay ra tháo bỏ giấy bạc, tăng nhiệt lên 200°C nướng thêm 12 - 15 phút (có thể bật lửa trên 2 - 3 phút cuối) cho mặt phô mai sôi lăn tăn và xém vàng nâu hấp dẫn.',
+          'Lấy khuôn Lasagna khỏi lò và ĐỂ NGHỈ TỐI THIỂU 12 - 15 PHÚT trên bàn bếp trước khi cắt. Rắc chút lá mùi tây hoặc húng quế tươi băm nhỏ lên mặt rồi cắt thành từng phần vuông vừa ăn.',
+        ],
+        description:
+          'Bọc giấy bạc nướng khuôn Lasagna ở 190°C trong 25 phút, sau đó mở giấy bạc nướng tiếp ở 200°C thêm 12 - 15 phút cho phô mai mặt vàng óng xém cạnh. Để nghỉ 15 phút cho các tầng ổn định rồi rắc lá thơm cắt miếng thưởng thức nóng.',
+        tip: 'Tuyệt đối đừng cắt Lasagna ngay khi vừa ra lò! Thời gian nghỉ 15 phút giúp sốt Béchamel và phô mai se lại vừa đủ để từng lát cắt lộ rõ 4 tầng nhân sắc nét, không bị chảy xô lệch.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết làm Lasagna bò đút lò thơm ngon chuẩn nhà hàng Ý: 1. Hầm sốt bò Bolognese sánh đặc chứ không để loãng nước giúp khuôn bánh chắc đẹp sau khi nướng; 2. Khuấy sốt trắng Béchamel với bơ – bột tỷ lệ 1:1 và sữa tươi hâm ấm để sốt trắng mịn mượt không vón cục; 3. Bọc giấy bạc nướng 25 phút đầu cho lá mì chín mềm từ hơi ẩm bên trong, rồi mới mở giấy bạc nướng vàng mặt phô mai; 4. Bắt buộc để khuôn Lasagna nghỉ 12 - 15 phút sau khi ra lò trước khi cắt để các tầng đứng form vuông vức hoàn hảo.',
+    recommendedSauce:
+      'Thưởng thức cùng salad rau xanh trộn dầu giấm Balsamic thanh mát để cân bằng độ béo ngậy của sốt Béchamel và phô mai; có thể rắc thêm chút ớt bột khô (Chili Flakes) hoặc dùng kèm bánh mì bơ tỏi nướng.',
+  },
 };
 
 /**

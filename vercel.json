@@ -17,6 +17,496 @@
   },
   "redirects": [
     {
+      "source": "/cach-nau-mi-y-bolognese",
+      "destination": "/cach-lam-mi-y-sot-bo-bam-sieu-ngon-tai-nha",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-mi-y-bolognese/",
+      "destination": "/cach-lam-mi-y-sot-bo-bam-sieu-ngon-tai-nha",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-mi-y-bolognese",
+      "destination": "/cach-lam-mi-y-sot-bo-bam-sieu-ngon-tai-nha",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-mi-y-bolognese/",
+      "destination": "/cach-lam-mi-y-sot-bo-bam-sieu-ngon-tai-nha",
+      "permanent": true
+    },
+    {
+      "source": "/mi-y-bolognese",
+      "destination": "/cach-lam-mi-y-sot-bo-bam-sieu-ngon-tai-nha",
+      "permanent": true
+    },
+    {
+      "source": "/mi-y-bolognese/",
+      "destination": "/cach-lam-mi-y-sot-bo-bam-sieu-ngon-tai-nha",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-mi-y-sot-bo-bam-sieu-ngon-tai-nha",
+      "destination": "/cach-lam-mi-y-sot-bo-bam-sieu-ngon-tai-nha",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-mi-y-sot-bo-bam-sieu-ngon-tai-nha/",
+      "destination": "/cach-lam-mi-y-sot-bo-bam-sieu-ngon-tai-nha",
+      "permanent": true
+    },
+    {
+      "source": "/mi-y-bo-bam",
+      "destination": "/cach-lam-mi-y-sot-bo-bam-sieu-ngon-tai-nha",
+      "permanent": true
+    },
+    {
+      "source": "/mi-y-bo-bam/",
+      "destination": "/cach-lam-mi-y-sot-bo-bam-sieu-ngon-tai-nha",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-mi-y-bo-bam",
+      "destination": "/cach-lam-mi-y-sot-bo-bam-sieu-ngon-tai-nha",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-mi-y-bo-bam/",
+      "destination": "/cach-lam-mi-y-sot-bo-bam-sieu-ngon-tai-nha",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-mi-y-bo-bam",
+      "destination": "/cach-lam-mi-y-sot-bo-bam-sieu-ngon-tai-nha",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-mi-y-bo-bam/",
+      "destination": "/cach-lam-mi-y-sot-bo-bam-sieu-ngon-tai-nha",
+      "permanent": true
+    },
+    {
+      "source": "/mi-y-sot-bo-bam",
+      "destination": "/cach-lam-mi-y-sot-bo-bam-sieu-ngon-tai-nha",
+      "permanent": true
+    },
+    {
+      "source": "/mi-y-sot-bo-bam/",
+      "destination": "/cach-lam-mi-y-sot-bo-bam-sieu-ngon-tai-nha",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-mi-y-sot-bo-bam",
+      "destination": "/cach-lam-mi-y-sot-bo-bam-sieu-ngon-tai-nha",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-mi-y-sot-bo-bam/",
+      "destination": "/cach-lam-mi-y-sot-bo-bam-sieu-ngon-tai-nha",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-mi-y-sot-bo-bam",
+      "destination": "/cach-lam-mi-y-sot-bo-bam-sieu-ngon-tai-nha",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-mi-y-sot-bo-bam/",
+      "destination": "/cach-lam-mi-y-sot-bo-bam-sieu-ngon-tai-nha",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-mi-y-bo-bam-nuoc-dung-thanh-ngot-chuan-vi-gia-dinh",
+      "destination": "/cach-lam-mi-y-sot-bo-bam-sieu-ngon-tai-nha",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-mi-y-bo-bam-nuoc-dung-thanh-ngot-chuan-vi-gia-dinh/",
+      "destination": "/cach-lam-mi-y-sot-bo-bam-sieu-ngon-tai-nha",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-mi-y-carbonara",
+      "destination": "/cach-lam-mi-y-carbonara-hap-dan",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-mi-y-carbonara/",
+      "destination": "/cach-lam-mi-y-carbonara-hap-dan",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-mi-y-carbonara",
+      "destination": "/cach-lam-mi-y-carbonara-hap-dan",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-mi-y-carbonara/",
+      "destination": "/cach-lam-mi-y-carbonara-hap-dan",
+      "permanent": true
+    },
+    {
+      "source": "/mi-y-carbonara",
+      "destination": "/cach-lam-mi-y-carbonara-hap-dan",
+      "permanent": true
+    },
+    {
+      "source": "/mi-y-carbonara/",
+      "destination": "/cach-lam-mi-y-carbonara-hap-dan",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-mi-y-carbonara-hap-dan",
+      "destination": "/cach-lam-mi-y-carbonara-hap-dan",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-mi-y-carbonara-hap-dan/",
+      "destination": "/cach-lam-mi-y-carbonara-hap-dan",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-mi-y-carbonara-hap-dan-tai-nha",
+      "destination": "/cach-lam-mi-y-carbonara-hap-dan",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-mi-y-carbonara-hap-dan-tai-nha/",
+      "destination": "/cach-lam-mi-y-carbonara-hap-dan",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-mi-y-carbonara-hap-dan-tai-nha",
+      "destination": "/cach-lam-mi-y-carbonara-hap-dan",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-mi-y-carbonara-hap-dan-tai-nha/",
+      "destination": "/cach-lam-mi-y-carbonara-hap-dan",
+      "permanent": true
+    },
+    {
+      "source": "/mi-y-sot-kem-carbonara",
+      "destination": "/cach-lam-mi-y-carbonara-hap-dan",
+      "permanent": true
+    },
+    {
+      "source": "/mi-y-sot-kem-carbonara/",
+      "destination": "/cach-lam-mi-y-carbonara-hap-dan",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-mi-y-sot-kem-carbonara",
+      "destination": "/cach-lam-mi-y-carbonara-hap-dan",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-mi-y-sot-kem-carbonara/",
+      "destination": "/cach-lam-mi-y-carbonara-hap-dan",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-mi-y-sot-kem-carbonara",
+      "destination": "/cach-lam-mi-y-carbonara-hap-dan",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-mi-y-sot-kem-carbonara/",
+      "destination": "/cach-lam-mi-y-carbonara-hap-dan",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-mi-y-carbonara-nuoc-dung-thanh-ngot-chuan-vi-gia-dinh",
+      "destination": "/cach-lam-mi-y-carbonara-hap-dan",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-mi-y-carbonara-nuoc-dung-thanh-ngot-chuan-vi-gia-dinh/",
+      "destination": "/cach-lam-mi-y-carbonara-hap-dan",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-mi-y-aglio-olio",
+      "destination": "/cach-lam-mi-y-aglio-olio",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-mi-y-aglio-olio/",
+      "destination": "/cach-lam-mi-y-aglio-olio",
+      "permanent": true
+    },
+    {
+      "source": "/mi-y-aglio-olio",
+      "destination": "/cach-lam-mi-y-aglio-olio",
+      "permanent": true
+    },
+    {
+      "source": "/mi-y-aglio-olio/",
+      "destination": "/cach-lam-mi-y-aglio-olio",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-mi-y-aglio-olio-sieu-ngon-tai-nha",
+      "destination": "/cach-lam-mi-y-aglio-olio",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-mi-y-aglio-olio-sieu-ngon-tai-nha/",
+      "destination": "/cach-lam-mi-y-aglio-olio",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-mi-y-aglio-olio-sieu-ngon-tai-nha",
+      "destination": "/cach-lam-mi-y-aglio-olio",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-mi-y-aglio-olio-sieu-ngon-tai-nha/",
+      "destination": "/cach-lam-mi-y-aglio-olio",
+      "permanent": true
+    },
+    {
+      "source": "/mi-y-tom-toi-ot",
+      "destination": "/cach-lam-mi-y-aglio-olio",
+      "permanent": true
+    },
+    {
+      "source": "/mi-y-tom-toi-ot/",
+      "destination": "/cach-lam-mi-y-aglio-olio",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-mi-y-tom-toi-ot",
+      "destination": "/cach-lam-mi-y-aglio-olio",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-mi-y-tom-toi-ot/",
+      "destination": "/cach-lam-mi-y-aglio-olio",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-mi-y-tom-toi-ot",
+      "destination": "/cach-lam-mi-y-aglio-olio",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-mi-y-tom-toi-ot/",
+      "destination": "/cach-lam-mi-y-aglio-olio",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-mi-y-aglio-olio-nuoc-dung-thanh-ngot-chuan-vi-gia-dinh",
+      "destination": "/cach-lam-mi-y-aglio-olio",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-mi-y-aglio-olio-nuoc-dung-thanh-ngot-chuan-vi-gia-dinh/",
+      "destination": "/cach-lam-mi-y-aglio-olio",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-mi-y-cua-sot-kem-ca",
+      "destination": "/cach-lam-mi-y-cua-sot-kem-ca-chua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-mi-y-cua-sot-kem-ca/",
+      "destination": "/cach-lam-mi-y-cua-sot-kem-ca-chua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-mi-y-cua-sot-kem-ca",
+      "destination": "/cach-lam-mi-y-cua-sot-kem-ca-chua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-mi-y-cua-sot-kem-ca/",
+      "destination": "/cach-lam-mi-y-cua-sot-kem-ca-chua",
+      "permanent": true
+    },
+    {
+      "source": "/mi-y-cua-sot-kem-ca",
+      "destination": "/cach-lam-mi-y-cua-sot-kem-ca-chua",
+      "permanent": true
+    },
+    {
+      "source": "/mi-y-cua-sot-kem-ca/",
+      "destination": "/cach-lam-mi-y-cua-sot-kem-ca-chua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-mi-y-cua-sot-kem-ca-chua",
+      "destination": "/cach-lam-mi-y-cua-sot-kem-ca-chua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-mi-y-cua-sot-kem-ca-chua/",
+      "destination": "/cach-lam-mi-y-cua-sot-kem-ca-chua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-mi-y-cua-sot-kem-ca-chua-sieu-ngon-tai-nha",
+      "destination": "/cach-lam-mi-y-cua-sot-kem-ca-chua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-mi-y-cua-sot-kem-ca-chua-sieu-ngon-tai-nha/",
+      "destination": "/cach-lam-mi-y-cua-sot-kem-ca-chua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-mi-y-cua-sot-kem-ca-chua-sieu-ngon-tai-nha",
+      "destination": "/cach-lam-mi-y-cua-sot-kem-ca-chua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-mi-y-cua-sot-kem-ca-chua-sieu-ngon-tai-nha/",
+      "destination": "/cach-lam-mi-y-cua-sot-kem-ca-chua",
+      "permanent": true
+    },
+    {
+      "source": "/mi-y-sot-cua",
+      "destination": "/cach-lam-mi-y-cua-sot-kem-ca-chua",
+      "permanent": true
+    },
+    {
+      "source": "/mi-y-sot-cua/",
+      "destination": "/cach-lam-mi-y-cua-sot-kem-ca-chua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-mi-y-sot-cua",
+      "destination": "/cach-lam-mi-y-cua-sot-kem-ca-chua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-mi-y-sot-cua/",
+      "destination": "/cach-lam-mi-y-cua-sot-kem-ca-chua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-mi-y-sot-cua",
+      "destination": "/cach-lam-mi-y-cua-sot-kem-ca-chua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-mi-y-sot-cua/",
+      "destination": "/cach-lam-mi-y-cua-sot-kem-ca-chua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-mi-y-sot-cua-nuoc-dung-thanh-ngot-chuan-vi-gia-dinh",
+      "destination": "/cach-lam-mi-y-cua-sot-kem-ca-chua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-mi-y-sot-cua-nuoc-dung-thanh-ngot-chuan-vi-gia-dinh/",
+      "destination": "/cach-lam-mi-y-cua-sot-kem-ca-chua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-lasagna-bo-dut-lo",
+      "destination": "/cach-lam-lasagna-bo-dut-lo",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-lasagna-bo-dut-lo/",
+      "destination": "/cach-lam-lasagna-bo-dut-lo",
+      "permanent": true
+    },
+    {
+      "source": "/lasagna-bo-dut-lo",
+      "destination": "/cach-lam-lasagna-bo-dut-lo",
+      "permanent": true
+    },
+    {
+      "source": "/lasagna-bo-dut-lo/",
+      "destination": "/cach-lam-lasagna-bo-dut-lo",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-lasagna-bo-dut-lo-thom-ngon-tai-nha",
+      "destination": "/cach-lam-lasagna-bo-dut-lo",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-lasagna-bo-dut-lo-thom-ngon-tai-nha/",
+      "destination": "/cach-lam-lasagna-bo-dut-lo",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-lasagna-bo-dut-lo-thom-ngon-tai-nha",
+      "destination": "/cach-lam-lasagna-bo-dut-lo",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-lasagna-bo-dut-lo-thom-ngon-tai-nha/",
+      "destination": "/cach-lam-lasagna-bo-dut-lo",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-lasagna-bo-dut-lo-thom-ngon-chuan-vi-gia-dinh",
+      "destination": "/cach-lam-lasagna-bo-dut-lo",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-lasagna-bo-dut-lo-thom-ngon-chuan-vi-gia-dinh/",
+      "destination": "/cach-lam-lasagna-bo-dut-lo",
+      "permanent": true
+    },
+    {
+      "source": "/lasagna-bo",
+      "destination": "/cach-lam-lasagna-bo-dut-lo",
+      "permanent": true
+    },
+    {
+      "source": "/lasagna-bo/",
+      "destination": "/cach-lam-lasagna-bo-dut-lo",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-lasagna-bo",
+      "destination": "/cach-lam-lasagna-bo-dut-lo",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-lasagna-bo/",
+      "destination": "/cach-lam-lasagna-bo-dut-lo",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-lasagna-bo",
+      "destination": "/cach-lam-lasagna-bo-dut-lo",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-lasagna-bo/",
+      "destination": "/cach-lam-lasagna-bo-dut-lo",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-mi-y-lasagna",
+      "destination": "/cach-lam-lasagna-bo-dut-lo",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-mi-y-lasagna/",
+      "destination": "/cach-lam-lasagna-bo-dut-lo",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-mi-y-lasagna",
+      "destination": "/cach-lam-lasagna-bo-dut-lo",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-mi-y-lasagna/",
+      "destination": "/cach-lam-lasagna-bo-dut-lo",
+      "permanent": true
+    },
+    {
       "source": "/cach-nau-pizza-ga-nam-bbq",
       "destination": "/cach-lam-pizza-ga-nam-bbq",
       "permanent": true

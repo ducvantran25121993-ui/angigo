@@ -4036,104 +4036,122 @@ export const CURATED_RECIPES: Record<string, DishRecipe> = {
   'banh-trang-tron-sa-te': {
     dishId: 'banh-trang-tron-sa-te',
     dishName: 'Bánh Tráng Trộn Bò Khô Sa Tế Tép Mỡ',
-    seoTitle: 'Cách Làm Bánh Tráng Trộn Sa Tế Sốt Chua Ngọt Đậm Đà Chuẩn Vị',
+    seoTitle: 'Cách Làm Bánh Tráng Trộn Sa Tế Cay Siêu Ngon',
+    description:
+      'Hướng dẫn chi tiết cách làm bánh tráng trộn sa tế cay siêu ngon chuẩn vị Sài Gòn tại nhà: bí quyết thắng sốt sa tế tỏi ớt thơm rực quyện cốt me tắc chua ngọt sánh kẹo, tỷ lệ trộn bánh tráng dẻo tơi không vón cục cùng muối tôm Tây Ninh, xoài xanh, rau răm, khô bò, tép sấy và trứng cút.',
+    ratingValue: '4.9',
+    reviewCount: 512,
     prepTime: '15 phút',
     cookTime: '10 phút',
     totalTime: '25 phút',
     servings: '2 - 3 người',
     difficulty: 'Dễ',
-    calories: '320 - 420 kcal/đĩa',
+    calories: '370 kcal',
     ingredients: [
       {
-        category: 'Bánh tráng & Topping thập cẩm Sài Gòn',
+        category: 'Bánh tráng & Topping thập cẩm chuẩn vị Sài Gòn',
         items: [
-          '150g bánh tráng Tây Ninh dẻo mỏng (cắt sợi dài 0.5cm x 5cm)',
-          '50g khô bò xé sợi & 50g khô gan bò đen (hoặc khô mực xé sợi)',
-          '50g tép sấy giòn thơm (tép ruốc nhuộm đỏ)',
-          '10 quả trứng cút luộc chín bóc vỏ (cắt đôi)',
+          '150g bánh tráng Tây Ninh dẻo mỏng (cắt sợi vừa rộng khoảng 0.8 - 1cm cho tơi dễ gắp)',
+          '50g khô bò xé sợi & 40g khô gan bò đen (hoặc khô mực xé sợi)',
+          '40g tép sấy giòn thơm (tép ruốc khô rang giòn)',
+          '10 quả trứng cút luộc chín 5 phút bóc vỏ (cắt đôi)',
           '1/2 quả xoài xanh/xoài keo (bào sợi mỏng giòn chua thanh)',
-          '1 bó rau răm tươi (nhặt lá rửa sạch, cắt khúc 1cm)',
-          '30g đậu phụng (lạc) rang chín đập dập & 30g hành phi vàng rụm',
+          '1 bó rau răm tươi (nhặt lá rửa sạch để ráo, cắt khúc 1.5cm)',
+          '30g đậu phộng rang vàng bóc vỏ đập dập vừa & 30g hành tím phi vàng giòn',
         ],
       },
       {
-        category: 'Sốt me sa tế tắc chua ngọt cay nồng',
+        category: 'Sốt sa tế tỏi ớt cay nồng, sốt me tắc & dầu hành',
         items: [
-          '2 thìa canh sa tế ớt tỏi dầu màu điều (tạo vị cay nồng rực rỡ)',
-          '2 thìa canh cốt me ngào & 2 thìa canh đường cát vàng',
-          '1.5 thìa canh nước mắm nhĩ ngon & 1 thìa canh tương ớt',
-          '1 thìa cà phê muối tôm Tây Ninh (tạo vị mặn ngọt đằm thắm)',
-          '3 - 4 quả tắc (quất) tươi (vắt lấy nước cốt lọc hạt)',
-          '2 thìa canh mỡ hành lá (hành lá cắt nhỏ dội mỡ sôi)',
+          '2 thìa canh sa tế tỏi ớt dầu màu điều (hoặc sa tế tôm sả ớt tùy độ cay)',
+          '1.5 thìa canh nước cốt me sánh đặc; 2 thìa canh đường cát vàng; 1 thìa canh nước tương/sốt bò đen (hoặc nước mắm nhĩ); 1 thìa canh tương ớt',
+          '1.5 thìa cà phê muối tôm Tây Ninh (chia 1 thìa trộn sốt, 1/2 thìa điều chỉnh theo khẩu vị)',
+          '2 - 3 quả tắc (quất) tươi vắt lấy nước cốt bỏ sạch hạt',
+          '2 thìa canh dầu hành lá (hành lá thái nhỏ trộn xíu muối rồi rưới dầu ăn sôi)',
         ],
       },
     ],
     steps: [
       {
         step: 1,
-        title: 'Cắt bánh tráng sợi & Sơ chế các topping ăn kèm',
-        time: '10 phút',
-        heat: 'Nhiệt độ phòng',
-        goal: 'Sợi bánh tráng tơi xốp ráo; topping giòn thơm chuẩn vị ăn vặt',
+        title: 'Cắt bánh tráng tơi sợi & sơ chế topping ráo nước',
+        time: '8 phút',
+        heat: 'Luộc trứng cút 5 phút',
+        goal: 'Sợi bánh tráng tơi rời không dính chùm; xoài xanh và rau răm khô ráo để bánh không bị nhão',
         actionPoints: [
-          'Cắt bánh tráng: Dùng kéo cắt bánh tráng dẻo Tây Ninh thành từng sợi dài rộng khoảng 0.5cm - 0.8cm. Cho sợi bánh tráng vào thau trộn rộng rãi, dùng tay giũ nhẹ cho các sợi bánh tơi đều không dính chùm.',
-          'Sơ chế topping: Xoài xanh rửa sạch gọt vỏ bào sợi mỏng giòn. Trứng cút luộc 5 phút bóc vỏ cắt đôi. Rau răm rửa sạch cắt khúc. Đậu phụng rang bóc vỏ đập dập nhẹ.',
+          'Dùng kéo cắt bánh tráng Tây Ninh thành sợi rộng 0.8 - 1cm cho vào thau rộng, dùng tay giũ tơi các sợi bánh (tránh để dính bết thành lớp dày).',
+          'Xoài xanh gọt vỏ bào sợi; rau răm nhặt lá rửa sạch vẩy thật ráo nước rồi cắt khúc; đậu phộng rang vàng đập dập.',
+          'Luộc trứng cút với nước sôi 5 - 6 phút cho chín tới, ngâm nước lạnh bóc vỏ rồi cắt đôi.',
         ],
         description:
-          'Cắt bánh tráng dẻo thành sợi rộng 0.5cm giũ tơi. Bào sợi xoài xanh, bóc vỏ trứng cút luộc cắt đôi, rửa sạch rau răm và đập dập đậu phụng rang.',
-        tip: 'Dùng bánh tráng dẻo phơi sương Tây Ninh loại mỏng giúp sợi bánh tự mềm dịu khi thấm sốt mà tuyệt đối không cần xịt nước làm bánh bị nhão dính.',
+          'Cắt bánh tráng thành sợi 0.8 - 1cm rồi giũ thật tơi. Bào sợi xoài xanh, rửa sạch vẩy ráo rau răm, đập dập đậu phộng và luộc trứng cút cắt đôi.',
+        tip: 'Tuyệt đối không xịt nước lã lên bánh tráng và phải để rau răm thật ráo nước để bánh không bị bở nhão khi trộn sốt.',
       },
       {
         step: 2,
-        title: 'Pha sốt Me Sa Tế Tắc chua ngọt đậm đà',
-        time: '5 phút',
-        heat: 'Lửa nhỏ',
-        goal: 'Hỗn hợp sốt me sa tế tắc dẻo sánh, vị chua ngọt mặn cay bùng nổ vị giác',
+        title: 'Đun sốt me sánh kẹo, thắng dầu hành xanh mướt & pha sốt sa tế tắc',
+        time: '8 phút',
+        heat: 'Lửa nhỏ liu riu',
+        goal: 'Sốt sa tế me tắc đỏ cam óng đẹp, sánh kẹo hài hòa vị chua - cay - mặn - ngọt mà không bị loãng nước',
         actionPoints: [
-          'Cho cốt me ngào, đường vàng, nước mắm nhĩ, tương ớt và 1 thìa canh nước lọc vào nồi nhỏ.',
-          'Đun trên lửa nhỏ khuấy đều 2 - 3 phút cho đường tan hoàn toàn và sốt me dẻo sánh kẹo lại thì tắt bếp, trút ra bát để nguội.',
-          'Hòa sa tế ớt tỏi dầu điều, muối tôm Tây Ninh và nước cốt tắc tươi vào bát sốt me, khuấy đều cho hòa quyện sánh mượt.',
+          'Cho 1.5 thìa canh cốt me, 2 thìa canh đường vàng, 1 thìa canh nước tương/sốt bò đen (hoặc nước mắm nhĩ) và 1 thìa canh tương ớt vào nồi nhỏ.',
+          'Đun lửa nhỏ khuấy đều 2 - 3 phút đến khi đường tan hết và hỗn hợp sánh dẻo thì tắt bếp, trút ra chén để nguội.',
+          'Cho 2 thìa canh dầu ăn đun nóng rồi rưới lên chén hành lá thái nhỏ có xíu muối để làm dầu hành xanh mướt thơm nức.',
+          'Khi sốt me đã nguội, hòa cùng 2 thìa canh sa tế tỏi ớt cay, 1 thìa cà phê muối tôm Tây Ninh và nước cốt 2 - 3 quả tắc bỏ hạt khuấy sánh đều.',
         ],
         description:
-          'Đun nhẹ cốt me với đường, nước mắm và tương ớt cho dẻo kẹo. Để nguội hòa sa tế ớt, muối tôm và nước cốt tắc tươi tạo sốt sánh kẹo chua ngọt.',
-        tip: 'Nước cốt tắc tươi kết hợp sốt me ngào đun kẹo tạo nên vị chua thanh thơm mát đặc trưng, đánh tan hoàn toàn vị ngấy mỡ.',
+          'Nấu sánh cốt me với đường, nước tương/mắm và tương ớt rồi để nguội mới trộn cùng sa tế cay, muối tôm Tây Ninh và nước cốt tắc tươi; đồng thời thắng dầu hành lá xanh thơm.',
+        tip: 'Đun cô sốt cho hơi kẹo và để nguội rồi mới vắt tắc giúp nước cốt tắc không bị đắng và giữ được hương thơm thanh mát.',
       },
       {
         step: 3,
-        title: 'Trộn bánh tráng thấm đẫm nước sốt & Thấm mềm dịu',
-        time: '3 phút',
+        title: 'Áo dầu hành & trộn bánh tráng thấm đẫm sốt sa tế cay từng thìa',
+        time: '4 phút',
         heat: 'Nhiệt độ phòng',
-        goal: 'Sợi bánh tráng bóng mướt màu đỏ cam, dẻo mềm nhẹ ngấm đẫm sốt me sa tế',
+        goal: 'Sợi bánh tráng mềm dẻo bóng đẹp màu đỏ cam rực rỡ, tơi xốp đều vị không vón cục',
         actionPoints: [
-          'Rưới 2 thìa canh mỡ hành lá và toàn bộ chén sốt me sa tế tắc lên thau bánh tráng sợi.',
-          'Đeo găng tay nilong, bóp trộn nhẹ nhàng đều tay từ dưới lên trên trong 1 - 2 phút cho các sợi bánh tráng dịu mềm và ngấm đều màu đỏ cam óng ả của sa tế.',
-          'Nêm 1 thìa cà phê muối tôm Tây Ninh rắc đều xóc lại nhẹ tay.',
+          'Rưới từ từ 1.5 thìa canh dầu hành lá lên thau bánh tráng, đeo găng tay xóc nhẹ cho sợi bánh phủ lớp dầu bóng mỏng để chống dính.',
+          'Rưới từng muỗng hỗn hợp sốt sa tế me tắc vào (giữ lại 1 - 2 thìa điều chỉnh sau), dùng hai tay bóp xóc nhẹ nhàng từ đáy thau lên trong 1 - 2 phút cho bánh tự dịu dẻo và lên màu đỏ cam bắt mắt.',
+          'Nếm thử một sợi bánh tráng: nếu thích cay đậm hoặc đậm vị hơn thì rưới nốt phần sốt sa tế còn lại và rắc thêm 1/2 thìa cà phê muối tôm Tây Ninh.',
         ],
         description:
-          'Rưới mỡ hành và sốt me sa tế tắc vào thau bánh tráng. Đeo găng tay bóp nhẹ đều cho sợi bánh tráng dịu dẻo và thấm màu đỏ cam.',
-        tip: 'Bóp trộn nhẹ tay không chà xát mạnh làm sợi bánh dính bết vón cục.',
+          'Trộn bánh tráng với lớp dầu hành mỏng trước cho bóng tơi, sau đó rưới từng muỗng sốt sa tế me tắc bóp xóc nhẹ đến khi sợi bánh dịu dẻo và thấm đều màu đỏ cam.',
+        tip: 'Rưới sốt từng muỗng vừa đủ thay vì đổ ồ ạt một lúc giúp kiểm soát độ dẻo hoàn hảo, tránh tình trạng sợi bánh bị ướt nhão.',
       },
       {
         step: 4,
-        title: 'Trút Topping thập cẩm & Thưởng thức Bánh Tráng Trộn',
+        title: 'Trộn cùng xoài xanh, rau răm, khô bò & tép sấy giữ độ giòn',
         time: '2 phút',
-        heat: 'Thưởng thức ngay',
-        goal: 'Đĩa Bánh Tráng Trộn rực rỡ sắc màu, dẻo dai béo ngậy chua cay giòn thơm bùng nổ vị giác',
+        heat: 'Nhiệt độ phòng',
+        goal: 'Topping phân bố đều khắp đĩa bánh tráng mà vẫn giữ được độ giòn mát của xoài và tép sấy',
         actionPoints: [
-          'Cho tiếp xoài xanh bào sợi, rau răm thái khúc, tép sấy giòn, khô bò xé sợi và khô gan bò đen vào thau bánh tráng.',
-          'Trộn nhẹ nhàng thêm 30 giây cho topping hòa quyện đều.',
-          'Trút bánh tráng trộn ra đĩa lớn hoặc túi nilon ăn vặt. Bày trứng cút cắt đôi lên mặt, rắc hành phi vàng rụm và đậu phụng rang giòn lên trên cùng.',
-          'Thưởng thức ngay khi bánh tráng vừa dẻo dai thơm nức!',
+          'Khi sợi bánh tráng đã dẻo mềm vừa ăn, cho xoài xanh bào sợi, rau răm, khô bò xé sợi, khô gan bò đen và tép sấy vào thau.',
+          'Dùng tay đảo xóc nhẹ nhàng 20 - 30 giây cho các nguyên liệu bám đều vào sợi bánh tráng mà không làm nát rau răm hay dập xoài.',
         ],
         description:
-          'Cho xoài xanh, rau răm, tép sấy, khô bò vào trộn nhẹ. Trút ra đĩa bày trứng cút, rắc hành phi và đậu phụng đập dập thưởng thức ngay.',
-        tip: 'Bánh tráng trộn xong nên ăn ngay trong vòng 10 - 15 phút khi bánh dẻo dai giòn mát xoài xanh, tránh để quá lâu bánh sẽ bị ngấm nước dính vón.',
+          'Cho xoài xanh bào sợi, rau răm, khô bò, khô gan bò và tép sấy vào trộn nhẹ 30 giây sau khi bánh tráng đã thấm sốt mềm dịu.',
+        tip: 'Chỉ cho xoài xanh và tép sấy vào bước cuối sau khi bánh đã dẻo để xoài không ra nước sớm và tép giữ nguyên độ giòn.',
+      },
+      {
+        step: 5,
+        title: 'Bày đĩa, rắc hành phi – đậu phộng – trứng cút & thưởng thức ngay',
+        time: '3 phút',
+        heat: 'Thưởng thức ngay',
+        goal: 'Đĩa bánh tráng trộn sa tế cay rực rỡ sắc màu, béo bùi giòn tan hòa quyện chua cay mặn ngọt',
+        actionPoints: [
+          'Gắp bánh tráng trộn ra đĩa lớn hoặc hộp/túi xiên que chuẩn phong cách ăn vặt Sài Gòn.',
+          'Xếp trứng cút cắt đôi lên trên, rắc thật nhiều hành tím phi giòn rụm và đậu phộng rang đập dập lên mặt (thêm vài lát ớt tươi hoặc thìa sa tế nếu ăn siêu cay).',
+          'Thưởng thức ngay khi bánh tráng còn dẻo dai, tép giòn và xoài xanh giòn mát!',
+        ],
+        description:
+          'Trút bánh tráng trộn ra đĩa, xếp trứng cút cắt đôi lên mặt, rắc hành phi giòn và đậu phộng rang đập dập rồi thưởng thức ngay.',
+        tip: 'Bánh tráng trộn ngon nhất trong vòng 10 - 15 phút ngay sau khi trộn; hành phi và đậu phộng rắc sau cùng để giữ độ giòn rụm.',
       },
     ],
     chefSecret:
-      '3 bí quyết vàng làm nên đĩa Bánh Tráng Trộn Sa Tế ngon chuẩn vị Sài Gòn: 1. Chọn bánh tráng dẻo mỏng Tây Ninh cắt sợi tơi, không xịt nước giúp bánh tự mềm dẻo khi ngấm sốt; 2. Sốt me sa tế đun kẹo pha nước tắc tươi và muối tôm tạo vị chua ngọt cay nồng đằm thắm ngập tràn hương vị; 3. Trộn bánh tráng ngấm sốt mềm dịu trước mới cho xoài xanh, rau răm, khô bò và hành phi vào trộn nhẹ giúp đĩa bánh tráng tơi xốp giòn mát bùng nổ vị giác!',
+      '4 bí quyết làm Bánh Tráng Trộn Sa Tế Cay Siêu Ngon chuẩn vị Sài Gòn: 1. Cắt bánh tráng tơi rộng 0.8 - 1cm, không xịt nước mà trộn trước với lớp dầu hành mỏng để sợi bánh bóng tơi không dính cục; 2. Đun cô sốt me đường sánh dẻo rồi để nguội mới pha sa tế tỏi ớt, muối tôm và cốt tắc; 3. Rưới sốt từng muỗng kiểm soát độ dẻo vừa ăn; 4. Trộn xoài xanh, rau răm, tép sấy, hành phi và đậu phộng sau cùng để giữ trọn độ giòn mát.',
     recommendedSauce:
-      'Sốt me sa tế tắc chua ngọt cay nồng hòa quyện muối tôm Tây Ninh bám đẫm từng sợi bánh tráng dẻo thơm.',
+      'Sốt sa tế tỏi ớt cay nồng quyện cốt me chua ngọt, nước cốt tắc thơm thanh và muối tôm Tây Ninh bám đều từng sợi bánh tráng dẻo mềm.',
   },
   'suon-nuong-bbq': {
     dishId: 'suon-nuong-bbq',
@@ -9580,101 +9598,121 @@ export const CURATED_RECIPES: Record<string, DishRecipe> = {
   'banh-trang-nuong-da-lat': {
     dishId: 'banh-trang-nuong-da-lat',
     dishName: 'Bánh Tráng Nướng Đà Lạt Trứng Cút Mỡ Hành',
-    seoTitle: 'Cách Làm Bánh Tráng Nướng Đà Lạt Giòn Rụm Chuẩn Vị Pizza Việt Nam',
-    prepTime: '10 phút',
-    cookTime: '15 phút',
+    seoTitle: 'Cách Làm Bánh Tráng Nướng Đà Lạt Chuẩn Vị',
+    description:
+      'Hướng dẫn cách làm bánh tráng nướng Đà Lạt chuẩn vị giòn rụm trên bếp than hoặc chảo chống dính: bí quyết hơ se mặt bánh trước khi phết bơ trứng cút, rải topping tép khô, xúc xích, chà bông, hành phi, phô mai con bò cười béo ngậy và rưới sốt mayonnaise tương ớt.',
+    prepTime: '10 phút (thái topping & chuẩn bị hành lá, bơ, trứng)',
+    cookTime: '15 phút (nướng giòn 4 - 5 chiếc bánh tráng)',
+    totalTime: '25 phút',
+    calories: '350 kcal',
     difficulty: 'Dễ',
     servings: '4 - 5 cái',
+    ratingValue: '4.9',
+    reviewCount: 496,
     ingredients: [
       {
-        category: 'Vỏ bánh tráng nướng',
+        category: 'Vỏ bánh tráng nướng chuẩn Đà Lạt',
         items: [
-          '4 - 5 cái bánh tráng mè hoặc bánh tráng gạo tròn chuyên nướng (loại dày vừa phải, không dễ rách)',
+          '4 - 5 cái bánh tráng gạo tròn chuyên nướng Đà Lạt (loại mỏng vừa đường kính 20 - 22cm, dẻo dai không rách)',
         ],
       },
       {
-        category: 'Topping chuẩn vị xe đẩy Đà Lạt',
+        category: 'Nhân & topping chuẩn vị xe đẩy Đà Lạt',
         items: [
-          '8 - 10 quả trứng cút tươi (hoặc 2 quả trứng gà)',
-          '3 thìa canh bơ thực vật vàng óng béo ngậy',
-          '1 chén mỡ hành lá xanh mướt óng ả (hành lá thái nhỏ dội dầu nóng)',
-          '50g tép khô đỏ (ruốc sấy cay mặn ngọt)',
-          '2 cây xúc xích (hoặc lạp xưởng) thái lát mỏng',
-          '50g chà bông heo (ruốc thịt) tơi xốp hoặc thịt băm xào chín',
-          '4 miếng phô mai con bò cười (hoặc phô mai Mozzarella kéo sợi béo ngậy)',
+          '10 - 12 quả trứng cút tươi (2 - 3 quả/bánh) hoặc 2 - 3 quả trứng gà đánh tan',
+          '2 thìa cà phê bơ thực vật (hoặc bơ lạt đun mềm, chỉ quết thật mỏng ~1/2 thìa cà phê mỗi bánh)',
+          '3 nhánh hành lá thái nhuyễn (hoặc mỡ hành đã chắt thật ráo dầu để không làm ỉu bánh)',
+          '50g tép khô đỏ (ruốc sấy cay mặn ngọt); 30g hành phi vàng giòn',
+          '2 cây xúc xích (hoặc 1 cây lạp xưởng nướng chín) thái lát thật mỏng',
+          '50g chà bông heo tơi xốp (hoặc thịt heo băm xào săn với chút hạt tiêu, hành tím)',
+          '4 - 5 miếng phô mai con bò cười (bẻ nhỏ để dễ tán đều, hoặc thêm phô mai Mozzarella bào sợi)',
         ],
       },
       {
         category: 'Nước sốt rưới bánh',
         items: [
           'Sốt mayonnaise béo ngậy',
-          'Tương ớt cay nồng đậm đà',
+          'Tương ớt cay nồng đậm đà (có thể thêm chút tương cà nếu thích vị chua ngọt dịu)',
         ],
       },
     ],
     steps: [
       {
         step: 1,
-        title: 'Làm nóng vỉ than hoa hoặc chảo chống dính',
-        time: '3 phút',
+        title: 'Chuẩn bị sẵn topping & làm nóng bếp than hoa hoặc chảo chống dính',
+        time: '5 phút',
         heat: 'Lửa than hoa đỏ hồng / Lửa nhỏ chảo chống dính',
-        goal: 'Nhiệt độ đều, không quá nóng kẻo làm cháy bánh tráng',
+        goal: 'Topping bày sẵn trong tầm tay vì bánh tráng chín rất nhanh; mặt bếp nóng đều không bùng lửa',
         actionPoints: [
-          'Nếu nướng than: Quạt than hoa đỏ rực không để bốc khói hay ngọn lửa.',
-          'Nếu làm tại nhà: Đặt chảo chống dính đáy dày lên bếp ở lửa nhỏ vừa cho nóng chảo.',
-          'Đặt 1 chiếc bánh tráng lên vỉ than (hoặc lòng chảo khô).',
+          'Xếp sẵn ra đĩa riêng: trứng cút, bơ thực vật, hành lá thái nhuyễn, tép khô đỏ, xúc xích thái lát mỏng, chà bông, hành phi và phô mai con bò cười.',
+          'Nếu nướng than hoa: Quạt than cháy đỏ hồng đều mặt, không còn khói hoặc ngọn lửa bùng lên.',
+          'Nếu làm tại nhà bằng bếp gas/bếp từ: Đặt chảo chống dính đáy dày lên bếp ở mức LỬA NHỎ VỪA cho chảo ấm nóng đều.',
         ],
         description:
-          'Làm nóng vỉ than hoa hoặc chảo chống dính trên lửa nhỏ vừa. Đặt chiếc bánh tráng phẳng lên mặt vỉ hoặc chảo khô.',
+          'Bày sẵn toàn bộ topping để thao tác nhanh tay. Quạt bếp than hoa đỏ hồng không lửa ngọn, hoặc làm nóng chảo chống dính đáy dày trên lửa nhỏ vừa.',
       },
       {
         step: 2,
-        title: 'Quết bơ, mỡ hành và tán đều trứng cút',
-        time: '3 phút',
-        heat: 'Lửa nhỏ vừa xoay tròn bánh',
-        goal: 'Trứng chín đều quyện bơ mỡ hành phủ kín mặt bánh, bánh tráng bắt đầu phồng giòn',
+        title: 'Hơ ấm cho se mặt bánh tráng rồi quết lớp bơ thật mỏng',
+        time: '2 phút',
+        heat: 'Lửa nhỏ vừa, xoay nhẹ bánh',
+        goal: 'Mặt bánh se khô hơi ấm, bơ thơm thoang thoảng giúp bám trứng mà không làm nhũn bánh',
         actionPoints: [
-          'Quết 1 thìa cà phê bơ vàng và 1 thìa mỡ hành lên mặt bánh tráng.',
-          'Đập 2 quả trứng cút tươi trực tiếp lên mặt bánh.',
-          'Dùng muỗng hoặc cọ quét nhanh tay tán đều trứng, bơ và mỡ hành khắp bề mặt bánh tráng.',
-          'Liên tục dùng tay xoay tròn chiếc bánh tráng trên vỉ/chảo để nhiệt tỏa đều, mép bánh không bị cháy.',
+          'Đặt chiếc bánh tráng khô phẳng lên vỉ than (hoặc lòng chảo khô), hơ ấm khoảng 10 - 15 giây và xoay nhẹ cho mặt bánh hơi se khô, hết mùi bột sống.',
+          'Chỉ quết một lớp thật mỏng (~1/2 thìa cà phê) bơ thực vật đều khắp mặt bánh. Tránh quết quá nhiều bơ hoặc dầu mỡ khiến bánh bị ướt nhũn trước khi giòn.',
         ],
         description:
-          'Quết bơ và mỡ hành, đập 2 quả trứng cút rồi dùng muỗng tán đều khắp mặt bánh. Xoay tròn bánh tráng liên tục trên lửa nhỏ cho trứng bắt đầu chín se mặt và quyện thơm nức mùi bơ hành.',
-        tip: 'Tán mỏng trứng thật nhanh tay khi bánh vừa nóng ấm để trứng chín đều mịn màng mà không làm ỉu bánh tráng.',
+          'Hơ ấm bánh tráng trên vỉ hoặc chảo khoảng 10 - 15 giây cho se mặt rồi mới quết lớp bơ thực vật thật mỏng tạo hương thơm béo đặc trưng.',
+        tip: 'Hơ ấm bánh 10 - 15 giây trước khi phết bơ và đập trứng là bí quyết hàng đầu giúp bánh giòn rụm, không bị ỉu hay dính sát mặt chảo.',
       },
       {
         step: 3,
-        title: 'Rải đều các loại topping phong phú lên mặt bánh',
-        time: '3 phút',
-        heat: 'Lửa nhỏ',
-        goal: 'Topping nóng giòn, phô mai tan chảy béo ngậy, bánh tráng giòn rụm từ viền vào tâm',
+        title: 'Đập trứng cút, rắc hành lá & dàn mỏng đều sát viền bánh',
+        time: '2 phút',
+        heat: 'Lửa nhỏ, xoay tròn bánh liên tục',
+        goal: 'Lớp trứng mỏng mịn bám đều ra tận mép bánh và bắt đầu chín se lại',
         actionPoints: [
-          'Khi trứng vừa chín tới, rải đều tép khô đỏ, xúc xích thái lát mỏng, chà bông heo và tán nhỏ miếng phô mai lên trên.',
-          'Tiếp tục xoay đều bánh tráng trên lửa nhỏ cho phô mai tan chảy, vỏ bánh tráng phía dưới vàng ruộm giòn tan.',
+          'Đập trực tiếp 2 - 3 quả trứng cút tươi lên mặt bánh, rắc 1 nhúm hành lá thái nhỏ (hoặc 1/2 thìa mỡ hành đã chắt ráo dầu).',
+          'Dùng lưng muỗng inox hoặc cọ silicon dàn nhanh và thật mỏng lớp trứng phủ kín khoảng 90% bề mặt bánh ra sát viền.',
+          'Liên tục xoay tròn chiếc bánh tráng trên mặt vỉ/chảo để nhiệt tỏa đều, mặt bánh phẳng phiu không bị phồng rộp cháy khét một góc.',
         ],
         description:
-          'Rải đều tép khô đỏ, xúc xích, chà bông và phô mai lên mặt bánh. Xoay đều bánh thêm 2 - 3 phút cho phô mai tan chảy quyện vào topping, đáy bánh vàng ruộm giòn tan rôm rốp.',
+          'Đập 2 - 3 quả trứng cút cùng hành lá thái nhỏ rồi dùng muỗng dàn mỏng đều khắp mặt bánh. Liên tục xoay tròn bánh trên lửa nhỏ cho lớp trứng chín se mặt.',
       },
       {
         step: 4,
-        title: 'Rưới sốt mayonnaise, tương ớt và gấp đôi thưởng thức giòn tan',
-        time: '1 phút',
-        heat: 'Thưởng thức nóng giòn',
-        goal: 'Chiếc bánh tráng nướng vàng ruộm thơm nức, cắn vào giòn tan rôm rốp, béo ngậy cay cay ngọt mặn bùng nổ',
+        title: 'Rải topping Đà Lạt, tán phô mai & nướng đến khi giòn rụm vàng đều',
+        time: '4 phút',
+        heat: 'Lửa nhỏ riu riu',
+        goal: 'Topping bám chặt vào lớp trứng, phô mai tan béo dẻo và đáy bánh vàng giòn rôm rốp',
         actionPoints: [
-          'Rưới sốt mayonnaise và tương ớt thành đường zíc zắc đan xen lên toàn bộ mặt bánh.',
-          'Dùng kẹp khéo léo gập đôi chiếc bánh tráng lại (hoặc để nguyên chiếc cắt miếng tam giác kiểu pizza).',
-          'Cho vào giấy gói cầm tay và cắn ngay một miếng khi bánh còn nóng bỏng tay, cảm nhận tiếng vỡ giòn tan rôm rốp!',
+          'Ngay khi lớp trứng vừa se lại (còn hơi ẩm nhẹ để dính nhân), rải đều tép khô đỏ, xúc xích thái lát mỏng, chà bông heo (hoặc thịt băm xào) và hành phi vàng giòn.',
+          'Bẻ nhỏ 1 miếng phô mai con bò cười đặt rải rác lên mặt bánh rồi dùng muỗng nhấn nhẹ cho phô mai tan quyện khi gặp hơi nóng.',
+          'Tiếp tục xoay tròn bánh ở lửa nhỏ thêm 1.5 - 2 phút cho đến khi quan sát viền bánh cứng giòn, mặt dưới ngả vàng ruộm và tỏa mùi thơm nức.',
         ],
         description:
-          'Rưới mayonnaise và tương ớt lên mặt, gấp đôi bánh lại hoặc để nguyên chiếc. Cầm tay cắn ngay khi còn nóng giòn cảm nhận trọn vẹn vị béo bùi, giòn rụm đậm đà của Pizza Việt Nam.',
+          'Khi trứng vừa se mặt, rải tép khô, xúc xích, chà bông, hành phi và bẻ nhỏ phô mai con bò cười lên trên. Xoay đều trên lửa nhỏ thêm 1.5 - 2 phút đến khi đáy bánh vàng giòn rôm rốp.',
+      },
+      {
+        step: 5,
+        title: 'Rưới sốt mayonnaise, tương ớt & gập đôi thưởng thức ngay lúc nóng',
+        time: '2 phút',
+        heat: 'Ăn nóng giòn ngay khi vừa nhấc bếp',
+        goal: 'Bánh tráng giòn tan không vỡ vụn khi gập, béo ngậy hòa quyện cay ngọt đậm đà chuẩn Đà Lạt',
+        actionPoints: [
+          'Rưới sốt mayonnaise béo ngậy và tương ớt cay nồng thành các đường zíc zắc đan xen phủ đều mặt bánh.',
+          'Khi bánh vừa nhấc khỏi bếp còn hơi dẻo nóng ở nếp giữa, dùng kẹp gập đôi chiếc bánh lại (nếu để nguội hẳn mới gập bánh sẽ giòn cứng và dễ vỡ vụn), hoặc để nguyên chiếc cắt 4 miếng tam giác kiểu pizza.',
+          'Lót giấy thấm dầu cầm tay và thưởng thức ngay lúc còn nóng hổi giòn tan!',
+        ],
+        description:
+          'Rưới đường zíc zắc mayonnaise và tương ớt lên mặt bánh, nhanh tay gập đôi lúc bánh còn ấm dẻo hoặc cắt tam giác kiểu pizza rồi thưởng thức ngay khi còn nóng giòn.',
+        tip: 'Phải gập đôi ngay khi bánh vừa rời bếp; để nguội giòn cứng mới gập sẽ làm vỏ bánh nứt vỡ.',
       },
     ],
     chefSecret:
-      'Tuyệt chiêu nướng bánh tráng Đà Lạt giòn rụm không cháy nằm ở động tác: 1. Nướng ở lửa nhỏ vừa và xoay tròn bánh tráng liên tục trên mặt vỉ than hoặc lòng chảo để nhiệt tỏa đều từ tâm ra mép; 2. Đập trứng cút và tán mỏng nhanh tay khi bánh vừa ấm nóng; 3. Sự kết hợp giữa bơ thơm, phô mai dẻo béo ngậy, tép khô cay ngọt và tương ớt mayonnaise tạo nên món "Pizza đường phố" gây nghiện.',
+      'Bí quyết làm bánh tráng nướng Đà Lạt giòn rụm đúng chuẩn xe đẩy: 1. Chọn bánh tráng gạo Đà Lạt độ dày vừa phải và hơ ấm se mặt 10 - 15 giây trước khi phết bơ trứng để bánh không ỉu; 2. Dùng lượng bơ thật mỏng cùng hành lá tươi (hoặc mỡ hành chắt ráo dầu) và phô mai con bò cười tán vào lúc trứng còn hơi ẩm giúp topping dính chắc không rơi rớt; 3. Xoay tròn bánh liên tục trên lửa nhỏ và gập đôi ngay khi vừa nhấc khỏi bếp.',
     recommendedSauce:
-      'Sốt mayonnaise béo ngậy đan xen tương ớt cay nồng đậm đà rưới zíc zắc lên bề mặt bánh nóng giòn.',
+      'Sốt mayonnaise béo ngậy đan xen tương ớt cay nồng (có thể thêm tương cà hoặc chút sa tế) rưới zíc zắc lên mặt bánh nóng giòn.',
   },
 
   'bun-bo-hue-chay': {
@@ -10869,11 +10907,13 @@ export const CURATED_RECIPES: Record<string, DishRecipe> = {
     dishName: 'Cơm Cháy Kho Quẹt Tôm Khô Thịt Ba Chỉ',
     seoTitle: 'Cách Nấu Cơm Cháy Kho Quẹt Đậm Đà, Mềm Mọng Chuẩn Vị Mẹ Nấu',
     description:
-      'Hướng dẫn chi tiết cách làm cơm cháy kho quẹt Nam Bộ giòn rụm vàng ươm không bị cứng, niêu kho quẹt kẹo quánh béo ngậy từ tóp mỡ ba chỉ, tôm khô dẻo ngọt, tiêu xanh tươi thơm nồng và rau củ luộc ngũ sắc.',
+      'Hướng dẫn chi tiết cách nấu cơm cháy kho quẹt đậm đà, mềm mọng chuẩn vị mẹ nấu: ép cơm cháy bằng chảo chống dính vàng giòn bên ngoài dẻo ngọt bên trong không khô cứng, kho niêu nước mắm nhĩ đường thốt nốt kẹo quánh với tóp mỡ ba chỉ giòn rụm, tôm khô dẻo ngọt, tiêu xanh và rau củ luộc ngũ sắc.',
     ratingValue: '4.9',
     reviewCount: 252,
     prepTime: '20 phút',
     cookTime: '25 phút',
+    totalTime: '45 phút',
+    calories: '620 kcal',
     difficulty: 'Trung bình',
     servings: '3 - 4 người',
     ingredients: [
@@ -12501,13 +12541,15 @@ export const CURATED_RECIPES: Record<string, DishRecipe> = {
   'banh-xeo-chay': {
     dishId: 'banh-xeo-chay',
     dishName: 'Bánh Xèo Chay Nấm Đậu Hũ Giòn Rụm',
-    seoTitle: 'Cách Làm Bánh Xèo Chay Thanh Đạm, Đậm Đà Chuẩn Cơm Chay',
+    seoTitle: 'Cách Làm Bánh Xèo Chay Thanh Đạm Giòn Tan',
     description:
-      'Hướng dẫn chi tiết bí quyết tráng bánh xèo chay giòn rụm lâu bị mềm chuẩn vị miền Tây: Tỷ lệ pha bột gạo, nước cốt dừa béo bùi, bột nghệ vàng ươm và nước soda/bia chay tạo bọt khí xốp giòn; nhân nấm đùi gà, nấm rơm, đậu hũ chiên xé sợi, giá đỗ và chén nước mắm chay chua ngọt tỏi ớt dầm đồ chua.',
+      'Hướng dẫn chi tiết cách làm bánh xèo chay thanh đạm giòn tan tại nhà: tỷ lệ pha bột gạo, bột năng, nước cốt dừa béo bùi, bột nghệ vàng ươm và nước soda lạnh tạo bọt khí xốp giòn lâu mềm; nhân nấm đùi gà, đậu hũ chiên xé sợi, giá đỗ, đậu xanh hấp và nước mắm chay chua ngọt đồ chua.',
     ratingValue: '4.9',
     reviewCount: 242,
     prepTime: '25 phút',
     cookTime: '25 phút',
+    totalTime: '50 phút',
+    calories: '490 kcal',
     difficulty: 'Trung bình',
     servings: '3 - 4 người',
     ingredients: [
@@ -12515,10 +12557,10 @@ export const CURATED_RECIPES: Record<string, DishRecipe> = {
         category: 'Thành phần Bột Bánh Xèo Chay giòn rụm lâu bị mềm',
         items: [
           '250g bột gạo tẻ ngon (hoặc gói bột bánh xèo pha sẵn)',
-          '50g bột chiên giòn chay hoặc bột tài năng (bí quyết vành bánh giòn rụm siêu lâu)',
+          '50g bột chiên giòn chay hoặc bột năng (bí quyết vành bánh giòn rụm siêu lâu)',
           '1/2 thìa cà phê bột nghệ vàng (tạo màu vàng ươm nghệ quyến rũ)',
-          '150ml nước cốt dừa béo đặc + 300ml nước lọc + 100ml nước soda lạnh (hoặc bia chay lạnh - tạo bọt khí giúp vỏ bánh xốp giòn)',
-          '1/2 thìa cà phê muối, 1 thìa cà phê hạt nêm chay nấm hương, 3 nhánh hành boa-rô (baro) thái nhỏ',
+          '150ml nước cốt dừa béo đặc + 300ml nước lọc + 100ml nước soda không đường lạnh (tạo bọt khí giúp vỏ bánh xốp giòn)',
+          '1/2 thìa cà phê muối, 1 thìa cà phê hạt nêm chay nấm hương, 3 nhánh hành boa-rô lá xanh thái nhỏ',
         ],
       },
       {
@@ -12528,13 +12570,13 @@ export const CURATED_RECIPES: Record<string, DishRecipe> = {
           '100g nấm kim châm (cắt gốc rửa sạch)',
           '1 miếng đậu hũ chiên vàng (thái sợi nhỏ)',
           '200g giá đỗ tươi + 100g củ sắn (củ đậu) thái sợi + 50g đậu xanh xát vỏ hấp chín',
-          '1 củ củ cải trắng/củ cải đỏ thái mỏng, 1 thìa tỏi boa-rô băm',
+          '1/2 củ cải trắng và 1/2 củ cà rốt thái sợi ngâm chua; 1 thìa gốc hành boa-rô băm',
         ],
       },
       {
         category: 'Rau sống ăn kèm & Nước mắm chay chua ngọt',
         items: [
-          'Rau sống phong phú: Cải xanh, đọt xoài, lá cóc, xà lách, rau thơm, diếp cá, tía tẻ',
+          'Rau sống phong phú: Cải xanh, đọt xoài, lá cóc, xà lách, rau thơm, diếp cá, tía tô',
           'Nước mắm chay chua ngọt: 3 thìa canh nước mắm chay ngon, 3 thìa canh đường thốt nốt, 3 thìa canh nước ấm, 1.5 thìa canh nước cốt chanh',
           '1 thìa canh ớt hiểm băm nhuyễn + củ cải cà rốt bào sợi ngâm chua',
         ],
@@ -12548,9 +12590,9 @@ export const CURATED_RECIPES: Record<string, DishRecipe> = {
         heat: 'Không dùng nhiệt',
         goal: 'Hỗn hợp bột sánh mịn, bọt khí soda giúp vành bánh giòn xốp',
         actionPoints: [
-          'Rây bột gạo, bột chiên giòn, bột nghệ, muối và hạt nêm chay nấm hương vào thố lớn.',
-          'Rưới từ từ nước cốt dừa, nước lọc và 100ml nước soda lạnh (hoặc bia chay) vào khuấy đều tay đến khi bột tan mịn không vón cục. Thêm tỏi boa-rô cắt nhỏ.',
-          'Bọc màng bọc thực phẩm cho bột nghỉ 20 - 30 phút. Bột nghỉ giúp hạt bột nở đều và bọt khí soda giúp vành bánh xèo chay giòn rụm tới 2-3 tiếng.',
+          'Rây bột gạo, bột chiên giòn chay (hoặc bột năng), bột nghệ, muối và hạt nêm chay nấm hương vào thố lớn.',
+          'Rưới từ từ nước cốt dừa, nước lọc và 100ml nước soda không đường lạnh vào khuấy đều tay đến khi bột tan mịn không vón cục. Thêm hành boa-rô lá thái nhỏ.',
+          'Bọc màng bọc thực phẩm cho bột nghỉ 20 - 30 phút. Bột nghỉ giúp hạt bột nở đều và bọt khí soda giúp vành bánh xèo chay giòn rụm tới 2 - 3 tiếng.',
         ],
         description:
           'Pha bột với nước soda lạnh tạo bọt khí li ti giúp vỏ bánh xèo khi gặp nhiệt cao sẽ xốp giòn rụm.',
@@ -12563,7 +12605,7 @@ export const CURATED_RECIPES: Record<string, DishRecipe> = {
         heat: 'Lửa lớn',
         goal: 'Nấm và đậu hũ xào săn thấm vị, nước mắm chay chua ngọt hài hòa',
         actionPoints: [
-          'Phi thơm 1 thìa tỏi boa-rô băm với 1 thìa dầu ăn. Trút nấm đùi gà xé sợi, nấm kim châm và đậu hũ chiên thái sợi vào xào nhanh lửa lớn 2 phút với 1/2 thìa hạt nêm chay rồi trút ra đĩa.',
+          'Phi thơm 1 thìa gốc hành boa-rô băm với 1 thìa dầu ăn. Trút nấm đùi gà xé sợi, nấm kim châm và đậu hũ chiên thái sợi vào xào nhanh lửa lớn 2 phút với 1/2 thìa hạt nêm chay rồi trút ra đĩa.',
           'Pha nước mắm chay chua ngọt: Hòa tan 3 thìa đường thốt nốt với 3 thìa nước ấm, trút 3 thìa nước mắm chay và 1.5 thìa nước cốt chanh. Khuấy tan đều rồi thả ớt hiểm băm nhuyễn và cà rốt đồ chua lên trên.',
         ],
         description:
@@ -12615,9 +12657,9 @@ export const CURATED_RECIPES: Record<string, DishRecipe> = {
       },
     ],
     chefSecret:
-      '3 bí quyết vàng tráng bánh xèo chay giòn rụm lâu bị mềm: 1. Pha bột gạo kết hợp bột chiên giòn chay, nước cốt dừa béo bùi và nước soda lạnh (hoặc bia chay) – bọt khí soda giúp vỏ bánh xốp nhẹ giòn tan 2-3 tiếng; 2. Chảo đun THẬT NÓNG trước khi tráng bột mỏng tang kêu xèo xèo; 3. Sau khi đậy nắp chín nhân, MỞ NẮP rưới xíu dầu quanh vành bánh chiên lửa vừa 2-3 phút để thoát toàn bộ hơi nước giúp vành bánh tróc giòn rụm không dẻo.',
+      '3 bí quyết vàng tráng bánh xèo chay thanh đạm giòn tan lâu mềm: 1. Pha bột gạo kết hợp bột chiên giòn chay (hoặc bột năng), nước cốt dừa béo bùi và nước soda không đường lạnh – bọt khí soda giúp vỏ bánh xốp nhẹ giòn tan 2 - 3 tiếng; 2. Chảo đun THẬT NÓNG trước khi tráng bột mỏng tang kêu xèo xèo; 3. Sau khi đậy nắp chín nhân, MỞ NẮP rưới xíu dầu quanh vành bánh chiên lửa vừa 2 - 3 phút để thoát toàn bộ hơi nước giúp vành bánh tróc giòn rụm không dẻo.',
     recommendedSauce:
-      'Mẹt bánh xèo chay vàng ươm giòn rụm cuốn rau cải xanh, lá cóc, đọt xoài, chấm ngập chén nước mắm chay chua ngọt tỏi ớt dầm đồ chua củ cải cà rốt giòn tan.',
+      'Mẹt bánh xèo chay vàng ươm giòn tan cuốn rau cải xanh, lá cóc, đọt xoài, chấm ngập chén nước mắm chay chua ngọt ớt hiểm dầm đồ chua củ cải cà rốt giòn thanh.',
   },
 
   'com-nieu-singapore': {
@@ -19032,6 +19074,374 @@ export const CURATED_RECIPES: Record<string, DishRecipe> = {
       '4 bí quyết nấu Hủ Tiếu Chay Rau Củ thanh đạm siêu ngon chuẩn Nam Bộ: 1. Ninh nước dùng với củ cải trắng, củ sắn, mía lau, nấm đông cô và chút xá bấu đã xả nhạt (mở hé vung, hớt bọt) cho vị ngọt thanh sâu mà trong vắt; 2. Chỉ thả nấm tuyết vào nồi 2 - 3 phút cuối để giữ nguyên độ giòn sần sật; 3. Trụng hủ tiếu ở nồi riêng rồi trộn ngay với dầu hành boa-rô phi giúp sợi bóng tơi không dính bết; 4. Xếp hoành thánh chiên sau cùng để giữ trọn độ giòn tan.',
     recommendedSauce:
       'Chấm đậu hũ, chả chay và hoành thánh với chén nước tương (xì dầu) ngon dầm ớt xắt lát; thêm vài giọt chanh tươi, tương ớt hoặc sa tế sả ớt chay vào tô hủ tiếu nóng.',
+  },
+  'bun-cha-gio-chay': {
+    dishId: 'bun-cha-gio-chay',
+    dishName: 'Bún Chả Giò Chay',
+    seoTitle: 'Cách Làm Bún Chả Giò Chay Thanh Đạm Thơm Ngon',
+    description:
+      'Hướng dẫn chi tiết cách làm bún chả giò chay thanh đạm thơm ngon chuẩn vị tại nhà: bí quyết trộn nhân khoai môn, đậu xanh, củ sắn vắt ráo nước, gói bằng vỏ bánh pía/bánh rế, chiên 2 lửa giòn rụm lâu ỉu và pha nước mắm chay chua ngọt sánh dịu hài hòa cùng đồ chua, rau sống và mỡ hành boa-rô.',
+    prepTime: '30 phút (sơ chế vắt ráo nhân, đồ chua, pha nước mắm chay & cuốn chả giò)',
+    cookTime: '20 phút (chiên chả giò 2 lửa vàng giòn & phi dầu boa-rô)',
+    totalTime: '50 phút',
+    servings: '4 người ăn',
+    calories: '480 kcal',
+    difficulty: 'Dễ',
+    ratingValue: '4.9',
+    reviewCount: 462,
+    ingredients: [
+      {
+        category: 'Nhân chả giò chay giòn ráo & vỏ bánh cuốn (khoảng 20 - 24 cuốn)',
+        items: [
+          '150g khoai môn cao gọt vỏ bào sợi nhỏ; 100g cà rốt bào sợi; 100g củ sắn (củ đậu) bào sợi vắt thật ráo nước',
+          '80g đậu xanh cà vỏ ngâm mềm hấp chín rồi tán tơi (tạo độ bùi béo và kết dính tự nhiên thay trứng); 1 miếng đậu hũ trắng bóp nhuyễn vắt ráo',
+          '15g nấm mèo (mộc nhĩ) khô + 4 tai nấm hương khô ngâm nở rửa sạch thái sợi băm nhỏ; 40g miến dong ngâm mềm cắt khúc 2 - 3cm',
+          '1 nhánh gốc hành boa-rô băm nhỏ phi thơm với 1 thìa dầu ăn; 1 xấp (25 - 30 lá) bánh tráng pía đậu xanh hoặc bánh tráng rế chay',
+          'Gia vị nhân: 1.5 thìa cà phê hạt nêm chay từ nấm; 1/2 thìa cà phê đường; 1 thìa cà phê tiêu xay; 1 thìa cà phê dầu mè thơm',
+        ],
+      },
+      {
+        category: 'Nước mắm chay chua ngọt & đồ chua ăn kèm chuẩn vị',
+        items: [
+          '4 thìa canh nước mắm chay ngon (chiết xuất từ đậu nành/thơm nấm); 4 thìa canh đường cát trắng (hoặc đường phèn)',
+          '12 thìa canh nước lọc (tỉ lệ 1 mắm chay : 1 đường : 3 nước); 3 - 4 thìa canh nước cốt chanh tươi; 1 thìa cà phê tương ớt hoặc ớt băm nhuyễn',
+          'Đồ chua nhanh: 100g cà rốt + 100g củ cải trắng thái sợi ngâm với 2 thìa giấm gạo, 1.5 thìa đường và 1/3 thìa cà phê muối trong 20 phút rồi vắt ráo',
+        ],
+      },
+      {
+        category: 'Bún tươi, rau sống, dầu boa-rô & đậu phộng rang',
+        items: [
+          '800g bún tươi sợi nhỏ; 50g đậu phộng (lạc) rang vàng giã dập vừa phải; 1/2 chén hành boa-rô lá thái nhỏ phi làm mỡ hành chay với 3 thìa canh dầu ăn và xíu muối',
+          'Rau sống ăn kèm: xà lách, dưa leo (dưa chuột) thái sợi, giá đỗ sống, rau thơm các loại (diếp cá, húng lủi, tía tô, húng quế)',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Sơ chế vắt ráo nhân khoai môn – củ sắn & trộn nhân chả giò tơi bùi',
+        time: '15 phút',
+        heat: 'Hấp đậu xanh trước 12 phút',
+        goal: 'Hỗn hợp nhân khô ráo, tơi mịn, thơm bùi mà không đọng nước giúp cuốn chả giò chiên xong giòn rụm lâu mềm',
+        actionPoints: [
+          'Đậu xanh cà vỏ ngâm 1 giờ cho nở rồi hấp chín mềm, tán nhuyễn. Nấm mèo, nấm hương ngâm nở, vắt ráo và băm sợi nhỏ.',
+          'Khoai môn, cà rốt, củ sắn bào sợi: riêng củ sắn và cà rốt bóp nhẹ với 1/3 thìa cà phê muối rồi dùng khăn sạch vắt thật ráo nước để nhân không chảy nước khi chiên.',
+          'Đậu hũ trắng bóp nhỏ rồi vắt ráo nước; miến dong ngâm nước ấm 5 phút cho mềm vừa, vớt ráo cắt khúc ngắn 2 - 3cm để hút ẩm thừa trong nhân.',
+          'Cho tất cả vào tô lớn cùng gốc boa-rô phi thơm, nêm 1.5 thìa cà phê hạt nêm chay, 1/2 thìa đường, 1 thìa tiêu xay, 1 thìa dầu mè và trộn nhẹ đều tay.',
+        ],
+        description:
+          'Vắt thật ráo nước củ sắn, cà rốt và đậu hũ trắng rồi trộn cùng khoai môn bào sợi, đậu xanh hấp tán tơi, nấm mèo nấm hương băm, miến cắt khúc và boa-rô phi với hạt nêm chay, đường, tiêu xay và dầu mè.',
+        tip: 'Tuyệt đối không nêm nước tương hay nước mắm lỏng vào nhân và phải vắt thật kiệt nước củ sắn – đậu hũ để vỏ chả giò giữ độ giòn nhiều giờ liền.',
+      },
+      {
+        step: 2,
+        title: 'Pha nước mắm chay chua ngọt sánh dịu & làm đồ chua giòn mát',
+        time: '8 phút',
+        heat: 'Đun tan đường rồi để nguội hẳn',
+        goal: 'Nước mắm chay trong đẹp, hài hòa vị chua - ngọt - mặn nhẹ dịu và đồ chua giòn sần sật',
+        actionPoints: [
+          'Ngâm cà rốt, củ cải trắng thái sợi với 2 thìa giấm gạo, 1.5 thìa đường và xíu muối trong 20 phút cho thấm vị chua ngọt rồi vắt nhẹ cho ráo.',
+          'Cho 4 thìa canh nước mắm chay, 4 thìa canh đường và 12 thìa canh nước lọc vào nồi nhỏ đun lửa vừa khuấy tan hoàn toàn đường rồi tắt bếp để nguội hẳn.',
+          'Khi nước mắm đã nguội, vắt 3 - 4 thìa canh nước cốt chanh tươi vào khuấy đều, nêm lại độ chua ngọt thanh nhẹ rồi thả ớt băm nhuyễn để nổi đẹp trên mặt.',
+        ],
+        description:
+          'Đun tan 4 thìa nước mắm chay với 4 thìa đường và 12 thìa nước lọc rồi để nguội hoàn toàn mới pha thêm nước cốt chanh tươi và ớt băm; đồng thời ngâm cà rốt củ cải làm đồ chua.',
+        tip: 'Nấu tan đường với nước mắm chay để nguội rồi mới cho nước cốt chanh và ớt băm giúp nước chấm có độ sánh dịu và ớt nổi bắt mắt.',
+      },
+      {
+        step: 3,
+        title: 'Cuốn chả giò chay chắc tay vừa phải, đều tăm tắp không bị rách',
+        time: '15 phút',
+        heat: 'Không dùng nhiệt',
+        goal: 'Các cuốn chả giò thon gọn đều nhau, mép bánh dính chặt không bung vỡ nhân khi thả vào chảo dầu',
+        actionPoints: [
+          'Trải lá bánh tráng pía (hoặc vỏ bò bía) lên thớt sạch; múc khoảng 1 thìa canh nhân đặt vào 1/3 mép dưới lá bánh.',
+          'Gấp gọn hai mép trái - phải vào trong rồi cuộn tròn đều tay từ dưới lên (cuốn vừa tay, không siết quá chặt để tránh nứt rách vỏ khi nhân nở nóng).',
+          'Chấm nhẹ chút nước bột năng pha loãng (hoặc nước lọc pha vài giọt cốt chanh) lên mép cuối của lá bánh để dán kín hoàn toàn.',
+        ],
+        description:
+          'Trải lá bánh tráng pía hoặc bánh rế, đặt 1 thìa nhân vào mép dưới, gấp gọn hai bên hông rồi cuộn tròn vừa tay, phết nhẹ nước bột năng loãng ở mép cuối để dán kín.',
+        tip: 'Cuốn chả giò vừa tay (không quá chặt) giúp hơi nóng thoát ra đều khi chiên, vỏ không bị nổ vỡ và phần nhân bên trong chín tơi thơm.',
+      },
+      {
+        step: 4,
+        title: 'Chiên chả giò chay 2 lửa vàng ruộm giòn rụm & thắng dầu boa-rô',
+        time: '15 phút',
+        heat: 'Lửa vừa lần 1 (155°C), lửa lớn vừa lần 2 (175°C)',
+        goal: 'Chả giò chay vàng ươm bắt mắt, vỏ giòn tan rộp rộp lâu ỉu mà bên trong nhân chín thơm mềm bùi',
+        actionPoints: [
+          'Đun sôi nhẹ 3 thìa canh dầu ăn trong chén/chảo nhỏ rồi đổ lên phần hành boa-rô lá xanh thái nhỏ có trộn xíu muối để làm mỡ hành chay xanh mướt.',
+          'Bắc chảo sâu lòng với lượng dầu ngập khoảng 1/2 - 2/3 cuốn chả giò, thêm 2 - 3 giọt nước cốt chanh vào dầu giúp chả giò giòn lâu và ít bắn dầu.',
+          'Chiên lần 1 ở LỬA VỪA 5 - 6 phút cho nhân chín đều và vỏ hơi hanh vàng thì vớt ra rổ thưa nghỉ nguội bớt 5 phút.',
+          'Tăng lên LỬA LỚN VỪA thả chả giò vào chiên nhanh lần 2 thêm 1.5 - 2 phút đến khi vỏ vàng ruộm giòn tan đều các mặt thì vớt ra giấy thấm dầu.',
+        ],
+        description:
+          'Thắng dầu hành boa-rô lá xanh trước, sau đó chiên chả giò ngập dầu 2 lần lửa (lần 1 lửa vừa 5 - 6 phút cho chín nhân, nghỉ 5 phút rồi chiên nhanh lần 2 ở lửa lớn hơn 1 - 2 phút cho giòn rụm).',
+        tip: 'Bí quyết chiên 2 lửa (hoặc vẩy vài giọt cốt chanh vào chảo dầu) giúp hơi ẩm thoát hết ra ngoài, giữ chả giò chay giòn rụm suốt 2 - 3 tiếng vẫn không ỉu.',
+      },
+      {
+        step: 5,
+        title: 'Bày tô bún rau sống, cắt chả giò nóng hổi & chan nước mắm chay thưởng thức',
+        time: '5 phút',
+        heat: 'Chả giò cắt nóng ngay khi chiên xong',
+        goal: 'Tô bún chả giò chay thanh mát rực rỡ sắc màu, hài hòa giữa vị giòn rụm của chả giò, tươi mát của rau sống và đậm đà nước mắm chay',
+        actionPoints: [
+          'Lót xà lách thái nhỏ, các loại rau thơm và giá đỗ sống xuống đáy tô (hoặc xếp gọn một góc tô).',
+          'Cho bún tươi tơi vào, xếp dưa leo thái sợi, đồ chua cà rốt củ cải và rưới 1 thìa mỡ hành boa-rô xanh mướt lên mặt bún.',
+          'Cắt xéo từng cuốn chả giò chay còn nóng giòn xếp lên trên, rắc đậu phộng rang giã dập và chan ngập nước mắm chay chua ngọt ớt băm khi ăn!',
+        ],
+        description:
+          'Xếp rau sống, giá đỗ, bún tươi, dưa leo và đồ chua vào tô, rưới mỡ hành boa-rô, đặt chả giò chay cắt xéo còn nóng giòn lên trên cùng đậu phộng rang giã dập và chan nước mắm chay chua ngọt.',
+        tip: 'Chỉ cắt chả giò và chan nước mắm chay ngay lúc ăn để từng miếng chả giò giữ nguyên độ giòn rụm hòa quyện với vị chua ngọt thanh đạm.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết làm Bún Chả Giò Chay thanh đạm thơm ngon chuẩn vị: 1. Vắt thật kiệt nước củ sắn, cà rốt, đậu hũ và trộn cùng đậu xanh hấp tán tơi + miến cắt ngắn giúp nhân khô ráo ngọt bùi mà không chảy nước; 2. Không nêm nước tương lỏng vào nhân; 3. Chiên 2 lửa kết hợp nhỏ 2 - 3 giọt nước cốt chanh vào chảo dầu cho vỏ giòn tan để lâu không ỉu; 4. Nấu tan đường với nước mắm chay để nguội rồi mới vắt chanh để nước chấm sánh dịu hài hòa.',
+    recommendedSauce:
+      'Chan trực tiếp nước mắm chay chua ngọt (tỉ lệ 1 mắm chay : 1 đường : 3 nước : 0.8 cốt chanh) kèm ớt băm và đồ chua cà rốt củ cải vào tô bún; có thể thêm chút tương ớt hoặc sa tế sả chay nếu thích vị cay nồng.',
+  },
+  'lau-nam-chay': {
+    dishId: 'lau-nam-chay',
+    dishName: 'Lẩu Nấm Chay Thập Cẩm',
+    seoTitle: 'Cách Nấu Lẩu Nấm Chay Thơm Ngon Đậm Đà',
+    description:
+      'Hướng dẫn chi tiết cách nấu lẩu nấm chay thơm ngon đậm đà chuẩn vị tại nhà: bí quyết ninh nước dùng củ cải, củ sắn, bắp ngọt, nấm đông cô khô cùng táo đỏ hạt sen kỷ tử trong vắt ngọt thanh, cách sơ chế 6 loại nấm tươi không bị sũng nước và công thức pha chao sa tế sả ớt chấm lẩu béo bùi.',
+    prepTime: '25 phút (ngâm nấm khô – táo đỏ, sơ chế 6 loại nấm tươi & nhặt rau)',
+    cookTime: '40 phút (ninh nước dùng rau củ ngọt thanh & bày nồi lẩu)',
+    totalTime: '65 phút',
+    servings: '4 - 5 người ăn',
+    calories: '620 kcal',
+    difficulty: 'Dễ',
+    ratingValue: '4.9',
+    reviewCount: 486,
+    ingredients: [
+      {
+        category: 'Nước dùng lẩu nấm chay ngọt thanh & thảo mộc bổ dưỡng',
+        items: [
+          '1 củ cải trắng; 1 củ sắn (củ đậu); 1 củ cà rốt (giữ lại vài khoanh tỉa hoa); 2 trái bắp ngọt (1 trái nấu nước dùng, 1 trái cắt khoanh nhúng lẩu)',
+          '6 tai nấm đông cô (nấm hương) khô ngâm nở (giữ lại phần nước ngâm trong lắng cặn); 1 mẩu gừng nướng thơm đập dập',
+          '8 quả táo đỏ khô (khứa nhẹ vỏ); 30g hạt sen tươi hoặc khô hấp sơ; 1 thìa canh kỷ tử; 1 nhánh gốc hành boa-rô phi thơm',
+          '2.5 - 3 lít nước lọc; 2 thìa canh hạt nêm chay từ nấm; 1.5 thìa canh đường phèn; 1 thìa canh dầu hào chay; 1 thìa canh nước tương nhẹ; muối hạt vừa ăn',
+        ],
+      },
+      {
+        category: '6 loại nấm tươi nhúng lẩu & topping thuần chay',
+        items: [
+          '150g nấm đùi gà thái lát xéo dày 0.5cm; 150g nấm linh chi nâu/trắng cắt gốc tách nhánh; 150g nấm bào ngư xám xé miếng vừa ăn',
+          '150g nấm kim châm cắt gốc; 150g nấm rơm búp khứa chữ thập; 100g nấm đông cô tươi cắt bỏ chân khứa hoa trên mũ nấm',
+          '2 bìa đậu hũ non cắt khoanh dày; 1 bìa đậu hũ trắng cắt vuông chiên vàng; 50g váng đậu (tàu hũ ky) chiên giòn',
+        ],
+      },
+      {
+        category: 'Rau nhúng lẩu, mì ăn kèm & nước chấm chao sa tế',
+        items: [
+          'Rau nhúng: cải thảo, tần ô (cải cúc), rau muống, cải ngọt, mồng tơi; 400g mì trứng chay hoặc bún tươi',
+          'Chao chấm lẩu: 4 viên chao trắng ngon + 2 thìa nước chao + 1.5 thìa đường + 1 thìa nước cốt chanh/tắc + 1 thìa sa tế sả ớt chay (hoặc nước tương ớt xắt lát)',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Ninh nước dùng rau củ, nấm đông cô khô & táo đỏ ngọt thanh tự nhiên',
+        time: '35 phút',
+        heat: 'Đun sôi rồi hạ lửa nhỏ liu riu, mở hé vung',
+        goal: 'Nước dùng trong veo ngọt dịu sâu vị từ rau củ và thảo mộc, thơm thoang thoảng nấm hương & táo đỏ',
+        actionPoints: [
+          'Rửa sạch nấm đông cô khô rồi ngâm nước ấm 20 phút cho nở mềm; vắt nhẹ tai nấm và lọc gạn lấy phần nước ngâm trong để nấu lẩu.',
+          'Cho củ cải trắng, củ sắn, nửa củ cà rốt, 1 trái bắp ngọt cắt khúc, gừng nướng thơm và nước ngâm nấm đông cô vào nồi với 2.5 - 3 lít nước lọc.',
+          'Đun sôi rồi hạ LỬA NHỎ liu riu mở hé vung 30 - 35 phút, hớt sạch bọt rồi vớt bỏ hết xác củ quả đã ninh ra (giữ nước dùng trong ngọt).',
+        ],
+        description:
+          'Ninh củ cải trắng, củ sắn, bắp ngọt, nửa củ cà rốt, gừng nướng và nước ngâm nấm đông cô trong 2.5 - 3 lít nước ở lửa nhỏ 30 - 35 phút, hớt bọt kỹ rồi vớt bỏ xác củ.',
+        tip: 'Tuyệt đối không dùng xương động vật và nhớ mở hé vung, hớt bọt thường xuyên để nước lẩu nấm chay trong vắt thanh khiết.',
+      },
+      {
+        step: 2,
+        title: 'Sơ chế 6 loại nấm tươi chuẩn vị không bị sũng nước & nhặt rau',
+        time: '15 phút',
+        heat: 'Không dùng nhiệt',
+        goal: 'Các loại nấm tươi sạch cát đất nhưng vẫn giữ nguyên độ giòn ngọt tự nhiên và hương thơm đặc trưng',
+        actionPoints: [
+          'Cắt bỏ phần gốc rễ dính đất của nấm kim châm, nấm linh chi, nấm bào ngư; khứa hoa chữ thập trên mũ nấm đông cô tươi và nấm rơm; thái lát xéo nấm đùi gà.',
+          'Rửa nhanh từng loại nấm dưới vòi nước lạnh (hoặc nhúng nhanh nước muối loãng 2 phút, riêng nấm đùi gà lau sạch), vớt ra rổ thưa xóc thật ráo nước.',
+          'Nhặt rửa sạch cải thảo, tần ô, cải ngọt, rau muống; cắt khoanh đậu hũ non, bắp ngọt và xếp tất cả ra mẹt/đĩa lớn đẹp mắt.',
+        ],
+        description:
+          'Cắt gốc, thái lát các loại nấm rồi rửa nhanh dưới vòi nước (không ngâm lâu), để ráo hoàn toàn cùng các loại rau nhúng, đậu hũ và bắp ngọt.',
+        tip: 'Không ngâm nấm tươi quá lâu trong thau nước vì nấm hút nước sẽ nhũn bở và nhạt vị ngọt tự nhiên.',
+      },
+      {
+        step: 3,
+        title: 'Xào thơm nấm đông cô & hoàn thiện nồi nước dùng táo đỏ hạt sen',
+        time: '10 phút',
+        heat: 'Lửa vừa',
+        goal: 'Nồi nước lẩu nấm thơm nức, đậm đà vị ngọt thanh hòa quyện giữa nấm, táo đỏ và hạt sen',
+        actionPoints: [
+          'Phi thơm gốc hành boa-rô băm với 1 thìa canh dầu ăn trong chảo, cho nấm đông cô khô đã thái đôi và nấm đông cô tươi vào xào nhanh 2 phút với 1/2 thìa hạt nêm chay cho thơm dậy mùi.',
+          'Trút nấm xào vào nồi nước dùng cùng táo đỏ khứa vỏ, hạt sen, vài khoanh cà rốt tỉa hoa và bắp ngọt cắt khoanh.',
+          'Nêm 2 thìa canh hạt nêm chay từ nấm, 1.5 thìa canh đường phèn, 1 thìa canh dầu hào chay, 1 thìa canh nước tương nhẹ và muối hạt cho hài hòa vị thanh ngọt đậm đà; nấu thêm 10 phút rồi thả kỷ tử vào 3 - 5 phút cuối.',
+        ],
+        description:
+          'Phi thơm boa-rô xào sơ nấm đông cô rồi trút vào nồi nước dùng cùng táo đỏ, hạt sen, cà rốt và bắp ngọt; nêm hạt nêm chay, đường phèn, dầu hào chay và thả kỷ tử 3 - 5 phút cuối.',
+        tip: 'Chỉ thả kỷ tử vào nồi 3 - 5 phút cuối để giữ nguyên màu đỏ đẹp, hạt kỷ tử không bị nát và nước lẩu không bị vị chua nhẹ.',
+      },
+      {
+        step: 4,
+        title: 'Pha chao trắng sa tế sả ớt béo bùi chuẩn vị chấm nấm',
+        time: '5 phút',
+        heat: 'Không dùng nhiệt',
+        goal: 'Chén chao chấm sánh mịn thơm nồng mùi sả ớt và béo ngậy hài hòa chua ngọt',
+        actionPoints: [
+          'Cho 4 viên chao trắng cùng 2 thìa canh nước chao vào chén, dùng thìa dầm nghiền thật nhuyễn mịn.',
+          'Thêm 1.5 thìa canh đường cát (hoặc đường phèn giã mịn), 1 thìa canh nước cốt chanh hoặc tắc (quất) và 1 thìa canh sa tế sả ớt chay.',
+          'Khuấy đều tay đến khi hỗn hợp chao hòa quyện sánh mịn, thêm chút ớt băm nhuyễn hoặc chuẩn bị thêm chén nước tương dầm ớt lát cho ai thích ăn thanh nhẹ.',
+        ],
+        description:
+          'Tán thật nhuyễn mịn 4 viên chao trắng với 2 thìa nước chao, đường, nước cốt chanh/tắc và sa tế sả ớt chay tạo nên chén nước chấm béo bùi sánh quyện.',
+        tip: 'Thêm chút nước cốt tắc (quất) vào chén chao giúp cân bằng vị béo mặn, làm dậy hương thơm cực kỳ bắt vị khi chấm nấm.',
+      },
+      {
+        step: 5,
+        title: 'Đun sôi nồi lẩu trên bếp từ, nhúng nấm theo thứ tự & thưởng thức nóng',
+        time: '10 phút',
+        heat: 'Sôi lăn tăn trên bếp ăn lẩu',
+        goal: 'Từng miếng nấm giòn sần sật ngọt nước, rau xanh mướt và nước dùng càng ăn càng ngọt đậm',
+        actionPoints: [
+          'Chuyển nước dùng cùng nấm đông cô, táo đỏ, hạt sen, bắp ngọt sang nồi lẩu điện hoặc bếp gas mini giữa bàn ăn và bật sôi.',
+          'Thả đậu hũ chiên và các loại nấm dai lâu chín (nấm đùi gà, nấm linh chi, nấm rơm) vào trước 3 phút cho tiết vị ngọt ra nước dùng.',
+          'Tiếp tục nhúng nấm bào ngư, nấm kim châm, đậu hũ non, váng đậu chiên và rau cải thảo – tần ô chín tới trong 1 - 2 phút; vớt ra chấm ngập chao sa tế và dùng kèm mì chay hoặc bún tươi!',
+        ],
+        description:
+          'Bày nồi lẩu sôi nóng giữa bàn ăn, nhúng nấm đùi gà – linh chi – rơm trước rồi mới thả nấm bào ngư, nấm kim châm, đậu hũ non, váng đậu và rau xanh; thưởng thức nóng cùng chao sa tế và mì chay hoặc bún tươi.',
+        tip: 'Nhúng nấm theo thứ tự từ nấm dày thịt (đùi gà, rơm) đến nấm mỏng (kim châm, bào ngư) và vớt ra ăn ngay khi vừa chín tới để giữ độ giòn ngọt.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết nấu Lẩu Nấm Chay thơm ngon đậm đà chuẩn nhà hàng: 1. Kết hợp nước ninh rau củ cùng nước ngâm nấm đông cô khô, táo đỏ và hạt sen giúp nước lẩu ngọt thanh sâu lắng mà không cần xương động vật; 2. Không ngâm nấm tươi lâu trong nước để nấm giữ trọn độ giòn ngọt; 3. Xào sơ nấm đông cô với boa-rô và thả kỷ tử 5 phút cuối giúp nước lẩu thơm dậy vị và trong đẹp; 4. Pha chao trắng dầm mịn với đường, nước cốt tắc và sa tế sả chay tạo nước chấm nấm hoàn hảo.',
+    recommendedSauce:
+      'Chấm nấm tươi, đậu hũ và váng đậu với chén chao trắng sa tế sả ớt pha nước cốt tắc béo bùi, hoặc chén nước tương ngon dầm ớt hiểm xắt lát cho vị thanh nhẹ.',
+  },
+
+  'che-khuc-bach-thanh-mat': {
+    dishId: 'che-khuc-bach-thanh-mat',
+    dishName: 'Chè Khúc Bạch Hạnh Nhân Nhãn Nhục Thanh Mát',
+    seoTitle: 'Cách Làm Chè Khúc Bạch Hạnh Nhân Thanh Mát Giải Nhiệt',
+    description:
+      'Hướng dẫn chi tiết cách làm chè khúc bạch hạnh nhân thanh mát giải nhiệt chuẩn vị tiệm chè: bí quyết ngâm nở gelatin và đun ấm kem sữa phô mai để khúc bạch dẻo mịn không tách béo, nấu nước đường phèn ướp hoa nhài dịu nhẹ cùng long nhãn và hạnh nhân rang vàng giòn.',
+    prepTime: '20 phút (ngâm gelatin, ngâm nhãn nhục & làm lạnh khuôn 3 - 4 giờ)',
+    cookTime: '25 phút (đun kem sữa khúc bạch, nấu nước đường phèn & rang hạnh nhân)',
+    totalTime: '45 phút (chưa tính thời gian ướp lạnh)',
+    calories: '255 kcal',
+    difficulty: 'Dễ',
+    servings: '4 - 5 chén',
+    ratingValue: '4.9',
+    reviewCount: 484,
+    ingredients: [
+      {
+        category: 'Phần khúc bạch kem sữa phô mai béo mịn (hoặc chia 2 vị trắng & trà xanh)',
+        items: [
+          '250ml whipping cream (kem tươi động vật 35% béo giúp khúc bạch ngậy thanh tan ngay trong miệng)',
+          '250ml sữa tươi không đường',
+          '15g bột gelatin (hoặc 6 lá gelatin ~15g) + 60ml nước lọc lạnh để ngâm nở',
+          '50g đường cát trắng; 50g phô mai kem cream cheese (hoặc 2 viên phô mai con bò cười tán mịn)',
+          '1 thìa cà phê tinh chất vani thơm nhẹ; tùy chọn 5g bột trà xanh matcha hòa tan với 15ml nước ấm để tạo khúc bạch vị matcha',
+        ],
+      },
+      {
+        category: 'Nước đường phèn hoa nhài & long nhãn mọng ngọt',
+        items: [
+          '1 lít nước lọc; 140g đường phèn giã nhỏ (ngọt thanh mát không gắt cổ)',
+          '150g nhãn nhục khô (hoặc 250g nhãn tươi/vải thiều bóc vỏ bỏ hạt giữ nguyên cùi)',
+          '1 thìa canh hoa nhài khô (hoa lài sấy thơm) hoặc 2 nhánh lá dứa rửa sạch bó gọn',
+        ],
+      },
+      {
+        category: 'Topping giòn bùi rắc trên cùng',
+        items: [
+          '50g hạnh nhân lát rang vàng giòn',
+          'Đá viên nhỏ hoặc đá bào mát lạnh',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Ngâm nở gelatin đúng chuẩn & sơ chế nhãn nhục, tán mịn phô mai',
+        time: '15 phút',
+        heat: 'Nhiệt độ phòng mát',
+        goal: 'Gelatin ngậm đủ nước không vón cục, phô mai mịn mượt và nhãn nhục nở mềm đều',
+        actionPoints: [
+          'Rắc đều 15g bột gelatin vào 60ml nước lọc lạnh (nếu dùng lá gelatin thì ngâm ngập nước đá lạnh), khuấy nhẹ rồi để yên 10 - 15 phút cho gelatin nở trương hoàn toàn.',
+          'Tán nhuyễn 50g cream cheese hoặc phô mai với 2 thìa sữa tươi không đường thành hỗn hợp sệt mịn.',
+          'Nếu dùng nhãn nhục khô: rửa nhanh qua nước ấm cho sạch bụi rồi ngâm nước ấm khoảng 15 phút cho nhãn nở mềm.',
+        ],
+        description:
+          'Ngâm 15g gelatin với 60ml nước lạnh khoảng 10 - 15 phút cho nở hoàn toàn. Tán nhuyễn phô mai với chút sữa tươi, đồng thời rửa và ngâm mềm nhãn nhục khô.',
+        tip: 'Phải rắc bột gelatin từ từ vào nước lạnh và để nở đủ 10 - 15 phút; nếu cho thẳng vào sữa nóng gelatin sẽ bị vón cục và không đông đều.',
+      },
+      {
+        step: 2,
+        title: 'Đun ấm hỗn hợp kem sữa, hòa tan gelatin & làm lạnh định hình khúc bạch',
+        time: '15 phút (làm lạnh 3 - 4 giờ)',
+        heat: 'Lửa nhỏ nhất (60 - 70°C, không đun sôi)',
+        goal: 'Hỗn hợp kem sữa dẻo mịn đồng nhất, tuyệt đối không bị sôi bùng tách béo',
+        actionPoints: [
+          'Cho 250ml whipping cream, 250ml sữa tươi không đường, 50g đường và phần phô mai tán mịn vào nồi, khuấy đều trên LỬA NHỎ NHẤT đến khi đường tan và hỗn hợp bốc hơi ấm nóng (~65°C, thấy lăn tăn nhẹ quanh thành nồi là tắt bếp ngay, KHÔNG đun sôi).',
+          'Cho bát gelatin đã ngâm nở vào nồi kem sữa ấm, khuấy đều tay đến khi gelatin tan trong hoàn toàn rồi thêm 1 thìa cà phê vani.',
+          'Lọc hỗn hợp qua rây mịn vào hộp chữ nhật sạch (nếu thích làm 2 vị, chắt 1/2 hỗn hợp sang hộp khác rồi khuấy đều với 5g bột matcha đã hòa tan nước ấm). Để nguội hẳn ở nhiệt độ phòng rồi đậy nắp, cho vào ngăn mát tủ lạnh 3 - 4 tiếng cho đông mịn.',
+        ],
+        description:
+          'Đun ấm hỗn hợp whipping cream, sữa tươi, đường và phô mai ở lửa nhỏ đến khoảng 65°C (không để sôi), tắt bếp hòa tan gelatin đã ngâm nở và vani, rây mịn vào khuôn rồi làm lạnh 3 - 4 tiếng.',
+        tip: 'Không bao giờ đun sôi bùng whipping cream và gelatin vì kem sẽ bị tách váng dầu còn gelatin giảm độ kết dính.',
+      },
+      {
+        step: 3,
+        title: 'Nấu nước đường phèn thanh nhẹ, nấu nhãn nhục & ủ hoa nhài đúng độ',
+        time: '12 phút',
+        heat: 'Lửa vừa rồi hạ lửa nhỏ',
+        goal: 'Nước đường trong vắt ngọt thanh dịu, nhãn nhục căng mọng và thoang thoảng hương hoa nhài không chát đắng',
+        actionPoints: [
+          'Đun sôi 1 lít nước lọc với 140g đường phèn (có thể thả 2 nhánh lá dứa vào nấu cùng 5 phút cho thơm rồi vớt bỏ lá).',
+          'Cho nhãn nhục đã ngâm mềm vào nồi nước đường nấu ở lửa nhỏ khoảng 5 phút cho nhãn căng mọng ngấm vị ngọt (nếu dùng nhãn tươi/vải tươi thì chỉ thả vào đun sôi lăn tăn 1 phút rồi tắt bếp để cùi giữ độ giòn).',
+          'Tắt bếp, chờ nước đường nguội bớt về khoảng 70 - 80°C rồi mới cho 1 thìa canh hoa nhài khô vào ủ khoảng 5 phút cho tỏa hương thanh tao, sau đó lọc vớt bỏ toàn bộ cánh hoa (tránh ngâm lâu làm nước bị chát đắng). Để nguội hoàn toàn và cho vào tủ lạnh ướp mát.',
+        ],
+        description:
+          'Nấu tan 140g đường phèn với 1 lít nước, thả nhãn nhục nấu nhỏ lửa 5 phút cho căng mọng. Tắt bếp chờ nước hạ bớt nhiệt mới ủ hoa nhài khô 5 phút rồi vớt bỏ xác hoa, để nguội và ướp lạnh.',
+      },
+      {
+        step: 4,
+        title: 'Rang hạnh nhân lát vàng giòn & cắt viên khúc bạch răng cưa',
+        time: '8 phút',
+        heat: 'Lửa nhỏ nhất khi rang hạnh nhân',
+        goal: 'Hạnh nhân lát vàng đều giòn bùi thơm nức không cháy khét; viên khúc bạch vuông vức sắc nét',
+        actionPoints: [
+          'Bắc chảo chống dính khô lên bếp ở LỬA NHỎ NHẤT, cho 50g hạnh nhân lát vào đảo nhẹ tay liên tục khoảng 4 - 5 phút cho đến khi lát hạnh nhân chuyển màu vàng hổ phách nhạt và dậy mùi thơm bùi thì trút ngay ra đĩa phẳng cho nguội giòn.',
+          'Lấy khuôn khúc bạch đã đông chắc ra khỏi tủ lạnh, dùng dao lượn sóng (dao chắn thạch) nhúng qua nước ấm rồi cắt thành từng viên vuông vừa ăn kích thước khoảng 2 x 2 cm.',
+        ],
+        description:
+          'Rang khô hạnh nhân lát trên chảo ở lửa nhỏ nhất đến khi vàng giòn thơm bùi rồi trút ra đĩa nguội. Lấy khúc bạch khỏi tủ lạnh và cắt miếng vuông răng cưa vừa ăn.',
+        tip: 'Trút hạnh nhân ra đĩa ngay khi vừa vàng nhạt vì nhiệt dư trên lát hạnh nhân sẽ tiếp tục làm chín thêm, nếu đợi vàng sậm trên chảo sẽ dễ bị đắng.',
+      },
+      {
+        step: 5,
+        title: 'Trình bày chén chè khúc bạch thanh mát & thưởng thức lạnh',
+        time: '5 phút',
+        heat: 'Thưởng thức mát lạnh',
+        goal: 'Chén chè hài hòa sắc trắng – xanh ngọc – vàng hổ phách, khúc bạch tan béo trong miệng quyện nước đường hoa nhài mát lịm',
+        actionPoints: [
+          'Xếp xen kẽ các viên khúc bạch sữa trắng (và khúc bạch matcha nếu có) cùng long nhãn mọng nước vào chén hoặc ly thủy tinh.',
+          'Chan ngập nước đường phèn hoa nhài đã ướp lạnh sâu, thêm ít đá viên nhỏ nếu thích uống thật mát.',
+          'Cuối cùng rắc thật đều hạnh nhân lát rang vàng giòn lên trên cùng ngay trước lúc ăn để giữ trọn độ giòn rụm!',
+        ],
+        description:
+          'Xếp khúc bạch và long nhãn vào chén, chan nước đường phèn ướp hoa nhài lạnh, thêm chút đá viên rồi rắc hạnh nhân lát rang vàng giòn lên trên cùng và thưởng thức ngay.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết làm Chè Khúc Bạch Hạnh Nhân thanh mát giải nhiệt bất bại: 1. Ngâm nở hoàn toàn gelatin với nước lạnh và tuyệt đối không đun sôi hỗn hợp whipping cream – sữa tươi (chỉ đun ấm ~65°C) để khúc bạch mềm dẻo tan trong miệng, không tách béo; 2. Thêm chút cream cheese hoặc phô mai tán mịn giúp viên khúc bạch thơm ngậy hơn hẳn; 3. Chỉ ủ hoa nhài khô khi nước đường phèn đã tắt bếp giảm nhiệt trong 5 phút rồi vớt bỏ ngay để nước chè thơm dịu không bị chát; 4. Chỉ rắc hạnh nhân rang giòn lên trên cùng lúc dọn ra ăn.',
+    recommendedSauce:
+      'Chan nước đường phèn nấu nhãn nhục ướp hương hoa nhài ướp lạnh sâu, rắc ngập hạnh nhân lát rang vàng giòn ngay trước khi dùng.',
   },
 };
 

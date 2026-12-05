@@ -1317,11 +1317,19 @@ export const FoodDiscoveryPage: React.FC<FoodDiscoveryPageProps> = ({
             totalTime: totalDurationIso,
             datePublished: '2024-01-15T08:00:00+07:00',
             dateModified:
-              selectedRecipeDish.id === 'com-chay-suon-non-kho-tieu' ||
-              selectedRecipeDish.id === 'bun-bo-hue-chay' ||
-              selectedRecipeDish.id === 'pho-chay-nam-dui-ga' ||
-              selectedRecipeDish.id === 'bun-rieu-chay' ||
-              selectedRecipeDish.id === 'hu-tieu-chay-rau-cu'
+              selectedRecipeDish.id === 'bun-cha-gio-chay' ||
+              selectedRecipeDish.id === 'com-chay-kho-quet' ||
+              selectedRecipeDish.id === 'banh-xeo-chay' ||
+              selectedRecipeDish.id === 'lau-nam-chay' ||
+              selectedRecipeDish.id === 'banh-trang-tron-sa-te' ||
+              selectedRecipeDish.id === 'banh-trang-nuong-da-lat' ||
+              selectedRecipeDish.id === 'che-khuc-bach-thanh-mat'
+                ? '2026-12-05T00:00:00+07:00'
+                : selectedRecipeDish.id === 'com-chay-suon-non-kho-tieu' ||
+                  selectedRecipeDish.id === 'bun-bo-hue-chay' ||
+                  selectedRecipeDish.id === 'pho-chay-nam-dui-ga' ||
+                  selectedRecipeDish.id === 'bun-rieu-chay' ||
+                  selectedRecipeDish.id === 'hu-tieu-chay-rau-cu'
                 ? '2026-12-04T00:00:00+07:00'
                 : selectedRecipeDish.id === 'mi-y-bolognese' ||
                   selectedRecipeDish.id === 'mi-y-carbonara' ||

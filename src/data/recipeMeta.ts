@@ -176,7 +176,7 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
   "banh-trang-tron-sa-te": {
     "cookTime": "10 phút",
     "difficulty": "Dễ",
-    "seoTitle": "Cách Làm Bánh Tráng Trộn Sa Tế Sốt Chua Ngọt Đậm Đà Chuẩn Vị"
+    "seoTitle": "Cách Làm Bánh Tráng Trộn Sa Tế Cay Siêu Ngon"
   },
   "suon-nuong-bbq": {
     "cookTime": "35 - 40 phút",
@@ -414,9 +414,9 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
     "seoTitle": "Cách Làm Bánh Mì Xíu Mại Chén Đà Lạt Nóng Hổi Chuẩn Vị Phố Sương Mù"
   },
   "banh-trang-nuong-da-lat": {
-    "cookTime": "15 phút",
+    "cookTime": "15 phút (nướng giòn 4 - 5 chiếc bánh tráng)",
     "difficulty": "Dễ",
-    "seoTitle": "Cách Làm Bánh Tráng Nướng Đà Lạt Giòn Rụm Chuẩn Vị Pizza Việt Nam"
+    "seoTitle": "Cách Làm Bánh Tráng Nướng Đà Lạt Chuẩn Vị"
   },
   "bun-bo-hue-chay": {
     "cookTime": "40 phút (ninh nước dùng củ quả, xào nhân & nấu nước lèo thơm nồng)",
@@ -536,7 +536,7 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
   "banh-xeo-chay": {
     "cookTime": "25 phút",
     "difficulty": "Trung bình",
-    "seoTitle": "Cách Làm Bánh Xèo Chay Thanh Đạm, Đậm Đà Chuẩn Cơm Chay"
+    "seoTitle": "Cách Làm Bánh Xèo Chay Thanh Đạm Giòn Tan"
   },
   "com-nieu-singapore": {
     "cookTime": "25 phút",
@@ -792,6 +792,21 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
     "cookTime": "40 phút (ninh nước dùng trong ngọt, chiên hoành thánh – đậu hũ & trụng hủ tiếu)",
     "difficulty": "Dễ",
     "seoTitle": "Cách Nấu Hủ Tiếu Chay Rau Củ Thanh Đạm Siêu Ngon"
+  },
+  "bun-cha-gio-chay": {
+    "cookTime": "20 phút (chiên chả giò 2 lửa vàng giòn & phi dầu boa-rô)",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Làm Bún Chả Giò Chay Thanh Đạm Thơm Ngon"
+  },
+  "lau-nam-chay": {
+    "cookTime": "40 phút (ninh nước dùng rau củ ngọt thanh & bày nồi lẩu)",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Nấu Lẩu Nấm Chay Thơm Ngon Đậm Đà"
+  },
+  "che-khuc-bach-thanh-mat": {
+    "cookTime": "25 phút (đun kem sữa khúc bạch, nấu nước đường phèn & rang hạnh nhân)",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Làm Chè Khúc Bạch Hạnh Nhân Thanh Mát Giải Nhiệt"
   }
 };
 

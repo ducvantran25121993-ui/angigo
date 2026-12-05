@@ -291,11 +291,19 @@ export function getAllSeoRoutes(): Record<string, RouteSeoMeta> {
       priority: 0.85,
       changefreq: 'weekly',
       lastmod:
-        dish.id === 'com-chay-suon-non-kho-tieu' ||
-        dish.id === 'bun-bo-hue-chay' ||
-        dish.id === 'pho-chay-nam-dui-ga' ||
-        dish.id === 'bun-rieu-chay' ||
-        dish.id === 'hu-tieu-chay-rau-cu'
+        dish.id === 'bun-cha-gio-chay' ||
+        dish.id === 'com-chay-kho-quet' ||
+        dish.id === 'banh-xeo-chay' ||
+        dish.id === 'lau-nam-chay' ||
+        dish.id === 'banh-trang-tron-sa-te' ||
+        dish.id === 'banh-trang-nuong-da-lat' ||
+        dish.id === 'che-khuc-bach-thanh-mat'
+          ? '2026-12-05'
+          : dish.id === 'com-chay-suon-non-kho-tieu' ||
+            dish.id === 'bun-bo-hue-chay' ||
+            dish.id === 'pho-chay-nam-dui-ga' ||
+            dish.id === 'bun-rieu-chay' ||
+            dish.id === 'hu-tieu-chay-rau-cu'
           ? '2026-12-04'
           : dish.id === 'mi-y-bolognese' ||
             dish.id === 'mi-y-carbonara' ||

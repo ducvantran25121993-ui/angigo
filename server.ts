@@ -4521,6 +4521,14 @@ async function startServer() {
     "/cach-lam-che-buoi-an-giang/",
     "/cach-nau-che-buoi-an-giang",
     "/cach-nau-che-buoi-an-giang/",
+    "/cach-lam-che-buoi-khong-dang-nuoc-cot-dua-beo-bui",
+    "/cach-lam-che-buoi-khong-dang-nuoc-cot-dua-beo-bui/",
+    "/cach-nau-che-buoi-khong-dang-nuoc-cot-dua-beo-bui",
+    "/cach-nau-che-buoi-khong-dang-nuoc-cot-dua-beo-bui/",
+    "/cach-lam-che-buoi-an-giang-gion-san-sat-khong-dang-nuoc-cot-dua-beo-bui",
+    "/cach-lam-che-buoi-an-giang-gion-san-sat-khong-dang-nuoc-cot-dua-beo-bui/",
+    "/cach-nau-che-buoi-an-giang-gion-san-sat-khong-dang-nuoc-cot-dua-beo-bui",
+    "/cach-nau-che-buoi-an-giang-gion-san-sat-khong-dang-nuoc-cot-dua-beo-bui/",
   ], (_req, res) => {
     return res.redirect(301, "/cach-lam-che-buoi");
   });

@@ -521,7 +521,7 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
   "che-buoi-an-giang": {
     "cookTime": "30 phút",
     "difficulty": "Trung bình",
-    "seoTitle": "Cách Làm Chè Bưởi An Giang Giòn Sần Sật, Không Đắng, Nước Cốt Dừa Béo Bùi"
+    "seoTitle": "Cách Làm Chè Bưởi Không Đắng Nước Cốt Dừa Béo Bùi"
   },
   "banh-chuoi-nuong-nuoc-cot-dua": {
     "cookTime": "60 - 70 phút",

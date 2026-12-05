@@ -2657,6 +2657,96 @@
       "permanent": true
     },
     {
+      "source": "/che-buoi",
+      "destination": "/cach-lam-che-buoi",
+      "permanent": true
+    },
+    {
+      "source": "/che-buoi/",
+      "destination": "/cach-lam-che-buoi",
+      "permanent": true
+    },
+    {
+      "source": "/che-buoi-an-giang",
+      "destination": "/cach-lam-che-buoi",
+      "permanent": true
+    },
+    {
+      "source": "/che-buoi-an-giang/",
+      "destination": "/cach-lam-che-buoi",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-che-buoi",
+      "destination": "/cach-lam-che-buoi",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-che-buoi/",
+      "destination": "/cach-lam-che-buoi",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-che-buoi-an-giang",
+      "destination": "/cach-lam-che-buoi",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-che-buoi-an-giang/",
+      "destination": "/cach-lam-che-buoi",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-che-buoi-an-giang",
+      "destination": "/cach-lam-che-buoi",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-che-buoi-an-giang/",
+      "destination": "/cach-lam-che-buoi",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-che-buoi-khong-dang-nuoc-cot-dua-beo-bui",
+      "destination": "/cach-lam-che-buoi",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-che-buoi-khong-dang-nuoc-cot-dua-beo-bui/",
+      "destination": "/cach-lam-che-buoi",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-che-buoi-khong-dang-nuoc-cot-dua-beo-bui",
+      "destination": "/cach-lam-che-buoi",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-che-buoi-khong-dang-nuoc-cot-dua-beo-bui/",
+      "destination": "/cach-lam-che-buoi",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-che-buoi-an-giang-gion-san-sat-khong-dang-nuoc-cot-dua-beo-bui",
+      "destination": "/cach-lam-che-buoi",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-che-buoi-an-giang-gion-san-sat-khong-dang-nuoc-cot-dua-beo-bui/",
+      "destination": "/cach-lam-che-buoi",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-che-buoi-an-giang-gion-san-sat-khong-dang-nuoc-cot-dua-beo-bui",
+      "destination": "/cach-lam-che-buoi",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-che-buoi-an-giang-gion-san-sat-khong-dang-nuoc-cot-dua-beo-bui/",
+      "destination": "/cach-lam-che-buoi",
+      "permanent": true
+    },
+    {
       "source": "/cach-lam-bun-mam-mien-tay",
       "destination": "/cach-nau-bun-mam-mien-tay",
       "permanent": true

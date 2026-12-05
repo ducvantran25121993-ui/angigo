@@ -186,7 +186,6 @@ export const REGIONAL_CUISINES: RegionalCuisine[] = [
       'bao-tu-ham-tieu',
       'che-buoi-an-giang',
       'banh-chuoi-nuong-nuoc-cot-dua',
-      'com-nieu-kho-quet-chay',
       'canh-chua-chay',
       'banh-xeo-chay',
     ],

@@ -379,6 +379,9 @@ export default function App() {
         pathname === '/cach-nau-kho-quet' ||
         pathname === '/cach-lam-kho-quet' ||
         pathname === '/bau-luoc-kho-quet' ||
+        pathname === '/com-nieu-kho-quet-chay' ||
+        pathname === '/cach-nau-com-nieu-kho-quet-chay' ||
+        pathname === '/cach-lam-com-nieu-kho-quet-chay' ||
         pathname === '/cach-nau-com-chay-kho-quet-dam-da-mem-mong-chuan-vi-me-nau' ||
         pathname === '/cach-lam-com-chay-kho-quet-dam-da-mem-mong-chuan-vi-me-nau'
       ) {

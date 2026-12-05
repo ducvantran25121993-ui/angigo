@@ -592,6 +592,7 @@ export const CUSTOM_RECIPE_SLUGS: Record<string, string> = {
   'hamburger-bo-pho-mai': 'cach-lam-hamburger-bo-pho-mai',
   'bun-cha-gio-chay': 'cach-lam-bun-cha-gio-chay',
   'com-chay-kho-quet': 'cach-lam-com-chay-kho-quet-top-mo',
+  'com-nieu-kho-quet-chay': 'cach-lam-com-chay-kho-quet-top-mo',
 };
 
 /**
@@ -1030,6 +1031,9 @@ export const RECIPE_SLUG_ALIASES: Record<string, string> = {
   'cach-nau-kho-quet': 'com-chay-kho-quet',
   'cach-lam-kho-quet': 'com-chay-kho-quet',
   'bau-luoc-kho-quet': 'com-chay-kho-quet',
+  'com-nieu-kho-quet-chay': 'com-chay-kho-quet',
+  'cach-nau-com-nieu-kho-quet-chay': 'com-chay-kho-quet',
+  'cach-lam-com-nieu-kho-quet-chay': 'com-chay-kho-quet',
   'com-ca-kho-to': 'com-ca-kho-to',
   'cach-nau-com-ca-kho-to': 'com-ca-kho-to',
   'cach-lam-com-ca-kho-to': 'com-ca-kho-to',

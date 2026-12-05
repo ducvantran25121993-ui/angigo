@@ -303,10 +303,10 @@ export const COM_XOI_DISHES: Dish[] = [
     priceRange: '45.000đ - 70.000đ',
     estimatedPrice: 55000,
     calories: '620 kcal',
-    description: 'Hướng dẫn cách nấu cơm cháy kho quẹt đậm đà chuẩn vị mẹ nấu: ép cơm nguội chảo chống dính vàng giòn bên ngoài dẻo mềm bên trong, kho niêu nước mắm nhĩ đường thốt nốt kẹo quánh cùng tóp mỡ ba chỉ giòn rụm, tôm khô dẻo ngọt, tiêu xanh và rau củ luộc ngũ sắc.',
+    description: 'Hướng dẫn cách làm cơm cháy kho quẹt tóp mỡ giòn tan siêu ngon chuẩn vị Nam Bộ: ép cơm cháy vàng giòn cả hai mặt, kho niêu nước mắm nhĩ đường thốt nốt tỷ lệ 1:1 kẹo quánh cùng tóp mỡ ba chỉ giòn rụm, tôm khô dẻo ngọt, tiêu xanh và rau củ luộc ngũ sắc.',
     image: '/images/com_chay_kho_quet.jpg',
-    popularTags: ['Cơm cháy kho quẹt', 'Kho quẹt tóp mỡ tôm khô', 'Rau củ luộc ngũ sắc'],
-    searchKeyword: 'Cách nấu cơm cháy kho quẹt đậm đà, mềm mọng chuẩn vị mẹ nấu',
+    popularTags: ['Cơm cháy kho quẹt', 'Kho quẹt tóp mỡ giòn tan', 'Tôm khô tiêu xanh'],
+    searchKeyword: 'Cách làm cơm cháy kho quẹt tóp mỡ giòn tan siêu ngon',
   },
   {
     id: 'com-ga-hai-nam',

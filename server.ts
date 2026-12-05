@@ -4311,8 +4311,16 @@ async function startServer() {
     "/cach-lam-com-chay-kho-quet/",
     "/com-chay-kho-quet-chay",
     "/com-chay-kho-quet-chay/",
+    "/cach-nau-com-chay-kho-quet-chay",
+    "/cach-nau-com-chay-kho-quet-chay/",
     "/cach-lam-com-chay-kho-quet-chay",
     "/cach-lam-com-chay-kho-quet-chay/",
+    "/cach-nau-com-chay-kho-quet-top-mo",
+    "/cach-nau-com-chay-kho-quet-top-mo/",
+    "/cach-lam-com-chay-kho-quet-top-mo-gion-tan-sieu-ngon",
+    "/cach-lam-com-chay-kho-quet-top-mo-gion-tan-sieu-ngon/",
+    "/cach-nau-com-chay-kho-quet-top-mo-gion-tan-sieu-ngon",
+    "/cach-nau-com-chay-kho-quet-top-mo-gion-tan-sieu-ngon/",
     "/kho-quet",
     "/kho-quet/",
     "/cach-lam-kho-quet",
@@ -4326,7 +4334,7 @@ async function startServer() {
     "/cach-lam-com-chay-kho-quet-dam-da-mem-mong-chuan-vi-me-nau",
     "/cach-lam-com-chay-kho-quet-dam-da-mem-mong-chuan-vi-me-nau/",
   ], (_req, res) => {
-    return res.redirect(301, "/cach-nau-com-chay-kho-quet-chay");
+    return res.redirect(301, "/cach-lam-com-chay-kho-quet-top-mo");
   });
 
   // 301 Permanent Redirect for chao ca loc

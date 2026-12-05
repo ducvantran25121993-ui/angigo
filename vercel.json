@@ -1038,112 +1038,152 @@
     },
     {
       "source": "/com-chay-kho-quet",
-      "destination": "/cach-nau-com-chay-kho-quet-chay",
+      "destination": "/cach-lam-com-chay-kho-quet-top-mo",
       "permanent": true
     },
     {
       "source": "/com-chay-kho-quet/",
-      "destination": "/cach-nau-com-chay-kho-quet-chay",
+      "destination": "/cach-lam-com-chay-kho-quet-top-mo",
       "permanent": true
     },
     {
       "source": "/cach-nau-com-chay-kho-quet",
-      "destination": "/cach-nau-com-chay-kho-quet-chay",
+      "destination": "/cach-lam-com-chay-kho-quet-top-mo",
       "permanent": true
     },
     {
       "source": "/cach-nau-com-chay-kho-quet/",
-      "destination": "/cach-nau-com-chay-kho-quet-chay",
+      "destination": "/cach-lam-com-chay-kho-quet-top-mo",
       "permanent": true
     },
     {
       "source": "/cach-lam-com-chay-kho-quet",
-      "destination": "/cach-nau-com-chay-kho-quet-chay",
+      "destination": "/cach-lam-com-chay-kho-quet-top-mo",
       "permanent": true
     },
     {
       "source": "/cach-lam-com-chay-kho-quet/",
-      "destination": "/cach-nau-com-chay-kho-quet-chay",
+      "destination": "/cach-lam-com-chay-kho-quet-top-mo",
       "permanent": true
     },
     {
       "source": "/com-chay-kho-quet-chay",
-      "destination": "/cach-nau-com-chay-kho-quet-chay",
+      "destination": "/cach-lam-com-chay-kho-quet-top-mo",
       "permanent": true
     },
     {
       "source": "/com-chay-kho-quet-chay/",
-      "destination": "/cach-nau-com-chay-kho-quet-chay",
+      "destination": "/cach-lam-com-chay-kho-quet-top-mo",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-com-chay-kho-quet-chay",
+      "destination": "/cach-lam-com-chay-kho-quet-top-mo",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-com-chay-kho-quet-chay/",
+      "destination": "/cach-lam-com-chay-kho-quet-top-mo",
       "permanent": true
     },
     {
       "source": "/cach-lam-com-chay-kho-quet-chay",
-      "destination": "/cach-nau-com-chay-kho-quet-chay",
+      "destination": "/cach-lam-com-chay-kho-quet-top-mo",
       "permanent": true
     },
     {
       "source": "/cach-lam-com-chay-kho-quet-chay/",
-      "destination": "/cach-nau-com-chay-kho-quet-chay",
+      "destination": "/cach-lam-com-chay-kho-quet-top-mo",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-com-chay-kho-quet-top-mo",
+      "destination": "/cach-lam-com-chay-kho-quet-top-mo",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-com-chay-kho-quet-top-mo/",
+      "destination": "/cach-lam-com-chay-kho-quet-top-mo",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-com-chay-kho-quet-top-mo-gion-tan-sieu-ngon",
+      "destination": "/cach-lam-com-chay-kho-quet-top-mo",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-com-chay-kho-quet-top-mo-gion-tan-sieu-ngon/",
+      "destination": "/cach-lam-com-chay-kho-quet-top-mo",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-com-chay-kho-quet-top-mo-gion-tan-sieu-ngon",
+      "destination": "/cach-lam-com-chay-kho-quet-top-mo",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-com-chay-kho-quet-top-mo-gion-tan-sieu-ngon/",
+      "destination": "/cach-lam-com-chay-kho-quet-top-mo",
       "permanent": true
     },
     {
       "source": "/kho-quet",
-      "destination": "/cach-nau-com-chay-kho-quet-chay",
+      "destination": "/cach-lam-com-chay-kho-quet-top-mo",
       "permanent": true
     },
     {
       "source": "/kho-quet/",
-      "destination": "/cach-nau-com-chay-kho-quet-chay",
+      "destination": "/cach-lam-com-chay-kho-quet-top-mo",
       "permanent": true
     },
     {
       "source": "/cach-nau-kho-quet",
-      "destination": "/cach-nau-com-chay-kho-quet-chay",
+      "destination": "/cach-lam-com-chay-kho-quet-top-mo",
       "permanent": true
     },
     {
       "source": "/cach-nau-kho-quet/",
-      "destination": "/cach-nau-com-chay-kho-quet-chay",
+      "destination": "/cach-lam-com-chay-kho-quet-top-mo",
       "permanent": true
     },
     {
       "source": "/cach-lam-kho-quet",
-      "destination": "/cach-nau-com-chay-kho-quet-chay",
+      "destination": "/cach-lam-com-chay-kho-quet-top-mo",
       "permanent": true
     },
     {
       "source": "/cach-lam-kho-quet/",
-      "destination": "/cach-nau-com-chay-kho-quet-chay",
+      "destination": "/cach-lam-com-chay-kho-quet-top-mo",
       "permanent": true
     },
     {
       "source": "/bau-luoc-kho-quet",
-      "destination": "/cach-nau-com-chay-kho-quet-chay",
+      "destination": "/cach-lam-com-chay-kho-quet-top-mo",
       "permanent": true
     },
     {
       "source": "/bau-luoc-kho-quet/",
-      "destination": "/cach-nau-com-chay-kho-quet-chay",
+      "destination": "/cach-lam-com-chay-kho-quet-top-mo",
       "permanent": true
     },
     {
       "source": "/cach-nau-com-chay-kho-quet-dam-da-mem-mong-chuan-vi-me-nau",
-      "destination": "/cach-nau-com-chay-kho-quet-chay",
+      "destination": "/cach-lam-com-chay-kho-quet-top-mo",
       "permanent": true
     },
     {
       "source": "/cach-nau-com-chay-kho-quet-dam-da-mem-mong-chuan-vi-me-nau/",
-      "destination": "/cach-nau-com-chay-kho-quet-chay",
+      "destination": "/cach-lam-com-chay-kho-quet-top-mo",
       "permanent": true
     },
     {
       "source": "/cach-lam-com-chay-kho-quet-dam-da-mem-mong-chuan-vi-me-nau",
-      "destination": "/cach-nau-com-chay-kho-quet-chay",
+      "destination": "/cach-lam-com-chay-kho-quet-top-mo",
       "permanent": true
     },
     {
       "source": "/cach-lam-com-chay-kho-quet-dam-da-mem-mong-chuan-vi-me-nau/",
-      "destination": "/cach-nau-com-chay-kho-quet-chay",
+      "destination": "/cach-lam-com-chay-kho-quet-top-mo",
       "permanent": true
     },
     {

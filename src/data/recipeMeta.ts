@@ -471,7 +471,7 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
   "com-chay-kho-quet": {
     "cookTime": "25 phút",
     "difficulty": "Trung bình",
-    "seoTitle": "Cách Nấu Cơm Cháy Kho Quẹt Đậm Đà, Mềm Mọng Chuẩn Vị Mẹ Nấu"
+    "seoTitle": "Cách Làm Cơm Cháy Kho Quẹt Tóp Mỡ Giòn Tan Siêu Ngon"
   },
   "chao-ca-loc-rau-dang": {
     "cookTime": "35 phút",

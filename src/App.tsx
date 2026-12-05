@@ -370,7 +370,11 @@ export default function App() {
         pathname === '/cach-nau-com-chay-kho-quet' ||
         pathname === '/cach-lam-com-chay-kho-quet' ||
         pathname === '/com-chay-kho-quet-chay' ||
+        pathname === '/cach-nau-com-chay-kho-quet-chay' ||
         pathname === '/cach-lam-com-chay-kho-quet-chay' ||
+        pathname === '/cach-nau-com-chay-kho-quet-top-mo' ||
+        pathname === '/cach-lam-com-chay-kho-quet-top-mo-gion-tan-sieu-ngon' ||
+        pathname === '/cach-nau-com-chay-kho-quet-top-mo-gion-tan-sieu-ngon' ||
         pathname === '/kho-quet' ||
         pathname === '/cach-nau-kho-quet' ||
         pathname === '/cach-lam-kho-quet' ||
@@ -378,7 +382,7 @@ export default function App() {
         pathname === '/cach-nau-com-chay-kho-quet-dam-da-mem-mong-chuan-vi-me-nau' ||
         pathname === '/cach-lam-com-chay-kho-quet-dam-da-mem-mong-chuan-vi-me-nau'
       ) {
-        window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-nau-com-chay-kho-quet-chay');
+        window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-lam-com-chay-kho-quet-top-mo');
       } else if (
         pathname === '/banh-xeo-chay' ||
         pathname === '/banh-xeo-nam-chay' ||

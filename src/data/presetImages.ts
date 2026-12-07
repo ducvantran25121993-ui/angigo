@@ -1476,5 +1476,10 @@ export const PRESET_FOOD_IMAGES: PresetFoodImage[] = [
     "name": "Quán cà phê sân vườn chill quận Tân Bình",
     "url": "/images/review-cafe-tan-binh-dep-chill.jpg",
     "category": "Cafe"
+  },
+  {
+    "name": "Quán cà phê sân vườn chill view Bình Thạnh",
+    "url": "/images/review-cafe-binh-thanh-dep-chill.jpg",
+    "category": "Cafe"
   }
 ];

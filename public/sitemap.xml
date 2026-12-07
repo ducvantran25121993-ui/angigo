@@ -94,7 +94,7 @@
   </url>
   <url>
     <loc>https://angigio.com/gioi-thieu</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -104,17 +104,17 @@
   </url>
   <url>
     <loc>https://angigio.com/lien-he</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1556740758-90de374c12ad?w=1200&amp;auto=format&amp;fit=crop&amp;q=80</image:loc>
-      <image:title>Liên Hệ Hôm Nay Ăn Gì - Góp Ý Món Ngon &amp; Hợp Tác Nhà Hàng</image:title>
+      <image:loc>https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200&amp;auto=format&amp;fit=crop&amp;q=80</image:loc>
+      <image:title>Liên Hệ Đội Ngũ Hôm Nay Ăn Gì - Góp Ý Món Ngon &amp; Hợp Tác Nhà Hàng</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://angigio.com/chinh-sach-bao-mat</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.60</priority>
     <image:image>
@@ -124,7 +124,7 @@
   </url>
   <url>
     <loc>https://angigio.com/dieu-khoan-su-dung</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.60</priority>
     <image:image>
@@ -649,7 +649,7 @@
     <priority>0.85</priority>
     <image:image>
       <image:loc>https://angigio.com/images/mi_hoanh_thanh.jpg</image:loc>
-      <image:title>Cách Nấu Mì Hoành Thánh Xá Xíu Nước Dùng Thanh Ngọt Chuẩn Vị Gia Đình</image:title>
+      <image:title>Cách Nấu Hủ Tiếu Mì Hoành Thánh Xá Xíu Nước Lèo Thơm Ngọt Chuẩn Vị Chợ Lớn</image:title>
     </image:image>
   </url>
   <url>
@@ -1713,13 +1713,13 @@
     </image:image>
   </url>
   <url>
-    <loc>https://angigio.com/cach-nau-tau-hu-tran-chau-duong-den</loc>
-    <lastmod>2026-09-24</lastmod>
+    <loc>https://angigio.com/cach-lam-tau-hu-tran-chau-duong-den</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
       <image:loc>https://angigio.com/images/tau_hu_tran_chau.jpg</image:loc>
-      <image:title>Cách Làm Tàu Hũ Trân Châu Đường Đen Đậm Đà Cay Nồng, Bén Mồi Chuẩn Quán</image:title>
+      <image:title>Cách Làm Tàu Hũ Trân Châu Đường Đen Siêu Ngon Tại Nhà</image:title>
     </image:image>
   </url>
   <url>
@@ -2454,7 +2454,7 @@
   </url>
   <url>
     <loc>https://angigio.com/review-cafe-quan-1-dep-chill</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -2504,12 +2504,32 @@
   </url>
   <url>
     <loc>https://angigio.com/goi-y-nhung-quan-cafe-gan-day-dep-dang-ghe-tai-hcm</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
       <image:loc>https://angigio.com/images/review-cafe-gan-day-hcm.jpg</image:loc>
       <image:title>Gợi Ý Những Quán Cafe Gần Đây - Đẹp Đáng Ghé Tại HCM</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://angigio.com/review-17-quan-cafe-phu-nhuan-dep-chill-hien-nay</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://angigio.com/images/review-cafe-phu-nhuan-dep-chill.jpg</image:loc>
+      <image:title>Review 17 Quán Cafe Phú Nhuận Đẹp Chill Hiện Nay</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://angigio.com/tong-hop-12-quan-cafe-binh-thanh-dep-dang-de-trai-nghiem</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://angigio.com/images/an-gi-cho-do-ngan.jpg</image:loc>
+      <image:title>Tổng Hợp 12 Quán Cafe Bình Thạnh Đẹp Đáng Để Trải Nghiệm</image:title>
     </image:image>
   </url>
   <url>

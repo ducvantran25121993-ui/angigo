@@ -300,7 +300,7 @@ export const BUN_PHO_MI_DISHES: Dish[] = [
   {
     id: 'hu-tieu-mi-hoanh-thanh',
     name: 'Hủ Tiếu Mì Hoành Thánh Xá Xíu',
-    vietnameseName: 'Mì Hoành Thánh Xá Xíu',
+    vietnameseName: 'Hủ Tiếu Mì Hoành Thánh',
     category: 'bun_pho_mi',
     mealTime: ['sang', 'trua', 'toi'],
     priceRange: '45.000đ - 65.000đ',

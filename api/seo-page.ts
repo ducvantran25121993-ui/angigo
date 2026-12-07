@@ -600,6 +600,10 @@ const KNOWN_APP_ROUTES = new Set([
   '/am-thuc-vung-mien',
   '/thuc-don-moi-ngay',
   '/cach-nau-mon-ngon',
+  '/am-thuc-mien-bac',
+  '/am-thuc-mien-trung',
+  '/am-thuc-mien-nam',
+  '/am-thuc-mien-tay',
   '/gioi-thieu',
   '/lien-he',
   '/chinh-sach-bao-mat',
@@ -607,6 +611,179 @@ const KNOWN_APP_ROUTES = new Set([
   '/blog',
   '/quan-ngon',
 ]);
+
+const APP_ROUTE_FALLBACK_META: Record<string, { title: string; h1: string; description: string; pageType: string }> = {
+  '/lien-he': {
+    title: 'Liên Hệ Đội Ngũ Hôm Nay Ăn Gì - Góp Ý & Hợp Tác | Angigio.com',
+    h1: 'Liên Hệ Đội Ngũ Hôm Nay Ăn Gì (Angigio.com)',
+    description: 'Kết nối trực tiếp cùng đội ngũ Hôm Nay Ăn Gì (Angigio.com): Góp ý món ngon mới, đặt suất quán ngon đề xuất, hợp tác truyền thông và đối tác nhà hàng toàn quốc.',
+    pageType: 'ContactPage',
+  },
+  '/gioi-thieu': {
+    title: 'Giới Thiệu Hôm Nay Ăn Gì - Nền Tảng Gợi Ý Ẩm Thực | Angigio.com',
+    h1: 'Giới Thiệu Hôm Nay Ăn Gì - Nền Tảng Gợi Ý Ẩm Thực Hàng Đầu',
+    description: 'Khám phá câu chuyện Hôm Nay Ăn Gì (Angigio.com) – người bạn đồng hành giúp bạn chọn món ngon mỗi bữa nhanh chóng, chuẩn vị 3 miền.',
+    pageType: 'AboutPage',
+  },
+  '/chinh-sach-bao-mat': {
+    title: 'Chính Sách Bảo Mật - Bảo Vệ Quyền Riêng Tư & An Toàn Dữ Liệu | Ăn Gì Giờ',
+    h1: 'Chính Sách Bảo Mật',
+    description: 'Chính sách bảo mật minh bạch của Hôm Nay Ăn Gì: tối giản thu thập dữ liệu, tôn trọng quyền riêng tư người dùng.',
+    pageType: 'WebPage',
+  },
+  '/dieu-khoan-su-dung': {
+    title: 'Điều Khoản Sử Dụng - Thỏa Thuận Người Dùng & Quy Định Dịch Vụ | Ăn Gì Giờ',
+    h1: 'Điều Khoản Sử Dụng',
+    description: 'Điều khoản sử dụng dịch vụ Hôm Nay Ăn Gì: quy định trải nghiệm gợi ý món ăn, công thức và liên kết đối tác.',
+    pageType: 'WebPage',
+  },
+  '/vong-quay': {
+    title: 'Vòng Quay Ăn Gì - Chọn Món Ngẫu Nhiên 3 Giây | Ăn Gì Giờ',
+    h1: 'Vòng Quay Ăn Gì - Chọn Món Ngẫu Nhiên Trong 3 Giây',
+    description: 'Quay vòng quay ăn gì ngẫu nhiên giúp bạn chốt món chỉ trong 3 giây và đặt ship giao ngay.',
+    pageType: 'WebPage',
+  },
+  '/lich-an-theo-tuan': {
+    title: 'Lịch Ăn Theo Tuần - Thực Đơn 7 Ngày Tiết Kiệm | Ăn Gì Giờ',
+    h1: 'Lịch Ăn Theo Tuần - Thực Đơn 7 Ngày Chuẩn Ngon & Tiết Kiệm',
+    description: 'Lên lịch ăn theo tuần từ Thứ 2 đến Chủ Nhật tự động chống trùng món, tính calo và chi phí.',
+    pageType: 'WebPage',
+  },
+  '/mon-ngon': {
+    title: 'Thực Đơn 160+ Món Ngon Việt Nam Đủ 3 Miền | Ăn Gì Giờ',
+    h1: 'Thực Đơn 160+ Món Ngon Việt Nam Chuẩn Vị 3 Miền',
+    description: 'Khám phá thực đơn hơn 160 món ngon Việt Nam 3 miền Bắc - Trung - Nam kèm calo, mức giá và công thức nấu.',
+    pageType: 'CollectionPage',
+  },
+  '/do-uong-an-vat': {
+    title: 'Đồ Uống & Ăn Vặt - Trà Sữa, Cà Phê Xế Chiều | Ăn Gì Giờ',
+    h1: 'Đồ Uống & Ăn Vặt - Trà Sữa, Cà Phê & Món Ăn Vặt Xế Chiều',
+    description: 'Khám phá 35+ đồ uống và món ăn vặt xế chiều hot trend kèm đặt ship nhanh.',
+    pageType: 'CollectionPage',
+  },
+  '/am-thuc-vung-mien': {
+    title: 'Ẩm Thực Vùng Miền - Tinh Hoa Món Ngon 3 Miền | Ăn Gì Giờ',
+    h1: 'Ẩm Thực Vùng Miền - Tinh Hoa Hương Vị 3 Miền Bắc, Trung, Nam',
+    description: 'Khám phá bản đồ ẩm thực 3 miền Việt Nam: miền Bắc, miền Trung, miền Nam và miền Tây sông nước.',
+    pageType: 'WebPage',
+  },
+  '/thuc-don-moi-ngay': {
+    title: 'Thực Đơn Mỗi Ngày - Gợi Ý Cơm Nhà Chuẩn Vị | Ăn Gì Giờ',
+    h1: 'Thực Đơn Mỗi Ngày - Gợi Ý Bữa Cơm Gia Đình Chuẩn Vị & Đủ Chất',
+    description: 'Gợi ý thực đơn mỗi ngày từ Thứ 2 đến Chủ Nhật cho mâm cơm gia đình Việt.',
+    pageType: 'WebPage',
+  },
+  '/cach-nau-mon-ngon': {
+    title: 'Cách Nấu Món Ngon - 210+ Công Thức Chuẩn Vị | Ăn Gì Giờ',
+    h1: 'Cách Nấu Món Ngon - Công Thức Chuẩn Xác & Bí Quyết Bếp Trưởng',
+    description: 'Tổng hợp hơn 210+ công thức nấu món ngon chuẩn vị gia đình Việt chi tiết từng bước.',
+    pageType: 'CollectionPage',
+  },
+  '/quan-ngon': {
+    title: 'Top Quán Ngon Gần Bạn - Quán Ăn Ngon 3 Miền | Ăn Gì Giờ',
+    h1: 'Top Quán Ngon Gần Bạn - Địa Chỉ Ẩm Thực Chuẩn Vị 3 Miền',
+    description: 'Khám phá top quán ngon gần bạn tại Hà Nội, TP.HCM, Đà Nẵng, Cần Thơ.',
+    pageType: 'WebPage',
+  },
+};
+
+function getPrerenderedStaticHtml(normalizedRoute: string): string | null {
+  if (!normalizedRoute || normalizedRoute === '/' || normalizedRoute === '/blog' || normalizedRoute === '/admin') {
+    return null;
+  }
+  const rel = normalizedRoute.replace(/^\/+/, '').replace(/\/+$/, '');
+  if (!rel || rel.includes('..') || rel.includes('\\')) return null;
+
+  const distRoot = path.resolve(process.cwd(), 'dist');
+  const candidates = [
+    path.resolve(distRoot, `${rel}.html`),
+    path.resolve(distRoot, rel, 'index.html'),
+  ];
+  for (const candidate of candidates) {
+    if (!candidate.startsWith(distRoot + path.sep)) continue;
+    try {
+      if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+        const html = fs.readFileSync(candidate, 'utf-8');
+        if (html && html.includes('<div id="root">')) {
+          return html;
+        }
+      }
+    } catch {}
+  }
+  return null;
+}
+
+function renderFallbackAppRouteHtml(baseHtml: string, normalizedRoute: string): string {
+  const canonicalUrl = `https://angigio.com${normalizedRoute}`;
+  const info = APP_ROUTE_FALLBACK_META[normalizedRoute] || {
+    title: 'Hôm Nay Ăn Gì - Khám Phá Ẩm Thực Việt Nam | Angigio.com',
+    h1: 'Hôm Nay Ăn Gì - Khám Phá Ẩm Thực Việt Nam',
+    description: 'Nền tảng gợi ý món ngon mỗi ngày, công thức nấu ăn chuẩn vị và địa chỉ quán ngon 3 miền.',
+    pageType: 'WebPage',
+  };
+
+  const schema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': info.pageType,
+        '@id': `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
+        name: info.title,
+        description: info.description,
+        inLanguage: 'vi-VN',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${canonicalUrl}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Trang Chủ', item: 'https://angigio.com/' },
+          { '@type': 'ListItem', position: 2, name: info.h1, item: canonicalUrl },
+        ],
+      },
+    ],
+  };
+
+  const bodyHtml = `<main id="prerender-content" style="max-width: 58rem; margin: 2rem auto; padding: 0 1rem; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #1c1917; line-height: 1.7;">
+        <nav aria-label="Breadcrumb" style="font-size: 0.85rem; color: #78716c; margin-bottom: 1rem;">
+          <a href="/" style="color: #ea580c; text-decoration: none;">Trang chủ</a> &rsaquo;
+          <span>${escapeHtml(info.h1)}</span>
+        </nav>
+        <header style="margin-bottom: 1.5rem; padding-bottom: 1.25rem; border-bottom: 1px solid #e7e5e4;">
+          <h1 style="font-size: 1.9rem; font-weight: 800; line-height: 1.3; margin: 0 0 0.75rem 0; color: #0c0a09;">${escapeHtml(info.h1)}</h1>
+          <p style="color: #44403c; font-size: 1rem; margin: 0;">${escapeHtml(info.description)}</p>
+        </header>
+        <footer style="padding-top: 1rem; border-top: 1px solid #e7e5e4; font-size: 0.88rem; color: #57534e;">
+          <nav aria-label="Liên kết chân trang" style="display: flex; flex-wrap: wrap; gap: 0.65rem 1.25rem;">
+            <a href="/" style="color: #ea580c;">Trang Chủ</a>
+            <a href="/cach-nau-mon-ngon" style="color: #ea580c;">Cách Nấu Món Ngon</a>
+            <a href="/blog" style="color: #ea580c;">Blog Ẩm Thực</a>
+            <a href="/gioi-thieu" style="color: #57534e;">Giới Thiệu</a>
+            <a href="/lien-he" style="color: #57534e;">Liên Hệ</a>
+            <a href="/chinh-sach-bao-mat" style="color: #57534e;">Chính Sách Bảo Mật</a>
+            <a href="/dieu-khoan-su-dung" style="color: #57534e;">Điều Khoản Sử Dụng</a>
+          </nav>
+        </footer>
+      </main>`;
+
+  let html = replaceHomepageGraphWithSiteIdentity(baseHtml)
+    .replace(/<title>.*?<\/title>/i, `<title>${escapeXml(info.title)}</title>`)
+    .replace(/<meta\s+name="title"\s+content=".*?"\s*\/?>/i, `<meta name="title" content="${escapeXml(info.title)}" />`)
+    .replace(/<meta\s+name="description"\s+content=".*?"\s*\/?>/i, `<meta name="description" content="${escapeXml(info.description)}" />`)
+    .replace(/<link\s+rel="canonical"\s+href=".*?"\s*\/?>/i, `<link rel="canonical" href="${canonicalUrl}" />`)
+    .replace(/<meta\s+property="og:title"\s+content=".*?"\s*\/?>/i, `<meta property="og:title" content="${escapeXml(info.title)}" />`)
+    .replace(/<meta\s+property="og:description"\s+content=".*?"\s*\/?>/i, `<meta property="og:description" content="${escapeXml(info.description)}" />`)
+    .replace(/<meta\s+property="og:url"\s+content=".*?"\s*\/?>/i, `<meta property="og:url" content="${canonicalUrl}" />`)
+    .replace(/<meta\s+name="twitter:title"\s+content=".*?"\s*\/?>/i, `<meta name="twitter:title" content="${escapeXml(info.title)}" />`)
+    .replace(/<meta\s+name="twitter:description"\s+content=".*?"\s*\/?>/i, `<meta name="twitter:description" content="${escapeXml(info.description)}" />`)
+    .replace(/<meta\s+name="twitter:url"\s+content=".*?"\s*\/?>/i, `<meta name="twitter:url" content="${canonicalUrl}" />`)
+    .replace('</head>', `    <script id="webpage-jsonld" type="application/ld+json">\n${JSON.stringify(schema, null, 2)}\n    </script>\n  </head>`);
+
+  if (html.includes('<div id="root">')) {
+    html = html.replace(/<div id="root">[\s\S]*?<\/div>/, `<div id="root">\n      ${bodyHtml}\n    </div>`);
+  }
+  return html;
+}
 
 function replaceHomepageGraphWithSiteIdentity(html: string): string {
   const siteIdentityGraph = {
@@ -1344,7 +1521,7 @@ export default async function handler(req: any, res: any) {
   }
 
   if (normalizedRoute === '/ai-goi-y-mon-an') {
-    const aiHtml = injectAiAdvisorSeo(baseHtml);
+    const aiHtml = getPrerenderedStaticHtml('/ai-goi-y-mon-an') || injectAiAdvisorSeo(baseHtml);
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
     return res.status(200).send(aiHtml);
@@ -1361,9 +1538,22 @@ export default async function handler(req: any, res: any) {
     return res.status(200).send(adminHtml);
   }
 
+  if (normalizedRoute === '/') {
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
+    return res.status(200).send(baseHtml);
+  }
+
+  if (KNOWN_APP_ROUTES.has(normalizedRoute)) {
+    const appHtml = getPrerenderedStaticHtml(normalizedRoute) || renderFallbackAppRouteHtml(baseHtml, normalizedRoute);
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
+    return res.status(200).send(appHtml);
+  }
+
   const slug = normalizedRoute.replace(/^\//, '').trim();
 
-  if (slug && !KNOWN_APP_ROUTES.has(normalizedRoute)) {
+  if (slug) {
     const lookup = await fetchSinglePostFromFirestore(slug);
     if (lookup.status === 'found') {
       const canonicalSlug = String(lookup.post.slug || '').toLowerCase().trim();
@@ -1403,22 +1593,17 @@ export default async function handler(req: any, res: any) {
       } catch {}
     }
 
-    if (lookup.status === 'not_found') {
-      const notFoundHtml = buildNotFoundHtml(baseHtml);
+    // Serve static prerendered HTML for all recipe pages (/cach-nau-*, /cach-lam-*) and built-in blog posts
+    const prerenderedHtml = getPrerenderedStaticHtml(normalizedRoute);
+    if (prerenderedHtml) {
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
-      res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
-      return res.status(404).send(notFoundHtml);
+      res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
+      return res.status(200).send(prerenderedHtml);
     }
   }
 
-  const fallbackUrl = `https://angigio.com${cleanPath === '/' ? '/' : cleanPath}`;
-  let cleanFallback = cleanPath === '/' ? baseHtml : replaceHomepageGraphWithSiteIdentity(baseHtml);
-  cleanFallback = cleanFallback
-    .replace(/<link\s+rel="canonical"\s+href=".*?"\s*\/?>/i, `<link rel="canonical" href="${escapeXml(fallbackUrl)}" />`)
-    .replace(/<meta\s+property="og:url"\s+content=".*?"\s*\/?>/i, `<meta property="og:url" content="${escapeXml(fallbackUrl)}" />`)
-    .replace(/<meta\s+name="twitter:url"\s+content=".*?"\s*\/?>/i, `<meta name="twitter:url" content="${escapeXml(fallbackUrl)}" />`);
-
+  const notFoundHtml = buildNotFoundHtml(baseHtml);
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
-  res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=3600');
-  return res.status(200).send(cleanFallback);
+  res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600');
+  return res.status(404).send(notFoundHtml);
 }

@@ -58,8 +58,8 @@ export const CURATED_RECIPE_SEO_TITLES: Record<string, string> = {
   "bun-bo-hue": "Cách Nấu Bún Bò Huế Chả Cua Đậm Đà Chuẩn Vị Cố Đô Tại Nhà",
   "mi-quang-tom-thit": "Cách Nấu Mì Quảng Tôm Thịt Đậm Đà Chuẩn Vị Xứ Quảng Tại Nhà",
   "thit-kho-tau": "Cách Nấu Thịt Kho Tàu Nước Dừa Trứng Cút Mềm Rục, Màu Cánh Gián Óng Ả",
-  "nem-nuong-nha-trang": "Cách Làm Nem Nướng Nha Trang Cuốn Bánh Tráng & Nước Sốt Tương",
-  "nem-nuong-nha-trang-cuon": "Cách Làm Nem Nướng Nha Trang Cuốn Bánh Tráng & Nước Sốt Tương",
+  "nem-nuong-nha-trang": "Cách Làm Nem Nướng Nha Trang Cuốn Bánh Tráng & Nước Sốt Tương Gan Chuẩn Vị",
+  "nem-nuong-nha-trang-cuon": "Cách Làm Nem Nướng Nha Trang Cuốn Bánh Tráng & Nước Sốt Tương Gan Chuẩn Vị",
   "nem-lui-nuong-cuon": "Cách Làm Nem Lụi Huế Thơm Lừng, Đậm Đà",
   "ram-bap-cuon-rau": "Cách Làm Ram Bắp Quảng Ngãi Giòn Rụm, Thơm Ngọt Chuẩn Vị Xứ Quảng",
   "banh-dap-mam-nem": "Cách Làm Bánh Đập Mắm Nêm Miền Trung Giòn Dẻo & Bí Quyết Pha Mắm Nêm Thơm Lừng",
@@ -90,6 +90,7 @@ export const CURATED_RECIPE_SEO_TITLES: Record<string, string> = {
   "hu-tieu-nam-vang-kho": "Cách Nấu Hủ Tiếu Nam Vang Nước Dùng Thanh Ngọt Chuẩn Vị Gia Đình",
   "hu-tieu-go-sai-gon": "Cách Nấu Hủ Tiếu Gõ Nước Dùng Thanh Ngọt Chuẩn Vị Gia Đình",
   "hu-tieu-sa-te-nai": "Cách Nấu Hủ Tiếu Sa Tế Nai Nước Dùng Thanh Ngọt Chuẩn Vị Gia Đình",
+  "hu-tieu-mi-hoanh-thanh": "Cách Nấu Hủ Tiếu Mì Hoành Thánh Xá Xíu Nước Lèo Thơm Ngọt Chuẩn Vị Chợ Lớn",
   "mi-hoanh-thanh-xa-xiu": "Cách Nấu Mì Hoành Thánh Xá Xíu Nước Dùng Thanh Ngọt Chuẩn Vị Gia Đình",
   "hu-tieu-muc-tuoi": "Cách Nấu Hủ Tiếu Mực Nước Dùng Thanh Ngọt Chuẩn Vị Gia Đình",
   "lau-mam-mien-tay": "Cách Nấu Lẩu Mắm Miền Tây Chua Cay Đậm Đà Chuẩn Vị Gia Đình",
@@ -161,7 +162,8 @@ export const CURATED_RECIPE_SEO_TITLES: Record<string, string> = {
   "hu-tieu-chay-rau-cu": "Cách Nấu Hủ Tiếu Chay Rau Củ Thanh Đạm Siêu Ngon",
   "bun-cha-gio-chay": "Cách Làm Bún Chả Giò Chay Thanh Đạm Thơm Ngon",
   "lau-nam-chay": "Cách Nấu Lẩu Nấm Chay Thơm Ngon Đậm Đà",
-  "che-khuc-bach-thanh-mat": "Cách Làm Chè Khúc Bạch Hạnh Nhân Thanh Mát Giải Nhiệt"
+  "che-khuc-bach-thanh-mat": "Cách Làm Chè Khúc Bạch Hạnh Nhân Thanh Mát Giải Nhiệt",
+  "tau-hu-tran-chau-duong-den": "Cách Làm Tàu Hũ Trân Châu Đường Đen Siêu Ngon Tại Nhà"
 };
 
 /**
@@ -452,6 +454,8 @@ export const CUSTOM_RECIPE_SLUGS: Record<string, string> = {
   'che-khuc-bach-thanh-mat': 'cach-lam-che-khuc-bach-hanh-nhan-thanh-mat',
   'che-khuc-bach': 'cach-lam-che-khuc-bach-hanh-nhan-thanh-mat',
   'che-khuc-bach-hanh-nhan': 'cach-lam-che-khuc-bach-hanh-nhan-thanh-mat',
+  'tau-hu-tran-chau-duong-den': 'cach-lam-tau-hu-tran-chau-duong-den',
+  'tau-hu-tran-chau': 'cach-lam-tau-hu-tran-chau-duong-den',
   'bun-mam-mien-tay': 'cach-nau-bun-mam-mien-tay',
   'bun-nuoc-leo-soc-trang': 'cach-nau-bun-nuoc-leo-soc-trang',
   'canh-chua-ca-loc': 'cach-nau-canh-chua-ca-loc',
@@ -1397,8 +1401,8 @@ export const RECIPE_SLUG_ALIASES: Record<string, string> = {
   'cach-nau-mi-hoanh-thanh-xa-xiu': 'mi-hoanh-thanh-xa-xiu',
   'cach-lam-mi-hoanh-thanh': 'mi-hoanh-thanh-xa-xiu',
   'cach-lam-mi-hoanh-thanh-xa-xiu': 'mi-hoanh-thanh-xa-xiu',
-  'hu-tieu-mi-hoanh-thanh': 'mi-hoanh-thanh-xa-xiu',
-  'cach-nau-hu-tieu-mi-hoanh-thanh': 'mi-hoanh-thanh-xa-xiu',
+  'hu-tieu-mi-hoanh-thanh': 'hu-tieu-mi-hoanh-thanh',
+  'cach-nau-hu-tieu-mi-hoanh-thanh': 'hu-tieu-mi-hoanh-thanh',
 
   'hu-tieu-muc': 'hu-tieu-muc-tuoi',
   'hu-tieu-muc-tuoi': 'hu-tieu-muc-tuoi',
@@ -1721,6 +1725,16 @@ export const RECIPE_SLUG_ALIASES: Record<string, string> = {
   'cach-nau-che-khuc-bach-hanh-nhan-thanh-mat-giai-nhiet': 'che-khuc-bach-thanh-mat',
   'cach-lam-che-khuc-bach-hanh-nhan-dam-da-cay-nong-ben-moi-chuan-quan': 'che-khuc-bach-thanh-mat',
   'cach-nau-che-khuc-bach-hanh-nhan-dam-da-cay-nong-ben-moi-chuan-quan': 'che-khuc-bach-thanh-mat',
+  'tau-hu-tran-chau-duong-den': 'tau-hu-tran-chau-duong-den',
+  'tau-hu-tran-chau': 'tau-hu-tran-chau-duong-den',
+  'cach-lam-tau-hu-tran-chau-duong-den': 'tau-hu-tran-chau-duong-den',
+  'cach-nau-tau-hu-tran-chau-duong-den': 'tau-hu-tran-chau-duong-den',
+  'cach-lam-tau-hu-tran-chau': 'tau-hu-tran-chau-duong-den',
+  'cach-nau-tau-hu-tran-chau': 'tau-hu-tran-chau-duong-den',
+  'cach-lam-tau-hu-tran-chau-duong-den-sieu-ngon-tai-nha': 'tau-hu-tran-chau-duong-den',
+  'cach-nau-tau-hu-tran-chau-duong-den-sieu-ngon-tai-nha': 'tau-hu-tran-chau-duong-den',
+  'cach-lam-tau-hu-tran-chau-duong-den-dam-da-cay-nong-ben-moi-chuan-quan': 'tau-hu-tran-chau-duong-den',
+  'cach-nau-tau-hu-tran-chau-duong-den-dam-da-cay-nong-ben-moi-chuan-quan': 'tau-hu-tran-chau-duong-den',
 };
 
 /**
@@ -1759,7 +1773,10 @@ export function findDishByRecipeSlug(slugOrHash: string, dishes: Dish[]): Dish |
  */
 export function formatRecipeSeoTitle(dishNameOrRecipeTitle: string): string {
   const trimmed = dishNameOrRecipeTitle.trim();
-  if (trimmed === 'Cách Làm Nem Nướng Nha Trang Cuốn Bánh Tráng & Nước Sốt Tương') {
+  if (
+    trimmed === 'Cách Làm Nem Nướng Nha Trang Cuốn Bánh Tráng & Nước Sốt Tương Gan Chuẩn Vị' ||
+    trimmed === 'Cách Làm Nem Nướng Nha Trang Cuốn Bánh Tráng & Nước Sốt Tương'
+  ) {
     return trimmed;
   }
   if (trimmed.toLowerCase().startsWith('cách nấu') || trimmed.toLowerCase().startsWith('cách làm')) {

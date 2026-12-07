@@ -172,7 +172,7 @@ export const TAB_CONFIG: Record<TabType, TabMeta> = {
   },
   about: {
     path: '/gioi-thieu',
-    title: 'Hôm Nay Ăn Gì - Câu Chuyện Về Người Bạn Đồng Hành Bữa Ăn Ngon',
+    title: 'Giới Thiệu Hôm Nay Ăn Gì - Nền Tảng Gợi Ý Ẩm Thực | Angigio.com',
     description: 'Không còn đau đầu nghĩ "Hôm nay ăn gì?". Khám phá câu chuyện của tụi mình – người bạn thân giúp bạn chọn món ngon mỗi bữa cực nhanh, dễ dàng và tràn đầy niềm vui!',
     label: 'Giới Thiệu',
     shortLabel: 'Giới Thiệu',
@@ -182,13 +182,13 @@ export const TAB_CONFIG: Record<TabType, TabMeta> = {
   },
   contact: {
     path: '/lien-he',
-    title: 'Hôm Nay Ăn Gì - Góp Ý Món Ngon, Hợp Tác Quảng Cáo & Nhà Hàng',
-    description: 'Kết nối cùng đội ngũ Hôm Nay Ăn Gì (Angigio.com): Góp ý món ngon mới, đề xuất cải tiến tính năng hoặc hợp tác truyền thông và đăng ký đối tác nhà hàng nhanh chóng.',
+    title: 'Liên Hệ Đội Ngũ Hôm Nay Ăn Gì - Góp Ý & Hợp Tác | Angigio.com',
+    description: 'Kết nối trực tiếp cùng đội ngũ Hôm Nay Ăn Gì (Angigio.com): Góp ý món ngon mới, đặt suất quán ngon đề xuất, hợp tác truyền thông và đối tác nhà hàng toàn quốc.',
     label: 'Liên Hệ',
     shortLabel: 'Liên Hệ',
     keywords: 'liên hệ hôm nay ăn gì, góp ý món ngon, hợp tác nhà hàng, quảng cáo ẩm thực, đối tác ẩm thực angigio',
     ogImage: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200&auto=format&fit=crop&q=80',
-    ogImageAlt: 'Liên Hệ Hôm Nay Ăn Gì - Góp Ý Món Ăn & Hợp Tác Truyền Thông',
+    ogImageAlt: 'Liên Hệ Đội Ngũ Hôm Nay Ăn Gì - Góp Ý Món Ngon & Hợp Tác Nhà Hàng',
   },
   privacy: {
     path: '/chinh-sach-bao-mat',

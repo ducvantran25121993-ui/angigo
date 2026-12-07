@@ -38,6 +38,7 @@ export const BASE_SEO_ROUTES: Record<string, RouteSeoMeta> = {
   '/vong-quay': {
     path: '/vong-quay',
     title: 'Vòng Quay Ăn Gì - Chọn Món Ngẫu Nhiên 3 Giây | Ăn Gì Giờ',
+    h1: 'Vòng Quay Ăn Gì - Chọn Món Ngẫu Nhiên Trong 3 Giây',
     description: 'Quay vòng quay ăn gì ngẫu nhiên giúp bạn chốt món chỉ trong 3 giây. Tùy chỉnh thực đơn cơm trưa, bún phở, lẩu nướng chuẩn vị và đặt ship giao ngay!',
     keywords: 'vòng quay ăn gì, vòng quay món ăn, bánh xe món ăn, hôm nay ăn gì, trưa nay ăn gì, vòng quay may mắn, chọn món ngẫu nhiên, quyết định món ăn, đặt món shopeefood, grabfood, befood',
     image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1200&auto=format&fit=crop&q=80',
@@ -49,6 +50,7 @@ export const BASE_SEO_ROUTES: Record<string, RouteSeoMeta> = {
   '/lich-an-theo-tuan': {
     path: '/lich-an-theo-tuan',
     title: 'Lịch Ăn Theo Tuần - Thực Đơn 7 Ngày Tiết Kiệm | Ăn Gì Giờ',
+    h1: 'Lịch Ăn Theo Tuần - Thực Đơn 7 Ngày Chuẩn Ngon & Tiết Kiệm',
     description: 'Lên lịch ăn theo tuần từ Thứ 2 đến Chủ Nhật: tự động chống trùng món, tính calo & chi phí, đổi món linh hoạt cho đủ bữa sáng trưa tối chuẩn ngon.',
     keywords: 'lịch ăn theo tuần, lịch ăn tuần, thực đơn theo tuần, thực đơn 7 ngày, lên lịch ăn, thực đơn gia đình theo tuần, thực đơn giảm cân theo tuần, ăn gì hôm nay',
     image: 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1200&auto=format&fit=crop&q=80',
@@ -60,6 +62,7 @@ export const BASE_SEO_ROUTES: Record<string, RouteSeoMeta> = {
   '/ai-goi-y-mon-an': {
     path: '/ai-goi-y-mon-an',
     title: 'Trợ Lý AI Gợi Ý Món Ăn Theo Gu & Thời Tiết | Ăn Gì Giờ',
+    h1: 'Trợ Lý AI Gợi Ý Món Ăn - Chọn Món Ngon Theo Gu & Đặt Ship Gần Bạn',
     description: 'Trợ lý AI gợi ý món ăn thông minh theo tâm trạng, thời tiết, ngân sách và khẩu vị của bạn. Chốt món ngon mỗi ngày trong vài giây và đặt ship gần bạn.',
     keywords: 'trợ lý ai món ăn, ai gợi ý món ăn, hôm nay ăn gì ai, gợi ý món ăn thông minh, tìm món theo thời tiết, tìm món theo tâm trạng, đặt món giao tận nơi',
     image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&auto=format&fit=crop&q=80',
@@ -71,6 +74,7 @@ export const BASE_SEO_ROUTES: Record<string, RouteSeoMeta> = {
   '/mon-ngon': {
     path: '/mon-ngon',
     title: 'Thực Đơn 160+ Món Ngon Việt Nam Đủ 3 Miền | Ăn Gì Giờ',
+    h1: 'Thực Đơn 160+ Món Ngon Việt Nam Chuẩn Vị 3 Miền',
     description: 'Khám phá thực đơn hơn 160 món ngon Việt Nam 3 miền Bắc - Trung - Nam: cơm, bún, phở, lẩu nướng, đồ chay kèm ước tính calo, mức giá và đặt ship nhanh.',
     keywords: 'món ngon việt nam, thực đơn món ngon, 160 món ngon, món ngon 3 miền, món ăn bắc trung nam, danh sách món ngon, đặt món online, tra cứu món ăn',
     image: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=1200&auto=format&fit=crop&q=80',
@@ -82,6 +86,7 @@ export const BASE_SEO_ROUTES: Record<string, RouteSeoMeta> = {
   '/do-uong-an-vat': {
     path: '/do-uong-an-vat',
     title: 'Đồ Uống & Ăn Vặt - Trà Sữa, Cà Phê Xế Chiều | Ăn Gì Giờ',
+    h1: 'Đồ Uống & Ăn Vặt - Trà Sữa, Cà Phê & Món Ăn Vặt Xế Chiều',
     description: 'Khám phá 35+ đồ uống & món ăn vặt xế chiều hot trend: trà sữa trân châu, cà phê muối, trà trái cây, bánh tráng trộn, nem chua rán kèm đặt ship nhanh.',
     keywords: 'đồ uống ăn vặt, trà sữa ăn vặt, trà sữa trân châu, đồ ăn vặt, ăn vặt đường phố, trà đào cam sả, cà phê muối, bánh tráng trộn, bánh tráng nướng, ăn xế chiều',
     image: 'https://images.unsplash.com/photo-1558857563-b37cf5429e5a?w=1200&auto=format&fit=crop&q=80',
@@ -93,6 +98,7 @@ export const BASE_SEO_ROUTES: Record<string, RouteSeoMeta> = {
   '/am-thuc-vung-mien': {
     path: '/am-thuc-vung-mien',
     title: 'Ẩm Thực Vùng Miền - Tinh Hoa Món Ngon 3 Miền | Ăn Gì Giờ',
+    h1: 'Ẩm Thực Vùng Miền - Tinh Hoa Hương Vị 3 Miền Bắc, Trung, Nam',
     description: 'Khám phá bản đồ ẩm thực 3 miền Việt Nam: hương vị thanh tao miền Bắc, đậm đà cay nồng miền Trung, phóng khoáng miền Nam và đặc sản miền Tây sông nước.',
     keywords: 'ẩm thực vùng miền, ẩm thực 3 miền, ẩm thực việt nam, món ngon miền bắc, món ngon miền trung, món ngon miền nam, ẩm thực miền tây, đặc sản vùng miền việt nam',
     image: 'https://angigio.com/og-am-thuc-vung-mien.jpg',
@@ -104,6 +110,7 @@ export const BASE_SEO_ROUTES: Record<string, RouteSeoMeta> = {
   '/thuc-don-moi-ngay': {
     path: '/thuc-don-moi-ngay',
     title: 'Thực Đơn Mỗi Ngày - Gợi Ý Cơm Nhà Chuẩn Vị | Ăn Gì Giờ',
+    h1: 'Thực Đơn Mỗi Ngày - Gợi Ý Bữa Cơm Gia Đình Chuẩn Vị & Đủ Chất',
     description: 'Gợi ý thực đơn mỗi ngày từ Thứ 2 đến Chủ Nhật: mâm cơm nhà mẹ nấu, bữa trưa văn phòng, thực đơn eat clean giảm cân và tiệc lẩu nướng cuối tuần chuẩn vị.',
     keywords: 'thực đơn mỗi ngày, thực đơn hôm nay, gợi ý thực đơn, cơm nhà mẹ nấu, thực đơn trưa văn phòng, eat clean giảm cân, thực đơn gia đình, món ngon mỗi ngày',
     image: 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1200&auto=format&fit=crop&q=80',
@@ -115,6 +122,7 @@ export const BASE_SEO_ROUTES: Record<string, RouteSeoMeta> = {
   '/cach-nau-mon-ngon': {
     path: '/cach-nau-mon-ngon',
     title: 'Cách Nấu Món Ngon - 210+ Công Thức Chuẩn Vị | Ăn Gì Giờ',
+    h1: 'Cách Nấu Món Ngon - Công Thức Chuẩn Xác & Bí Quyết Bếp Trưởng',
     description: 'Tổng hợp cách nấu hơn 210+ món ngon chuẩn vị gia đình Việt: định lượng nguyên liệu chi tiết, từng bước dễ làm cùng bí quyết bếp trưởng cho bữa ăn đậm đà.',
     keywords: 'cách nấu món ngon, công thức nấu ăn, hướng dẫn nấu ăn, bí quyết nấu ăn ngon, cách nấu phở, cách nấu bún bò huế, món ngon mỗi ngày, công thức chuẩn vị',
     image: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1200&auto=format&fit=crop&q=80',
@@ -125,51 +133,56 @@ export const BASE_SEO_ROUTES: Record<string, RouteSeoMeta> = {
   },
   '/gioi-thieu': {
     path: '/gioi-thieu',
-    title: 'Hôm Nay Ăn Gì - Câu Chuyện Về Người Bạn Đồng Hành Bữa Ăn Ngon',
+    title: 'Giới Thiệu Hôm Nay Ăn Gì - Nền Tảng Gợi Ý Ẩm Thực | Angigio.com',
+    h1: 'Giới Thiệu Hôm Nay Ăn Gì - Nền Tảng Gợi Ý Ẩm Thực Hàng Đầu',
     description: 'Không còn đau đầu nghĩ "Hôm nay ăn gì?". Khám phá câu chuyện của tụi mình – người bạn thân giúp bạn chọn món ngon mỗi bữa cực nhanh, dễ dàng và tràn đầy niềm vui!',
     keywords: 'giới thiệu hôm nay ăn gì, câu chuyện hôm nay ăn gì, về chúng tôi, sứ mệnh ẩm thực việt nam, bạn đồng hành bữa ăn',
     image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&auto=format&fit=crop&q=80',
     imageAlt: 'Giới Thiệu Hôm Nay Ăn Gì - Nền Tảng Gợi Ý Ẩm Thực Hàng Đầu',
     priority: 0.8,
     changefreq: 'monthly',
-    lastmod: '2026-09-24',
+    lastmod: '2026-12-06',
   },
   '/lien-he': {
     path: '/lien-he',
-    title: 'Hôm Nay Ăn Gì - Góp Ý Món Ngon, Hợp Tác Quảng Cáo & Nhà Hàng',
-    description: 'Kết nối cùng đội ngũ Hôm Nay Ăn Gì (Angigio.com): Góp ý món ngon mới, đề xuất cải tiến tính năng hoặc hợp tác truyền thông và đăng ký đối tác nhà hàng nhanh chóng.',
+    title: 'Liên Hệ Đội Ngũ Hôm Nay Ăn Gì - Góp Ý & Hợp Tác | Angigio.com',
+    h1: 'Liên Hệ Đội Ngũ Hôm Nay Ăn Gì (Angigio.com)',
+    description: 'Kết nối trực tiếp cùng đội ngũ Hôm Nay Ăn Gì (Angigio.com): Góp ý món ngon mới, đặt suất quán ngon đề xuất, hợp tác truyền thông và đối tác nhà hàng toàn quốc.',
     keywords: 'liên hệ hôm nay ăn gì, góp ý món ngon, hợp tác nhà hàng, quảng cáo ẩm thực, đối tác ẩm thực angigio',
-    image: 'https://images.unsplash.com/photo-1556740758-90de374c12ad?w=1200&auto=format&fit=crop&q=80',
-    imageAlt: 'Liên Hệ Hôm Nay Ăn Gì - Góp Ý Món Ngon & Hợp Tác Nhà Hàng',
+    image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200&auto=format&fit=crop&q=80',
+    imageAlt: 'Liên Hệ Đội Ngũ Hôm Nay Ăn Gì - Góp Ý Món Ngon & Hợp Tác Nhà Hàng',
     priority: 0.8,
     changefreq: 'monthly',
-    lastmod: '2026-09-24',
+    lastmod: '2026-12-06',
   },
   '/chinh-sach-bao-mat': {
     path: '/chinh-sach-bao-mat',
     title: 'Chính Sách Bảo Mật - Bảo Vệ Quyền Riêng Tư & An Toàn Dữ Liệu | Ăn Gì Giờ',
+    h1: 'Chính Sách Bảo Mật',
     description: 'Chính sách bảo mật minh bạch của Hôm Nay Ăn Gì: Tối giản thu thập dữ liệu, tôn trọng quyền riêng tư, an toàn khi trải nghiệm gợi ý ẩm thực và liên kết đặt món.',
     keywords: 'chính sách bảo mật, bảo mật hôm nay ăn gì, quyền riêng tư, an toàn thông tin angigio',
     image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&auto=format&fit=crop&q=80',
     imageAlt: 'Chính Sách Bảo Mật - Hôm Nay Ăn Gì',
     priority: 0.6,
     changefreq: 'monthly',
-    lastmod: '2026-09-24',
+    lastmod: '2026-12-06',
   },
   '/dieu-khoan-su-dung': {
     path: '/dieu-khoan-su-dung',
     title: 'Điều Khoản Sử Dụng - Thỏa Thuận Người Dùng & Quy Định Dịch Vụ | Ăn Gì Giờ',
+    h1: 'Điều Khoản Sử Dụng',
     description: 'Điều khoản sử dụng dịch vụ Hôm Nay Ăn Gì: Quy định về trải nghiệm gợi ý món ăn, bách khoa ẩm thực, tính năng liên kết đối tác và quyền sở hữu trí tuệ.',
     keywords: 'điều khoản sử dụng, quy định hôm nay ăn gì, thỏa thuận dịch vụ, điều khoản angigio',
     image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&auto=format&fit=crop&q=80',
     imageAlt: 'Điều Khoản Sử Dụng - Hôm Nay Ăn Gì',
     priority: 0.6,
     changefreq: 'monthly',
-    lastmod: '2026-09-24',
+    lastmod: '2026-12-06',
   },
   '/blog': {
     path: '/blog',
     title: 'Blog Ẩm Thực - Cẩm Nang Món Ngon & Mẹo Bếp | Ăn Gì Giờ',
+    h1: 'Blog Ẩm Thực - Cẩm Nang Món Ngon & Bí Quyết Nấu Nướng',
     description: 'Khám phá Blog Ẩm Thực chia sẻ cẩm nang nấu ăn chuẩn vị, mẹo vặt nhà bếp, gợi ý thực đơn gia đình, kiến thức dinh dưỡng và văn hóa ẩm thực Việt Nam.',
     keywords: 'blog ẩm thực, cẩm nang nấu ăn, mẹo nấu ăn ngon, văn hóa ẩm thực việt nam, kiến thức dinh dưỡng, công thức món ngon, hôm nay ăn gì',
     image: 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1200&auto=format&fit=crop&q=80',
@@ -181,6 +194,7 @@ export const BASE_SEO_ROUTES: Record<string, RouteSeoMeta> = {
   '/quan-ngon': {
     path: '/quan-ngon',
     title: 'Top Quán Ngon Gần Bạn - Quán Ăn Ngon 3 Miền | Ăn Gì Giờ',
+    h1: 'Top Quán Ngon Gần Bạn - Địa Chỉ Ẩm Thực Chuẩn Vị 3 Miền',
     description: 'Khám phá top quán ngon gần bạn, quán ăn lâu đời và địa chỉ ẩm thực uy tín 3 miền. Đặt món nhanh qua ShopeeFood, GrabFood, BeFood kèm chỉ đường Maps.',
     keywords: 'quán ngon, quán ăn ngon, top quán ngon gần đây, địa chỉ ẩm thực, quán ngon hà nội, quán ngon sài gòn, quán ngon đà nẵng, quán ngon việt nam, đặt món shopeefood, grabfood, befood',
     image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&auto=format&fit=crop&q=80',
@@ -241,6 +255,7 @@ export function getAllSeoRoutes(): Record<string, RouteSeoMeta> {
     routes[region.path] = {
       path: region.path,
       title: region.metaTitle,
+      h1: `${region.name} - ${region.title}`,
       description: region.metaDescription,
       keywords: `${region.name.toLowerCase()}, món ngon ${region.name.toLowerCase()}, đặc sản ${region.name.toLowerCase()}, ẩm thực việt nam`,
       image,
@@ -298,8 +313,10 @@ export function getAllSeoRoutes(): Record<string, RouteSeoMeta> {
         dish.id === 'banh-trang-tron-sa-te' ||
         dish.id === 'banh-trang-nuong-da-lat' ||
         dish.id === 'che-khuc-bach-thanh-mat' ||
-        dish.id === 'che-buoi-an-giang'
-          ? '2026-12-05'
+        dish.id === 'che-buoi-an-giang' ||
+        dish.id === 'tau-hu-tran-chau-duong-den' ||
+        dish.id === 'nem-nuong-nha-trang-cuon'
+          ? '2026-12-06'
           : dish.id === 'com-chay-suon-non-kho-tieu' ||
             dish.id === 'bun-bo-hue-chay' ||
             dish.id === 'pho-chay-nam-dui-ga' ||
@@ -318,8 +335,7 @@ export function getAllSeoRoutes(): Record<string, RouteSeoMeta> {
             dish.id === 'pizza-pepperoni' ||
             dish.id === 'pizza-4-cheese' ||
             dish.id === 'pizza-hawaiian' ||
-            dish.id === 'pizza-ga-nam-bbq' ||
-            dish.id === 'nem-nuong-nha-trang-cuon'
+            dish.id === 'pizza-ga-nam-bbq'
           ? '2026-11-26'
           : '2026-09-24',
       isArticle: true,

@@ -69,6 +69,20 @@ export function getCachedDishRecipe(dish: Dish): DishRecipe | null {
   if (key && recipeCache.has(key)) {
     return recipeCache.get(key)!;
   }
+  if (typeof window !== 'undefined') {
+    const initial = (window as any).__INITIAL_RECIPE__ as DishRecipe | undefined;
+    if (initial && (initial.dishId === dish.id || (key && initial.dishId === key))) {
+      const normalized: DishRecipe = {
+        ...initial,
+        steps: initial.steps || (initial as any).instructions || [],
+      };
+      if (key) {
+        recipeCache.set(key, normalized);
+      }
+      recipeCache.set(dish.id, normalized);
+      return normalized;
+    }
+  }
   if (!key) {
     return generateFallbackRecipe(dish);
   }

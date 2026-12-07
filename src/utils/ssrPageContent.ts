@@ -361,3 +361,494 @@ export function buildBlogIndexSsrHtml(posts: BlogSsrCardItem[]): string {
         </footer>
       </main>`;
 }
+
+export interface RecipeSsrRelatedItem {
+  path: string;
+  name: string;
+  calories?: string;
+  image?: string;
+}
+
+export interface RecipeSsrInput {
+  h1: string;
+  description: string;
+  dishName: string;
+  calories?: string;
+  categoryLabel: string;
+  imageUrl: string;
+  imageAlt: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  ratingValue: string;
+  reviewCount: string;
+  prepTime: string;
+  cookTime: string;
+  difficulty: string;
+  servings: string;
+  ingredients: Array<{ category: string; items: string[] }>;
+  steps: Array<{
+    step: number;
+    title: string;
+    description: string;
+    time?: string;
+    heat?: string;
+    goal?: string;
+    actionPoints?: string[];
+    tip?: string;
+  }>;
+  chefSecret?: string;
+  recommendedSauce?: string;
+  relatedDishes: RecipeSsrRelatedItem[];
+}
+
+export function buildRecipeSsrHtml(input: RecipeSsrInput): string {
+  const dimAttrs =
+    input.imageWidth && input.imageHeight
+      ? ` width="${input.imageWidth}" height="${input.imageHeight}"`
+      : '';
+
+  const ingredientsHtml = (input.ingredients || [])
+    .map(
+      (group) => `<div style="margin-bottom: 1rem;">
+        <h3 style="font-size: 0.92rem; font-weight: 700; color: #c2410c; background: #fff7ed; padding: 0.25rem 0.65rem; border-radius: 0.5rem; display: inline-block; margin: 0 0 0.5rem 0;">${escapeHtml(group.category)}</h3>
+        <ul style="padding-left: 1.25rem; margin: 0; color: #44403c; font-size: 0.94rem;">
+          ${(group.items || []).map((item) => `<li style="margin-bottom: 0.3rem;">${escapeHtml(item)}</li>`).join('')}
+        </ul>
+      </div>`
+    )
+    .join('\n');
+
+  const stepsHtml = (input.steps || [])
+    .map((st) => {
+      const metaBadges = [st.time ? `Thời gian: ${st.time}` : '', st.heat ? `Mức lửa: ${st.heat}` : '']
+        .filter(Boolean)
+        .map((m) => `<span style="display: inline-block; font-size: 0.8rem; font-weight: 600; background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; padding: 0.15rem 0.5rem; border-radius: 0.5rem; margin-right: 0.4rem;">${escapeHtml(m)}</span>`)
+        .join('');
+
+      const actionHtml =
+        st.actionPoints && st.actionPoints.length > 0
+          ? `<ul style="padding-left: 1.25rem; margin: 0.5rem 0; color: #292524;">${st.actionPoints
+              .map((ap) => `<li style="margin-bottom: 0.3rem;">${escapeHtml(ap)}</li>`)
+              .join('')}</ul>`
+          : `<p style="margin: 0.4rem 0; color: #44403c;">${escapeHtml(st.description)}</p>`;
+
+      return `<li id="step-${st.step}" style="padding: 1rem 1.125rem; background: #ffffff; border: 1px solid #e7e5e4; border-radius: 0.85rem; margin-bottom: 0.85rem;">
+        <h3 style="font-size: 1.05rem; font-weight: 800; color: #0c0a09; margin: 0 0 0.45rem 0;">Bước ${st.step}: ${escapeHtml(st.title)}</h3>
+        ${metaBadges ? `<p style="margin: 0 0 0.45rem 0;">${metaBadges}</p>` : ''}
+        ${st.goal ? `<p style="font-size: 0.9rem; background: #fffbeb; border: 1px solid #fde68a; padding: 0.5rem 0.75rem; border-radius: 0.6rem; color: #78350f; margin: 0 0 0.5rem 0;"><strong>Mục tiêu bước này:</strong> ${escapeHtml(st.goal)}</p>` : ''}
+        ${actionHtml}
+        ${st.tip ? `<p style="font-size: 0.88rem; color: #9a3412; background: #fff7ed; padding: 0.5rem 0.75rem; border-radius: 0.6rem; margin: 0.5rem 0 0 0;"><strong>Mẹo bếp:</strong> ${escapeHtml(st.tip)}</p>` : ''}
+      </li>`;
+    })
+    .join('\n');
+
+  const relatedHtml =
+    input.relatedDishes && input.relatedDishes.length > 0
+      ? `<section style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #e7e5e4;">
+          <h2 style="font-size: 1.2rem; font-weight: 800; color: #0c0a09; margin: 0 0 0.85rem 0;">Gợi Ý Các Món Ngon Khác Có Thể Bạn Thích</h2>
+          <ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.85rem;">
+            ${input.relatedDishes
+              .map(
+                (rel) => `<li style="background: #ffffff; border: 1px solid #e7e5e4; border-radius: 0.85rem; padding: 0.75rem;">
+                  <a href="${escapeHtml(rel.path)}" style="color: #0c0a09; text-decoration: none; font-weight: 700; display: block;">
+                    <span>${escapeHtml(rel.name)}</span>
+                    ${rel.calories ? `<span style="display: block; font-size: 0.82rem; font-weight: 400; color: #78716c; margin-top: 0.25rem;">${escapeHtml(rel.calories)}</span>` : ''}
+                  </a>
+                </li>`
+              )
+              .join('\n')}
+          </ul>
+        </section>`
+      : '';
+
+  return `<main id="prerender-content" style="max-width: 60rem; margin: 2rem auto; padding: 0 1rem; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #1c1917; line-height: 1.7;">
+        <nav aria-label="Breadcrumb" style="font-size: 0.85rem; color: #78716c; margin-bottom: 1rem;">
+          <a href="/" style="color: #ea580c; text-decoration: none;">Trang chủ</a> &rsaquo;
+          <a href="/cach-nau-mon-ngon" style="color: #ea580c; text-decoration: none;">Cách Nấu Món Ngon</a> &rsaquo;
+          <span>${escapeHtml(input.categoryLabel)}</span> &rsaquo;
+          <span>${escapeHtml(input.h1)}</span>
+        </nav>
+
+        <article>
+          <header style="margin-bottom: 1.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid #e7e5e4;">
+            <figure style="margin: 0 0 1.25rem 0;">
+              <img src="${escapeHtml(input.imageUrl)}" alt="${escapeHtml(input.imageAlt)}"${dimAttrs} fetchpriority="high" decoding="async" style="width: 100%; max-width: 680px; height: auto; border-radius: 1rem; object-fit: cover;" />
+            </figure>
+            <p style="font-size: 0.88rem; color: #9a3412; font-weight: 700; margin: 0 0 0.65rem 0;">
+              ${escapeHtml(input.categoryLabel)}${input.calories ? ` • ${escapeHtml(input.calories)}` : ''} • &#9733; ${escapeHtml(input.ratingValue)}/5 (${escapeHtml(input.reviewCount)} đánh giá)
+            </p>
+            <h1 style="font-size: 1.9rem; font-weight: 800; line-height: 1.3; margin: 0 0 0.75rem 0; color: #0c0a09;">${escapeHtml(input.h1)}</h1>
+            <p style="color: #44403c; font-size: 0.98rem; line-height: 1.65; margin: 0 0 1rem 0;">${escapeHtml(input.description)}</p>
+            <dl style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.65rem; margin: 0;">
+              <div style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 0.75rem; padding: 0.6rem 0.75rem;"><dt style="font-size: 0.75rem; color: #78716c; font-weight: 700;">Sơ chế</dt><dd style="margin: 0; font-weight: 800;">${escapeHtml(input.prepTime)}</dd></div>
+              <div style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 0.75rem; padding: 0.6rem 0.75rem;"><dt style="font-size: 0.75rem; color: #78716c; font-weight: 700;">Nấu chín</dt><dd style="margin: 0; font-weight: 800;">${escapeHtml(input.cookTime)}</dd></div>
+              <div style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 0.75rem; padding: 0.6rem 0.75rem;"><dt style="font-size: 0.75rem; color: #78716c; font-weight: 700;">Độ khó</dt><dd style="margin: 0; font-weight: 800;">${escapeHtml(input.difficulty)}</dd></div>
+              <div style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 0.75rem; padding: 0.6rem 0.75rem;"><dt style="font-size: 0.75rem; color: #78716c; font-weight: 700;">Khẩu phần</dt><dd style="margin: 0; font-weight: 800;">${escapeHtml(input.servings)}</dd></div>
+            </dl>
+          </header>
+
+          <section style="margin-bottom: 1.75rem;">
+            <h2 style="font-size: 1.35rem; font-weight: 800; color: #0c0a09; margin: 0 0 0.85rem 0;">Nguyên Liệu Chuẩn Bị (${escapeHtml(input.dishName)})</h2>
+            ${ingredientsHtml}
+            ${input.recommendedSauce ? `<div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 0.85rem; padding: 0.85rem 1rem; margin-top: 0.75rem;"><strong>Đồ chấm &amp; Ăn kèm:</strong> ${escapeHtml(input.recommendedSauce)}</div>` : ''}
+          </section>
+
+          <section style="margin-bottom: 1.75rem;">
+            <h2 style="font-size: 1.35rem; font-weight: 800; color: #0c0a09; margin: 0 0 0.85rem 0;">Các Bước Nấu Từng Bước Chi Tiết</h2>
+            <ol style="list-style: none; padding: 0; margin: 0;">
+              ${stepsHtml}
+            </ol>
+          </section>
+
+          ${input.chefSecret ? `<section style="background: #fff7ed; border: 1px solid #fdba74; border-radius: 0.9rem; padding: 1rem 1.15rem; margin-bottom: 1.5rem;">
+            <h2 style="font-size: 1.1rem; font-weight: 800; color: #9a3412; margin: 0 0 0.45rem 0;">Bí Quyết Gia Truyền Của Bếp Trưởng</h2>
+            <p style="margin: 0; color: #292524;">${escapeHtml(input.chefSecret)}</p>
+          </section>` : ''}
+        </article>
+
+        ${relatedHtml}
+
+        <footer style="margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid #e7e5e4; font-size: 0.88rem; color: #57534e;">
+          <nav aria-label="Liên kết công cụ và chân trang" style="display: flex; flex-wrap: wrap; gap: 0.65rem 1.15rem;">
+            <a href="/" style="color: #ea580c;">Trang Chủ Hôm Nay Ăn Gì</a>
+            <a href="/cach-nau-mon-ngon" style="color: #ea580c;">210+ Cách Nấu Món Ngon</a>
+            <a href="/mon-ngon" style="color: #ea580c;">Thực Đơn 160+ Món Ngon</a>
+            <a href="/blog" style="color: #ea580c;">Blog Ẩm Thực</a>
+            <a href="/gioi-thieu" style="color: #57534e;">Giới Thiệu</a>
+            <a href="/lien-he" style="color: #57534e;">Liên Hệ</a>
+            <a href="/chinh-sach-bao-mat" style="color: #57534e;">Chính Sách Bảo Mật</a>
+            <a href="/dieu-khoan-su-dung" style="color: #57534e;">Điều Khoản Sử Dụng</a>
+          </nav>
+        </footer>
+      </main>`;
+}
+
+export function buildWebPageBreadcrumbJsonLd(
+  canonicalUrl: string,
+  title: string,
+  description: string,
+  breadcrumbName: string,
+  pageType: 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage' = 'WebPage'
+): Record<string, any> {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': pageType,
+        '@id': `${canonicalUrl}#webpage`,
+        url: canonicalUrl,
+        name: title,
+        description,
+        inLanguage: 'vi-VN',
+        isPartOf: {
+          '@type': 'WebSite',
+          '@id': 'https://angigio.com/#website',
+          name: 'Hôm Nay Ăn Gì',
+          url: 'https://angigio.com/',
+        },
+        publisher: {
+          '@id': 'https://angigio.com/#organization',
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${canonicalUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Trang Chủ',
+            item: 'https://angigio.com/',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: breadcrumbName,
+            item: canonicalUrl,
+          },
+        ],
+      },
+    ],
+  };
+}
+
+export function buildContactSchemaJsonLd(): Record<string, any> {
+  return buildWebPageBreadcrumbJsonLd(
+    'https://angigio.com/lien-he',
+    'Liên Hệ Đội Ngũ Hôm Nay Ăn Gì - Góp Ý & Hợp Tác | Angigio.com',
+    'Kết nối trực tiếp cùng đội ngũ Hôm Nay Ăn Gì (Angigio.com): Góp ý món ngon mới, đặt suất quán ngon đề xuất, hợp tác truyền thông và đối tác nhà hàng toàn quốc.',
+    'Liên Hệ',
+    'ContactPage'
+  );
+}
+
+export function buildContactSsrHtml(): string {
+  return `<main id="prerender-content" style="max-width: 58rem; margin: 2rem auto; padding: 0 1rem; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #1c1917; line-height: 1.7;">
+        <nav aria-label="Breadcrumb" style="font-size: 0.85rem; color: #78716c; margin-bottom: 1rem;">
+          <a href="/" style="color: #ea580c; text-decoration: none;">Trang chủ</a> &rsaquo;
+          <span>Liên Hệ</span>
+        </nav>
+
+        <header style="margin-bottom: 1.75rem; padding-bottom: 1.25rem; border-bottom: 1px solid #e7e5e4;">
+          <h1 style="font-size: 1.9rem; font-weight: 800; line-height: 1.3; margin: 0 0 0.75rem 0; color: #0c0a09;">Liên Hệ Đội Ngũ Hôm Nay Ăn Gì (Angigio.com)</h1>
+          <p style="color: #44403c; font-size: 1rem; margin: 0;">
+            Bạn có đề xuất món ăn mới, muốn hợp tác truyền thông quán ăn, đăng ký vị trí <strong>Quán Ngon Đề Xuất (Theo Món)</strong> hoặc cần hỗ trợ kỹ thuật? Đội ngũ <strong>Hôm Nay Ăn Gì</strong> luôn sẵn sàng lắng nghe và phản hồi nhanh chóng trong vòng 2 – 4 giờ làm việc.
+          </p>
+        </header>
+
+        <section style="margin-bottom: 1.75rem;">
+          <h2 style="font-size: 1.35rem; font-weight: 800; color: #0c0a09; margin: 0 0 0.85rem 0;">Thông Tin Liên Lạc Trực Tiếp</h2>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem;">
+            <div style="padding: 1rem; background: #fff7ed; border: 1px solid #fed7aa; border-radius: 0.85rem;">
+              <h3 style="font-size: 0.95rem; font-weight: 800; margin: 0 0 0.35rem 0;">Hòm Thư Điện Tử (24/7)</h3>
+              <p style="margin: 0 0 0.25rem 0;"><a href="mailto:tranduc474@gmail.com" style="color: #c2410c; font-weight: 700;">tranduc474@gmail.com</a></p>
+              <p style="font-size: 0.85rem; color: #57534e; margin: 0;">Tiếp nhận thư góp ý công thức món mới, khiếu nại bản quyền và hợp tác nhà hàng toàn quốc.</p>
+            </div>
+            <div style="padding: 1rem; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 0.85rem;">
+              <h3 style="font-size: 0.95rem; font-weight: 800; margin: 0 0 0.35rem 0;">Hotline Hỗ Trợ (8h00 – 18h00)</h3>
+              <p style="margin: 0 0 0.25rem 0;"><a href="tel:0385522474" style="color: #047857; font-weight: 700;">038 5522 474</a></p>
+              <p style="font-size: 0.85rem; color: #57534e; margin: 0;">Trao đổi trực tiếp qua điện thoại trong giờ hành chính từ Thứ Hai đến Chủ Nhật.</p>
+            </div>
+            <div style="padding: 1rem; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 0.85rem;">
+              <h3 style="font-size: 0.95rem; font-weight: 800; margin: 0 0 0.35rem 0;">Zalo Hỗ Trợ &amp; Hợp Tác (24/7)</h3>
+              <p style="margin: 0 0 0.25rem 0;"><a href="https://zalo.me/0385522474" rel="noopener noreferrer" style="color: #0369a1; font-weight: 700;">Chat Zalo 038 5522 474</a></p>
+              <p style="font-size: 0.85rem; color: #57534e; margin: 0;">Gửi ảnh thực đơn quán ăn, trao đổi chiến dịch truyền thông ẩm thực nhanh gọn.</p>
+            </div>
+          </div>
+        </section>
+
+        <section style="margin-bottom: 1.75rem;">
+          <h2 style="font-size: 1.35rem; font-weight: 800; color: #0c0a09; margin: 0 0 0.75rem 0;">Các Chủ Đề Tiếp Nhận &amp; Hỗ Trợ</h2>
+          <ul style="padding-left: 1.25rem; margin: 0; color: #44403c; display: grid; gap: 0.5rem;">
+            <li><strong>Góp ý món mới &amp; cải tiến tính năng:</strong> Đề xuất đặc sản địa phương, công thức gia truyền hoặc phản hồi định lượng nấu ăn.</li>
+            <li><strong>Đặt suất xuất hiện Quán Ngon Đề Xuất (Theo Món):</strong> Giới thiệu quán ăn ngon uy tín tại Hà Nội, TP.HCM, Đà Nẵng, Hải Phòng, Cần Thơ và 63 tỉnh thành.</li>
+            <li><strong>Hợp tác quảng cáo nhà hàng &amp; thương hiệu F&amp;B:</strong> Đồng hành quảng bá thực đơn, voucher ưu đãi tới cộng đồng yêu ẩm thực Việt.</li>
+            <li><strong>Hợp tác đối tác giao đồ ăn (ShopeeFood, GrabFood, BeFood):</strong> Tối ưu kết nối đặt món nhanh tại địa phương.</li>
+            <li><strong>Báo cáo lỗi kỹ thuật hoặc chỉnh sửa thông tin quán:</strong> Cập nhật địa chỉ, giờ mở cửa, khoảng giá hoặc hình ảnh món ăn.</li>
+          </ul>
+        </section>
+
+        <section style="margin-bottom: 1.75rem;">
+          <h2 style="font-size: 1.35rem; font-weight: 800; color: #0c0a09; margin: 0 0 0.75rem 0;">Phạm Vi Hoạt Động &amp; Kênh Kết Nối Chính Thức</h2>
+          <p style="color: #44403c; margin: 0 0 0.6rem 0;">
+            <strong>Phạm vi phủ sóng:</strong> Toàn quốc tại Việt Nam (Hà Nội, TP. Hồ Chí Minh, Đà Nẵng, Hải Phòng, Cần Thơ, Nha Trang, Đà Lạt, Huế và toàn bộ các tỉnh thành). Thời gian phản hồi tiêu chuẩn: <strong>2 – 4 giờ làm việc</strong> tất cả các ngày trong tuần.
+          </p>
+          <p style="color: #57534e; font-size: 0.92rem; margin: 0;">
+            Kênh mạng xã hội chính thức: <a href="https://www.facebook.com/homnayanmongigio/" rel="noopener noreferrer" style="color: #ea580c;">Facebook</a> • <a href="https://www.tiktok.com/@gocnhacuaduc" rel="noopener noreferrer" style="color: #ea580c;">TikTok</a> • <a href="https://www.pinterest.com/homnayangigio/" rel="noopener noreferrer" style="color: #ea580c;">Pinterest</a> • <a href="https://www.instagram.com/homnayangigio/" rel="noopener noreferrer" style="color: #ea580c;">Instagram</a>.
+          </p>
+        </section>
+
+        <footer style="padding-top: 1.25rem; border-top: 1px solid #e7e5e4; font-size: 0.88rem; color: #57534e;">
+          <nav aria-label="Liên kết chân trang" style="display: flex; flex-wrap: wrap; gap: 0.65rem 1.25rem;">
+            <a href="/" style="color: #ea580c;">Trang Chủ Hôm Nay Ăn Gì</a>
+            <a href="/quan-ngon" style="color: #ea580c;">Top Quán Ngon Gần Bạn</a>
+            <a href="/cach-nau-mon-ngon" style="color: #ea580c;">Cách Nấu Món Ngon</a>
+            <a href="/blog" style="color: #ea580c;">Blog Ẩm Thực</a>
+            <a href="/gioi-thieu" style="color: #57534e;">Giới Thiệu</a>
+            <a href="/chinh-sach-bao-mat" style="color: #57534e;">Chính Sách Bảo Mật</a>
+            <a href="/dieu-khoan-su-dung" style="color: #57534e;">Điều Khoản Sử Dụng</a>
+          </nav>
+        </footer>
+      </main>`;
+}
+
+export function buildAboutSsrHtml(): string {
+  return `<main id="prerender-content" style="max-width: 58rem; margin: 2rem auto; padding: 0 1rem; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #1c1917; line-height: 1.7;">
+        <nav aria-label="Breadcrumb" style="font-size: 0.85rem; color: #78716c; margin-bottom: 1rem;">
+          <a href="/" style="color: #ea580c; text-decoration: none;">Trang chủ</a> &rsaquo;
+          <span>Giới Thiệu</span>
+        </nav>
+
+        <header style="margin-bottom: 1.75rem; padding-bottom: 1.25rem; border-bottom: 1px solid #e7e5e4;">
+          <h1 style="font-size: 1.9rem; font-weight: 800; line-height: 1.3; margin: 0 0 0.75rem 0; color: #0c0a09;">Giới Thiệu Hôm Nay Ăn Gì - Nền Tảng Gợi Ý Ẩm Thực Hàng Đầu</h1>
+          <p style="color: #44403c; font-size: 1rem; margin: 0;">
+            <strong>Hôm Nay Ăn Gì (Angigio.com)</strong> ra đời nhằm giải quyết dứt điểm câu hỏi quen thuộc mỗi ngày: <em>&ldquo;Hôm nay ăn gì?&rdquo;</em>, biến việc chọn bữa sáng, bữa trưa văn phòng hay cơm tối gia đình thành trải nghiệm nhanh chóng, thú vị và đậm bản sắc ẩm thực Việt Nam.
+          </p>
+        </header>
+
+        <section style="margin-bottom: 1.75rem;">
+          <h2 style="font-size: 1.35rem; font-weight: 800; color: #0c0a09; margin: 0 0 0.75rem 0;">Câu Chuyện Khởi Nguồn &amp; Sứ Mệnh</h2>
+          <p style="color: #44403c; margin: 0 0 0.75rem 0;">
+            Mỗi ngày, hàng triệu bạn trẻ, nhân viên văn phòng và gia đình mất từ 15 đến 30 phút chỉ để suy nghĩ xem trưa nay hay tối nay ăn món gì. Hôm Nay Ăn Gì tổng hợp hơn 160+ món ăn chuẩn vị 3 miền Bắc – Trung – Nam cùng hơn 210+ công thức nấu ăn chi tiết và công cụ kết nối trực tiếp tới ShopeeFood, GrabFood, BeFood, Google Maps.
+          </p>
+        </section>
+
+        <section style="margin-bottom: 1.75rem;">
+          <h2 style="font-size: 1.35rem; font-weight: 800; color: #0c0a09; margin: 0 0 0.75rem 0;">4 Trụ Cột Tính Năng Độc Đáo Trên Angigio.com</h2>
+          <ul style="padding-left: 1.25rem; margin: 0; color: #44403c; display: grid; gap: 0.65rem;">
+            <li><strong><a href="/" style="color: #ea580c;">Tarot Ẩm Thực Chiêm Tinh 12 Cung Hoàng Đạo</a>:</strong> Trải bài Tarot chọn món định mệnh theo 4 cõi Thực Cảnh, Đồ Miên, Thủy Dược, Túy Vị kèm thông điệp vị giác.</li>
+            <li><strong><a href="/vong-quay" style="color: #ea580c;">Vòng Quay Ăn Gì Trong 3 Giây</a>:</strong> Bánh xe ngẫu nhiên chốt món nhanh cho cá nhân và nhóm bạn, hỗ trợ tùy chỉnh danh sách món yêu thích.</li>
+            <li><strong><a href="/lich-an-theo-tuan" style="color: #ea580c;">Lịch Ăn Theo Tuần &amp; Trợ Lý AI Gợi Ý Món Ăn</a>:</strong> Gợi ý thực đơn 7 ngày từ Thứ 2 đến Chủ Nhật, tính toán ngân sách, lượng calo tham khảo và khẩu vị theo thời tiết.</li>
+            <li><strong><a href="/am-thuc-vung-mien" style="color: #ea580c;">Cẩm Nang Ẩm Thực 3 Miền &amp; 210+ Cách Nấu Món Ngon</a>:</strong> Hướng dẫn sơ chế, tỷ lệ gia vị, mẹo bếp trưởng từ các đầu bếp giàu kinh nghiệm.</li>
+          </ul>
+        </section>
+
+        <footer style="padding-top: 1.25rem; border-top: 1px solid #e7e5e4; font-size: 0.88rem; color: #57534e;">
+          <nav aria-label="Liên kết chân trang" style="display: flex; flex-wrap: wrap; gap: 0.65rem 1.25rem;">
+            <a href="/" style="color: #ea580c;">Trang Chủ</a>
+            <a href="/mon-ngon" style="color: #ea580c;">Thực Đơn 160+ Món Ngon</a>
+            <a href="/cach-nau-mon-ngon" style="color: #ea580c;">Cách Nấu Món Ngon</a>
+            <a href="/blog" style="color: #ea580c;">Blog Ẩm Thực</a>
+            <a href="/lien-he" style="color: #57534e;">Liên Hệ</a>
+            <a href="/chinh-sach-bao-mat" style="color: #57534e;">Chính Sách Bảo Mật</a>
+            <a href="/dieu-khoan-su-dung" style="color: #57534e;">Điều Khoản Sử Dụng</a>
+          </nav>
+        </footer>
+      </main>`;
+}
+
+export function buildPrivacySsrHtml(): string {
+  return `<main id="prerender-content" style="max-width: 58rem; margin: 2rem auto; padding: 0 1rem; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #1c1917; line-height: 1.7;">
+        <nav aria-label="Breadcrumb" style="font-size: 0.85rem; color: #78716c; margin-bottom: 1rem;">
+          <a href="/" style="color: #ea580c; text-decoration: none;">Trang chủ</a> &rsaquo;
+          <span>Chính Sách Bảo Mật</span>
+        </nav>
+
+        <header style="margin-bottom: 1.75rem; padding-bottom: 1.25rem; border-bottom: 1px solid #e7e5e4;">
+          <h1 style="font-size: 1.9rem; font-weight: 800; line-height: 1.3; margin: 0 0 0.75rem 0; color: #0c0a09;">Chính Sách Bảo Mật</h1>
+          <p style="color: #44403c; font-size: 1rem; margin: 0;">
+            Hôm Nay Ăn Gì (angigio.com) coi trọng việc bảo vệ dữ liệu cá nhân và quyền riêng tư của người dùng. Bản chính sách này giải thích minh bạch cách thông tin được xử lý khi bạn trải nghiệm gợi ý món ăn, vòng quay, lịch ăn tuần và biểu mẫu liên hệ.
+          </p>
+        </header>
+
+        <section style="margin-bottom: 1.5rem;">
+          <h2 style="font-size: 1.3rem; font-weight: 800; color: #0c0a09; margin: 0 0 0.6rem 0;">1. Nguyên Tắc Bảo Mật Quyền Riêng Tư Cốt Lõi</h2>
+          <p style="color: #44403c; margin: 0 0 0.6rem 0;">Chúng tôi xây dựng nền tảng theo nguyên tắc tối giản thu thập dữ liệu: không yêu cầu đăng ký tài khoản bắt buộc, không lưu mật khẩu cá nhân và không mua bán hoặc chia sẻ thông tin cá nhân cho bên thứ ba vì mục đích thương mại.</p>
+        </section>
+
+        <section style="margin-bottom: 1.5rem;">
+          <h2 style="font-size: 1.3rem; font-weight: 800; color: #0c0a09; margin: 0 0 0.6rem 0;">2. Thông Tin Được Xử Lý Khi Bạn Sử Dụng</h2>
+          <ul style="padding-left: 1.25rem; margin: 0; color: #44403c; display: grid; gap: 0.5rem;">
+            <li><strong>Vị trí địa lý (Tùy chọn):</strong> Khi bạn cấp quyền vị trí để tìm quán ngon gần bạn, tọa độ chỉ dùng trong phiên làm việc để xác định Tỉnh/Thành phố hoặc Quận/Huyện nhằm gợi ý quán phù hợp trên ShopeeFood, GrabFood, BeFood hoặc Google Maps.</li>
+            <li><strong>Dữ liệu lưu cục bộ trên trình duyệt (Local Storage):</strong> Lịch ăn theo tuần, món yêu thích và thiết lập khu vực được lưu trực tiếp trên thiết bị của bạn để tăng tốc độ trải nghiệm.</li>
+            <li><strong>Thông tin gửi qua biểu mẫu Liên hệ:</strong> Họ tên, email, số điện thoại và nội dung lời nhắn được dùng duy nhất để đội ngũ hỗ trợ phản hồi yêu cầu góp ý hoặc hợp tác của bạn.</li>
+          </ul>
+        </section>
+
+        <section style="margin-bottom: 1.5rem;">
+          <h2 style="font-size: 1.3rem; font-weight: 800; color: #0c0a09; margin: 0 0 0.6rem 0;">3. Liên Kết Ứng Dụng Đối Tác &amp; Quyền Kiểm Soát Dữ Liệu</h2>
+          <p style="color: #44403c; margin: 0;">Khi bạn nhấn mở ShopeeFood, GrabFood, BeFood hoặc Google Maps, các thao tác đặt món và thanh toán tuân theo chính sách bảo mật riêng của nền tảng đối tác. Bạn có thể tắt quyền định vị hoặc xóa bộ nhớ trình duyệt bất cứ lúc nào.</p>
+        </section>
+
+        <footer style="padding-top: 1.25rem; border-top: 1px solid #e7e5e4; font-size: 0.88rem; color: #57534e;">
+          <nav aria-label="Liên kết chân trang" style="display: flex; flex-wrap: wrap; gap: 0.65rem 1.25rem;">
+            <a href="/" style="color: #ea580c;">Trang Chủ</a>
+            <a href="/gioi-thieu" style="color: #57534e;">Giới Thiệu</a>
+            <a href="/lien-he" style="color: #57534e;">Liên Hệ</a>
+            <a href="/dieu-khoan-su-dung" style="color: #57534e;">Điều Khoản Sử Dụng</a>
+          </nav>
+        </footer>
+      </main>`;
+}
+
+export function buildTermsSsrHtml(): string {
+  return `<main id="prerender-content" style="max-width: 58rem; margin: 2rem auto; padding: 0 1rem; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #1c1917; line-height: 1.7;">
+        <nav aria-label="Breadcrumb" style="font-size: 0.85rem; color: #78716c; margin-bottom: 1rem;">
+          <a href="/" style="color: #ea580c; text-decoration: none;">Trang chủ</a> &rsaquo;
+          <span>Điều Khoản Sử Dụng</span>
+        </nav>
+
+        <header style="margin-bottom: 1.75rem; padding-bottom: 1.25rem; border-bottom: 1px solid #e7e5e4;">
+          <h1 style="font-size: 1.9rem; font-weight: 800; line-height: 1.3; margin: 0 0 0.75rem 0; color: #0c0a09;">Điều Khoản Sử Dụng</h1>
+          <p style="color: #44403c; font-size: 1rem; margin: 0;">
+            Chào mừng bạn đến với Hôm Nay Ăn Gì (angigio.com). Khi truy cập và sử dụng các công cụ gợi ý ẩm thực, công thức nấu ăn và danh mục quán ngon của chúng tôi, bạn đồng ý tuân thủ các quy định minh bạch dưới đây.
+          </p>
+        </header>
+
+        <section style="margin-bottom: 1.5rem;">
+          <h2 style="font-size: 1.3rem; font-weight: 800; color: #0c0a09; margin: 0 0 0.6rem 0;">1. Bản Chất Dịch Vụ Của Hôm Nay Ăn Gì</h2>
+          <p style="color: #44403c; margin: 0 0 0.6rem 0;">Hôm Nay Ăn Gì là nền tảng hỗ trợ ra quyết định ẩm thực miễn phí với các tiện ích: Tarot Ẩm Thực 12 cung hoàng đạo, Vòng Quay Ăn Gì ngẫu nhiên, Lịch Ăn Theo Tuần, Trợ Lý AI Gợi Ý Món Ăn, Cẩm Nang Ẩm Thực 3 Miền và hơn 210+ công thức nấu món ngon.</p>
+        </section>
+
+        <section style="margin-bottom: 1.5rem;">
+          <h2 style="font-size: 1.3rem; font-weight: 800; color: #0c0a09; margin: 0 0 0.6rem 0;">2. Tính Năng Đặt Món &amp; Liên Kết Đối Tác Giao Hàng</h2>
+          <p style="color: #44403c; margin: 0;">Angigio.com không trực tiếp chế biến thực phẩm hoặc vận chuyển đơn hàng. Các mức giá, calo tham khảo và nút mở nhanh ShopeeFood, GrabFood, BeFood, Google Maps đóng vai trò cầu nối tiện ích giúp thực khách tìm đúng quán ngon quanh mình.</p>
+        </section>
+
+        <section style="margin-bottom: 1.5rem;">
+          <h2 style="font-size: 1.3rem; font-weight: 800; color: #0c0a09; margin: 0 0 0.6rem 0;">3. Quyền Sở Hữu Trí Tuệ &amp; Quy Định Sử Dụng Nội Dung</h2>
+          <p style="color: #44403c; margin: 0;">Toàn bộ hệ thống nội dung công thức, bài viết cẩm nang ẩm thực, giao diện thiết kế, thuật toán gợi ý và hình ảnh minh họa trên angigio.com thuộc quyền sở hữu của đội ngũ Hôm Nay Ăn Gì. Nghiêm cấm hành vi sao chép hàng loạt, thu thập dữ liệu trái phép hoặc tái phân phối vì mục đích thương mại khi chưa có chấp thuận bằng văn bản.</p>
+        </section>
+
+        <footer style="padding-top: 1.25rem; border-top: 1px solid #e7e5e4; font-size: 0.88rem; color: #57534e;">
+          <nav aria-label="Liên kết chân trang" style="display: flex; flex-wrap: wrap; gap: 0.65rem 1.25rem;">
+            <a href="/" style="color: #ea580c;">Trang Chủ</a>
+            <a href="/gioi-thieu" style="color: #57534e;">Giới Thiệu</a>
+            <a href="/lien-he" style="color: #57534e;">Liên Hệ</a>
+            <a href="/chinh-sach-bao-mat" style="color: #57534e;">Chính Sách Bảo Mật</a>
+          </nav>
+        </footer>
+      </main>`;
+}
+
+export interface AppHubSsrInput {
+  path: string;
+  breadcrumbName: string;
+  h1: string;
+  description: string;
+  highlights?: string[];
+  links?: Array<{ href: string; label: string; desc?: string }>;
+  extraHtml?: string;
+}
+
+export function buildAppHubSsrHtml(input: AppHubSsrInput): string {
+  const highlightsHtml =
+    input.highlights && input.highlights.length > 0
+      ? `<section style="margin-bottom: 1.75rem;">
+          <h2 style="font-size: 1.3rem; font-weight: 800; color: #0c0a09; margin: 0 0 0.75rem 0;">Điểm Nổi Bật &amp; Tính Năng Chính</h2>
+          <ul style="padding-left: 1.25rem; margin: 0; color: #44403c; display: grid; gap: 0.5rem;">
+            ${input.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('\n')}
+          </ul>
+        </section>`
+      : '';
+
+  const linksHtml =
+    input.links && input.links.length > 0
+      ? `<section style="margin-bottom: 1.75rem;">
+          <h2 style="font-size: 1.3rem; font-weight: 800; color: #0c0a09; margin: 0 0 0.85rem 0;">Khám Phá Nội Dung &amp; Công Thức Tiêu Biểu</h2>
+          <ul style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.85rem;">
+            ${input.links
+              .map(
+                (l) => `<li style="padding: 0.85rem 1rem; background: #ffffff; border: 1px solid #e7e5e4; border-radius: 0.85rem;">
+                  <a href="${escapeHtml(l.href)}" style="color: #c2410c; font-weight: 700; text-decoration: none; display: block;">${escapeHtml(l.label)}</a>
+                  ${l.desc ? `<p style="font-size: 0.85rem; color: #57534e; margin: 0.3rem 0 0 0; line-height: 1.5;">${escapeHtml(l.desc)}</p>` : ''}
+                </li>`
+              )
+              .join('\n')}
+          </ul>
+        </section>`
+      : '';
+
+  return `<main id="prerender-content" style="max-width: 60rem; margin: 2rem auto; padding: 0 1rem; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #1c1917; line-height: 1.7;">
+        <nav aria-label="Breadcrumb" style="font-size: 0.85rem; color: #78716c; margin-bottom: 1rem;">
+          <a href="/" style="color: #ea580c; text-decoration: none;">Trang chủ</a> &rsaquo;
+          <span>${escapeHtml(input.breadcrumbName)}</span>
+        </nav>
+
+        <header style="margin-bottom: 1.75rem; padding-bottom: 1.25rem; border-bottom: 1px solid #e7e5e4;">
+          <h1 style="font-size: 1.9rem; font-weight: 800; line-height: 1.3; margin: 0 0 0.75rem 0; color: #0c0a09;">${escapeHtml(input.h1)}</h1>
+          <p style="color: #44403c; font-size: 1rem; margin: 0;">${escapeHtml(input.description)}</p>
+        </header>
+
+        ${highlightsHtml}
+        ${input.extraHtml || ''}
+        ${linksHtml}
+
+        <footer style="margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid #e7e5e4; font-size: 0.88rem; color: #57534e;">
+          <nav aria-label="Liên kết chân trang" style="display: flex; flex-wrap: wrap; gap: 0.65rem 1.25rem;">
+            <a href="/" style="color: #ea580c;">Trang Chủ Hôm Nay Ăn Gì</a>
+            <a href="/vong-quay" style="color: #ea580c;">Vòng Quay Ăn Gì</a>
+            <a href="/lich-an-theo-tuan" style="color: #ea580c;">Lịch Ăn Theo Tuần</a>
+            <a href="/ai-goi-y-mon-an" style="color: #ea580c;">Trợ Lý AI Gợi Ý Món Ăn</a>
+            <a href="/mon-ngon" style="color: #ea580c;">160+ Món Ngon</a>
+            <a href="/cach-nau-mon-ngon" style="color: #ea580c;">Cách Nấu Món Ngon</a>
+            <a href="/blog" style="color: #ea580c;">Blog Ẩm Thực</a>
+            <a href="/gioi-thieu" style="color: #57534e;">Giới Thiệu</a>
+            <a href="/lien-he" style="color: #57534e;">Liên Hệ</a>
+            <a href="/chinh-sach-bao-mat" style="color: #57534e;">Chính Sách Bảo Mật</a>
+            <a href="/dieu-khoan-su-dung" style="color: #57534e;">Điều Khoản Sử Dụng</a>
+          </nav>
+        </footer>
+      </main>`;
+}
+

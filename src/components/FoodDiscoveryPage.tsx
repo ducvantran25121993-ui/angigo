@@ -515,9 +515,10 @@ export const FoodDiscoveryPage: React.FC<FoodDiscoveryPageProps> = ({
     if (typeof window !== 'undefined') {
       const pathname = window.location.pathname;
       const isRecipePath =
-        (pathname.startsWith('/cach-nau-') ||
+        ((pathname.startsWith('/cach-nau-') ||
           pathname.startsWith('/cach-lam-') ||
-          pathname.startsWith('/cach-nau-mon-ngon/')) &&
+          pathname.startsWith('/cach-nau-mon-ngon/') ||
+          findDishByRecipeSlug(pathname, INITIAL_DISHES) !== undefined)) &&
         pathname !== '/cach-nau-mon-ngon';
 
       if (isRecipePath) {
@@ -535,7 +536,10 @@ export const FoodDiscoveryPage: React.FC<FoodDiscoveryPageProps> = ({
   const [copiedRecipe, setCopiedRecipe] = useState(false);
   const [copiedFamilyDishRecipe, setCopiedFamilyDishRecipe] = useState<string | null>(null);
 
-  const [loadedRecipeEntry, setLoadedRecipeEntry] = useState<{ dishId: string; recipe: DishRecipe } | null>(null);
+  const [loadedRecipeEntry, setLoadedRecipeEntry] = useState<{ dishId: string; recipe: DishRecipe } | null>(() => {
+    const initialCached = getCachedDishRecipe(selectedRecipeDish);
+    return initialCached ? { dishId: selectedRecipeDish.id, recipe: initialCached } : null;
+  });
 
   // Fetch single curated recipe JSON (~4-10 KB) on demand when viewing a recipe article
   useEffect(() => {
@@ -1067,6 +1071,33 @@ export const FoodDiscoveryPage: React.FC<FoodDiscoveryPageProps> = ({
     };
   }, [selectedRecipeDish, loadedRecipeEntry]);
 
+  // Deterministic related dishes unique per recipe (same category/tags prioritized, seeded by dish id)
+  const relatedRecipeDishes = useMemo(() => {
+    if (!selectedRecipeDish) return [];
+    const currentTags = new Set(
+      (selectedRecipeDish.popularTags || []).map((t) => t.toLowerCase().trim())
+    );
+    let idHash = 0;
+    for (let i = 0; i < selectedRecipeDish.id.length; i++) {
+      idHash = (idHash * 31 + selectedRecipeDish.id.charCodeAt(i)) >>> 0;
+    }
+
+    return INITIAL_DISHES.filter((d) => d.id !== selectedRecipeDish.id)
+      .map((cand, idx) => {
+        let score = cand.category === selectedRecipeDish.category ? 10 : 0;
+        if (Array.isArray(cand.popularTags)) {
+          for (const t of cand.popularTags) {
+            if (currentTags.has(t.toLowerCase().trim())) score += 4;
+          }
+        }
+        const tieBreaker = ((idx + idHash) % INITIAL_DISHES.length) / INITIAL_DISHES.length;
+        return { cand, rank: score + tieBreaker };
+      })
+      .sort((a, b) => b.rank - a.rank)
+      .slice(0, 4)
+      .map((item) => item.cand);
+  }, [selectedRecipeDish]);
+
   // Current region data
   const currentRegion = useMemo(() => {
     return REGIONAL_CUISINES.find((r) => r.id === selectedRegionId) || REGIONAL_CUISINES[0];
@@ -1324,7 +1355,8 @@ export const FoodDiscoveryPage: React.FC<FoodDiscoveryPageProps> = ({
               selectedRecipeDish.id === 'banh-trang-tron-sa-te' ||
               selectedRecipeDish.id === 'banh-trang-nuong-da-lat' ||
               selectedRecipeDish.id === 'che-khuc-bach-thanh-mat' ||
-              selectedRecipeDish.id === 'che-buoi-an-giang'
+              selectedRecipeDish.id === 'che-buoi-an-giang' ||
+              selectedRecipeDish.id === 'tau-hu-tran-chau-duong-den'
                 ? '2026-12-05T00:00:00+07:00'
                 : selectedRecipeDish.id === 'com-chay-suon-non-kho-tieu' ||
                   selectedRecipeDish.id === 'bun-bo-hue-chay' ||
@@ -1404,77 +1436,79 @@ export const FoodDiscoveryPage: React.FC<FoodDiscoveryPageProps> = ({
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-5">
-      {/* 1. Header Banner */}
-      <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-radial from-amber-500/15 via-orange-500/10 to-transparent border border-orange-200/80 p-4 sm:p-6 mb-5 sm:mb-7 shadow-sm text-center">
-        <div className="max-w-5xl xl:max-w-6xl mx-auto flex flex-col items-center">
-          <div className="inline-flex items-center justify-center gap-2 px-3.5 py-1 rounded-full bg-orange-100/90 text-orange-800 text-xs sm:text-sm font-bold mb-2.5 border border-orange-200">
-            <Compass className="w-4 h-4 text-orange-600 animate-spin-slow" />
-            <span>
+      {/* 1. Header Banner (hidden on individual recipe article pages so each recipe keeps a single unique H1) */}
+      {!viewingRecipeArticle && (
+        <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-radial from-amber-500/15 via-orange-500/10 to-transparent border border-orange-200/80 p-4 sm:p-6 mb-5 sm:mb-7 shadow-sm text-center">
+          <div className="max-w-5xl xl:max-w-6xl mx-auto flex flex-col items-center">
+            <div className="inline-flex items-center justify-center gap-2 px-3.5 py-1 rounded-full bg-orange-100/90 text-orange-800 text-xs sm:text-sm font-bold mb-2.5 border border-orange-200">
+              <Compass className="w-4 h-4 text-orange-600 animate-spin-slow" />
+              <span>
+                {sectionTab === 'region'
+                  ? 'Bản Đồ Ẩm Thực Vùng Miền 3 Miền Việt Nam'
+                  : sectionTab === 'daily'
+                  ? 'Thực Đơn Mỗi Ngày Cân Bằng Dinh Dưỡng'
+                  : 'Công Thức Nấu Ăn Chuẩn Vị & Bí Quyết Bếp Trưởng'}
+              </span>
+            </div>
+            <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-[32px] font-extrabold text-stone-900 tracking-tight leading-tight mb-2 md:whitespace-nowrap">
               {sectionTab === 'region'
-                ? 'Bản Đồ Ẩm Thực Vùng Miền 3 Miền Việt Nam'
+                ? 'Ẩm Thực Vùng Miền - Tinh Hoa Hương Vị 3 Miền Bắc, Trung, Nam'
                 : sectionTab === 'daily'
-                ? 'Thực Đơn Mỗi Ngày Cân Bằng Dinh Dưỡng'
-                : 'Công Thức Nấu Ăn Chuẩn Vị & Bí Quyết Bếp Trưởng'}
-            </span>
+                ? 'Thực Đơn Mỗi Ngày - Gợi Ý Bữa Cơm Gia Đình Chuẩn Vị & Đủ Chất'
+                : 'Cách Nấu Món Ngon - Công Thức Chuẩn Xác & Bí Quyết Bếp Trưởng'}
+            </h1>
+            <p className="text-stone-600 text-xs sm:text-sm leading-relaxed mb-4 max-w-3xl mx-auto">
+              {sectionTab === 'region'
+                ? `Khám phá hương vị thanh tao miền Bắc, đậm đà cay nồng miền Trung, phóng khoáng miền Nam và trù phú miền Tây sông nước cùng danh mục hơn ${INITIAL_DISHES.length}+ món ngon đặc sắc.`
+                : sectionTab === 'daily'
+                ? 'Gợi ý thực đơn từ Thứ 2 đến Chủ Nhật, cơm trưa văn phòng, bữa tối gia đình ấm cúng và mẹo chuẩn bị nguyên liệu nhanh gọn, tiết kiệm thời gian.'
+                : `Hướng dẫn chi tiết từng bước nấu hơn ${INITIAL_DISHES.length}+ món ngon gia đình Việt Nam với định lượng nguyên liệu chuẩn xác, mẹo sơ chế và bí quyết nêm nếm gia truyền.`}
+            </p>
+
+            {/* 3 Main Pillars Navigation Tabs */}
+            <nav aria-label="Chuyên mục khám phá ẩm thực" className="w-full max-w-2xl grid grid-cols-3 gap-1.5 p-1 bg-stone-900/5 backdrop-blur-md rounded-2xl border border-stone-200">
+              <a
+                href={DISCOVER_SUB_CONFIG.region.path}
+                onClick={(e) => handleSwitchSection('region', e)}
+                className={`flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
+                  sectionTab === 'region'
+                    ? 'bg-white text-orange-600 shadow-md scale-[1.02]'
+                    : 'text-stone-600 hover:text-stone-900 hover:bg-white/50'
+                }`}
+              >
+                <MapPin className="w-4 h-4 shrink-0" />
+                <span className="truncate">Ẩm Thực Vùng Miền</span>
+              </a>
+
+              <a
+                href={DISCOVER_SUB_CONFIG.daily.path}
+                onClick={(e) => handleSwitchSection('daily', e)}
+                className={`flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
+                  sectionTab === 'daily'
+                    ? 'bg-white text-orange-600 shadow-md scale-[1.02]'
+                    : 'text-stone-600 hover:text-stone-900 hover:bg-white/50'
+                }`}
+              >
+                <Calendar className="w-4 h-4 shrink-0" />
+                <span className="truncate">Thực Đơn Mỗi Ngày</span>
+              </a>
+
+              <a
+                href={DISCOVER_SUB_CONFIG.recipe.path}
+                onClick={(e) => handleSwitchSection('recipe', e)}
+                className={`flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
+                  sectionTab === 'recipe'
+                    ? 'bg-white text-orange-600 shadow-md scale-[1.02]'
+                    : 'text-stone-600 hover:text-stone-900 hover:bg-white/50'
+                }`}
+              >
+                <ChefHat className="w-4 h-4 shrink-0" />
+                <span className="truncate">Cách Nấu Món Ngon</span>
+              </a>
+            </nav>
           </div>
-          <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-[32px] font-extrabold text-stone-900 tracking-tight leading-tight mb-2 md:whitespace-nowrap">
-            {sectionTab === 'region'
-              ? 'Ẩm Thực Vùng Miền - Tinh Hoa Hương Vị 3 Miền Bắc, Trung, Nam'
-              : sectionTab === 'daily'
-              ? 'Thực Đơn Mỗi Ngày - Gợi Ý Bữa Cơm Gia Đình Chuẩn Vị & Đủ Chất'
-              : 'Cách Nấu Món Ngon - Công Thức Chuẩn Xác & Bí Quyết Bếp Trưởng'}
-          </h1>
-          <p className="text-stone-600 text-xs sm:text-sm leading-relaxed mb-4 max-w-3xl mx-auto">
-            {sectionTab === 'region'
-              ? `Khám phá hương vị thanh tao miền Bắc, đậm đà cay nồng miền Trung, phóng khoáng miền Nam và trù phú miền Tây sông nước cùng danh mục hơn ${INITIAL_DISHES.length}+ món ngon đặc sắc.`
-              : sectionTab === 'daily'
-              ? 'Gợi ý thực đơn từ Thứ 2 đến Chủ Nhật, cơm trưa văn phòng, bữa tối gia đình ấm cúng và mẹo chuẩn bị nguyên liệu nhanh gọn, tiết kiệm thời gian.'
-              : `Hướng dẫn chi tiết từng bước nấu hơn ${INITIAL_DISHES.length}+ món ngon gia đình Việt Nam với định lượng nguyên liệu chuẩn xác, mẹo sơ chế và bí quyết nêm nếm gia truyền.`}
-          </p>
-
-          {/* 3 Main Pillars Navigation Tabs */}
-          <nav aria-label="Chuyên mục khám phá ẩm thực" className="w-full max-w-2xl grid grid-cols-3 gap-1.5 p-1 bg-stone-900/5 backdrop-blur-md rounded-2xl border border-stone-200">
-            <a
-              href={DISCOVER_SUB_CONFIG.region.path}
-              onClick={(e) => handleSwitchSection('region', e)}
-              className={`flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
-                sectionTab === 'region'
-                  ? 'bg-white text-orange-600 shadow-md scale-[1.02]'
-                  : 'text-stone-600 hover:text-stone-900 hover:bg-white/50'
-              }`}
-            >
-              <MapPin className="w-4 h-4 shrink-0" />
-              <span className="truncate">Ẩm Thực Vùng Miền</span>
-            </a>
-
-            <a
-              href={DISCOVER_SUB_CONFIG.daily.path}
-              onClick={(e) => handleSwitchSection('daily', e)}
-              className={`flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
-                sectionTab === 'daily'
-                  ? 'bg-white text-orange-600 shadow-md scale-[1.02]'
-                  : 'text-stone-600 hover:text-stone-900 hover:bg-white/50'
-              }`}
-            >
-              <Calendar className="w-4 h-4 shrink-0" />
-              <span className="truncate">Thực Đơn Mỗi Ngày</span>
-            </a>
-
-            <a
-              href={DISCOVER_SUB_CONFIG.recipe.path}
-              onClick={(e) => handleSwitchSection('recipe', e)}
-              className={`flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl font-bold text-xs sm:text-sm transition-all cursor-pointer ${
-                sectionTab === 'recipe'
-                  ? 'bg-white text-orange-600 shadow-md scale-[1.02]'
-                  : 'text-stone-600 hover:text-stone-900 hover:bg-white/50'
-              }`}
-            >
-              <ChefHat className="w-4 h-4 shrink-0" />
-              <span className="truncate">Cách Nấu Món Ngon</span>
-            </a>
-          </nav>
         </div>
-      </div>
+      )}
 
       {/* ========================================================================= */}
       {/* 2. SECTION 1: ẨM THỰC VÙNG MIỀN */}
@@ -2465,31 +2499,33 @@ export const FoodDiscoveryPage: React.FC<FoodDiscoveryPageProps> = ({
                       <span>Gợi Ý Các Món Ngon Khác Có Thể Bạn Thích</span>
                     </h2>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                      {INITIAL_DISHES
-                        .filter((d) => d.id !== selectedRecipeDish.id)
-                        .slice(0, 4)
-                        .map((relDish) => (
-                          <div
-                            key={relDish.id}
-                            onClick={() => handleSelectDishRecipe(relDish)}
-                            className="group bg-white hover:bg-stone-50 rounded-2xl border border-stone-200 hover:border-orange-400 p-3 transition-all cursor-pointer shadow-2xs hover:shadow-sm"
-                          >
-                            <div className="aspect-[4/3] rounded-xl overflow-hidden mb-2.5 bg-stone-200">
-                              <img
-                                src={relDish.image}
-                                alt={relDish.name}
-                                referrerPolicy="no-referrer"
-                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                              />
-                            </div>
-                            <h5 className="font-extrabold text-stone-900 text-xs group-hover:text-orange-600 line-clamp-1">
-                              {relDish.vietnameseName}
-                            </h5>
-                            <p className="text-[11px] text-stone-500 mt-0.5 line-clamp-1">
-                              {relDish.calories}
-                            </p>
+                      {relatedRecipeDishes.map((relDish) => (
+                        <a
+                          key={relDish.id}
+                          href={getRecipePath(relDish)}
+                          onClick={(e) => {
+                            if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                            e.preventDefault();
+                            handleSelectDishRecipe(relDish);
+                          }}
+                          className="group block bg-white hover:bg-stone-50 rounded-2xl border border-stone-200 hover:border-orange-400 p-3 transition-all cursor-pointer shadow-2xs hover:shadow-sm no-underline"
+                        >
+                          <div className="aspect-[4/3] rounded-xl overflow-hidden mb-2.5 bg-stone-200">
+                            <img
+                              src={relDish.image}
+                              alt={relDish.vietnameseName || relDish.name}
+                              referrerPolicy="no-referrer"
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            />
                           </div>
-                        ))}
+                          <h3 className="font-extrabold text-stone-900 text-xs group-hover:text-orange-600 line-clamp-1">
+                            {relDish.vietnameseName}
+                          </h3>
+                          <p className="text-[11px] text-stone-500 mt-0.5 line-clamp-1">
+                            {relDish.calories}
+                          </p>
+                        </a>
+                      ))}
                     </div>
                   </div>
                 </div>

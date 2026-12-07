@@ -7,16 +7,27 @@ import { INITIAL_BLOG_POSTS } from '../src/data/blogPosts';
 import { getDishRecipe } from '../src/data/recipes';
 import {
   getRecipeSlug,
+  getRecipePath,
+  getRecipeArticleTitle,
   formatRecipeIngredientsForSchema,
   findDishByRecipeSlug,
   getRecipeRating,
 } from '../src/data/recipeSlugs';
+import { REGIONAL_CUISINES } from '../src/data/regionalCuisine';
 import { buildFullArticleSsrHtml } from '../src/utils/ssrArticleHtml';
 import {
   buildAiAdvisorSsrHtml,
   buildAiAdvisorSchemaJsonLd,
   buildBlogIndexSsrHtml,
   buildBlogIndexSchemaJsonLd,
+  buildRecipeSsrHtml,
+  buildContactSsrHtml,
+  buildContactSchemaJsonLd,
+  buildAboutSsrHtml,
+  buildPrivacySsrHtml,
+  buildTermsSsrHtml,
+  buildAppHubSsrHtml,
+  buildWebPageBreadcrumbJsonLd,
   BlogSsrCardItem,
 } from '../src/utils/ssrPageContent';
 
@@ -409,7 +420,7 @@ function injectMeta(
 
       updatedHtml = updatedHtml.replace(
         '</head>',
-        `    <script id="recipe-jsonld" type="application/ld+json">\n${JSON.stringify(recipeSchema, null, 2)}\n    </script>\n  </head>`
+        `    <script id="recipe-jsonld" type="application/ld+json">\n${JSON.stringify(recipeSchema, null, 2)}\n    </script>\n    <script>window.__INITIAL_RECIPE__ = ${JSON.stringify(recipe).replace(/</g, '\\u003c')};</script>\n  </head>`
       );
     } else {
       const fullArtImage = absMetaImage;
@@ -541,7 +552,8 @@ function injectMeta(
     );
   }
 
-  // Inject route-specific JSON-LD for /ai-goi-y-mon-an and /blog
+  // Inject route-specific JSON-LD for /ai-goi-y-mon-an, /blog, trust/legal & hub routes
+  const fullCanonicalUrl = `https://angigio.com${meta.canonicalPath || (cleanPath === '/' ? '/' : cleanPath)}`;
   if (cleanPath === '/ai-goi-y-mon-an') {
     const aiSchema = buildAiAdvisorSchemaJsonLd();
     updatedHtml = updatedHtml.replace(
@@ -553,6 +565,48 @@ function injectMeta(
     updatedHtml = updatedHtml.replace(
       '</head>',
       `    <script id="blog-index-jsonld" type="application/ld+json">\n${JSON.stringify(blogSchema, null, 2)}\n    </script>\n  </head>`
+    );
+  } else if (cleanPath === '/lien-he') {
+    const contactSchema = buildContactSchemaJsonLd();
+    updatedHtml = updatedHtml.replace(
+      '</head>',
+      `    <script id="contact-page-jsonld" type="application/ld+json">\n${JSON.stringify(contactSchema, null, 2)}\n    </script>\n  </head>`
+    );
+  } else if (cleanPath !== '/' && !meta.isArticle && !meta.noIndex) {
+    const breadcrumbLabel =
+      cleanPath === '/gioi-thieu'
+        ? 'Giới Thiệu'
+        : cleanPath === '/chinh-sach-bao-mat'
+          ? 'Chính Sách Bảo Mật'
+          : cleanPath === '/dieu-khoan-su-dung'
+            ? 'Điều Khoản Sử Dụng'
+            : cleanPath === '/vong-quay'
+              ? 'Vòng Quay Ăn Gì'
+              : cleanPath === '/lich-an-theo-tuan'
+                ? 'Lịch Ăn Theo Tuần'
+                : cleanPath === '/mon-ngon'
+                  ? 'Thực Đơn 160+ Món Ngon'
+                  : cleanPath === '/do-uong-an-vat'
+                    ? 'Đồ Uống & Ăn Vặt'
+                    : cleanPath === '/am-thuc-vung-mien'
+                      ? 'Ẩm Thực Vùng Miền'
+                      : cleanPath === '/thuc-don-moi-ngay'
+                        ? 'Thực Đơn Mỗi Ngày'
+                        : cleanPath === '/cach-nau-mon-ngon'
+                          ? 'Cách Nấu Món Ngon'
+                          : cleanPath === '/quan-ngon'
+                            ? 'Top Quán Ngon Gần Bạn'
+                            : meta.h1 || effectiveTitle;
+    const pageType =
+      cleanPath === '/gioi-thieu'
+        ? 'AboutPage'
+        : cleanPath === '/mon-ngon' || cleanPath === '/cach-nau-mon-ngon' || cleanPath === '/do-uong-an-vat'
+          ? 'CollectionPage'
+          : 'WebPage';
+    const webPageSchema = buildWebPageBreadcrumbJsonLd(fullCanonicalUrl, effectiveTitle, effectiveDesc, breadcrumbLabel, pageType);
+    updatedHtml = updatedHtml.replace(
+      '</head>',
+      `    <script id="webpage-jsonld" type="application/ld+json">\n${JSON.stringify(webPageSchema, null, 2)}\n    </script>\n  </head>`
     );
   }
 
@@ -567,52 +621,243 @@ function injectMeta(
     fullArticleHtmlWrapper = buildAiAdvisorSsrHtml();
   } else if (cleanPath === '/blog') {
     fullArticleHtmlWrapper = buildBlogIndexSsrHtml(allActiveBlogPosts || []);
+  } else if (cleanPath === '/lien-he') {
+    fullArticleHtmlWrapper = buildContactSsrHtml();
+  } else if (cleanPath === '/gioi-thieu') {
+    fullArticleHtmlWrapper = buildAboutSsrHtml();
+  } else if (cleanPath === '/chinh-sach-bao-mat') {
+    fullArticleHtmlWrapper = buildPrivacySsrHtml();
+  } else if (cleanPath === '/dieu-khoan-su-dung') {
+    fullArticleHtmlWrapper = buildTermsSsrHtml();
   } else if ((meta.path.startsWith('/cach-nau-') || meta.path.startsWith('/cach-lam-')) && meta.path !== '/cach-nau-mon-ngon') {
     const td = INITIAL_DISHES.find(d => `/${getRecipeSlug(d)}` === meta.path || meta.path === `/${d.id}`) || findDishByRecipeSlug(meta.path, INITIAL_DISHES);
     if (td) {
       const rec = getDishRecipe(td);
-      if (rec?.seoTitle) pageH1 = rec.seoTitle;
+      pageH1 = getRecipeArticleTitle(td, rec);
       const ssrRating = getRecipeRating(td.id, rec);
-      const dimAttrs = cachedImgMeta
-        ? ` width="${cachedImgMeta.width}" height="${cachedImgMeta.height}"`
-        : '';
-      extraContent += `<figure style="margin: 0 0 1.25rem 0;"><img src="${escapeXml(absMetaImage)}" alt="${safeImageAlt}"${dimAttrs} fetchpriority="high" decoding="async" style="width: 100%; max-width: 680px; height: auto; border-radius: 1rem; object-fit: cover;" /></figure>`;
-      extraContent += `<p style="font-size: 0.9rem; color: #b45309; font-weight: 700; margin: 0 0 1rem 0;">&#9733; ${escapeXml(ssrRating.ratingValue)}/5 (${ssrRating.reviewCount} đánh giá)</p>`;
-      if (rec?.ingredients) {
-        extraContent += `<h2>Nguyên liệu chuẩn bị</h2><ul>${rec.ingredients.flatMap(g => g.items).slice(0, 12).map(i => `<li>${escapeXml(i)}</li>`).join('')}</ul>`;
+      const CATEGORY_DISPLAY: Record<string, string> = {
+        com: 'Cơm & Xôi',
+        com_xoi: 'Cơm & Xôi',
+        bun_pho: 'Bún, Phở & Mì',
+        bun_pho_mi: 'Bún, Phở & Mì',
+        banhmi_cuon: 'Bánh Mì & Cuốn',
+        nuong_chien: 'Nướng & Chiên',
+        lau_chao: 'Lẩu & Cháo',
+        lau_nuong: 'Lẩu & Cháo',
+        salad_monnhe: 'Món Xào & Nộm',
+        healthy: 'Món Xào & Nộm',
+        do_chay: 'Món Chay',
+        mon_nhau: 'Món Nhậu',
+        an_vat: 'Ăn Vặt & Uống',
+        do_uong: 'Ăn Vặt & Uống',
+      };
+      const curTags = new Set((td.popularTags || []).map((t: string) => t.toLowerCase().trim()));
+      let idHash = 0;
+      for (let i = 0; i < td.id.length; i++) {
+        idHash = (idHash * 31 + td.id.charCodeAt(i)) >>> 0;
       }
-      if (rec?.steps) {
-        extraContent += `<h2>Các bước nấu chi tiết</h2><ol>${rec.steps.map(s => `<li><strong>${escapeXml(s.title)}</strong>: ${escapeXml(s.description)}</li>`).join('')}</ol>`;
-      }
-    }
-  } else if (cleanPath === '/quan-ngon') {
-    extraContent = `<div><h3>Địa chỉ ẩm thực và top nhà hàng chuẩn vị 3 miền</h3><p>Khám phá quán ngon nổi tiếng tại TP.HCM (Quận 1, Quận 3, Bình Thạnh), Hà Nội (Hoàn Kiếm, Cầu Giấy, Đống Đa), Đà Nẵng. Đặt món giao tận nơi qua ShopeeFood, GrabFood, BeFood và chỉ đường chi tiết.</p></div>`;
-  } else {
-    const bp = matchedCustomPost || INITIAL_BLOG_POSTS.find(p => p.slug === slug || (p.id && p.id === slug));
-    if (bp) {
-      if (bp.title) pageH1 = bp.title;
-      const curTokens = new Set(
-        `${bp.slug || ''} ${bp.title || ''} ${(Array.isArray(bp.tags) ? bp.tags.join(' ') : '')}`
-          .toLowerCase()
-          .normalize('NFD')
-          .replace(/[\u0300-\u036f]/g, '')
-          .split(/[^a-z0-9]+/)
-          .filter((w) => w.length >= 3 && !['mon', 'ngon', 'lam', 'cho', 'voi', 'cac', 'cach', 'nha', 'gia', 'dinh'].includes(w))
-      );
-      const relatedCandidates = (allActiveBlogPosts || [])
-        .filter((cand) => cand.slug && cand.slug !== slug)
-        .map((cand) => {
-          const candText = `${cand.slug} ${cand.title}`.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-          let score = cand.category && bp.category && cand.category === bp.category ? 2 : 0;
-          for (const tok of curTokens) {
-            if (candText.includes(tok)) score += 3;
+      const relatedDishes = INITIAL_DISHES.filter((cand) => cand.id !== td.id)
+        .map((cand, idx) => {
+          let score = cand.category === td.category ? 10 : 0;
+          if (Array.isArray(cand.popularTags)) {
+            for (const t of cand.popularTags) {
+              if (curTags.has(t.toLowerCase().trim())) score += 4;
+            }
           }
-          return { cand, score };
+          const tie = ((idx + idHash) % INITIAL_DISHES.length) / INITIAL_DISHES.length;
+          return { cand, rank: score + tie };
         })
-        .sort((a, b) => b.score - a.score)
+        .sort((a, b) => b.rank - a.rank)
         .slice(0, 6)
-        .map((x) => ({ slug: x.cand.slug, title: x.cand.title, category: x.cand.category }));
-      fullArticleHtmlWrapper = buildFullArticleSsrHtml(bp, relatedCandidates);
+        .map((item) => ({
+          path: getRecipePath(item.cand),
+          name: item.cand.vietnameseName || item.cand.name,
+          calories: item.cand.calories,
+          image: item.cand.image,
+        }));
+
+      fullArticleHtmlWrapper = buildRecipeSsrHtml({
+        h1: pageH1,
+        description: rec?.description || td.description || effectiveDesc,
+        dishName: rec?.dishName || td.vietnameseName || td.name,
+        calories: rec?.calories || td.calories,
+        categoryLabel: CATEGORY_DISPLAY[td.category] || 'Món Ngon',
+        imageUrl: absMetaImage,
+        imageAlt: safeImageAlt,
+        imageWidth: cachedImgMeta?.width,
+        imageHeight: cachedImgMeta?.height,
+        ratingValue: ssrRating.ratingValue,
+        reviewCount: String(ssrRating.reviewCount),
+        prepTime: rec?.prepTime || '15 phút',
+        cookTime: rec?.cookTime || '25 phút',
+        difficulty: rec?.difficulty || 'Dễ',
+        servings: rec?.servings || '3 - 4 người',
+        ingredients: rec?.ingredients || [{ category: 'Nguyên liệu chính', items: [`${td.vietnameseName} tươi sạch`, 'Gia vị cơ bản'] }],
+        steps: rec?.steps || [{ step: 1, title: 'Sơ chế & Chế biến', description: td.description }],
+        chefSecret: rec?.chefSecret,
+        recommendedSauce: rec?.recommendedSauce,
+        relatedDishes,
+      });
+    }
+  } else if (cleanPath === '/cach-nau-mon-ngon') {
+    fullArticleHtmlWrapper = buildAppHubSsrHtml({
+      path: cleanPath,
+      breadcrumbName: 'Cách Nấu Món Ngon',
+      h1: pageH1,
+      description: effectiveDesc,
+      highlights: [
+        'Hơn 210+ công thức nấu món ngon gia đình 3 miền Bắc – Trung – Nam với định lượng nguyên liệu chi tiết.',
+        'Hướng dẫn từng bước kèm mức lửa, thời gian nấu, mục tiêu đạt chuẩn và mẹo vặt từ bếp trưởng.',
+        'Tùy chọn chuyển nhanh đặt món qua ShopeeFood, GrabFood, BeFood nếu bạn bận rộn.',
+      ],
+      links: INITIAL_DISHES.map((d) => ({
+        href: getRecipePath(d),
+        label: `Cách làm ${d.vietnameseName}`,
+        desc: d.description,
+      })),
+    });
+  } else if (cleanPath === '/mon-ngon' || cleanPath === '/do-uong-an-vat' || cleanPath === '/vong-quay' || cleanPath === '/lich-an-theo-tuan' || cleanPath === '/thuc-don-moi-ngay' || cleanPath === '/am-thuc-vung-mien' || cleanPath === '/quan-ngon') {
+    const matchedDishes =
+      cleanPath === '/do-uong-an-vat'
+        ? INITIAL_DISHES.filter((d) => d.category === 'an_vat' || d.category === 'do_uong').slice(0, 24)
+        : INITIAL_DISHES.slice(0, 24);
+    const regionalLinks =
+      cleanPath === '/am-thuc-vung-mien'
+        ? REGIONAL_CUISINES.map((r) => ({
+            href: r.path,
+            label: `${r.name} – ${r.title}`,
+            desc: r.description,
+          }))
+        : [];
+    const cafeGuideLinks =
+      cleanPath === '/quan-ngon' || cleanPath === '/do-uong-an-vat'
+        ? [
+            {
+              href: '/goi-y-nhung-quan-cafe-gan-day-dep-dang-ghe-tai-hcm',
+              label: 'Gợi Ý Những Quán Cafe Gần Đây - Đẹp Đáng Ghé Tại HCM',
+              desc: 'Tổng hợp những quán cà phê không gian đẹp, view chill và dễ tìm nhất quanh khu vực TP.HCM.',
+            },
+            {
+              href: '/review-cafe-quan-1-dep-chill',
+              label: 'Review Cafe Quận 1 - 25 Quán Cà Phê Đẹp, Chill Và Đáng Ghé Nhất Sài Gòn',
+              desc: 'Danh sách 25 quán cafe trung tâm Quận 1 nổi bật về thiết kế, góc chụp ảnh và đồ uống ngon.',
+            },
+            {
+              href: '/top-quan-cafe-quan-3-dep-chill-va-dang-trai-nghiem',
+              label: 'Top Quán Cafe Quận 3 Đẹp, Chill Và Đáng Trải Nghiệm',
+              desc: 'Khám phá những quán cafe sân vườn, biệt thự cổ và không gian làm việc yên tĩnh tại Quận 3.',
+            },
+            {
+              href: '/review-17-quan-cafe-phu-nhuan-dep-chill-hien-nay',
+              label: 'Review 17 Quán Cafe Phú Nhuận Đẹp Chill Hiện Nay',
+              desc: 'Tổng hợp các quán cafe sân vườn, workshop và rooftop ngắm hoàng hôn được yêu thích ở Phú Nhuận.',
+            },
+          ]
+        : [];
+    const highlightsMap: Record<string, string[]> = {
+      '/vong-quay': [
+        'Chốt món nhanh trong 3 giây với bánh xe ngẫu nhiên mượt mà.',
+        'Lọc món theo bữa sáng, trưa, tối, mức ngân sách và khẩu vị ăn chay hoặc ăn vặt.',
+        'Mở tìm quán ngon gần bạn trên ShopeeFood, GrabFood, BeFood và Google Maps ngay sau khi quay trúng món.',
+      ],
+      '/lich-an-theo-tuan': [
+        'Lập thực đơn 7 ngày từ Thứ 2 đến Chủ Nhật tự động chống trùng món liên tiếp.',
+        'Tính toán tổng calo tham khảo và chi phí dự kiến cho từng bữa sáng, trưa, tối.',
+        'Đổi từng món linh hoạt hoặc xuất danh sách nguyên liệu đi chợ nhanh.',
+      ],
+      '/mon-ngon': [
+        'Hơn 160+ món ngon Việt Nam đầy đủ Cơm, Bún, Phở, Lẩu Nướng, Hải Sản, Món Chay và Ăn Vặt.',
+        'Tra cứu nhanh theo vùng miền, nguyên liệu, mức giá từ 20k đến tiệc gia đình.',
+      ],
+      '/do-uong-an-vat': [
+        'Tổng hợp 35+ thức uống và món ăn vặt xế chiều được yêu thích nhất.',
+        'Gợi ý kèm công thức tự pha chế tại nhà hoặc đặt ship nhanh quanh bạn.',
+      ],
+      '/am-thuc-vung-mien': [
+        'Khám phá tinh hoa ẩm thực Bắc – Trung – Nam và Miền Tây sông nước.',
+        'Đặc trưng vị giác, nguyên liệu biểu tượng và công thức món đặc sản chuẩn bản địa.',
+      ],
+      '/thuc-don-moi-ngay': [
+        'Gợi ý mâm cơm gia đình đủ chất cân bằng món mặn, món canh, món xào và tráng miệng.',
+        'Phù hợp cả cơm trưa văn phòng nhanh gọn lẫn mâm cơm tối quây quần.',
+      ],
+      '/quan-ngon': [
+        'Tổng hợp địa chỉ quán ngon lâu đời tại Hà Nội, TP.HCM, Đà Nẵng, Hải Phòng và Cần Thơ.',
+        'Liên kết mở nhanh ShopeeFood, GrabFood, BeFood và chỉ đường Google Maps.',
+      ],
+    };
+    const labelMap: Record<string, string> = {
+      '/vong-quay': 'Vòng Quay Ăn Gì',
+      '/lich-an-theo-tuan': 'Lịch Ăn Theo Tuần',
+      '/mon-ngon': 'Thực Đơn 160+ Món Ngon',
+      '/do-uong-an-vat': 'Đồ Uống & Ăn Vặt',
+      '/am-thuc-vung-mien': 'Ẩm Thực Vùng Miền',
+      '/thuc-don-moi-ngay': 'Thực Đơn Mỗi Ngày',
+      '/quan-ngon': 'Top Quán Ngon Gần Bạn',
+    };
+    fullArticleHtmlWrapper = buildAppHubSsrHtml({
+      path: cleanPath,
+      breadcrumbName: labelMap[cleanPath] || pageH1,
+      h1: pageH1,
+      description: effectiveDesc,
+      highlights: highlightsMap[cleanPath] || [],
+      links: [
+        ...regionalLinks,
+        ...cafeGuideLinks,
+        ...matchedDishes.map((d) => ({
+          href: getRecipePath(d),
+          label: `${d.vietnameseName} (${d.priceRange})`,
+          desc: d.description,
+        })),
+      ],
+    });
+  } else {
+    const matchedRegion = REGIONAL_CUISINES.find((r) => r.path === cleanPath);
+    if (matchedRegion) {
+      const regionDishList = INITIAL_DISHES.filter((d) => matchedRegion.dishIds.includes(d.id));
+      fullArticleHtmlWrapper = buildAppHubSsrHtml({
+        path: cleanPath,
+        breadcrumbName: matchedRegion.name,
+        h1: pageH1,
+        description: matchedRegion.description,
+        highlights: [
+          `Đặc trưng vị giác: ${matchedRegion.tasteProfile.join(' • ')}`,
+          `Nguyên liệu biểu tượng: ${matchedRegion.iconicKeyIngredients.join(', ')}`,
+          matchedRegion.highlightTip,
+        ],
+        links: regionDishList.map((d) => ({
+          href: getRecipePath(d),
+          label: `Cách làm ${d.vietnameseName}`,
+          desc: d.description,
+        })),
+      });
+    } else {
+      const bp = matchedCustomPost || INITIAL_BLOG_POSTS.find(p => p.slug === slug || (p.id && p.id === slug));
+      if (bp) {
+        if (bp.title) pageH1 = bp.title;
+        const curTokens = new Set(
+          `${bp.slug || ''} ${bp.title || ''} ${(Array.isArray(bp.tags) ? bp.tags.join(' ') : '')}`
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .split(/[^a-z0-9]+/)
+            .filter((w) => w.length >= 3 && !['mon', 'ngon', 'lam', 'cho', 'voi', 'cac', 'cach', 'nha', 'gia', 'dinh'].includes(w))
+        );
+        const relatedCandidates = (allActiveBlogPosts || [])
+          .filter((cand) => cand.slug && cand.slug !== slug)
+          .map((cand) => {
+            const candText = `${cand.slug} ${cand.title}`.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            let score = cand.category && bp.category && cand.category === bp.category ? 2 : 0;
+            for (const tok of curTokens) {
+              if (candText.includes(tok)) score += 3;
+            }
+            return { cand, score };
+          })
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 6)
+          .map((x) => ({ slug: x.cand.slug, title: x.cand.title, category: x.cand.category }));
+        fullArticleHtmlWrapper = buildFullArticleSsrHtml(bp, relatedCandidates);
+      }
     }
   }
 
@@ -622,9 +867,9 @@ function injectMeta(
   const pageDesc = effectiveDesc || '';
   const crawlerHeader = fullArticleHtmlWrapper
     ? fullArticleHtmlWrapper
-    : isRecipeOrArticle
-      ? `<header id="prerender-content" style="max-width: 56rem; margin: 2rem auto; padding: 0 1rem; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #1c1917;"><h1 style="font-size: 1.75rem; font-weight: 800; line-height: 1.3; margin-bottom: 0.75rem; color: #0c0a09;">${escapeXml(pageH1)}</h1><p style="color: #57534e; font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.25rem;">${escapeXml(pageDesc)}</p>${extraContent}${staticTrustFooterVisible}<div style="margin-top: 1rem; font-size: 0.8rem; color: #a8a29e;">Đang tải giao diện công thức...</div></header>`
-      : `<header class="sr-only"><h1>${escapeXml(pageH1)}</h1><p>${escapeXml(pageDesc)}</p>${extraContent}</header>${staticTrustFooterSrOnly}`;
+    : cleanPath === '/'
+      ? `<header class="sr-only"><h1>${escapeXml(pageH1)}</h1><p>${escapeXml(pageDesc)}</p>${extraContent}</header>${staticTrustFooterSrOnly}`
+      : `<header id="prerender-content" style="max-width: 56rem; margin: 2rem auto; padding: 0 1rem; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #1c1917;"><h1 style="font-size: 1.75rem; font-weight: 800; line-height: 1.3; margin-bottom: 0.75rem; color: #0c0a09;">${escapeXml(pageH1)}</h1><p style="color: #57534e; font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.25rem;">${escapeXml(pageDesc)}</p>${extraContent}${staticTrustFooterVisible}</header>`;
 
   if (updatedHtml.includes('<div id="root">')) {
     updatedHtml = updatedHtml.replace(

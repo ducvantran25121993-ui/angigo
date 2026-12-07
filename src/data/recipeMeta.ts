@@ -807,6 +807,11 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
     "cookTime": "25 phút (đun kem sữa khúc bạch, nấu nước đường phèn & rang hạnh nhân)",
     "difficulty": "Dễ",
     "seoTitle": "Cách Làm Chè Khúc Bạch Hạnh Nhân Thanh Mát Giải Nhiệt"
+  },
+  "tau-hu-tran-chau-duong-den": {
+    "cookTime": "35 phút",
+    "difficulty": "Trung bình",
+    "seoTitle": "Cách Làm Tàu Hũ Trân Châu Đường Đen Siêu Ngon Tại Nhà"
   }
 };
 

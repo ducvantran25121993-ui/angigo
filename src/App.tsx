@@ -20,19 +20,20 @@ import { findDishByRecipeSlug } from './data/recipeSlugs';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { ErrorBoundary } from './components/ErrorBoundary';
 
+import { FoodDiscoveryPage } from './components/FoodDiscoveryPage';
+import { AboutPage } from './components/AboutPage';
+import { ContactPage } from './components/ContactPage';
+import { PrivacyPolicyPage } from './components/PrivacyPolicyPage';
+import { TermsOfServicePage } from './components/TermsOfServicePage';
+import { Breadcrumbs } from './components/Breadcrumbs';
+import { BlogPage } from './components/BlogPage';
+
 // Code-split heavy pages and modals for lightning-fast mobile loading
-const Breadcrumbs = lazy(() => import('./components/Breadcrumbs').then((m) => ({ default: m.Breadcrumbs })));
 const LuckyWheel = lazy(() => import('./components/LuckyWheel').then((m) => ({ default: m.LuckyWheel })));
 const AIAssistant = lazy(() => import('./components/AIAssistant').then((m) => ({ default: m.AIAssistant })));
 const DishCatalog = lazy(() => import('./components/DishCatalog').then((m) => ({ default: m.DishCatalog })));
 const SnacksTeaPage = lazy(() => import('./components/SnacksTeaPage').then((m) => ({ default: m.SnacksTeaPage })));
 const MealPlanner = lazy(() => import('./components/MealPlanner').then((m) => ({ default: m.MealPlanner })));
-const FoodDiscoveryPage = lazy(() => import('./components/FoodDiscoveryPage').then((m) => ({ default: m.FoodDiscoveryPage })));
-const AboutPage = lazy(() => import('./components/AboutPage').then((m) => ({ default: m.AboutPage })));
-const ContactPage = lazy(() => import('./components/ContactPage').then((m) => ({ default: m.ContactPage })));
-const PrivacyPolicyPage = lazy(() => import('./components/PrivacyPolicyPage').then((m) => ({ default: m.PrivacyPolicyPage })));
-const TermsOfServicePage = lazy(() => import('./components/TermsOfServicePage').then((m) => ({ default: m.TermsOfServicePage })));
-const BlogPage = lazy(() => import('./components/BlogPage').then((m) => ({ default: m.BlogPage })));
 const AdminBlogPage = lazy(() => import('./components/AdminBlogPage').then((m) => ({ default: m.AdminBlogPage })));
 const RestaurantsPage = lazy(() => import('./components/RestaurantsPage').then((m) => ({ default: m.RestaurantsPage })));
 const AffiliateModal = lazy(() => import('./components/AffiliateModal').then((m) => ({ default: m.AffiliateModal })));
@@ -502,6 +503,18 @@ export default function App() {
         pathname === '/cach-nau-che-buoi-an-giang-gion-san-sat-khong-dang-nuoc-cot-dua-beo-bui'
       ) {
         window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-lam-che-buoi');
+      } else if (
+        pathname === '/tau-hu-tran-chau-duong-den' ||
+        pathname === '/tau-hu-tran-chau' ||
+        pathname === '/cach-nau-tau-hu-tran-chau-duong-den' ||
+        pathname === '/cach-lam-tau-hu-tran-chau' ||
+        pathname === '/cach-nau-tau-hu-tran-chau' ||
+        pathname === '/cach-lam-tau-hu-tran-chau-duong-den-sieu-ngon-tai-nha' ||
+        pathname === '/cach-nau-tau-hu-tran-chau-duong-den-sieu-ngon-tai-nha' ||
+        pathname === '/cach-lam-tau-hu-tran-chau-duong-den-dam-da-cay-nong-ben-moi-chuan-quan' ||
+        pathname === '/cach-nau-tau-hu-tran-chau-duong-den-dam-da-cay-nong-ben-moi-chuan-quan'
+      ) {
+        window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-lam-tau-hu-tran-chau-duong-den');
       } else if (pathname === '/cach-lam-bun-mam-mien-tay' || pathname === '/cach-lam-bun-mam' || pathname === '/cach-nau-bun-mam') {
         window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-nau-bun-mam-mien-tay');
       } else if (pathname === '/cach-nau-bun-nuoc-leo' || pathname === '/cach-lam-bun-nuoc-leo' || pathname === '/cach-lam-bun-nuoc-leo-soc-trang') {
@@ -949,12 +962,10 @@ export default function App() {
         onOpenLocationModal={() => openLocationPicker()}
       />
 
-      {/* Breadcrumbs navigation for subpages (Lazy loaded, omitted on tarot homepage) */}
+      {/* Breadcrumbs navigation for subpages (omitted on tarot homepage) */}
       {activeTab !== 'tarot' && (
         <ErrorBoundary fallback={null}>
-          <Suspense fallback={null}>
-            <Breadcrumbs activeTab={activeTab} onNavigate={handleNavigateTab} />
-          </Suspense>
+          <Breadcrumbs activeTab={activeTab} onNavigate={handleNavigateTab} />
         </ErrorBoundary>
       )}
 
@@ -1042,55 +1053,35 @@ export default function App() {
         )}
 
         {activeTab === 'discover' && (
-          <Suspense fallback={<div className="min-h-[280px] flex items-center justify-center text-stone-400 text-xs">Đang tải Khám Phá Ẩm Thực...</div>}>
-            <FoodDiscoveryPage
-              onSelectDish={(dish) => setSelectedDish(dish)}
-              onNavigate={handleNavigateTab}
-              userLocation={userLocation}
-              affiliateConfig={affiliateConfig}
-            />
-          </Suspense>
+          <FoodDiscoveryPage
+            onSelectDish={(dish) => setSelectedDish(dish)}
+            onNavigate={handleNavigateTab}
+            userLocation={userLocation}
+            affiliateConfig={affiliateConfig}
+          />
         )}
 
         {activeTab === 'about' && (
-          <Suspense fallback={<div className="min-h-[280px] flex items-center justify-center text-stone-400 text-xs">Đang tải...</div>}>
-            <AboutPage
-              onNavigate={handleNavigateTab}
-            />
-          </Suspense>
+          <AboutPage onNavigate={handleNavigateTab} />
         )}
 
         {activeTab === 'contact' && (
-          <Suspense fallback={<div className="min-h-[280px] flex items-center justify-center text-stone-400 text-xs">Đang tải...</div>}>
-            <ContactPage
-              onNavigate={handleNavigateTab}
-            />
-          </Suspense>
+          <ContactPage onNavigate={handleNavigateTab} />
         )}
 
         {activeTab === 'privacy' && (
-          <Suspense fallback={<div className="min-h-[280px] flex items-center justify-center text-stone-400 text-xs">Đang tải...</div>}>
-            <PrivacyPolicyPage
-              onNavigate={handleNavigateTab}
-            />
-          </Suspense>
+          <PrivacyPolicyPage onNavigate={handleNavigateTab} />
         )}
 
         {activeTab === 'terms' && (
-          <Suspense fallback={<div className="min-h-[280px] flex items-center justify-center text-stone-400 text-xs">Đang tải...</div>}>
-            <TermsOfServicePage
-              onNavigate={handleNavigateTab}
-            />
-          </Suspense>
+          <TermsOfServicePage onNavigate={handleNavigateTab} />
         )}
 
         {activeTab === 'blog' && (
-          <Suspense fallback={<div className="min-h-[280px] flex items-center justify-center text-stone-400 text-xs">Đang tải Blog Ẩm Thực...</div>}>
-            <BlogPage
-              onNavigate={handleNavigateTab}
-              onSelectDish={(dish) => setSelectedDish(dish)}
-            />
-          </Suspense>
+          <BlogPage
+            onNavigate={handleNavigateTab}
+            onSelectDish={(dish) => setSelectedDish(dish)}
+          />
         )}
 
         {activeTab === 'admin' && (

@@ -99,7 +99,8 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
   const [isSyncingPost, setIsSyncingPost] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
     const pathname = window.location.pathname.replace(/\/$/, '') || '';
-    return pathname !== '/blog' && pathname !== '' && pathname !== '/';
+    if (pathname === '/blog' || pathname === '' || pathname === '/') return false;
+    return !activePost;
   });
 
   // Modal create post state
@@ -279,7 +280,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
           if (needsRefresh || Boolean(targetSlug)) {
             const { fetchSinglePost } = await import('../data/blogPosts');
             const singleFresh = await fetchSinglePost(targetSlug, true);
-            if (isMounted && singleFresh) {
+            if (isMounted && singleFresh && (singleFresh.content || singleFresh.htmlContent)) {
               resolved = singleFresh;
               setActivePost(singleFresh);
               activePostRef.current = singleFresh;

@@ -1471,5 +1471,10 @@ export const PRESET_FOOD_IMAGES: PresetFoodImage[] = [
     "name": "Quán cà phê đẹp chill gần đây tại TP.HCM",
     "url": "/images/review-cafe-gan-day-hcm.jpg",
     "category": "Cafe"
+  },
+  {
+    "name": "Quán cà phê sân vườn chill quận Tân Bình",
+    "url": "/images/review-cafe-tan-binh-dep-chill.jpg",
+    "category": "Cafe"
   }
 ];

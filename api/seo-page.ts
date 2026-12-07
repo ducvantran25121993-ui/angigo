@@ -1554,21 +1554,7 @@ export default async function handler(req: any, res: any) {
   const slug = normalizedRoute.replace(/^\//, '').trim();
 
   if (slug) {
-    const lookup = await fetchSinglePostFromFirestore(slug);
-    if (lookup.status === 'found') {
-      const canonicalSlug = String(lookup.post.slug || '').toLowerCase().trim();
-      if (canonicalSlug && canonicalSlug !== slug) {
-        res.setHeader('Location', `/${canonicalSlug}`);
-        res.setHeader('Cache-Control', 'public, s-maxage=1800, stale-while-revalidate=86400');
-        return res.status(301).end();
-      }
-      const seoHtml = injectPostSeo(baseHtml, lookup.post);
-      res.setHeader('Content-Type', 'text/html; charset=utf-8');
-      res.setHeader('Cache-Control', 'public, s-maxage=1800, stale-while-revalidate=86400');
-      return res.status(200).send(seoHtml);
-    }
-
-    // Fallback to bundled custom_blog_posts.json when Firestore is temporarily rate-limited/unavailable
+    let localMatched: Record<string, any> | null = null;
     const localCandidates = [
       path.join(process.cwd(), 'dist', 'custom_blog_posts.json'),
       path.join(process.cwd(), 'public', 'custom_blog_posts.json'),
@@ -1578,19 +1564,43 @@ export default async function handler(req: any, res: any) {
         if (fs.existsSync(lp)) {
           const arr = JSON.parse(fs.readFileSync(lp, 'utf-8'));
           if (Array.isArray(arr)) {
-            const matched = arr.find(
-              (p: any) => p && String(p.slug || p.id || '').toLowerCase().trim().replace(/^\//, '').replace(/\/$/, '') === slug
-            );
-            if (matched) {
-              const seoHtml = injectPostSeo(baseHtml, matched);
-              res.setHeader('Content-Type', 'text/html; charset=utf-8');
-              res.setHeader('Cache-Control', 'public, s-maxage=1800, stale-while-revalidate=86400');
-              return res.status(200).send(seoHtml);
-            }
+            localMatched =
+              arr.find(
+                (p: any) =>
+                  p &&
+                  String(p.slug || p.id || '').toLowerCase().trim().replace(/^\//, '').replace(/\/$/, '') === slug
+              ) || null;
           }
           break;
         }
       } catch {}
+    }
+
+    const lookup = await fetchSinglePostFromFirestore(slug);
+    let resolvedPost: Record<string, any> | null =
+      lookup.status === 'found' ? lookup.post : localMatched;
+
+    if (lookup.status === 'found' && localMatched) {
+      const cloudRev = Number(lookup.post.revision || (lookup.post.adminSaved ? 1 : 0));
+      const localRev = Number(localMatched.revision || (localMatched.adminSaved ? 1 : 0));
+      const cloudTime = lookup.post.updatedAt ? new Date(lookup.post.updatedAt).getTime() : 0;
+      const localTime = localMatched.updatedAt ? new Date(localMatched.updatedAt).getTime() : 0;
+      if (localRev > cloudRev || (localRev === cloudRev && localTime > cloudTime)) {
+        resolvedPost = localMatched;
+      }
+    }
+
+    if (resolvedPost) {
+      const canonicalSlug = String(resolvedPost.slug || '').toLowerCase().trim();
+      if (canonicalSlug && canonicalSlug !== slug) {
+        res.setHeader('Location', `/${canonicalSlug}`);
+        res.setHeader('Cache-Control', 'public, s-maxage=1800, stale-while-revalidate=86400');
+        return res.status(301).end();
+      }
+      const seoHtml = injectPostSeo(baseHtml, resolvedPost);
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, s-maxage=1800, stale-while-revalidate=86400');
+      return res.status(200).send(seoHtml);
     }
 
     // Serve static prerendered HTML for all recipe pages (/cach-nau-*, /cach-lam-*) and built-in blog posts

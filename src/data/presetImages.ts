@@ -1481,5 +1481,10 @@ export const PRESET_FOOD_IMAGES: PresetFoodImage[] = [
     "name": "Quán cà phê sân vườn chill view Bình Thạnh",
     "url": "/images/review-cafe-binh-thanh-dep-chill.jpg",
     "category": "Cafe"
+  },
+  {
+    "name": "Quán cà phê sân vườn ven hồ chill Quận 7",
+    "url": "/images/review-cafe-quan-7-dep-chill.jpg",
+    "category": "Cafe"
   }
 ];

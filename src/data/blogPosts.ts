@@ -947,7 +947,7 @@ export async function syncDeletedPosts(forceRefresh = false): Promise<Set<string
   const isAdmin = isAdminSessionContext();
   const isDevOrAdmin = isLocalDevServer() || isAdmin;
   const now = Date.now();
-  const cacheWindowMs = isAdmin ? 3000 : 120000; // 2 minutes for normal visitors
+  const cacheWindowMs = isAdmin ? (forceRefresh ? 0 : 5 * 60 * 1000) : 10 * 60 * 1000; // 10 minutes for normal visitors
   if (!forceRefresh && (now - _lastSyncDeletedTime < cacheWindowMs)) {
     return set;
   }
@@ -1424,7 +1424,7 @@ export async function fetchAndSyncCustomPosts(forceRefresh = false): Promise<Blo
   const isAdmin = isAdminSessionContext();
   const isDevOrAdmin = isLocalDevServer() || isAdmin;
   const now = Date.now();
-  const memoryTtlMs = isAdmin ? 300000 : 120000; // 2 minutes for normal visitors, 5 minutes for admin
+  const memoryTtlMs = isAdmin ? 5 * 60 * 1000 : 10 * 60 * 1000; // 10 minutes for normal visitors, 5 minutes for admin
   if ((!forceRefresh || !isAdmin) && _cachedFetchSyncPosts && (now - _lastFetchSyncTime < memoryTtlMs)) {
     return _cachedFetchSyncPosts;
   }

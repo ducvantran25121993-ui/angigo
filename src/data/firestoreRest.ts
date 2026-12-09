@@ -21,8 +21,8 @@ export interface BlogSyncManifestResult {
   version?: number;
 }
 
-const REST_CACHE_TTL_MS = 60 * 1000; // 60 seconds browser cache for visitors so multi-device edits appear quickly
-const REST_QUOTA_COOLDOWN_MS = 5 * 60 * 1000; // 5 minutes cooldown on 429/quota
+const REST_CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes browser cache for visitors to conserve Firestore read quota
+const REST_QUOTA_COOLDOWN_MS = 15 * 60 * 1000; // 15 minutes cooldown on 429/quota
 const LS_POSTS_CACHE_KEY = 'angigio_rest_posts_cache_v1';
 const LS_DELETED_CACHE_KEY = 'angigio_rest_deleted_cache_v1';
 const LS_MANIFEST_CACHE_KEY = 'angigio_rest_manifest_cache_v1';

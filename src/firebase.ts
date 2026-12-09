@@ -18,7 +18,6 @@ import {
   getDoc,
   deleteDoc,
   getDocFromServer,
-  getDocsFromServer,
 } from 'firebase/firestore';
 
 setLogLevel('silent');
@@ -156,8 +155,56 @@ let _clientPostsCacheTime = 0;
 let _clientDeletedCache: string[] | null = null;
 let _clientDeletedCacheTime = 0;
 let _clientQuotaCooldownUntil = 0;
-const CLIENT_FIRESTORE_CACHE_TTL = 2 * 60 * 1000; // 2 minutes
-const CLIENT_QUOTA_COOLDOWN_MS = 5 * 60 * 1000; // 5 minutes cooldown if quota exceeded
+const CLIENT_FIRESTORE_CACHE_TTL = 10 * 60 * 1000; // 10 minutes cache in Admin session
+const CLIENT_QUOTA_COOLDOWN_MS = 15 * 60 * 1000; // 15 minutes cooldown if quota exceeded
+const ADMIN_QUOTA_COOLDOWN_KEY = 'angigio_admin_quota_cooldown_v1';
+
+function getClientQuotaCooldownUntil(): number {
+  let until = _clientQuotaCooldownUntil;
+  if (typeof window !== 'undefined') {
+    try {
+      const raw = localStorage.getItem(ADMIN_QUOTA_COOLDOWN_KEY);
+      if (raw) {
+        const parsed = Number(raw);
+        if (Number.isFinite(parsed) && parsed > until) until = parsed;
+      }
+    } catch {}
+  }
+  return until;
+}
+
+function setClientQuotaCooldown(): void {
+  const until = Date.now() + CLIENT_QUOTA_COOLDOWN_MS;
+  _clientQuotaCooldownUntil = until;
+  if (typeof window !== 'undefined') {
+    try {
+      localStorage.setItem(ADMIN_QUOTA_COOLDOWN_KEY, String(until));
+    } catch {}
+  }
+}
+
+function upsertClientFirestorePostCache(savedPost: BlogPost, oldSlug?: string): void {
+  if (!_clientPostsCache) return;
+  const cleanNew = String(savedPost.slug || savedPost.id || '').toLowerCase().trim().replace(/^\//, '').replace(/\/$/, '');
+  const cleanOld = oldSlug ? String(oldSlug).toLowerCase().trim().replace(/^\//, '').replace(/\/$/, '') : '';
+  const filtered = _clientPostsCache.filter((p) => {
+    const s = String(p.slug || p.id || '').toLowerCase().trim().replace(/^\//, '').replace(/\/$/, '');
+    return s !== cleanNew && (!cleanOld || s !== cleanOld);
+  });
+  _clientPostsCache = [savedPost, ...filtered];
+  _clientPostsCacheTime = Date.now();
+}
+
+function removeClientFirestorePostCache(identifiers: string[]): void {
+  if (!_clientPostsCache || identifiers.length === 0) return;
+  const set = new Set(identifiers.map((i) => String(i || '').toLowerCase().trim().replace(/^\//, '').replace(/\/$/, '')).filter(Boolean));
+  _clientPostsCache = _clientPostsCache.filter((p) => {
+    const s = String(p.slug || '').toLowerCase().trim().replace(/^\//, '').replace(/\/$/, '');
+    const id = String(p.id || '').toLowerCase().trim().replace(/^\//, '').replace(/\/$/, '');
+    return !set.has(s) && !set.has(id);
+  });
+  _clientPostsCacheTime = Date.now();
+}
 
 export function invalidateClientFirestoreCache() {
   _clientPostsCache = null;
@@ -167,6 +214,7 @@ export function invalidateClientFirestoreCache() {
   _clientQuotaCooldownUntil = 0;
   if (typeof window !== 'undefined') {
     try {
+      localStorage.removeItem(ADMIN_QUOTA_COOLDOWN_KEY);
       localStorage.removeItem('angigio_rest_posts_cache_v1');
       localStorage.removeItem('angigio_rest_deleted_cache_v1');
       localStorage.removeItem('angigio_rest_manifest_cache_v1');
@@ -216,7 +264,13 @@ export async function savePostToFirestore(post: BlogPost, oldSlug?: string): Pro
 
   try {
     await setDoc(doc(db, 'posts', docId), payload);
-    invalidateClientFirestoreCache();
+    upsertClientFirestorePostCache({ ...post, id: cleanSlug, slug: cleanSlug, adminSaved: true }, oldSlug);
+    if (typeof window !== 'undefined') {
+      try {
+        localStorage.removeItem('angigio_rest_posts_cache_v1');
+        localStorage.removeItem('angigio_rest_manifest_cache_v1');
+      } catch {}
+    }
 
     // If slug was renamed, delete old document from Firestore so there are no duplicates
     if (oldSlug) {
@@ -313,7 +367,6 @@ export async function syncBlogManifestToFirestore(
       deletedSlugs: cleanDeleted,
       posts: compactPosts,
     });
-    invalidateClientFirestoreCache();
     return true;
   } catch (error) {
     console.warn('Firestore syncBlogManifest error:', error);
@@ -329,12 +382,12 @@ export async function getDeletedPostsFromFirestore(): Promise<string[]> {
   if (_clientDeletedCache && now - _clientDeletedCacheTime < CLIENT_FIRESTORE_CACHE_TTL) {
     return _clientDeletedCache;
   }
-  if (now < _clientQuotaCooldownUntil) {
+  if (now < getClientQuotaCooldownUntil()) {
     return _clientDeletedCache || [];
   }
   const path = 'deleted_posts';
   try {
-    const snapshot = await getDocsFromServer(collection(db, path)).catch(() => getDocs(collection(db, path)));
+    const snapshot = await getDocs(collection(db, path));
     const list: string[] = [];
     snapshot.forEach((d) => {
       const data = d.data();
@@ -347,9 +400,10 @@ export async function getDeletedPostsFromFirestore(): Promise<string[]> {
     _clientDeletedCacheTime = now;
     return list;
   } catch (error: any) {
-    const isQuota = error?.message?.includes('Quota') || error?.code === 'resource-exhausted';
+    const msg = String(error?.message || error || '');
+    const isQuota = msg.includes('Quota') || error?.code === 'resource-exhausted' || msg.includes('429');
     if (isQuota) {
-      _clientQuotaCooldownUntil = Date.now() + CLIENT_QUOTA_COOLDOWN_MS;
+      setClientQuotaCooldown();
     } else {
       console.warn('Firestore getDeletedPosts error:', error);
     }
@@ -415,7 +469,7 @@ export async function syncBlogManifestSafely(
     return syncBlogManifestToFirestore(posts, deletedSlugs);
   }
   try {
-    const manifestSnap = await getDocFromServer(doc(db, 'meta', 'blog_sync'));
+    const manifestSnap = await getDoc(doc(db, 'meta', 'blog_sync'));
     if (!manifestSnap.exists()) {
       return syncBlogManifestToFirestore(posts, deletedSlugs);
     }
@@ -458,7 +512,7 @@ export async function getPostsFromFirestoreWithMeta(forceRefresh = false): Promi
   if (!forceRefresh && _clientPostsCache && now - _clientPostsCacheTime < CLIENT_FIRESTORE_CACHE_TTL) {
     return { posts: _clientPostsCache, ok: true, quotaExceeded: false };
   }
-  if (now < _clientQuotaCooldownUntil) {
+  if (!forceRefresh && now < getClientQuotaCooldownUntil()) {
     return {
       posts: _clientPostsCache || [],
       ok: false,
@@ -468,7 +522,7 @@ export async function getPostsFromFirestoreWithMeta(forceRefresh = false): Promi
   }
   const path = 'posts';
   try {
-    const snapshot = await getDocsFromServer(collection(db, path)).catch(() => getDocs(collection(db, path)));
+    const snapshot = await getDocs(collection(db, path));
     const posts: BlogPost[] = [];
     const EXCLUDED_BLOG_SLUGS = new Set(['cach-lam-com-suon-nuong-mat-ong', 'com-tam-suon-bi-cha']);
     snapshot.forEach((d) => {
@@ -512,7 +566,7 @@ export async function getPostsFromFirestoreWithMeta(forceRefresh = false): Promi
     const msg = String(error?.message || error || '');
     const isQuota = msg.includes('Quota') || error?.code === 'resource-exhausted' || msg.includes('429');
     if (isQuota) {
-      _clientQuotaCooldownUntil = Date.now() + CLIENT_QUOTA_COOLDOWN_MS;
+      setClientQuotaCooldown();
       console.warn('Firestore read quota reached. Falling back gracefully to server/cached posts.');
     } else {
       console.warn('Firestore getPosts error:', msg);
@@ -543,9 +597,9 @@ export async function getSinglePostFromFirestore(slugOrId: string): Promise<Blog
   const docId = clean.replace(/[^a-zA-Z0-9_\-]/g, '-').slice(0, 120);
 
   try {
-    let snap = await getDocFromServer(doc(db, 'posts', docId)).catch(() => getDoc(doc(db, 'posts', docId)));
+    let snap = await getDoc(doc(db, 'posts', docId));
     if (!snap.exists() && clean !== docId) {
-      snap = await getDocFromServer(doc(db, 'posts', clean)).catch(() => getDoc(doc(db, 'posts', clean)));
+      snap = await getDoc(doc(db, 'posts', clean));
     }
 
     if (snap.exists()) {
@@ -628,7 +682,14 @@ export async function deletePostFromFirestore(postIdOrSlug: string, aliases: str
     console.warn('Firestore sweep delete warning:', queryErr);
   }
 
-  invalidateClientFirestoreCache();
+  removeClientFirestorePostCache(allIdentifiers);
+  if (typeof window !== 'undefined') {
+    try {
+      localStorage.removeItem('angigio_rest_posts_cache_v1');
+      localStorage.removeItem('angigio_rest_deleted_cache_v1');
+      localStorage.removeItem('angigio_rest_manifest_cache_v1');
+    } catch {}
+  }
   return deletedRecordSaved;
 }
 

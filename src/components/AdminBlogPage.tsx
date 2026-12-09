@@ -85,6 +85,8 @@ import {
   savePostToFirestore,
   deletePostFromFirestore,
   getPostsFromFirestoreWithMeta,
+  getSinglePostFromFirestore,
+  invalidateClientFirestoreCache,
   syncBlogManifestToFirestore,
   syncBlogManifestSafely,
   saveBlogImageToFirestore,
@@ -894,11 +896,11 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
   };
 
   // Fetch all posts from API, Cloud Firestore, or localStorage
-  const loadPosts = useCallback(async (silent = false) => {
+  const loadPosts = useCallback(async (silent = false, forceCloudRefresh = false) => {
     if (!silent) setLoading(true);
 
     // Sync deleted post records from server & Cloud Firestore first
-    await syncDeletedPosts();
+    await syncDeletedPosts(forceCloudRefresh);
     const deleted = getDeletedPostSlugs();
 
     const customOnlyMap = new Map<string, BlogPost>();
@@ -995,7 +997,7 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
     let cloudPostsCount = 0;
     try {
       const cloudMeta = await Promise.race([
-        getPostsFromFirestoreWithMeta(true),
+        getPostsFromFirestoreWithMeta(forceCloudRefresh),
         new Promise<{ posts: BlogPost[]; ok: boolean; quotaExceeded: boolean }>((resolve) =>
           setTimeout(() => resolve({ posts: [], ok: false, quotaExceeded: false }), 4500)
         ),
@@ -1617,6 +1619,23 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
           setTimeout(populateEditor, 250);
         }
       });
+    }
+
+    if ((post.isMetadataOnly || post.needsBodyRefresh || (!post.htmlContent && !post.content)) && (post.slug || post.id)) {
+      getSinglePostFromFirestore(post.slug || post.id)
+        .then((freshPost) => {
+          if (!freshPost) return;
+          const freshHtml =
+            freshPost.htmlContent ||
+            (freshPost.content && /<[a-z][\s\S]*>/i.test(freshPost.content) && !freshPost.content.trim().startsWith('#')
+              ? freshPost.content
+              : markdownToHtml(freshPost.content || ''));
+          if (freshHtml && editorRef.current) {
+            editorRef.current.innerHTML = freshHtml;
+            updateCounts();
+          }
+        })
+        .catch(() => {});
     }
   };
 
@@ -3928,7 +3947,10 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
             <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
-                onClick={() => loadPosts(false)}
+                onClick={() => {
+                  invalidateClientFirestoreCache();
+                  loadPosts(false, true);
+                }}
                 className="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition-colors cursor-pointer"
               >
                 Thử Đồng Bộ Lại
@@ -4116,8 +4138,9 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
                   <span>Danh Sách Bài Viết ({filteredPosts.length})</span>
                 </h2>
                 <button
-                  onClick={loadPosts}
-                  className="text-xs text-stone-500 hover:text-stone-900 flex items-center gap-1 font-medium"
+                  type="button"
+                  onClick={() => loadPosts(false, false)}
+                  className="text-xs text-stone-500 hover:text-stone-900 flex items-center gap-1 font-medium cursor-pointer"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
                   <span>Tải lại</span>

@@ -834,13 +834,37 @@ function replaceHomepageGraphWithSiteIdentity(html: string): string {
   );
 }
 
+const SEO_WARM_CACHE_TTL_MS = 10 * 60 * 1000;
+const SEO_QUOTA_COOLDOWN_MS = 15 * 60 * 1000;
+const _warmSinglePostCache = new Map<string, { ts: number; result: FirestorePostLookupResult }>();
+let _warmManifestCache: { ts: number; data: { ok: boolean; posts: Array<Record<string, any>>; deletedSlugs: string[] } } | null = null;
+let _seoFirestoreQuotaUntil = 0;
+
 async function fetchSinglePostFromFirestore(slug: string): Promise<FirestorePostLookupResult> {
   const cfg = getFirebaseConfig();
   if (!cfg || !slug) return { status: 'unavailable' };
 
+  const now = Date.now();
+  const cached = _warmSinglePostCache.get(slug);
+  if (cached && now - cached.ts < SEO_WARM_CACHE_TTL_MS) {
+    return cached.result;
+  }
+  if (now < _seoFirestoreQuotaUntil) {
+    return { status: 'unavailable' };
+  }
+
   const base = `https://firestore.googleapis.com/v1/projects/${cfg.projectId}/databases/${cfg.firestoreDatabaseId}/documents`;
   const docId = slug.replace(/[^a-zA-Z0-9_\-]/g, '-').slice(0, 120);
   const candidates = docId !== slug ? [docId, slug] : [docId];
+
+  const remember = (res: FirestorePostLookupResult): FirestorePostLookupResult => {
+    if (_warmSinglePostCache.size >= 250) {
+      const oldestKey = _warmSinglePostCache.keys().next().value;
+      if (oldestKey) _warmSinglePostCache.delete(oldestKey);
+    }
+    _warmSinglePostCache.set(slug, { ts: Date.now(), result: res });
+    return res;
+  };
 
   let sawNotFound = false;
   for (const id of candidates) {
@@ -850,6 +874,7 @@ async function fetchSinglePostFromFirestore(slug: string): Promise<FirestorePost
       const url = `${base}/posts/${encodeURIComponent(id)}?key=${encodeURIComponent(cfg.apiKey)}`;
       const res = await fetch(url, { signal: controller.signal });
       if (res.status === 429 || res.status === 403) {
+        _seoFirestoreQuotaUntil = Date.now() + SEO_QUOTA_COOLDOWN_MS;
         return { status: 'unavailable' };
       }
       if (res.status === 404) {
@@ -861,7 +886,7 @@ async function fetchSinglePostFromFirestore(slug: string): Promise<FirestorePost
         if (json?.fields) {
           const nameParts = String(json.name || '').split('/');
           const resolvedId = nameParts[nameParts.length - 1] || id;
-          return { status: 'found', post: mapFirestorePost(resolvedId, json.fields) };
+          return remember({ status: 'found', post: mapFirestorePost(resolvedId, json.fields) });
         }
       }
     } catch {
@@ -870,7 +895,7 @@ async function fetchSinglePostFromFirestore(slug: string): Promise<FirestorePost
       clearTimeout(timer);
     }
   }
-  return sawNotFound ? { status: 'not_found' } : { status: 'unavailable' };
+  return sawNotFound ? remember({ status: 'not_found' }) : { status: 'unavailable' };
 }
 
 function injectPostSeo(baseHtml: string, post: Record<string, any>): string {
@@ -1297,11 +1322,23 @@ async function fetchManifestFromFirestore(): Promise<{
   const cfg = getFirebaseConfig();
   if (!cfg) return { ok: false, posts: [], deletedSlugs: [] };
 
+  const now = Date.now();
+  if (_warmManifestCache && now - _warmManifestCache.ts < SEO_WARM_CACHE_TTL_MS) {
+    return _warmManifestCache.data;
+  }
+  if (now < _seoFirestoreQuotaUntil) {
+    return { ok: false, posts: [], deletedSlugs: [] };
+  }
+
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 3000);
   try {
     const url = `https://firestore.googleapis.com/v1/projects/${cfg.projectId}/databases/${cfg.firestoreDatabaseId}/documents/meta/blog_sync?key=${encodeURIComponent(cfg.apiKey)}`;
     const res = await fetch(url, { signal: controller.signal });
+    if (res.status === 429 || res.status === 403) {
+      _seoFirestoreQuotaUntil = Date.now() + SEO_QUOTA_COOLDOWN_MS;
+      return { ok: false, posts: [], deletedSlugs: [] };
+    }
     if (!res.ok) {
       return { ok: false, posts: [], deletedSlugs: [] };
     }
@@ -1320,7 +1357,9 @@ async function fetchManifestFromFirestore(): Promise<{
       ? rawPosts.filter((p) => p && typeof p === 'object')
       : [];
 
-    return { ok: true, posts, deletedSlugs };
+    const data = { ok: true, posts, deletedSlugs };
+    _warmManifestCache = { ts: Date.now(), data };
+    return data;
   } catch {
     return { ok: false, posts: [], deletedSlugs: [] };
   } finally {
@@ -1516,7 +1555,7 @@ export default async function handler(req: any, res: any) {
   if (normalizedRoute === '/blog') {
     const blogHtml = await renderDynamicBlogPageHtml(baseHtml);
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=3600');
+    res.setHeader('Cache-Control', 'public, s-maxage=900, stale-while-revalidate=3600');
     return res.status(200).send(blogHtml);
   }
 

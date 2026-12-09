@@ -119,7 +119,7 @@ export default async function handler(req: any, res: any) {
 
   if (!cfg) {
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
-    res.setHeader('Cache-Control', 'public, s-maxage=60');
+    res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=600');
     return res.status(200).json({ exists: false, posts: [], deletedSlugs: [] });
   }
 
@@ -132,19 +132,19 @@ export default async function handler(req: any, res: any) {
 
     if (upstream.status === 429 || upstream.status === 403) {
       res.setHeader('Content-Type', 'application/json; charset=utf-8');
-      res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
+      res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=600');
       return res.status(200).json({ exists: false, quotaLimited: true, posts: [], deletedSlugs: [] });
     }
 
     if (upstream.status === 404) {
       res.setHeader('Content-Type', 'application/json; charset=utf-8');
-      res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=30, stale-while-revalidate=60');
+      res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=900, stale-while-revalidate=1800');
       return res.status(200).json({ exists: false, posts: [], deletedSlugs: [] });
     }
 
     if (!upstream.ok) {
       res.setHeader('Content-Type', 'application/json; charset=utf-8');
-      res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=15');
+      res.setHeader('Cache-Control', 'public, max-age=30, s-maxage=120, stale-while-revalidate=300');
       return res.status(200).json({ exists: false, posts: [], deletedSlugs: [] });
     }
 
@@ -168,7 +168,7 @@ export default async function handler(req: any, res: any) {
     const posts = Array.isArray(rawPosts) ? rawPosts.filter((p: any) => p && typeof p === 'object') : [];
 
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
-    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=30, stale-while-revalidate=60');
+    res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=900, stale-while-revalidate=1800');
     return res.status(200).json({
       exists: true,
       version,
@@ -178,7 +178,7 @@ export default async function handler(req: any, res: any) {
     });
   } catch {
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
-    res.setHeader('Cache-Control', 'public, s-maxage=60');
+    res.setHeader('Cache-Control', 'public, max-age=30, s-maxage=180, stale-while-revalidate=600');
     return res.status(200).json({ exists: false, posts: [], deletedSlugs: [] });
   } finally {
     clearTimeout(timer);

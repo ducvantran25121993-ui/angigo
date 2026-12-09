@@ -1115,8 +1115,8 @@ let cachedFirestorePosts: any[] | null = null;
 let lastFirestorePostsSyncTime = 0;
 let firestoreQuotaExceededUntil = 0;
 let cachedExpressBlogSync: { ts: number; ttlMs: number; payload: any } | null = null;
-const FIRESTORE_CACHE_TTL = 3 * 60 * 1000; // 3 minutes cache
-const FIRESTORE_QUOTA_COOLDOWN = 2 * 60 * 1000; // 2 minutes cooldown when quota is exceeded
+const FIRESTORE_CACHE_TTL = 15 * 60 * 1000; // 15 minutes cache
+const FIRESTORE_QUOTA_COOLDOWN = 15 * 60 * 1000; // 15 minutes cooldown when quota is exceeded
 
 function invalidateFirestoreServerCache() {
   cachedFirestorePosts = null;
@@ -3317,13 +3317,16 @@ async function startServer() {
 
     const now = Date.now();
     if (cachedExpressBlogSync && now - cachedExpressBlogSync.ts < cachedExpressBlogSync.ttlMs) {
-      res.setHeader("Cache-Control", "public, max-age=0, s-maxage=30, stale-while-revalidate=60");
+      const cacheHeader = cachedExpressBlogSync.payload?.quotaLimited
+        ? "public, max-age=60, s-maxage=300, stale-while-revalidate=600"
+        : "public, max-age=60, s-maxage=900, stale-while-revalidate=1800";
+      res.setHeader("Cache-Control", cacheHeader);
       return res.json(cachedExpressBlogSync.payload);
     }
 
     const configPath = path.join(process.cwd(), "firebase-applet-config.json");
     if (!fs.existsSync(configPath)) {
-      res.setHeader("Cache-Control", "public, s-maxage=30");
+      res.setHeader("Cache-Control", "public, max-age=60, s-maxage=300");
       return res.json({ exists: false, posts: [], deletedSlugs: [] });
     }
 
@@ -3337,15 +3340,15 @@ async function startServer() {
 
         if (upstream.status === 429 || upstream.status === 403) {
           const payload = { exists: false, quotaLimited: true, posts: [], deletedSlugs: [] };
-          cachedExpressBlogSync = { ts: now, ttlMs: 30_000, payload };
-          res.setHeader("Cache-Control", "public, s-maxage=30, stale-while-revalidate=60");
+          cachedExpressBlogSync = { ts: now, ttlMs: 5 * 60_000, payload };
+          res.setHeader("Cache-Control", "public, max-age=60, s-maxage=300, stale-while-revalidate=600");
           return res.json(payload);
         }
 
         if (!upstream.ok) {
           const payload = { exists: false, posts: [], deletedSlugs: [] };
-          cachedExpressBlogSync = { ts: now, ttlMs: 30_000, payload };
-          res.setHeader("Cache-Control", "public, s-maxage=30");
+          cachedExpressBlogSync = { ts: now, ttlMs: 5 * 60_000, payload };
+          res.setHeader("Cache-Control", "public, max-age=30, s-maxage=120");
           return res.json(payload);
         }
 
@@ -3390,14 +3393,14 @@ async function startServer() {
         const posts = Array.isArray(rawPosts) ? rawPosts.filter((p: any) => p && typeof p === "object") : [];
 
         const payload = { exists: true, version, updatedAt, deletedSlugs, posts };
-        cachedExpressBlogSync = { ts: now, ttlMs: 15_000, payload };
-        res.setHeader("Cache-Control", "public, max-age=0, s-maxage=30, stale-while-revalidate=60");
+        cachedExpressBlogSync = { ts: now, ttlMs: 15 * 60_000, payload };
+        res.setHeader("Cache-Control", "public, max-age=60, s-maxage=900, stale-while-revalidate=1800");
         return res.json(payload);
       } finally {
         clearTimeout(timer);
       }
     } catch {
-      res.setHeader("Cache-Control", "public, s-maxage=60");
+      res.setHeader("Cache-Control", "public, max-age=30, s-maxage=180");
       return res.json({ exists: false, posts: [], deletedSlugs: [] });
     }
   });

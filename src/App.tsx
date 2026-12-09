@@ -952,7 +952,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAFAF9] text-stone-900 font-sans">
+    <div className="min-h-screen flex flex-col bg-[#FAFAF9] text-stone-900 font-sans overflow-x-clip">
       {/* Top Navigation */}
       <Navbar
         activeTab={activeTab}
@@ -971,7 +971,7 @@ export default function App() {
 
       {/* Main Container */}
       <ErrorBoundary>
-        <main className="flex-1 pb-1 sm:pb-2">
+        <main className="flex-1 min-w-0 pb-1 sm:pb-2">
         {activeTab === 'wheel' && (
           <Suspense fallback={<div className="min-h-[280px] flex items-center justify-center text-stone-400 text-xs">Đang tải Vòng Quay...</div>}>
             <LuckyWheel

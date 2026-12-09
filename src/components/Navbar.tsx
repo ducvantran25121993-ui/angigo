@@ -262,11 +262,11 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-xl border-b border-stone-200/70 transition-all">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-18">
+      <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between gap-2 h-16 sm:h-18 min-w-0">
           
           {/* Brand logo & Identity */}
-          <div className="relative flex items-center gap-3 group shrink-0 select-none">
+          <div className="relative flex items-center gap-2 sm:gap-3 group min-w-0 shrink select-none">
             <input 
               type="file" 
               ref={fileInputRef} 
@@ -657,7 +657,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* Mobile Elevated 3D Button Bar (5 direct items: Tarot | Vòng Quay | Món Ngon | Quán Ngon | Ẩm Thực) */}
         <nav 
           aria-label="Menu điều hướng di động" 
-          className="md:hidden flex items-center justify-between gap-1.5 py-1.5"
+          className="md:hidden flex items-center justify-between gap-1 sm:gap-1.5 py-1.5 w-full min-w-0"
         >
           {mobileNavItems.map((item) => {
             const isActive = item.id === 'catalog' 
@@ -688,21 +688,21 @@ export const Navbar: React.FC<NavbarProps> = ({
                 key={item.id}
                 href={item.path}
                 onClick={(e) => handleNavClick(item.id, e)}
-                className={`relative flex-1 flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-xl text-xs font-bold transition-all select-none text-center cursor-pointer ${
+                className={`relative flex-1 min-w-0 flex flex-col items-center justify-center gap-0.5 py-1.5 px-0.5 sm:px-1 rounded-xl text-xs font-bold transition-all select-none text-center cursor-pointer ${
                   isActive
                     ? 'bg-gradient-to-b from-orange-500 to-orange-600 text-white border border-orange-500 shadow-[0_2px_0_0_rgba(194,65,12,0.85),0_4px_10px_rgba(234,88,12,0.22)]'
                     : 'bg-white text-stone-800 border border-stone-200/95 shadow-[0_2px_0_0_rgba(214,211,209,0.85),0_1px_4px_rgba(28,25,23,0.05)] hover:border-orange-300 hover:text-orange-700'
                 }`}
               >
                 {microBadge && (
-                  <span className={`pointer-events-none absolute -top-1.5 right-1 px-1 py-[0.5px] rounded-full bg-gradient-to-r ${microBadge.cls} text-white text-[8px] font-black uppercase tracking-tight ring-1 ring-white leading-tight`}>
+                  <span className={`pointer-events-none absolute -top-1.5 right-0.5 sm:right-1 px-1 py-[0.5px] rounded-full bg-gradient-to-r ${microBadge.cls} text-white text-[8px] font-black uppercase tracking-tight ring-1 ring-white leading-tight`}>
                     {microBadge.label}
                   </span>
                 )}
                 <span className={`relative z-10 ${isActive ? 'text-white' : inactiveIconColor}`}>
                   {item.icon}
                 </span>
-                <span className="relative z-10 text-[10px] min-[360px]:text-[11px] sm:text-xs leading-none whitespace-nowrap">
+                <span className="relative z-10 max-w-full truncate text-[10px] min-[375px]:text-[11px] sm:text-xs leading-none">
                   {item.shortLabel}
                 </span>
               </a>

@@ -1471,10 +1471,10 @@ ${newContent}
   }, [allPosts]);
 
   return (
-    <div className="min-h-screen bg-stone-50/60 pb-16">
+    <div className="min-h-screen bg-stone-50/60 pb-16 overflow-x-clip">
       {/* 1. ARTICLE DETAIL VIEW */}
       {activePost ? (
-        <article className="max-w-6xl xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 animate-fade-in">
+        <article className="max-w-6xl xl:max-w-7xl mx-auto px-1.5 sm:px-6 lg:px-8 pt-4 sm:pt-8 animate-fade-in min-w-0 overflow-x-clip">
           {/* Action Header: Back button & Share */}
           <div className="flex items-center justify-between gap-3 mb-6">
             <button
@@ -1507,7 +1507,7 @@ ${newContent}
           </div>
 
           {/* Article Header Card */}
-          <div className="bg-white rounded-3xl p-6 sm:p-10 lg:p-12 border border-stone-200/80 shadow-xs mb-8">
+          <div className="bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-10 lg:p-12 border border-stone-200/80 shadow-xs mb-6 sm:mb-8">
             <div className="flex flex-wrap items-center gap-2.5 mb-4">
               <span className="px-3 py-1 bg-orange-100 text-orange-800 text-xs font-black uppercase tracking-wider rounded-lg">
                 {activePost.category}
@@ -1574,7 +1574,7 @@ ${newContent}
           </div>
 
           {/* Cover Image */}
-          <div className="rounded-3xl overflow-hidden shadow-md border border-stone-200 mb-8 max-h-[520px] aspect-16/9 sm:aspect-21/9 bg-stone-100">
+          <div className="rounded-2xl sm:rounded-3xl overflow-hidden shadow-md border border-stone-200 mb-6 sm:mb-8 max-h-[520px] aspect-16/9 sm:aspect-21/9 bg-stone-100">
             <img
               src={activePost.coverImage}
               alt={activePost.title}
@@ -1583,7 +1583,7 @@ ${newContent}
           </div>
 
           {/* Main Article Content */}
-          <div className="bg-white rounded-3xl p-6 sm:p-10 lg:p-12 border border-stone-200/80 shadow-xs mb-8 prose prose-stone max-w-none">
+          <div className="bg-white rounded-2xl sm:rounded-3xl px-3 py-4 sm:p-10 lg:p-12 border border-stone-200/80 shadow-xs mb-6 sm:mb-8 prose prose-stone max-w-none overflow-hidden min-w-0">
             {(() => {
               interface CafeMapConfig {
                 ariaLabel: string;
@@ -1724,7 +1724,7 @@ ${newContent}
               const renderCafeMapSection = (cfg: CafeMapConfig) => (
                 <section
                   aria-label={cfg.ariaLabel}
-                  className="not-prose my-6 rounded-2xl border border-stone-200/90 bg-gradient-to-b from-orange-50/40 via-white to-stone-50/70 p-4 sm:p-5 shadow-xs"
+                  className="not-prose my-6 rounded-2xl border border-stone-200/90 bg-gradient-to-b from-orange-50/40 via-white to-stone-50/70 p-3 sm:p-5 shadow-xs"
                 >
                   <div className="flex items-center gap-3 mb-4">
                     <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-orange-100/90 border border-orange-200/70 text-orange-600 flex items-center justify-center shrink-0">
@@ -1891,7 +1891,7 @@ ${newContent}
                 activePost.reviewCount
               );
               return (
-                <div className="mt-8 mb-12 sm:mb-16 bg-gradient-to-br from-amber-50/90 via-orange-50/30 to-white rounded-3xl p-6 sm:p-8 border border-amber-200/90 shadow-sm">
+                <div className="mt-6 sm:mt-8 mb-8 sm:mb-16 bg-gradient-to-br from-amber-50/90 via-orange-50/30 to-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-8 border border-amber-200/90 shadow-sm">
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-amber-200/60">
                     <div>
                       <div className="flex items-center gap-2 text-xs font-black uppercase text-amber-800 tracking-wider mb-1">
@@ -2035,7 +2035,7 @@ ${newContent}
           {/* Quick Recipe & Nutrition Summary Card for SEO & Readers */}
           <section
             id="recipe-summary"
-            className="bg-gradient-to-br from-amber-50/70 via-white to-orange-50/60 rounded-3xl p-5 sm:p-7 border border-orange-200/60 shadow-2xs mb-8 sm:mb-10"
+            className="bg-gradient-to-br from-amber-50/70 via-white to-orange-50/60 rounded-2xl sm:rounded-3xl p-3.5 sm:p-7 border border-orange-200/60 shadow-2xs mb-6 sm:mb-10"
           >
             <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div className="flex items-center gap-2.5">
@@ -2082,7 +2082,7 @@ ${newContent}
 
           {/* Related Dishes / Recipes section */}
           {relatedDishes.length > 0 && (
-            <div className="bg-gradient-to-br from-orange-50/80 via-white to-amber-50/50 rounded-3xl p-6 sm:p-8 border border-orange-200/60 shadow-xs mb-12 sm:mb-16">
+            <div className="bg-gradient-to-br from-orange-50/80 via-white to-amber-50/50 rounded-2xl sm:rounded-3xl p-3.5 sm:p-8 border border-orange-200/60 shadow-xs mb-8 sm:mb-16">
               <div className="flex items-center gap-2.5 mb-2">
                 <div className="w-8 h-8 rounded-xl bg-orange-600 text-white flex items-center justify-center shadow-xs">
                   <ChefHat className="w-4 h-4" />
@@ -2138,7 +2138,7 @@ ${newContent}
           )}
 
           {/* Related Articles (topically scored & crawlable <a> links aligned with SSR) */}
-          <aside aria-label="Bài viết cùng chủ đề" className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200/80 shadow-xs mb-8">
+          <aside aria-label="Bài viết cùng chủ đề" className="bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-8 border border-stone-200/80 shadow-xs mb-6 sm:mb-8">
             <h3 className="text-lg sm:text-xl font-black text-stone-900 mb-5 flex items-center gap-2">
               <BookOpen className="w-5 h-5 text-orange-600" />
               Bài Viết Cùng Chủ Đề
@@ -2288,7 +2288,7 @@ ${newContent}
         </div>
       ) : (
         /* 2. BLOG LIST & DISCOVERY VIEW */
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6">
+        <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 pt-4 sm:pt-6">
           {/* Hero Banner Header */}
           <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-orange-600 via-amber-600 to-orange-700 text-white p-6 sm:p-12 mb-8 shadow-lg">
             <div className="relative z-10 max-w-3xl lg:max-w-4xl">

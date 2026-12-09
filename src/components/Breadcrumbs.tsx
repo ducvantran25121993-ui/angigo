@@ -116,14 +116,14 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
   };
 
   return (
-    <nav aria-label="Breadcrumb" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-1.5 pb-0.5">
+    <nav aria-label="Breadcrumb" className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 pt-1.5 pb-0.5 overflow-hidden">
       <ol
-        className="flex items-center gap-1.5 text-xs text-stone-500 font-medium"
+        className="flex items-center gap-1.5 text-xs text-stone-500 font-medium min-w-0 max-w-full overflow-hidden"
         itemScope
         itemType="https://schema.org/BreadcrumbList"
       >
         <li
-          className="flex items-center"
+          className="flex items-center shrink-0 whitespace-nowrap"
           itemProp="itemListElement"
           itemScope
           itemType="https://schema.org/ListItem"
@@ -134,7 +134,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
             itemProp="item"
             className="flex items-center gap-1 hover:text-orange-600 transition-colors"
           >
-            <Home className="w-3.5 h-3.5" />
+            <Home className="w-3.5 h-3.5 shrink-0" />
             <span itemProp="name">Trang chủ</span>
           </a>
           <meta itemProp="position" content="1" />
@@ -143,12 +143,12 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
         {isSpecificRegion && activeRegion ? (
           <>
             <li
-              className="flex items-center gap-1.5"
+              className="flex items-center gap-1.5 shrink-0 whitespace-nowrap"
               itemProp="itemListElement"
               itemScope
               itemType="https://schema.org/ListItem"
             >
-              <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
+              <ChevronRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
               <a
                 href="/am-thuc-vung-mien"
                 onClick={handleRegionHubClick}
@@ -161,14 +161,14 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
             </li>
 
             <li
-              className="flex items-center gap-1.5"
+              className="flex items-center gap-1.5 min-w-0 flex-1"
               itemProp="itemListElement"
               itemScope
               itemType="https://schema.org/ListItem"
             >
-              <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
+              <ChevronRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
               <span
-                className="text-stone-800 font-semibold"
+                className="text-stone-800 font-semibold truncate block min-w-0"
                 aria-current="page"
                 itemProp="name"
               >
@@ -182,12 +182,12 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
           returnRegion ? (
             <>
               <li
-                className="flex items-center gap-1.5"
+                className="flex items-center gap-1.5 shrink-0 whitespace-nowrap"
                 itemProp="itemListElement"
                 itemScope
                 itemType="https://schema.org/ListItem"
               >
-                <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
+                <ChevronRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
                 <a
                   href="/am-thuc-vung-mien"
                   onClick={handleRegionHubClick}
@@ -200,12 +200,12 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
               </li>
 
               <li
-                className="flex items-center gap-1.5"
+                className="flex items-center gap-1.5 shrink-0 whitespace-nowrap"
                 itemProp="itemListElement"
                 itemScope
                 itemType="https://schema.org/ListItem"
               >
-                <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
+                <ChevronRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
                 <a
                   href={returnRegion.path}
                   onClick={(e) => {
@@ -227,14 +227,14 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
               </li>
 
               <li
-                className="flex items-center gap-1.5"
+                className="flex items-center gap-1.5 min-w-0 flex-1"
                 itemProp="itemListElement"
                 itemScope
                 itemType="https://schema.org/ListItem"
               >
-                <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
+                <ChevronRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
                 <span
-                  className="text-stone-800 font-semibold truncate max-w-xs sm:max-w-md"
+                  className="text-stone-800 font-semibold truncate block min-w-0"
                   aria-current="page"
                   itemProp="name"
                 >
@@ -247,12 +247,12 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
           ) : (
             <>
               <li
-                className="flex items-center gap-1.5"
+                className="flex items-center gap-1.5 shrink-0 whitespace-nowrap"
                 itemProp="itemListElement"
                 itemScope
                 itemType="https://schema.org/ListItem"
               >
-                <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
+                <ChevronRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
                 <a
                   href="/cach-nau-mon-ngon"
                   onClick={handleRecipeHubClick}
@@ -265,14 +265,14 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
               </li>
 
               <li
-                className="flex items-center gap-1.5"
+                className="flex items-center gap-1.5 min-w-0 flex-1"
                 itemProp="itemListElement"
                 itemScope
                 itemType="https://schema.org/ListItem"
               >
-                <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
+                <ChevronRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
                 <span
-                  className="text-stone-800 font-semibold truncate max-w-xs sm:max-w-md"
+                  className="text-stone-800 font-semibold truncate block min-w-0"
                   aria-current="page"
                   itemProp="name"
                 >
@@ -286,12 +286,12 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
         ) : isBlog && activeBlogPost ? (
           <>
             <li
-              className="flex items-center gap-1.5"
+              className="flex items-center gap-1.5 shrink-0 whitespace-nowrap"
               itemProp="itemListElement"
               itemScope
               itemType="https://schema.org/ListItem"
             >
-              <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
+              <ChevronRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
               <a
                 href="/blog"
                 onClick={(e) => {
@@ -311,14 +311,14 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
             </li>
 
             <li
-              className="flex items-center gap-1.5"
+              className="flex items-center gap-1.5 min-w-0 flex-1"
               itemProp="itemListElement"
               itemScope
               itemType="https://schema.org/ListItem"
             >
-              <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
+              <ChevronRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
               <span
-                className="text-stone-800 font-semibold truncate max-w-xs sm:max-w-md"
+                className="text-stone-800 font-semibold truncate block min-w-0"
                 aria-current="page"
                 itemProp="name"
               >
@@ -330,14 +330,14 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
           </>
         ) : (
           <li
-            className="flex items-center gap-1.5"
+            className="flex items-center gap-1.5 min-w-0 flex-1"
             itemProp="itemListElement"
             itemScope
             itemType="https://schema.org/ListItem"
           >
-            <ChevronRight className="w-3.5 h-3.5 text-stone-400" />
+            <ChevronRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
             <span
-              className="text-stone-800 font-semibold"
+              className="text-stone-800 font-semibold truncate block min-w-0"
               aria-current="page"
               itemProp="name"
             >

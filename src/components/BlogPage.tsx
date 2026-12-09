@@ -2032,54 +2032,6 @@ ${newContent}
               );
             })()}
 
-          {/* Quick Recipe & Nutrition Summary Card for SEO & Readers */}
-          <section
-            id="recipe-summary"
-            className="bg-gradient-to-br from-amber-50/70 via-white to-orange-50/60 rounded-2xl sm:rounded-3xl p-3.5 sm:p-7 border border-orange-200/60 shadow-2xs mb-6 sm:mb-10"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-orange-600 text-white flex items-center justify-center shadow-xs">
-                  <ChefHat className="w-4 h-4" />
-                </div>
-                <h3 className="text-base sm:text-lg font-black text-stone-900">
-                  Tóm Tắt Quy Trình & Dinh Dưỡng Chuẩn Vị
-                </h3>
-              </div>
-              <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-orange-800">
-                <span className="px-2.5 py-1 rounded-lg bg-orange-100/80 border border-orange-200/60">
-                  Năng lượng: ~450 kcal / phần
-                </span>
-                <span className="px-2.5 py-1 rounded-lg bg-amber-100/80 border border-amber-200/60">
-                  Khẩu phần: 4 người
-                </span>
-                <span className="px-2.5 py-1 rounded-lg bg-emerald-100/80 text-emerald-800 border border-emerald-200/60">
-                  Thời gian: 50 phút
-                </span>
-              </div>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm text-stone-700">
-              <div id="step-1" className="p-3.5 rounded-2xl bg-white border border-stone-200/70">
-                <div className="font-extrabold text-orange-600 mb-1">Bước 1: Sơ chế & ướp</div>
-                <p className="text-xs text-stone-600 leading-relaxed">
-                  Rửa sạch nguyên liệu chính và rau củ tươi, cắt miếng vừa ăn rồi ướp gia vị trong 15 phút cho thấm đều.
-                </p>
-              </div>
-              <div id="step-2" className="p-3.5 rounded-2xl bg-white border border-stone-200/70">
-                <div className="font-extrabold text-orange-600 mb-1">Bước 2: Chế biến chuẩn vị</div>
-                <p className="text-xs text-stone-600 leading-relaxed">
-                  Phi thơm hành tỏi trên lửa vừa, cho nguyên liệu vào đảo săn và chế biến đúng thời gian để giữ trọn độ ngọt.
-                </p>
-              </div>
-              <div id="step-3" className="p-3.5 rounded-2xl bg-white border border-stone-200/70">
-                <div className="font-extrabold text-orange-600 mb-1">Bước 3: Trình bày & thưởng thức</div>
-                <p className="text-xs text-stone-600 leading-relaxed">
-                  Nêm nếm vừa khẩu vị gia đình, rắc thêm tiêu xay, hành ngò tươi và thưởng thức ngay khi còn nóng.
-                </p>
-              </div>
-            </div>
-          </section>
-
           {/* Related Dishes / Recipes section */}
           {relatedDishes.length > 0 && (
             <div className="bg-gradient-to-br from-orange-50/80 via-white to-amber-50/50 rounded-2xl sm:rounded-3xl p-3.5 sm:p-8 border border-orange-200/60 shadow-xs mb-8 sm:mb-16">

@@ -1491,5 +1491,10 @@ export const PRESET_FOOD_IMAGES: PresetFoodImage[] = [
     "name": "Quán cà phê sân vườn yên tĩnh chill Quận 10",
     "url": "/images/review-cafe-quan-10-san-vuon-chill.jpg",
     "category": "Cafe"
+  },
+  {
+    "name": "Quán cà phê sân vườn hồ cá Koi Quận 9",
+    "url": "/images/review-cafe-quan-9-ho-ca-koi.jpg",
+    "category": "Cafe"
   }
 ];

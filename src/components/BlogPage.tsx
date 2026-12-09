@@ -1691,6 +1691,18 @@ ${newContent}
                   searchHref:
                     'https://www.google.com/maps/search/?api=1&query=qu%C3%A1n+c%C3%A0+ph%C3%AA+Qu%E1%BA%ADn+10,+TP.HCM',
                 },
+                'review-cafe-quan-9-15-quan-dep-san-vuon-ho-ca-koi': {
+                  ariaLabel: 'Bản đồ các quán cà phê Quận 9',
+                  heading: 'Bản đồ các quán cà phê Quận 9',
+                  subheading:
+                    'Khám phá 15 quán cafe đẹp, sân vườn, hồ cá koi và góc chill yên tĩnh tại Quận 9 (TP. Thủ Đức), TP.HCM',
+                  embedSrc:
+                    'https://www.google.com/maps?q=qu%C3%A1n+c%C3%A0+ph%C3%AA+Qu%E1%BA%ADn+9,+TP.+H%E1%BB%93+Ch%C3%AD+Minh&output=embed',
+                  iframeTitle: 'Bản đồ các quán cà phê Quận 9, TP.HCM',
+                  footerLabel: 'Bản đồ các địa điểm cà phê tại Quận 9',
+                  searchHref:
+                    'https://www.google.com/maps/search/?api=1&query=qu%C3%A1n+c%C3%A0+ph%C3%AA+Qu%E1%BA%ADn+9,+TP.HCM',
+                },
                 'goi-y-nhung-quan-cafe-gan-day-dep-dang-ghe-tai-hcm': {
                   ariaLabel: 'Bản đồ các quán cafe gần đây tại TP.HCM',
                   heading: 'Bản đồ các quán cafe gần đây tại TP.HCM',

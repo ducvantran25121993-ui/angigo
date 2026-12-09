@@ -139,7 +139,8 @@
 }
 
 .blog-editor-canvas figure img {
-  display: inline-block;
+  display: block;
+  margin: 0 auto;
 }
 
 .blog-editor-canvas figure figcaption {

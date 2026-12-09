@@ -252,6 +252,8 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
     left: number;
     width: number;
     height: number;
+    percent: number;
+    isAuto: boolean;
   } | null>(null);
   const [isResizingImage, setIsResizingImage] = useState(false);
   const [isEditingImageCaption, setIsEditingImageCaption] = useState(false);
@@ -1263,7 +1265,7 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
       if (imgMatch) {
         const [, alt, src] = imgMatch;
         htmlChunks.push(
-          `<figure class="my-6 text-center"><img src="${src}" alt="${alt}" class="max-w-md w-full mx-auto rounded-xl shadow-xs border border-stone-200" />${
+          `<figure class="my-6 text-center align-center" style="width: 75%; max-width: 100%; margin: 1.5rem auto; text-align: center;"><img src="${src}" alt="${alt}" class="mx-auto rounded-xl shadow-xs border border-stone-200" style="width: 100%; max-width: 100%; height: auto; display: block; margin: 0 auto;" />${
             alt ? `<figcaption class="text-xs text-stone-500 mt-2 italic">${alt}</figcaption>` : ''
           }</figure>`
         );
@@ -2063,6 +2065,64 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
     showToast('Đã gỡ bỏ liên kết!');
   };
 
+  // Compute proportional percentage width of an image relative to the editor canvas
+  const getImageWidthMeta = useCallback((img: HTMLImageElement, renderedWidth?: number) => {
+    const parentFigure = img.closest('figure') as HTMLElement | null;
+    const figW = parentFigure?.style.width?.trim() || '';
+    const imgW = img.style.width?.trim() || '';
+
+    if (figW.endsWith('%')) {
+      const pct = Math.max(15, Math.min(100, Math.round(parseFloat(figW) || 100)));
+      return { percent: pct, isAuto: false };
+    }
+    if (imgW.endsWith('%') && (!parentFigure || !figW)) {
+      const pct = Math.max(15, Math.min(100, Math.round(parseFloat(imgW) || 100)));
+      return { percent: pct, isAuto: false };
+    }
+
+    const containerWidth = editorRef.current?.clientWidth || 700;
+    const actualWidth = renderedWidth ?? img.getBoundingClientRect().width;
+    const pct = Math.max(15, Math.min(100, Math.round((actualWidth / containerWidth) * 100)));
+    const isAuto = !figW && (!imgW || imgW === 'auto') && !img.classList.contains('max-w-md');
+    return { percent: pct, isAuto };
+  }, []);
+
+  // Apply proportional percentage width so Admin and public Frontend match 1:1
+  const applyImagePercentSize = useCallback((percent: number | 'auto', targetImg?: HTMLImageElement | null) => {
+    const img = targetImg || selectedImageEl;
+    if (!img) return;
+
+    img.classList.remove('max-w-md', 'w-full');
+    const parentFigure = img.closest('figure') as HTMLElement | null;
+    if (parentFigure) {
+      parentFigure.classList.remove('max-w-md', 'w-full');
+    }
+
+    if (percent === 'auto') {
+      if (parentFigure) {
+        parentFigure.style.width = '';
+        parentFigure.style.maxWidth = '100%';
+      }
+      img.style.width = '';
+      img.style.maxWidth = '100%';
+      img.style.height = 'auto';
+      return;
+    }
+
+    const cleanPct = Math.max(15, Math.min(100, Math.round(percent)));
+    if (parentFigure) {
+      parentFigure.style.width = `${cleanPct}%`;
+      parentFigure.style.maxWidth = '100%';
+      img.style.width = '100%';
+      img.style.maxWidth = '100%';
+      img.style.height = 'auto';
+    } else {
+      img.style.width = `${cleanPct}%`;
+      img.style.maxWidth = '100%';
+      img.style.height = 'auto';
+    }
+  }, [selectedImageEl]);
+
   // Sync image resizer overlay bounding box with selected image
   const updateResizerRect = useCallback((targetImg?: HTMLImageElement | null) => {
     const img = targetImg !== undefined ? targetImg : selectedImageEl;
@@ -2072,13 +2132,16 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
     }
     const imgRect = img.getBoundingClientRect();
     const sheetRect = editorSheetRef.current.getBoundingClientRect();
+    const { percent, isAuto } = getImageWidthMeta(img, imgRect.width);
     setImageResizerRect({
       top: imgRect.top - sheetRect.top,
       left: imgRect.left - sheetRect.left,
       width: imgRect.width,
       height: imgRect.height,
+      percent,
+      isAuto,
     });
-  }, [selectedImageEl]);
+  }, [selectedImageEl, getImageWidthMeta]);
 
   // Keep resizer overlay aligned on window resize, scroll, or content change
   useEffect(() => {
@@ -2118,7 +2181,7 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
     updateResizerRect(imgEl);
   }, [updateResizerRect]);
 
-  // Drag-to-resize handler for corners and edges
+  // Drag-to-resize handler for corners and edges (saves proportional % width)
   const handleResizeStart = (
     e: React.PointerEvent<HTMLDivElement> | React.MouseEvent<HTMLDivElement>,
     handle: 'se' | 'sw' | 'ne' | 'nw' | 'e' | 'w'
@@ -2128,38 +2191,33 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
     if (!selectedImageEl || !editorSheetRef.current) return;
 
     const startX = e.clientX;
-    const startWidth = selectedImageEl.offsetWidth || selectedImageEl.getBoundingClientRect().width;
-    const containerWidth = editorRef.current?.clientWidth || 750;
+    const startWidth = selectedImageEl.getBoundingClientRect().width || selectedImageEl.offsetWidth;
+    const containerWidth = editorRef.current?.clientWidth || 700;
+    const parentFigure = selectedImageEl.closest('figure') as HTMLElement | null;
+    const isFloated =
+      parentFigure?.style.float === 'left' ||
+      parentFigure?.style.float === 'right' ||
+      selectedImageEl.style.float === 'left' ||
+      selectedImageEl.style.float === 'right';
+    const isCentered = imageAlignment === 'center' && !isFloated;
 
     setIsResizingImage(true);
-
-    // Remove fixed max-w-md or w-full classes that would restrict free drag sizing
-    selectedImageEl.classList.remove('max-w-md', 'w-full');
-    selectedImageEl.style.maxWidth = '100%';
-    selectedImageEl.style.height = 'auto';
-
-    const parentFigure = selectedImageEl.closest('figure');
-    if (parentFigure) {
-      parentFigure.style.maxWidth = '100%';
-    }
 
     const onPointerMove = (moveEvent: PointerEvent | MouseEvent) => {
       moveEvent.preventDefault();
       const currentX = moveEvent.clientX;
-      let deltaX = 0;
+      const rawDelta =
+        handle === 'se' || handle === 'ne' || handle === 'e'
+          ? currentX - startX
+          : startX - currentX;
 
-      if (handle === 'se' || handle === 'ne' || handle === 'e') {
-        deltaX = currentX - startX;
-      } else {
-        deltaX = startX - currentX;
-      }
+      // Centered images shrink/grow equally from both sides, so double delta tracks cursor 1:1
+      const effectiveDelta = isCentered ? rawDelta * 2 : rawDelta;
+      const minPx = Math.round(containerWidth * 0.15);
+      const newWidthPx = Math.max(minPx, Math.min(containerWidth, Math.round(startWidth + effectiveDelta)));
+      const newPercent = Math.max(15, Math.min(100, Math.round((newWidthPx / containerWidth) * 100)));
 
-      // Min width 90px, max width containerWidth
-      const newWidth = Math.max(90, Math.min(containerWidth, Math.round(startWidth + deltaX)));
-
-      selectedImageEl.style.width = `${newWidth}px`;
-      selectedImageEl.style.maxWidth = '100%';
-      selectedImageEl.style.height = 'auto';
+      applyImagePercentSize(newPercent, selectedImageEl);
 
       // Update overlay box immediately so handles follow cursor
       const imgRect = selectedImageEl.getBoundingClientRect();
@@ -2170,6 +2228,8 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
           left: imgRect.left - sheetRect.left,
           width: imgRect.width,
           height: imgRect.height,
+          percent: newPercent,
+          isAuto: false,
         });
       }
     };
@@ -2191,24 +2251,12 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
     window.addEventListener('mouseup', onPointerUp);
   };
 
-  // Preset size applier (100%, 75%, 50%, 33%, auto)
-  const handleApplyImagePreset = (preset: '100%' | '75%' | '50%' | '33%' | 'auto') => {
+  // Preset size applier (100%, 85%, 75%, 50%, 33%, auto)
+  const handleApplyImagePreset = (preset: '100%' | '85%' | '75%' | '50%' | '33%' | 'auto') => {
     if (!selectedImageEl) return;
 
-    selectedImageEl.classList.remove('max-w-md', 'w-full');
-    selectedImageEl.style.maxWidth = '100%';
-    selectedImageEl.style.height = 'auto';
-
-    const parentFigure = selectedImageEl.closest('figure');
-    if (parentFigure) {
-      parentFigure.style.maxWidth = '100%';
-    }
-
-    if (preset === 'auto') {
-      selectedImageEl.style.width = '';
-    } else {
-      selectedImageEl.style.width = preset;
-    }
+    const targetValue = preset === 'auto' ? 'auto' : parseInt(preset, 10);
+    applyImagePercentSize(targetValue, selectedImageEl);
 
     requestAnimationFrame(() => {
       updateResizerRect(selectedImageEl);
@@ -2223,7 +2271,8 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
     if (!selectedImageEl) return;
 
     setImageAlignment(align);
-    const parentFigure = selectedImageEl.closest('figure');
+    const parentFigure = selectedImageEl.closest('figure') as HTMLElement | null;
+    const currentMeta = getImageWidthMeta(selectedImageEl);
 
     if (parentFigure) {
       parentFigure.classList.remove('align-left', 'align-center', 'align-right');
@@ -2233,19 +2282,25 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
         parentFigure.style.float = 'left';
         parentFigure.style.margin = '0.5rem 1.5rem 1rem 0';
         parentFigure.style.textAlign = 'left';
+        if (currentMeta.isAuto || currentMeta.percent >= 85) {
+          applyImagePercentSize(50, selectedImageEl);
+        }
         selectedImageEl.style.display = 'block';
         selectedImageEl.style.margin = '0';
       } else if (align === 'right') {
         parentFigure.style.float = 'right';
         parentFigure.style.margin = '0.5rem 0 1rem 1.5rem';
         parentFigure.style.textAlign = 'right';
+        if (currentMeta.isAuto || currentMeta.percent >= 85) {
+          applyImagePercentSize(50, selectedImageEl);
+        }
         selectedImageEl.style.display = 'block';
         selectedImageEl.style.margin = '0';
       } else {
         parentFigure.style.float = 'none';
         parentFigure.style.margin = '1.5rem auto';
         parentFigure.style.textAlign = 'center';
-        selectedImageEl.style.display = 'inline-block';
+        selectedImageEl.style.display = 'block';
         selectedImageEl.style.margin = '0 auto';
       }
     } else {
@@ -2253,10 +2308,16 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
         selectedImageEl.style.float = 'left';
         selectedImageEl.style.margin = '0.5rem 1.5rem 1rem 0';
         selectedImageEl.style.display = 'block';
+        if (currentMeta.isAuto || currentMeta.percent >= 85) {
+          applyImagePercentSize(50, selectedImageEl);
+        }
       } else if (align === 'right') {
         selectedImageEl.style.float = 'right';
         selectedImageEl.style.margin = '0.5rem 0 1rem 1.5rem';
         selectedImageEl.style.display = 'block';
+        if (currentMeta.isAuto || currentMeta.percent >= 85) {
+          applyImagePercentSize(50, selectedImageEl);
+        }
       } else {
         selectedImageEl.style.float = 'none';
         selectedImageEl.style.margin = '1.5rem auto';
@@ -2278,10 +2339,17 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
     let parentFigure = selectedImageEl.closest('figure');
 
     if (!parentFigure) {
+      const currentMeta = getImageWidthMeta(selectedImageEl);
       parentFigure = document.createElement('figure');
       parentFigure.className = 'my-6 text-center align-center';
+      parentFigure.style.margin = '1.5rem auto';
+      parentFigure.style.textAlign = 'center';
+      parentFigure.style.maxWidth = '100%';
       selectedImageEl.parentNode?.insertBefore(parentFigure, selectedImageEl);
       parentFigure.appendChild(selectedImageEl);
+      if (!currentMeta.isAuto) {
+        applyImagePercentSize(currentMeta.percent, selectedImageEl);
+      }
     }
 
     let figcaption = parentFigure.querySelector('figcaption');
@@ -2587,8 +2655,8 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
       const altText = captionText || title || 'Hình ảnh món ăn';
       const finalCaption = (captionText || imageCaption || '').trim();
       const figureHtml = `
-        <figure class="my-6 text-center">
-          <img src="${imgUrl}" alt="${altText}" class="max-w-md w-full mx-auto rounded-xl shadow-xs border border-stone-200" />
+        <figure class="my-6 text-center align-center" style="width: 75%; max-width: 100%; margin: 1.5rem auto; text-align: center;">
+          <img src="${imgUrl}" alt="${altText}" class="mx-auto rounded-xl shadow-xs border border-stone-200" style="width: 100%; max-width: 100%; height: auto; display: block; margin: 0 auto;" />
           ${finalCaption ? `<figcaption class="text-xs text-stone-500 mt-2 italic font-medium">${finalCaption}</figcaption>` : ''}
         </figure>
       `;
@@ -4613,7 +4681,9 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
                       {selectedImageEl && imageResizerRect && (
                         <>
                           <div
-                            className="image-resizer-overlay absolute pointer-events-none border-2 border-orange-500 rounded-xl z-20 transition-all duration-75"
+                            className={`image-resizer-overlay absolute pointer-events-none border-2 border-orange-500 rounded-xl z-20 ${
+                              isResizingImage ? '' : 'transition-all duration-75'
+                            }`}
                             style={{
                               top: `${imageResizerRect.top}px`,
                               left: `${imageResizerRect.left}px`,
@@ -4670,9 +4740,11 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
 
                             {/* Live Dimension Indicator Pill */}
                             <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 bg-stone-900/90 text-amber-300 text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full shadow-lg pointer-events-none whitespace-nowrap flex items-center gap-1.5 border border-stone-700">
-                              <span>↔ {Math.round(imageResizerRect.width)}px</span>
+                              <span>{imageResizerRect.isAuto ? 'Gốc' : `${imageResizerRect.percent}%`}</span>
                               <span className="text-stone-500">•</span>
-                              <span>↕ {Math.round(imageResizerRect.height)}px</span>
+                              <span className="text-stone-300 font-normal">
+                                {Math.round(imageResizerRect.width)}×{Math.round(imageResizerRect.height)}px
+                              </span>
                               {isResizingImage && <span className="text-orange-400 animate-pulse font-sans text-[10px] ml-1">(Đang kéo...)</span>}
                             </div>
                           </div>
@@ -4680,59 +4752,53 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
                           {/* Floating Image Control Toolbar */}
                           <div
                             onClick={(e) => e.stopPropagation()}
-                            className="image-resizer-toolbar absolute z-30 bg-stone-900/95 backdrop-blur-md text-white rounded-2xl shadow-2xl p-2 border border-stone-700/80 animate-fadeIn text-xs space-y-2 select-none"
+                            className="image-resizer-toolbar absolute z-30 bg-stone-900/95 backdrop-blur-md text-white rounded-2xl shadow-2xl p-2 border border-stone-700/80 animate-fadeIn text-xs space-y-2 select-none max-w-[calc(100%-16px)]"
                             style={{
-                              top: `${Math.max(8, imageResizerRect.top > 60 ? imageResizerRect.top - 54 : imageResizerRect.top + imageResizerRect.height + 14)}px`,
-                              left: `${Math.max(10, Math.min(imageResizerRect.left + (imageResizerRect.width / 2) - 230, (editorSheetRef.current?.clientWidth || 750) - 470))}px`,
+                              top: `${Math.max(8, imageResizerRect.top > 88 ? imageResizerRect.top - 84 : imageResizerRect.top + imageResizerRect.height + 14)}px`,
+                              left: `${Math.max(8, Math.min(imageResizerRect.left + (imageResizerRect.width / 2) - 245, Math.max(8, (editorSheetRef.current?.clientWidth || 750) - 500)))}px`,
                             }}
                           >
-                            <div className="flex items-center gap-1.5">
-                              {/* Current Width Badge */}
-                              <div className="px-2 py-1 rounded-lg bg-stone-800 text-amber-400 font-mono font-bold text-[11px] border border-stone-700/60 shrink-0" title="Kích thước hiện tại (Kéo các góc tròn để chỉnh tự do)">
-                                {Math.round(imageResizerRect.width)}px
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              {/* Current Proportional Width Badge */}
+                              <div
+                                className="px-2 py-1 rounded-lg bg-stone-800 text-amber-400 font-mono font-bold text-[11px] border border-stone-700/60 shrink-0"
+                                title="Tỉ lệ hiển thị theo khung bài viết (tương xứng 100% ngoài trang)"
+                              >
+                                {imageResizerRect.isAuto ? 'Gốc' : `${imageResizerRect.percent}%`}
                               </div>
 
                               <div className="h-4 w-px bg-stone-700 mx-0.5 shrink-0" />
 
                               {/* Quick Size Presets */}
-                              <div className="flex items-center gap-1 bg-stone-800/80 p-0.5 rounded-lg border border-stone-700/60">
-                                <button
-                                  type="button"
-                                  onClick={() => handleApplyImagePreset('100%')}
-                                  className="px-2 py-1 rounded hover:bg-stone-700 text-stone-200 hover:text-white font-medium text-[11px] transition-colors cursor-pointer"
-                                  title="Toàn rộng (100%)"
-                                >
-                                  100%
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => handleApplyImagePreset('75%')}
-                                  className="px-2 py-1 rounded hover:bg-stone-700 text-stone-200 hover:text-white font-medium text-[11px] transition-colors cursor-pointer"
-                                  title="Lớn (75%)"
-                                >
-                                  75%
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => handleApplyImagePreset('50%')}
-                                  className="px-2 py-1 rounded hover:bg-stone-700 text-stone-200 hover:text-white font-medium text-[11px] transition-colors cursor-pointer"
-                                  title="Vừa (50%)"
-                                >
-                                  50%
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={() => handleApplyImagePreset('33%')}
-                                  className="px-2 py-1 rounded hover:bg-stone-700 text-stone-200 hover:text-white font-medium text-[11px] transition-colors cursor-pointer"
-                                  title="Nhỏ (33%)"
-                                >
-                                  33%
-                                </button>
+                              <div className="flex items-center gap-0.5 bg-stone-800/80 p-0.5 rounded-lg border border-stone-700/60">
+                                {(['100%', '85%', '75%', '50%', '33%'] as const).map((preset) => {
+                                  const num = parseInt(preset, 10);
+                                  const isActive = !imageResizerRect.isAuto && imageResizerRect.percent === num;
+                                  return (
+                                    <button
+                                      key={preset}
+                                      type="button"
+                                      onClick={() => handleApplyImagePreset(preset)}
+                                      className={`px-2 py-1 rounded font-medium text-[11px] transition-colors cursor-pointer ${
+                                        isActive
+                                          ? 'bg-orange-600 text-white font-bold shadow-2xs'
+                                          : 'hover:bg-stone-700 text-stone-200 hover:text-white'
+                                      }`}
+                                      title={`Kích thước ${preset} khung bài viết`}
+                                    >
+                                      {preset}
+                                    </button>
+                                  );
+                                })}
                                 <button
                                   type="button"
                                   onClick={() => handleApplyImagePreset('auto')}
-                                  className="px-2 py-1 rounded hover:bg-stone-700 text-amber-400 hover:text-amber-300 font-medium text-[11px] transition-colors cursor-pointer"
-                                  title="Kích thước gốc / Tự động"
+                                  className={`px-2 py-1 rounded font-medium text-[11px] transition-colors cursor-pointer ${
+                                    imageResizerRect.isAuto
+                                      ? 'bg-amber-600 text-white font-bold shadow-2xs'
+                                      : 'hover:bg-stone-700 text-amber-400 hover:text-amber-300'
+                                  }`}
+                                  title="Kích thước ảnh gốc / Tự động"
                                 >
                                   Gốc
                                 </button>
@@ -4812,6 +4878,36 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
                               >
                                 <X className="w-3.5 h-3.5" />
                               </button>
+                            </div>
+
+                            {/* Precision Proportional Width Slider */}
+                            <div className="pt-1 border-t border-stone-800/90 flex items-center gap-2.5 px-1">
+                              <span className="text-[11px] text-stone-400 font-medium shrink-0">Cân chỉnh tỉ lệ:</span>
+                              <input
+                                type="range"
+                                min={15}
+                                max={100}
+                                step={1}
+                                value={imageResizerRect.percent}
+                                onChange={(e) => {
+                                  const nextPct = Number(e.target.value);
+                                  applyImagePercentSize(nextPct);
+                                  requestAnimationFrame(() => updateResizerRect());
+                                }}
+                                onMouseUp={() => {
+                                  updateCounts();
+                                  saveCurrentSelection();
+                                }}
+                                onTouchEnd={() => {
+                                  updateCounts();
+                                  saveCurrentSelection();
+                                }}
+                                className="flex-1 h-1.5 accent-orange-500 cursor-pointer"
+                                aria-label="Cân chỉnh kích thước ảnh theo phần trăm khung bài viết"
+                              />
+                              <span className="text-[11px] font-mono font-bold text-amber-300 w-9 text-right shrink-0">
+                                {imageResizerRect.percent}%
+                              </span>
                             </div>
 
                             {/* Expandable Caption Input row */}

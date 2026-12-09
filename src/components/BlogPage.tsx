@@ -1679,6 +1679,18 @@ ${newContent}
                   searchHref:
                     'https://www.google.com/maps/search/?api=1&query=qu%C3%A1n+c%C3%A0+ph%C3%AA+Qu%E1%BA%ADn+7,+TP.HCM',
                 },
+                'hot-22-cafe-quan-10-dep-chill-san-vuon-va-yen-tinh-dang-thu': {
+                  ariaLabel: 'Bản đồ các quán cà phê Quận 10',
+                  heading: 'Bản đồ các quán cà phê Quận 10',
+                  subheading:
+                    'Khám phá 22 quán cafe đẹp, sân vườn và yên tĩnh tại Sư Vạn Hạnh, Tô Hiến Thành và Quận 10, TP.HCM',
+                  embedSrc:
+                    'https://www.google.com/maps?q=qu%C3%A1n+c%C3%A0+ph%C3%AA+Qu%E1%BA%ADn+10,+TP.+H%E1%BB%93+Ch%C3%AD+Minh&output=embed',
+                  iframeTitle: 'Bản đồ các quán cà phê Quận 10, TP.HCM',
+                  footerLabel: 'Bản đồ các địa điểm cà phê tại Quận 10',
+                  searchHref:
+                    'https://www.google.com/maps/search/?api=1&query=qu%C3%A1n+c%C3%A0+ph%C3%AA+Qu%E1%BA%ADn+10,+TP.HCM',
+                },
                 'goi-y-nhung-quan-cafe-gan-day-dep-dang-ghe-tai-hcm': {
                   ariaLabel: 'Bản đồ các quán cafe gần đây tại TP.HCM',
                   heading: 'Bản đồ các quán cafe gần đây tại TP.HCM',

@@ -1667,6 +1667,18 @@ ${newContent}
                   searchHref:
                     'https://www.google.com/maps/search/?api=1&query=qu%C3%A1n+c%C3%A0+ph%C3%AA+Qu%E1%BA%ADn+5,+TP.HCM',
                 },
+                'hot-22-quan-cafe-quan-7-dep-dang-trai-nghiem': {
+                  ariaLabel: 'Bản đồ các quán cà phê Quận 7',
+                  heading: 'Bản đồ các quán cà phê Quận 7',
+                  subheading:
+                    'Khám phá 22 quán cafe đẹp, chill tại Phú Mỹ Hưng, khu Him Lam và Quận 7, TP.HCM',
+                  embedSrc:
+                    'https://www.google.com/maps?q=qu%C3%A1n+c%C3%A0+ph%C3%AA+Qu%E1%BA%ADn+7,+TP.+H%E1%BB%93+Ch%C3%AD+Minh&output=embed',
+                  iframeTitle: 'Bản đồ các quán cà phê Quận 7, TP.HCM',
+                  footerLabel: 'Bản đồ các địa điểm cà phê tại Quận 7',
+                  searchHref:
+                    'https://www.google.com/maps/search/?api=1&query=qu%C3%A1n+c%C3%A0+ph%C3%AA+Qu%E1%BA%ADn+7,+TP.HCM',
+                },
                 'goi-y-nhung-quan-cafe-gan-day-dep-dang-ghe-tai-hcm': {
                   ariaLabel: 'Bản đồ các quán cafe gần đây tại TP.HCM',
                   heading: 'Bản đồ các quán cafe gần đây tại TP.HCM',

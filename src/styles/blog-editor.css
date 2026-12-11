@@ -103,7 +103,8 @@
   margin: 1.5rem auto;
   text-align: center;
   display: block;
-  max-width: 100%;
+  max-width: 100% !important;
+  box-sizing: border-box;
 }
 
 .blog-editor-canvas figure.align-left {
@@ -125,12 +126,15 @@
 }
 
 .blog-editor-canvas img {
-  max-width: 100%;
-  height: auto;
+  display: block;
+  margin: 1.25rem auto;
+  max-width: 100% !important;
+  height: auto !important;
   border-radius: 0.75rem;
   cursor: pointer;
   transition: outline 0.15s ease, box-shadow 0.15s ease;
   user-select: none;
+  box-sizing: border-box;
 }
 
 .blog-editor-canvas img:hover {
@@ -141,6 +145,29 @@
 .blog-editor-canvas figure img {
   display: block;
   margin: 0 auto;
+}
+
+.blog-editor-canvas figure[style*="width"] img {
+  width: 100% !important;
+  height: auto !important;
+}
+
+.blog-editor-canvas figure.align-left img,
+.blog-editor-canvas figure.align-right img {
+  margin: 0;
+}
+
+.blog-editor-canvas h1,
+.blog-editor-canvas h2,
+.blog-editor-canvas h3,
+.blog-editor-canvas hr {
+  clear: both;
+}
+
+.blog-editor-canvas::after {
+  content: "";
+  display: table;
+  clear: both;
 }
 
 .blog-editor-canvas figure figcaption {

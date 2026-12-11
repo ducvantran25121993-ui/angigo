@@ -141,6 +141,114 @@ const HIGHLIGHT_COLORS = [
   { name: 'Hồng phấn', value: '#fbcfe8' },
 ];
 
+const IMAGE_CONFLICT_CLASSES = [
+  'max-w-xs',
+  'max-w-sm',
+  'max-w-md',
+  'max-w-lg',
+  'max-w-xl',
+  'max-w-2xl',
+  'max-w-full',
+  'w-full',
+];
+
+const TAILWIND_MAX_W_PX: Record<string, number> = {
+  'max-w-xs': 320,
+  'max-w-sm': 384,
+  'max-w-md': 448,
+  'max-w-lg': 512,
+  'max-w-xl': 576,
+  'max-w-2xl': 672,
+};
+
+const applyImageWidthPercent = (img: HTMLImageElement, percent: number | 'auto') => {
+  img.classList.remove(...IMAGE_CONFLICT_CLASSES);
+  img.removeAttribute('width');
+  img.removeAttribute('height');
+  const parentFigure = img.closest('figure') as HTMLElement | null;
+  if (parentFigure) {
+    parentFigure.classList.remove(...IMAGE_CONFLICT_CLASSES);
+    parentFigure.removeAttribute('width');
+  }
+
+  if (percent === 'auto') {
+    img.setAttribute('data-size-mode', 'auto');
+    if (parentFigure) {
+      parentFigure.style.width = '';
+      parentFigure.style.maxWidth = '100%';
+    }
+    img.style.width = '';
+    img.style.maxWidth = '100%';
+    img.style.height = 'auto';
+    return;
+  }
+
+  img.removeAttribute('data-size-mode');
+  const cleanPct = Math.max(15, Math.min(100, Math.round(percent)));
+  if (parentFigure) {
+    parentFigure.style.width = `${cleanPct}%`;
+    parentFigure.style.maxWidth = '100%';
+    img.style.width = '100%';
+    img.style.maxWidth = '100%';
+    img.style.height = 'auto';
+  } else {
+    img.style.width = `${cleanPct}%`;
+    img.style.maxWidth = '100%';
+    img.style.height = 'auto';
+    img.style.display = 'block';
+    if (img.style.float !== 'left' && img.style.float !== 'right') {
+      img.style.marginLeft = 'auto';
+      img.style.marginRight = 'auto';
+    }
+  }
+};
+
+const normalizeLegacyEditorImages = (root: HTMLElement | null) => {
+  if (!root) return;
+  const containerW = root.clientWidth > 120 ? root.clientWidth : 700;
+  const imgs = Array.from(root.querySelectorAll('img')) as HTMLImageElement[];
+
+  for (const img of imgs) {
+    if (img.getAttribute('data-size-mode') === 'auto') continue;
+    const parentFigure = img.closest('figure') as HTMLElement | null;
+    const figW = parentFigure?.style.width?.trim() || '';
+    const imgW = img.style.width?.trim() || '';
+
+    if (figW.endsWith('%')) {
+      const cleanPct = Math.max(15, Math.min(100, Math.round(parseFloat(figW) || 100)));
+      applyImageWidthPercent(img, cleanPct);
+      continue;
+    }
+
+    if (imgW.endsWith('%') && (!parentFigure || !figW)) {
+      const cleanPct = Math.max(15, Math.min(100, Math.round(parseFloat(imgW) || 100)));
+      applyImageWidthPercent(img, cleanPct);
+      continue;
+    }
+
+    let pxWidth = 0;
+    if (figW.endsWith('px')) {
+      pxWidth = parseFloat(figW) || 0;
+    } else if (imgW.endsWith('px')) {
+      pxWidth = parseFloat(imgW) || 0;
+    } else if (img.hasAttribute('width')) {
+      pxWidth = parseFloat(img.getAttribute('width') || '0') || 0;
+    } else {
+      for (const [cls, px] of Object.entries(TAILWIND_MAX_W_PX)) {
+        if (img.classList.contains(cls) || parentFigure?.classList.contains(cls)) {
+          pxWidth = px;
+          break;
+        }
+      }
+    }
+
+    if (pxWidth > 0) {
+      const pct = Math.max(15, Math.min(100, Math.round((pxWidth / containerW) * 100)));
+      applyImageWidthPercent(img, pct);
+    }
+  }
+};
+
 export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
   // Authentication session state (strictly verified via Firebase Auth)
   const [adminSession, setAdminSession] = useState<AdminUserSession | null>(null);
@@ -1605,6 +1713,10 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
     const populateEditor = () => {
       if (editorRef.current) {
         editorRef.current.innerHTML = htmlContent;
+        requestAnimationFrame(() => {
+          normalizeLegacyEditorImages(editorRef.current);
+          updateCounts();
+        });
         updateCounts();
         return true;
       }
@@ -1632,6 +1744,10 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
               : markdownToHtml(freshPost.content || ''));
           if (freshHtml && editorRef.current) {
             editorRef.current.innerHTML = freshHtml;
+            requestAnimationFrame(() => {
+              normalizeLegacyEditorImages(editorRef.current);
+              updateCounts();
+            });
             updateCounts();
           }
         })
@@ -2102,7 +2218,12 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
     const containerWidth = editorRef.current?.clientWidth || 700;
     const actualWidth = renderedWidth ?? img.getBoundingClientRect().width;
     const pct = Math.max(15, Math.min(100, Math.round((actualWidth / containerWidth) * 100)));
-    const isAuto = !figW && (!imgW || imgW === 'auto') && !img.classList.contains('max-w-md');
+    const isAuto =
+      img.getAttribute('data-size-mode') === 'auto' ||
+      (!figW &&
+        (!imgW || imgW === 'auto') &&
+        !IMAGE_CONFLICT_CLASSES.some((c) => c !== 'w-full' && c !== 'max-w-full' && img.classList.contains(c)) &&
+        !img.hasAttribute('width'));
     return { percent: pct, isAuto };
   }, []);
 
@@ -2110,36 +2231,7 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
   const applyImagePercentSize = useCallback((percent: number | 'auto', targetImg?: HTMLImageElement | null) => {
     const img = targetImg || selectedImageEl;
     if (!img) return;
-
-    img.classList.remove('max-w-md', 'w-full');
-    const parentFigure = img.closest('figure') as HTMLElement | null;
-    if (parentFigure) {
-      parentFigure.classList.remove('max-w-md', 'w-full');
-    }
-
-    if (percent === 'auto') {
-      if (parentFigure) {
-        parentFigure.style.width = '';
-        parentFigure.style.maxWidth = '100%';
-      }
-      img.style.width = '';
-      img.style.maxWidth = '100%';
-      img.style.height = 'auto';
-      return;
-    }
-
-    const cleanPct = Math.max(15, Math.min(100, Math.round(percent)));
-    if (parentFigure) {
-      parentFigure.style.width = `${cleanPct}%`;
-      parentFigure.style.maxWidth = '100%';
-      img.style.width = '100%';
-      img.style.maxWidth = '100%';
-      img.style.height = 'auto';
-    } else {
-      img.style.width = `${cleanPct}%`;
-      img.style.maxWidth = '100%';
-      img.style.height = 'auto';
-    }
+    applyImageWidthPercent(img, percent);
   }, [selectedImageEl]);
 
   // Sync image resizer overlay bounding box with selected image
@@ -2213,11 +2305,16 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
     const startWidth = selectedImageEl.getBoundingClientRect().width || selectedImageEl.offsetWidth;
     const containerWidth = editorRef.current?.clientWidth || 700;
     const parentFigure = selectedImageEl.closest('figure') as HTMLElement | null;
+    const computedFloat = window.getComputedStyle(parentFigure || selectedImageEl).float;
     const isFloated =
+      parentFigure?.classList.contains('align-left') ||
+      parentFigure?.classList.contains('align-right') ||
       parentFigure?.style.float === 'left' ||
       parentFigure?.style.float === 'right' ||
       selectedImageEl.style.float === 'left' ||
-      selectedImageEl.style.float === 'right';
+      selectedImageEl.style.float === 'right' ||
+      computedFloat === 'left' ||
+      computedFloat === 'right';
     const isCentered = imageAlignment === 'center' && !isFloated;
 
     setIsResizingImage(true);
@@ -2260,6 +2357,7 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
       window.removeEventListener('mouseup', onPointerUp);
       setIsResizingImage(false);
 
+      requestAnimationFrame(() => updateResizerRect(selectedImageEl));
       updateCounts();
       saveCurrentSelection();
     };
@@ -2713,6 +2811,7 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
     }
 
     const oldSlug = editingPostId && editingPostId !== cleanSlug ? editingPostId : undefined;
+    normalizeLegacyEditorImages(editorRef.current);
     let currentHtml = editorRef.current?.innerHTML || '';
     currentHtml = currentHtml.replace(/<span[^>]*id="blog-editor-insert-marker"[^>]*><\/span>/gi, '');
     currentHtml = currentHtml.replace(/<span[^>]*class="[^"]*blog-editor-marker[^"]*"[^>]*><\/span>/gi, '');
@@ -3167,6 +3266,7 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
 
     setSaving(true);
 
+    normalizeLegacyEditorImages(editorRef.current);
     let currentHtml = editorRef.current?.innerHTML || '';
     // Strip temporary markers if any exist
     currentHtml = currentHtml.replace(/<span[^>]*id="blog-editor-insert-marker"[^>]*><\/span>/gi, '');
@@ -3540,6 +3640,7 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
   // Save current draft to localStorage and memory immediately
   const persistDraftToStorage = useCallback((): BlogPost => {
     const cleanSlug = slug.trim() ? generateSlug(slug) : (title.trim() ? generateSlug(title) : (editingPostId || 'bai-viet-moi'));
+    normalizeLegacyEditorImages(editorRef.current);
     let currentHtml = editorRef.current?.innerHTML || '';
     currentHtml = currentHtml.replace(/<span[^>]*id="blog-editor-insert-marker"[^>]*><\/span>/gi, '');
     currentHtml = currentHtml.replace(/<span[^>]*class="[^"]*blog-editor-marker[^"]*"[^>]*><\/span>/gi, '');
@@ -4821,7 +4922,7 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
                                       ? 'bg-amber-600 text-white font-bold shadow-2xs'
                                       : 'hover:bg-stone-700 text-amber-400 hover:text-amber-300'
                                   }`}
-                                  title="Kích thước ảnh gốc / Tự động"
+                                  title="Kích thước ảnh gốc (px thật của file ảnh); dùng các nút % để đồng bộ 1:1 giữa Admin và PC"
                                 >
                                   Gốc
                                 </button>
@@ -6692,7 +6793,7 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
               <div
                 className={`transition-all duration-300 mx-auto ${
                   previewDevice === 'mobile'
-                    ? 'max-w-md bg-stone-50 rounded-[32px] p-4 sm:p-6 shadow-2xl ring-8 ring-stone-900 border border-stone-300'
+                    ? 'blog-preview-mobile max-w-md bg-stone-50 rounded-[32px] p-4 sm:p-6 shadow-2xl ring-8 ring-stone-900 border border-stone-300'
                     : 'max-w-4xl bg-stone-50 rounded-3xl p-6 sm:p-10 shadow-sm border border-stone-200/80'
                 }`}
               >

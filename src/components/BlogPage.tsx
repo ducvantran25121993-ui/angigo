@@ -1506,80 +1506,87 @@ ${newContent}
             </div>
           </div>
 
-          {/* Article Header Card */}
-          <div className="bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-10 lg:p-12 border border-stone-200/80 shadow-xs mb-6 sm:mb-8">
-            <div className="flex flex-wrap items-center gap-2.5 mb-4">
-              <span className="px-3 py-1 bg-orange-100 text-orange-800 text-xs font-black uppercase tracking-wider rounded-lg">
-                {activePost.category}
-              </span>
-              <span className="inline-flex items-center gap-1 text-xs text-stone-500">
-                <Calendar className="w-3.5 h-3.5" />
-                {activePost.publishDate}
-              </span>
-              <span className="text-stone-300">•</span>
-              <span className="inline-flex items-center gap-1 text-xs text-stone-500">
-                <Clock className="w-3.5 h-3.5" />
-                {activePost.readTime}
-              </span>
+          {/* Article Header + Cover Banner (2-column Split Hero on PC, stacked untouched on Mobile) */}
+          <div className="mb-6 sm:mb-8 md:w-full md:bg-white md:rounded-3xl md:border md:border-stone-200/80 md:shadow-xs md:grid md:grid-cols-12 md:items-center md:overflow-hidden">
+            {/* Left / Top: Article Header Info */}
+            <div className="bg-white md:bg-transparent rounded-2xl sm:rounded-3xl md:rounded-none p-3.5 sm:p-10 md:p-7 lg:p-10 xl:p-11 border border-stone-200/80 md:border-0 shadow-xs md:shadow-none mb-6 sm:mb-8 md:mb-0 md:col-span-7 flex flex-col justify-between min-w-0">
+              <div>
+                <div className="flex flex-wrap items-center gap-2.5 mb-4">
+                  <span className="px-3 py-1 bg-orange-100 text-orange-800 text-xs font-black uppercase tracking-wider rounded-lg">
+                    {activePost.category}
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-xs text-stone-500">
+                    <Calendar className="w-3.5 h-3.5" />
+                    {activePost.publishDate}
+                  </span>
+                  <span className="text-stone-300">•</span>
+                  <span className="inline-flex items-center gap-1 text-xs text-stone-500">
+                    <Clock className="w-3.5 h-3.5" />
+                    {activePost.readTime}
+                  </span>
+                </div>
+
+                <h1 className="text-2xl sm:text-4xl md:text-2xl lg:text-3xl xl:text-[36px] font-black text-stone-900 leading-tight mb-4 tracking-tight">
+                  {activePost.title}
+                </h1>
+
+                <p className="text-sm sm:text-base lg:text-[17px] text-stone-600 leading-relaxed font-medium mb-6 max-w-5xl">
+                  {activePost.excerpt}
+                </p>
+              </div>
+
+              {/* Author & Star Rating Info */}
+              {(() => {
+                const ratingData = getPostRatingData(
+                  activePost.slug,
+                  activePost.ratingValue,
+                  activePost.reviewCount
+                );
+                return (
+                  <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-stone-100">
+                    <div className="flex items-center gap-3.5">
+                      <img
+                        src={activePost.author?.avatar || 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=120&auto=format&fit=crop&q=80'}
+                        alt={activePost.author?.name || 'Bếp Trưởng Hôm Nay Ăn Gì'}
+                        className="w-11 h-11 rounded-full object-cover ring-2 ring-orange-500/20 shadow-2xs"
+                      />
+                      <div>
+                        <div className="font-extrabold text-stone-900 text-sm">
+                          {activePost.author?.name || 'Bếp Trưởng Hôm Nay Ăn Gì'}
+                        </div>
+                        <div className="text-xs text-stone-500">{activePost.author?.role || 'Chuyên gia ẩm thực'}</div>
+                      </div>
+                    </div>
+
+                    {/* Google Star Rating snippet badge */}
+                    <div className="flex items-center gap-2 bg-amber-50/90 border border-amber-200/90 px-3.5 py-2 rounded-2xl shadow-2xs">
+                      <div className="flex items-center text-amber-500 gap-0.5">
+                        {[1, 2, 3, 4, 5].map((star) => (
+                          <Star key={star} className="w-4 h-4 fill-amber-400 text-amber-500" />
+                        ))}
+                      </div>
+                      <span className="text-xs font-black text-amber-950">
+                        {ratingData.ratingValue} / 5.0
+                      </span>
+                      <span className="text-[11px] text-amber-800/80 font-semibold">
+                        ({ratingData.reviewCount} đánh giá từ độc giả)
+                      </span>
+                    </div>
+                  </div>
+                );
+              })()}
             </div>
 
-            <h1 className="text-2xl sm:text-4xl lg:text-[40px] font-black text-stone-900 leading-tight mb-4 tracking-tight">
-              {activePost.title}
-            </h1>
-
-            <p className="text-sm sm:text-base lg:text-lg text-stone-600 leading-relaxed font-medium mb-6 max-w-5xl">
-              {activePost.excerpt}
-            </p>
-
-            {/* Author & Star Rating Info */}
-            {(() => {
-              const ratingData = getPostRatingData(
-                activePost.slug,
-                activePost.ratingValue,
-                activePost.reviewCount
-              );
-              return (
-                <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-stone-100">
-                  <div className="flex items-center gap-3.5">
-                    <img
-                      src={activePost.author?.avatar || 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=120&auto=format&fit=crop&q=80'}
-                      alt={activePost.author?.name || 'Bếp Trưởng Hôm Nay Ăn Gì'}
-                      className="w-11 h-11 rounded-full object-cover ring-2 ring-orange-500/20 shadow-2xs"
-                    />
-                    <div>
-                      <div className="font-extrabold text-stone-900 text-sm">
-                        {activePost.author?.name || 'Bếp Trưởng Hôm Nay Ăn Gì'}
-                      </div>
-                      <div className="text-xs text-stone-500">{activePost.author?.role || 'Chuyên gia ẩm thực'}</div>
-                    </div>
-                  </div>
-
-                  {/* Google Star Rating snippet badge */}
-                  <div className="flex items-center gap-2.5 bg-amber-50/90 border border-amber-200/90 px-4 py-2 rounded-2xl shadow-2xs">
-                    <div className="flex items-center text-amber-500 gap-0.5">
-                      {[1, 2, 3, 4, 5].map((star) => (
-                        <Star key={star} className="w-4 h-4 fill-amber-400 text-amber-500" />
-                      ))}
-                    </div>
-                    <span className="text-xs font-black text-amber-950">
-                      {ratingData.ratingValue} / 5.0
-                    </span>
-                    <span className="text-[11px] text-amber-800/80 font-semibold">
-                      ({ratingData.reviewCount} đánh giá từ độc giả)
-                    </span>
-                  </div>
-                </div>
-              );
-            })()}
-          </div>
-
-          {/* Cover Image */}
-          <div className="rounded-2xl sm:rounded-3xl overflow-hidden shadow-md border border-stone-200 mb-6 sm:mb-8 max-h-[520px] aspect-16/9 sm:aspect-21/9 bg-stone-100">
-            <img
-              src={activePost.coverImage}
-              alt={activePost.title}
-              className="w-full h-full object-cover"
-            />
+            {/* Right / Below: Cover Image Banner */}
+            <div className="md:col-span-5 md:p-5 lg:p-6 md:pl-0">
+              <div className="w-full rounded-2xl sm:rounded-3xl md:rounded-2xl overflow-hidden shadow-md border border-stone-200 md:border-stone-200/90 max-h-[520px] md:max-h-none aspect-16/9 sm:aspect-21/9 md:aspect-4/3 bg-stone-100">
+                <img
+                  src={activePost.coverImage}
+                  alt={activePost.title}
+                  className="w-full h-full object-cover object-center"
+                />
+              </div>
+            </div>
           </div>
 
           {/* Main Article Content */}

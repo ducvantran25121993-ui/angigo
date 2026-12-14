@@ -1348,7 +1348,12 @@ export const FoodDiscoveryPage: React.FC<FoodDiscoveryPageProps> = ({
             totalTime: totalDurationIso,
             datePublished: '2024-01-15T08:00:00+07:00',
             dateModified:
-              selectedRecipeDish.id === 'bun-cha-gio-chay' ||
+              selectedRecipeDish.id === 'kem-bo-da-lat' ||
+              selectedRecipeDish.id === 'khoai-lang-lac-pho-mai' ||
+              selectedRecipeDish.id === 'bap-xao-bo-tep-mo-hanh' ||
+              selectedRecipeDish.id === 'trung-cut-lon-xao-me'
+                ? '2026-12-13T00:00:00+07:00'
+                : selectedRecipeDish.id === 'bun-cha-gio-chay' ||
               selectedRecipeDish.id === 'com-chay-kho-quet' ||
               selectedRecipeDish.id === 'banh-xeo-chay' ||
               selectedRecipeDish.id === 'lau-nam-chay' ||

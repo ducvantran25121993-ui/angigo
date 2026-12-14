@@ -812,6 +812,26 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
     "cookTime": "35 phút",
     "difficulty": "Trung bình",
     "seoTitle": "Cách Làm Tàu Hũ Trân Châu Đường Đen Siêu Ngon Tại Nhà"
+  },
+  "kem-bo-da-lat": {
+    "cookTime": "5 phút",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Làm Kem Bơ Đà Lạt Siêu Ngon Tại Nhà"
+  },
+  "khoai-lang-lac-pho-mai": {
+    "cookTime": "15 phút",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Làm Khoai Lang Lắc Phô Mai Đơn Giản Siêu Ngon"
+  },
+  "bap-xao-bo-tep-mo-hanh": {
+    "cookTime": "10 phút",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Làm Bắp Xào Bơ Tép Mỡ Hành Thơm Ngon"
+  },
+  "trung-cut-lon-xao-me": {
+    "cookTime": "15 phút",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Làm Cút Lộn Xào Me Siêu Ngon Tại Nhà"
   }
 };
 

@@ -19563,6 +19563,408 @@ export const CURATED_RECIPES: Record<string, DishRecipe> = {
     recommendedSauce:
       'Chan trực tiếp trân châu sên sốt đường đen sánh bóng hòa quyện cùng nước cốt dừa nhất béo mặn thơm lá dứa; thêm chút đá bào hoặc dừa khô giòn rụm tùy thích.',
   },
+  'kem-bo-da-lat': {
+    dishId: 'kem-bo-da-lat',
+    dishName: 'Kem Bơ Đà Lạt',
+    seoTitle: 'Cách Làm Kem Bơ Đà Lạt Siêu Ngon Tại Nhà',
+    description:
+      'Hướng dẫn cách làm kem bơ Đà Lạt siêu ngon tại nhà sánh dẻo xanh mướt chuẩn vị chợ đêm: bí quyết chọn bơ sáp 034 chín tới, gọt bỏ sạch màng lụa tránh bị đắng, xay lạnh cùng sữa đặc, sữa tươi, nước cốt dừa béo ngậy rồi phối cùng viên kem dừa mát lạnh, dừa khô giòn và đậu phộng rang thơm bùi.',
+    prepTime: '15 phút',
+    cookTime: '5 phút',
+    totalTime: '20 phút',
+    servings: '3 - 4 ly',
+    difficulty: 'Dễ',
+    calories: '340 kcal',
+    ratingValue: '4.9',
+    reviewCount: 412,
+    ingredients: [
+      {
+        category: 'Phần sinh tố bơ sáp sánh mịn chuẩn Đà Lạt',
+        items: [
+          '500g thịt bơ sáp Đà Lạt chín tới (bơ 034 hoặc bơ Booth dẻo béo, không bị sượng)',
+          '90g sữa đặc có đường (tăng giảm tùy khẩu vị ngọt)',
+          '80ml sữa tươi không đường ướp lạnh',
+          '40ml nước cốt dừa béo ngậy (hoặc whipping cream lạnh để tăng độ sánh mịn)',
+          '1/6 thìa cà phê muối tinh (giúp dằn vị béo và dậy hương thơm tự nhiên của bơ)',
+          '120g đá viên nhỏ (giúp sinh tố bơ mát lạnh và giữ màu xanh tươi lâu)',
+        ],
+      },
+      {
+        category: 'Phần kem dừa & topping ăn kèm chuẩn quán',
+        items: [
+          '4 - 6 viên kem dừa hoặc kem vani lạnh (1 - 2 viên cho mỗi ly)',
+          '40g dừa khô giòn rụm',
+          '30g cơm dừa tươi nạo sợi mỏng',
+          '30g đậu phộng rang vàng giã dập vừa (hoặc hạnh nhân lát rang thơm)',
+          '2 thìa canh sữa đặc có đường để rưới mặt ly trước khi thưởng thức',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Chọn và sơ chế bơ sáp chín tới, bỏ sạch màng lụa tránh đắng',
+        time: '5 phút',
+        heat: 'Không dùng nhiệt (ướp lạnh trước khi xay)',
+        goal: 'Thu được phần thịt bơ vàng xanh béo dẻo tự nhiên, không dính vỏ xanh đậm hay màng lụa gây chát đắng',
+        actionPoints: [
+          'Chọn quả bơ sáp Đà Lạt (giống 034 hoặc Booth) cầm chắc tay, lắc nhẹ nghe tiếng hạt rung nhẹ và ấn đầu cuống thấy mềm đều không bị nhũn dập.',
+          'Bổ đôi quả bơ theo chiều dọc, tách hạt rồi dùng thìa múc nhẹ phần thịt bơ, chừa lại khoảng 1mm sát vỏ xanh đậm và gỡ bỏ sạch lớp màng lụa nâu quanh hốc hạt (yếu tố khiến bơ xay dễ bị nhẫn đắng).',
+          'Cắt thịt bơ thành từng miếng vừa, cho vào ngăn mát tủ lạnh khoảng 10 phút trước khi xay để sinh tố bơ giữ màu xanh mướt đẹp mắt.',
+        ],
+        description:
+          'Chọn bơ sáp chín tới, bổ đôi bỏ hạt và gỡ sạch lớp màng lụa nâu quanh hạt, tránh nạo quá sát vỏ xanh đậm để bơ không bị đắng chát. Cắt miếng nhỏ và làm mát thịt bơ trước khi xay.',
+        tip: 'Tuyệt đối không dùng bơ còn sượng hoặc nạo quá sát lớp vỏ xanh sẫm vì chất nhựa sát vỏ sẽ làm ly kem bơ bị đắng hậu sau khi xay.',
+      },
+      {
+        step: 2,
+        title: 'Xay lạnh bơ sáp cùng sữa đặc, sữa tươi và nước cốt dừa cho sánh dẻo',
+        time: '5 phút',
+        heat: 'Xay lạnh hoàn toàn (tuyệt đối không đun nấu bơ)',
+        goal: 'Hỗn hợp bơ quyện mịn bóng mượt, sánh đặc vừa phải để nâng đỡ viên kem dừa bên trên mà không bị tách dầu',
+        actionPoints: [
+          'Cho 500g thịt bơ đã làm mát vào cối xay sinh tố cùng 90g sữa đặc có đường, 80ml sữa tươi không đường lạnh, 40ml nước cốt dừa, 1/6 thìa cà phê muối tinh và 120g đá viên nhỏ.',
+          'Bật máy xay tốc độ vừa 15 giây cho nguyên liệu hòa quyện rồi tăng tốc độ cao xay thêm 30 - 40 giây đến khi hỗn hợp sánh dẻo, mịn mượt không còn dăm đá hay lợn cợn.',
+          'Lưu ý KHÔNG xay quá lâu làm mô-tơ nóng khiến bơ tách dầu và tuyệt đối KHÔNG đun nấu bơ trên bếp vì nhiệt cao sẽ làm bơ bị đắng ngắt. Nếu muốn bơ dẻo đặc như ngoài quán, trút ra hộp đậy kín cấp đông 25 - 30 phút rồi đảo nhẹ.',
+        ],
+        description:
+          'Xay thịt bơ lạnh với sữa đặc, sữa tươi không đường, nước cốt dừa, xíu muối tinh và đá viên nhỏ trong 45 - 60 giây đến khi sánh mịn bóng mượt. Không xay quá lâu gây nóng máy và tuyệt đối không đun nấu bơ.',
+        tip: 'Một nhúm muối tinh cực nhỏ là bí quyết giúp vị béo của bơ sáp và sữa đặc hài hòa thanh thoát, ăn hết ly vẫn không bị ngấy.',
+      },
+      {
+        step: 3,
+        title: 'Múc sinh tố bơ ra ly cao và đặt viên kem dừa mát lạnh',
+        time: '3 phút',
+        heat: 'Giữ lạnh sâu',
+        goal: 'Phân tầng cốt bơ xanh mướt bên dưới và viên kem dừa trắng mịn bên trên gọn đẹp, lâu tan',
+        actionPoints: [
+          'Làm lạnh trước 3 - 4 ly thủy tinh trong ngăn mát hoặc ngăn đá 5 phút để giữ độ lạnh lâu hơn khi lên món.',
+          'Múc phần sinh tố bơ sáp sánh mịn vào khoảng 2/3 chiều cao ly, gõ nhẹ đáy ly xuống bàn để bề mặt bơ phẳng mịn và hết bọt khí.',
+          'Dùng muỗng múc kem chuyên dụng (hoặc thìa tròn nhúng qua nước ấm rồi lau khô) múc 1 - 2 viên kem dừa hoặc kem vani đặt khéo léo chính giữa mặt bơ.',
+        ],
+        description:
+          'Múc hỗn hợp bơ sáp sánh dẻo vào khoảng 2/3 ly thủy tinh đã làm lạnh, vỗ nhẹ cho phẳng mặt rồi đặt 1 - 2 viên kem dừa (hoặc kem vani) lên trên.',
+      },
+      {
+        step: 4,
+        title: 'Rắc dừa khô giòn, đậu phộng rang bùi và thưởng thức ngay',
+        time: '2 phút',
+        heat: 'Dùng lạnh ngay',
+        goal: 'Ly kem bơ Đà Lạt hòa quyện đủ vị béo ngậy, mát lạnh, giòn rụm và thơm bùi đúng điệu chợ đêm',
+        actionPoints: [
+          'Rắc đều dừa khô giòn rụm, cơm dừa tươi nạo sợi và đậu phộng rang vàng giã dập xung quanh viên kem dừa.',
+          'Rưới thêm 1 - 2 vòng sữa đặc có đường lên bề mặt để tăng hương thơm béo và độ bóng bẩy hấp dẫn.',
+          'Thưởng thức ngay khi kem còn lạnh sâu bằng thìa dài, xúc cùng lúc lớp bơ dẻo mịn, kem dừa mát lạnh và topping giòn bùi.',
+        ],
+        description:
+          'Rắc dừa khô giòn, dừa tươi nạo sợi và đậu phộng rang giã dập quanh viên kem dừa, rưới nhẹ thêm sữa đặc lên mặt và thưởng thức ngay khi còn mát lạnh.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết làm Kem Bơ Đà Lạt siêu ngon tại nhà chuẩn quán không bị đắng: 1. Chọn bơ sáp 034 hoặc Booth chín tới, bóc sạch màng lụa nâu quanh hạt và không cạo sát lớp vỏ xanh sẫm; 2. Xay lạnh dứt khoát trong 45 - 60 giây, tuyệt đối không đun nấu hoặc xay quá lâu gây nóng làm bơ tách dầu và đắng hậu; 3. Dằn 1/6 thìa cà phê muối tinh để làm nổi bật vị béo thanh mà không ngấy; 4. Ướp lạnh thịt bơ và ly trước khi múc để kem giữ màu xanh tươi và lâu tan.',
+    recommendedSauce:
+      'Rưới nhẹ sữa đặc có đường lên mặt ly, dùng kèm 1 - 2 viên kem dừa (hoặc kem vani), dừa khô giòn rụm, dừa tươi nạo sợi và đậu phộng rang giã dập.',
+  },
+  'khoai-lang-lac-pho-mai': {
+    dishId: 'khoai-lang-lac-pho-mai',
+    dishName: 'Khoai Lang Lắc Phô Mai',
+    seoTitle: 'Cách Làm Khoai Lang Lắc Phô Mai Đơn Giản Siêu Ngon',
+    description:
+      'Hướng dẫn cách làm khoai lang lắc phô mai đơn giản siêu ngon tại nhà: bí quyết chọn khoai lang vàng ruột bở, ngâm muối thấm khô áo lớp bột chiên giòn mỏng và chiên 2 lửa giúp vỏ ngoài giòn rụm lâu không ỉu, bên trong bùi ngọt tự nhiên rồi lắc đều bột phô mai cam béo mặn thơm lừng.',
+    prepTime: '20 phút',
+    cookTime: '15 phút',
+    totalTime: '35 phút',
+    servings: '3 - 4 người ăn',
+    difficulty: 'Dễ',
+    calories: '320 kcal',
+    ratingValue: '4.9',
+    reviewCount: 465,
+    ingredients: [
+      {
+        category: 'Nguyên liệu khoai lang & áo bột giòn lâu',
+        items: [
+          '600g khoai lang vàng ruột bở (khoai lang Nhật hoặc khoai lang nghệ ít xơ, giữ độ giòn lâu)',
+          '40g bột chiên giòn khô (hoặc trộn 25g bột năng + 15g bột bắp giúp vỏ giòn xốp)',
+          '1 thìa cà phê muối hạt mịn + 1 lít nước sạch để ngâm khoai ra hết nhựa',
+          '500ml dầu ăn sạch (chiên ngập dầu để khoai chín đều không ngấm dầu)',
+        ],
+      },
+      {
+        category: 'Bột phô mai lắc & sốt chấm ăn kèm',
+        items: [
+          '35g - 40g bột phô mai cam Hàn Quốc (loại mịn dễ bám, vị béo mặn ngọt hài hòa)',
+          '1/2 thìa cà phê bột xí muội hoặc ớt bột ngọt (tùy chọn tăng hương vị)',
+          '2 thìa canh tương ớt + 2 thìa canh sốt Mayonnaise chấm kèm',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Gọt vỏ, cắt thanh đều và ngâm nước muối loại bỏ nhựa khoai',
+        time: '15 phút',
+        heat: 'Nhiệt độ phòng',
+        goal: 'Thanh khoai sạch nhựa không bị thâm đen, ráo khô hoàn toàn để bột bám mỏng đều và không bắn dầu',
+        actionPoints: [
+          'Gọt sạch vỏ 600g khoai lang, cắt thành thanh dài khoảng 6 - 7cm với tiết diện vuông đều 1 x 1cm để khoai chín cùng lúc.',
+          'Ngâm ngay khoai vào thau nước pha 1 thìa cà phê muối khoảng 15 phút cho ra hết nhựa trắng, sau đó vớt ra rửa lại bằng nước sạch.',
+          'Đổ khoai ra rổ để thật ráo rồi dùng khăn giấy sạch thấm khô hoàn toàn bề mặt từng thanh khoai.',
+        ],
+        description:
+          'Gọt vỏ khoai lang, cắt thanh dài đều cỡ ngón tay út rồi ngâm nước muối loãng 15 phút cho hết nhựa và không thâm. Rửa lại nước sạch, để ráo và thấm thật khô mặt khoai.',
+        tip: 'Nên ưu tiên khoai lang Nhật hoặc khoai lang nghệ ruột bở thay vì khoai quá nhiều mật nước vì khoai bở giúp lớp vỏ giòn rụm lâu gấp đôi mà không bị mềm ỉu.',
+      },
+      {
+        step: 2,
+        title: 'Áo lớp bột mỏng và chiên lửa 1 cho khoai chín bùi bên trong',
+        time: '8 phút',
+        heat: 'Lửa vừa (dầu khoảng 150 - 160°C)',
+        goal: 'Khoai chín mềm bùi tận lõi, bề mặt se định hình lớp áo bột mỏng nhưng chưa sậm màu',
+        actionPoints: [
+          'Cho khoai đã thấm khô vào tô lớn, rắc từ từ 40g bột chiên giòn (hoặc hỗn hợp bột năng + bột bắp) rồi xóc nhẹ cho bột áo một lớp thật mỏng quanh thanh khoai, rũ bỏ phần bột dư.',
+          'Đun nóng dầu ăn trong chảo sâu lòng ở lửa vừa (~150 - 160°C, thử đầu đũa thấy sủi tăm nhẹ).',
+          'Thả khoai vào chiên ngập dầu 4 - 5 phút đến khi thanh khoai chín mềm và lớp vỏ se lại hơi vàng nhạt thì vớt ra khay lót giấy thấm dầu, để nguội bớt 5 - 10 phút.',
+        ],
+        description:
+          'Xóc khoai khô với lớp bột chiên giòn thật mỏng rồi rũ bỏ bột thừa. Chiên ngập dầu lần 1 ở lửa vừa 4 - 5 phút cho khoai chín bùi bên trong và se mặt ngoài thì vớt ra để ráo, nghỉ 5 - 10 phút.',
+      },
+      {
+        step: 3,
+        title: 'Chiên lửa 2 tạo lớp vỏ vàng rụm giòn tan suốt nhiều giờ',
+        time: '4 phút',
+        heat: 'Lửa vừa lớn (dầu nóng già ~180°C)',
+        goal: 'Đẩy bớt hơi ẩm và dầu thừa ra ngoài, tạo lớp vỏ vàng ươm giòn rụm chuẩn quán',
+        actionPoints: [
+          'Đun nóng dầu lên khoảng 180°C (bọt khí sủi mạnh quanh đầu đũa).',
+          'Cho toàn bộ khoai đã nghỉ vào chiên nhanh lần 2 trong 1.5 - 2 phút, đảo nhẹ đều tay đến khi vỏ ngoài chuyển màu vàng ruộm giòn rụm.',
+          'Vớt ngay khoai ra rổ lưới inox hoặc khay có giấy thấm dầu, chờ 1 - 2 phút cho ráo hẳn dầu thừa và hạ nhiệt xuống còn ấm nóng.',
+        ],
+        description:
+          'Làm nóng dầu ở lửa vừa lớn (~180°C), thả khoai vào chiên nhanh lần 2 khoảng 1.5 - 2 phút đến khi vàng giòn rụm. Vớt ra giấy thấm dầu 1 - 2 phút cho ráo sạch dầu thừa.',
+        tip: 'Kỹ thuật chiên 2 lửa giúp hơi nước thoát hết ra ngoài ở lần nghỉ giữa hai lượt chiên, nhờ đó khoai giữ được độ giòn tan rất lâu sau khi lắc phô mai.',
+      },
+      {
+        step: 4,
+        title: 'Lắc bột phô mai khi khoai còn ấm nóng và thưởng thức',
+        time: '3 phút',
+        heat: 'Dùng nóng giòn',
+        goal: 'Bột phô mai bám đều tăm tắp từng thanh khoai, khô tơi đẹp mắt không bị vón cục bết dầu',
+        actionPoints: [
+          'Khi khoai vừa ráo dầu và còn ấm nóng, cho khoai vào hộp nhựa có nắp đậy (hoặc túi giấy sạch) cùng 35 - 40g bột phô mai cam.',
+          'Đậy kín nắp hộp và lắc đều tay theo chiều lên xuống khoảng 10 - 15 giây để bột phô mai phủ kín mọi mặt khoai.',
+          'Trút khoai lang lắc phô mai ra đĩa, thưởng thức ngay khi còn nóng giòn cùng tương ớt hoặc sốt Mayonnaise.',
+        ],
+        description:
+          'Khi khoai vừa ráo dầu và còn ấm nóng, cho vào hộp có nắp cùng 35 - 40g bột phô mai cam (thêm xíu bột xí muội nếu thích), đậy kín lắc đều 10 - 15 giây rồi bày ra đĩa thưởng thức cùng tương ớt hoặc Mayonnaise.',
+        tip: 'Không lắc bột phô mai khi khoai còn sũng dầu (sẽ bị bết dính thành mảng) hoặc khi đã nguội hẳn (bột khó bám vào vỏ khoai).',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết làm Khoai Lang Lắc Phô Mai đơn giản siêu ngon giòn lâu không ỉu: 1. Chọn khoai lang Nhật hoặc khoai lang nghệ ruột bở ít nước; 2. Ngâm nước muối loãng và thấm thật khô trước khi áo một lớp bột mỏng giúp vỏ giòn xốp mà không bị dày bột; 3. Bắt buộc chiên 2 lửa với khoảng nghỉ 5 - 10 phút ở giữa để khoai thoát hơi ẩm hoàn toàn; 4. Chỉ lắc bột phô mai sau khi thấm ráo dầu 1 - 2 phút lúc khoai còn ấm nóng để bột bám đều, khô tơi không vón cục.',
+    recommendedSauce:
+      'Chấm trực tiếp với tương ớt cay dịu hoặc hỗn hợp sốt Mayonnaise pha tương ớt béo ngậy rất hợp vị.',
+  },
+  'bap-xao-bo-tep-mo-hanh': {
+    dishId: 'bap-xao-bo-tep-mo-hanh',
+    dishName: 'Bắp Xào Bơ Tép Mỡ Hành',
+    seoTitle: 'Cách Làm Bắp Xào Bơ Tép Mỡ Hành Thơm Ngon',
+    description:
+      'Hướng dẫn cách làm bắp xào bơ tép mỡ hành thơm ngon chuẩn vị đường phố tại nhà: bí quyết luộc sơ hạt bắp Mỹ pha bắp nếp cho căng mọng, ngâm rửa tép khô bớt mặn trước khi rang thơm đỏ au cùng bơ thực vật thơm béo và rưới mỡ hành xanh mướt.',
+    prepTime: '15 phút',
+    cookTime: '10 phút',
+    totalTime: '25 phút',
+    servings: '2 - 3 người ăn',
+    difficulty: 'Dễ',
+    calories: '350 kcal',
+    ratingValue: '4.9',
+    reviewCount: 438,
+    ingredients: [
+      {
+        category: 'Nguyên liệu bắp xào & tép khô chuẩn vị',
+        items: [
+          '2 trái bắp Mỹ ngọt tách hạt (hoặc 1 trái bắp Mỹ + 1 trái bắp nếp, khoảng 380g hạt bắp tươi)',
+          '40g tép khô (ruốc khô loại ngon, màu hồng đỏ tự nhiên không tẩm phẩm màu)',
+          '3 thìa canh bơ thực vật (bơ Tường An hoặc bơ lạt thơm béo)',
+          '1 thìa canh tỏi băm nhỏ hoặc hành tím băm thơm',
+          '15g hành phi giòn vàng để rắc mặt',
+        ],
+      },
+      {
+        category: 'Phần mỡ hành xanh mướt & gia vị nêm nếm',
+        items: [
+          '40g hành lá tươi (chọn nhiều phần lá xanh, thái nhỏ) + 3 thìa canh dầu ăn',
+          '1 thìa canh đường cát trắng',
+          '1/2 thìa canh nước mắm ngon (hoặc 1/2 thìa cà phê muối hạt)',
+          '1/2 thìa cà phê hạt nêm + 1/4 thìa cà phê tiêu xay',
+          '1 thìa canh tương ớt (hoặc sốt Mayonnaise chấm/xịt kèm khi ăn)',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Luộc sơ hạt bắp căng mọng & ngâm rửa sạch tép khô cho bớt mặn',
+        time: '10 phút',
+        heat: 'Lửa vừa rồi vớt ráo',
+        goal: 'Hạt bắp chín dẻo căng tròn từ bên trong không bị teo khô khi xào; tép khô sạch sạn, mềm dai không mặn chát',
+        actionPoints: [
+          'Tách hạt 2 trái bắp tươi (nếu phối 1 bắp Mỹ + 1 bắp nếp sẽ vừa giòn ngọt vừa dẻo bùi), rửa sạch và bỏ hết râu bắp.',
+          'Đun sôi nồi nước với 1/2 thìa cà phê muối, thả hạt bắp vào luộc nhanh 3 - 4 phút cho hạt chín tới căng mọng rồi vớt ra rổ để thật ráo nước.',
+          'Tép khô nhặt bỏ tạp chất, rửa nhanh qua nước sạch rồi ngâm nước ấm 5 phút cho mềm dịu bớt mặn, sau đó vắt nhẹ để thật ráo.',
+        ],
+        description:
+          'Tách hạt bắp tươi rửa sạch rồi luộc sơ trong nước sôi có chút muối 3 - 4 phút cho hạt bắp căng mọng, vớt ra để thật ráo. Tép khô rửa sạch, ngâm nước ấm 5 phút cho bớt mặn và mềm rồi vắt ráo.',
+        tip: 'Bắp bắt buộc luộc sơ trước khi xào để hạt bắp ngậm đủ ẩm, khi lên chảo bơ sẽ căng bóng ngọt mọng thay vì bị săn quắt hay sượng sáp.',
+      },
+      {
+        step: 2,
+        title: 'Làm chén mỡ hành xanh mướt thơm nức không bị thâm',
+        time: '3 phút',
+        heat: 'Dầu sôi già rồi tắt bếp',
+        goal: 'Hành lá chín tái giữ trọn màu xanh ngọc bắt mắt và vị ngọt thanh tự nhiên',
+        actionPoints: [
+          'Cho 40g hành lá thái nhỏ vào chén chịu nhiệt cùng 1/4 thìa cà phê đường và 1/6 thìa cà phê muối (chút đường giúp hành giữ màu xanh tươi lâu hơn).',
+          'Đun nóng già 3 thìa canh dầu ăn đến khi bốc khói nhẹ thì tắt bếp, múc 2 - 3 thìa dầu nóng rưới trực tiếp lên chén hành lá rồi đảo đều ngay.',
+        ],
+        description:
+          'Cho hành lá thái nhỏ vào chén cùng xíu muối và đường, sau đó rưới 2 - 3 thìa canh dầu ăn vừa đun sôi già vào đảo đều để mỡ hành xanh mướt thơm lừng.',
+      },
+      {
+        step: 3,
+        title: 'Phi thơm tỏi rang tép đỏ au & xào bắp thấm đẫm bơ béo ngậy',
+        time: '5 phút',
+        heat: 'Lửa vừa rồi lửa vừa lớn',
+        goal: 'Tép khô giòn thơm không cháy khét; từng hạt bắp áo đều lớp bơ óng vàng và thấm vị mặn ngọt hài hòa',
+        actionPoints: [
+          'Cho 1 thìa canh dầu ăn và 1 thìa canh bơ thực vật vào chảo (pha chút dầu ăn trước giúp bơ không bị cháy đen), phi thơm 1 thìa canh tỏi băm.',
+          'Trút tép khô vào đảo đều ở lửa vừa 1 - 2 phút cùng 1/2 thìa cà phê đường và 1/2 thìa cà phê tương ớt cho tép săn thơm đỏ au, rồi trút riêng ra chén.',
+          'Tiếp tục cho 2 thìa canh bơ còn lại vào chảo, trút toàn bộ hạt bắp đã ráo nước vào xào lửa vừa lớn 2 - 3 phút. Nêm 1 thìa canh đường (tùy độ ngọt của bắp), 1/2 thìa canh nước mắm ngon và 1/2 thìa cà phê hạt nêm đảo đều tay cho bơ và gia vị quyện bóng từng hạt bắp.',
+        ],
+        description:
+          'Pha chút dầu ăn với bơ để phi thơm tỏi, cho tép khô vào đảo săn thơm đỏ au với chút đường và tương ớt rồi trút riêng ra. Cho thêm 2 thìa canh bơ vào chảo, xào bắp lửa vừa lớn 2 - 3 phút cùng đường, nước mắm và hạt nêm cho thơm béo đậm đà.',
+        tip: 'Không xào bơ hoàn toàn không có dầu ăn ở nhiệt cao và không cho tép khô vào đảo chung quá lâu từ đầu để tránh bơ cháy khét hoặc tép bị cứng sậm màu.',
+      },
+      {
+        step: 4,
+        title: 'Trộn đều tép khô với mỡ hành xanh mướt & thưởng thức nóng',
+        time: '2 phút',
+        heat: 'Tắt bếp khi trộn mỡ hành',
+        goal: 'Món bắp xào bơ tép mỡ hành dậy mùi thơm lừng, giữ màu vàng xanh đỏ hài hòa và nóng hổi chuẩn quán',
+        actionPoints: [
+          'Khi hạt bắp đã áo bơ bóng mượt và ráo nước, trút phần tép khô đã xào thơm vào đảo chung 30 giây.',
+          'Rưới 2 thìa canh mỡ hành xanh mướt vào đảo nhanh tay 2 - 3 lượt rồi tắt bếp ngay để hành giữ màu xanh đẹp.',
+          'Múc bắp xào ra đĩa, rưới thêm chút mỡ hành, rắc hành phi giòn và tiêu xay lên trên. Dùng nóng kèm tương ớt hoặc sốt Mayonnaise.',
+        ],
+        description:
+          'Cho tép khô đã rang vào chảo bắp đảo đều 30 giây, rưới mỡ hành xanh mướt vào trộn nhanh tay rồi tắt bếp. Múc ra đĩa, rắc hành phi giòn, tiêu xay và thưởng thức nóng cùng tương ớt hoặc sốt Mayonnaise.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết làm Bắp Xào Bơ Tép Mỡ Hành thơm ngon chuẩn vị đường phố: 1. Luộc sơ hạt bắp 3 - 4 phút với chút muối rồi để ráo trước khi xào để hạt bắp căng mọng không bị teo khô; 2. Rửa và ngâm tép khô nước ấm 5 phút cho mềm dịu bớt mặn rồi xào riêng cho thơm trước khi trộn; 3. Pha chút dầu ăn trước khi đun chảy bơ thực vật giúp bơ thơm ngậy mà không cháy khét; 4. Chỉ cho mỡ hành vào đảo ở bước cuối ngay khi tắt bếp để giữ trọn màu xanh mướt.',
+    recommendedSauce:
+      'Xịt hoặc chấm kèm tương ớt cay dịu và sốt Mayonnaise béo nhẹ; có thể rắc thêm hành phi giòn hoặc chà bông tùy sở thích.',
+  },
+  'trung-cut-lon-xao-me': {
+    dishId: 'trung-cut-lon-xao-me',
+    dishName: 'Cút Lộn Xào Me',
+    seoTitle: 'Cách Làm Cút Lộn Xào Me Siêu Ngon Tại Nhà',
+    description:
+      'Hướng dẫn cách làm cút lộn xào me siêu ngon tại nhà chuẩn vị đường phố: bí quyết luộc trứng cút lộn vừa chín béo ngậy không vỡ, áo lớp bột mỏng chống nát khi xào và nấu sốt me chua ngọt sánh bóng đậm đà ăn kèm rau răm, hành phi, đậu phộng rang giòn bùi.',
+    prepTime: '15 phút',
+    cookTime: '15 phút',
+    totalTime: '30 phút',
+    servings: '3 - 4 người ăn',
+    difficulty: 'Dễ',
+    calories: '330 kcal',
+    ratingValue: '4.9',
+    reviewCount: 452,
+    ingredients: [
+      {
+        category: 'Nguyên liệu chính & rau thơm ăn kèm',
+        items: [
+          '25 quả trứng cút lộn tươi (chọn quả ấp vừa lứa để phần mề mềm béo, không bị già)',
+          '1.5 thìa canh bột năng hoặc bột chiên giòn khô (tùy chọn giúp áo se mặt trứng không nát khi đảo sốt)',
+          '1 bó rau răm tươi nhặt rửa sạch, thái rối vừa ăn',
+          '30g đậu phộng rang vàng giã dập vừa + 20g hành phi giòn thơm',
+          '1 trái ớt sừng hoặc ớt hiểm thái lát (kèm tóp mỡ giòn hoặc bánh mì chấm sốt tùy thích)',
+        ],
+      },
+      {
+        category: 'Phần sốt me chua ngọt đậm đà & gia vị phi thơm',
+        items: [
+          '50g me chín không hạt (me vắt) + 100ml nước sôi nóng để dầm lọc lấy nước cốt me',
+          '3 thìa canh đường cát trắng (hoặc đường thốt nốt cho màu sốt nâu bóng đẹp)',
+          '1.5 thìa canh nước mắm ngon truyền thống',
+          '1.5 thìa canh tương ớt + 1/2 thìa cà phê hạt nêm',
+          '1 thìa canh tỏi băm + 1 thìa canh hành tím băm + vài lát gừng tươi thái chỉ',
+          '2 thìa canh dầu ăn sạch (dùng áp chảo se mặt trứng và phi thơm hành tỏi)',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Luộc trứng cút lộn vừa chín béo bùi & bóc vỏ giữ nguyên nước ngọt',
+        time: '12 phút',
+        heat: 'Lửa vừa rồi hạ lửa nhỏ',
+        goal: 'Trứng chín tới mềm béo, không nứt vỡ khi luộc và giữ được phần nước ngọt tự nhiên bên trong',
+        actionPoints: [
+          'Rửa sạch nhẹ nhàng vỏ ngoài 25 quả trứng cút lộn, cho vào nồi ngập nước lạnh cùng 1/2 thìa cà phê muối (giúp trứng dễ bóc vỏ hơn).',
+          'Đặt lên bếp đun lửa vừa đến khi nước sôi lăn tăn thì hạ lửa nhỏ luộc thêm 6 - 7 phút cho trứng chín tới vừa béo.',
+          'Tắt bếp, vớt trứng ngâm vào tô nước lạnh 5 phút rồi bóc vỏ nhẹ tay vào chén riêng, giữ lại cả phần nước ngọt chảy ra từ trứng.',
+        ],
+        description:
+          'Rửa sạch trứng cút lộn, luộc ngập nước với chút muối ở lửa nhỏ sau khi sôi khoảng 6 - 7 phút rồi ngâm nước lạnh cho dễ bóc. Bóc vỏ nhẹ tay giữ lại nước ngọt của trứng.',
+        tip: 'Không đun lửa quá lớn khiến trứng va đập vỡ vỏ khi luộc và không luộc quá lâu làm phần con bị khô cứng.',
+      },
+      {
+        step: 2,
+        title: 'Ngâm lọc nước cốt me sánh mịn & pha sẵn chén sốt chua ngọt',
+        time: '5 phút',
+        heat: 'Nước sôi nóng',
+        goal: 'Nước cốt me sánh mịn không lẫn xơ hạt, chén sốt cân bằng hoàn hảo 4 vị chua - ngọt - mặn - cay',
+        actionPoints: [
+          'Cho 50g me vắt vào chén cùng 100ml nước sôi nóng, ngâm 5 phút rồi dùng thìa dầm nhuyễn, lọc qua rây bỏ hạt và xơ me.',
+          'Pha trực tiếp vào chén nước cốt me: 3 thìa canh đường, 1.5 thìa canh nước mắm ngon, 1.5 thìa canh tương ớt và 1/2 thìa cà phê hạt nêm, khuấy tan đều.',
+        ],
+        description:
+          'Ngâm 50g me vắt với 100ml nước sôi nóng rồi lọc bỏ hạt lấy nước cốt me. Hòa tan sẵn đường, nước mắm ngon, tương ớt và hạt nêm vào nước cốt me để sốt đậm đà hài hòa.',
+      },
+      {
+        step: 3,
+        title: 'Áo bột chiên sơ trứng (tùy chọn) & nấu sốt me sánh kẹo',
+        time: '6 phút',
+        heat: 'Lửa vừa nhỏ',
+        goal: 'Trứng cút lộn săn nhẹ không bị bở nát khi đảo; sốt me sánh quyện bóng mượt thơm mùi hành tỏi phi',
+        actionPoints: [
+          'Áo nhẹ trứng cút lộn (đã để ráo nước) qua 1.5 thìa canh bột năng/bột chiên giòn khô, rũ sạch bột dư rồi chiên sơ trên chảo dầu 30 - 45 giây cho bề mặt trứng hơi se lại, vớt ra đĩa (bước này giúp trứng giữ nguyên hình dáng đẹp mắt khi xào sốt).',
+          'Chắt bớt dầu chỉ giữ lại 1.5 thìa canh trong chảo, phi thơm 1 thìa canh tỏi băm, 1 thìa canh hành tím băm và vài sợi gừng tươi khử tanh.',
+          'Đổ chén sốt me đã pha cùng phần nước ngọt của trứng vào chảo, đun lửa vừa nhỏ 2 - 3 phút vừa khuấy nhẹ đến khi sốt sôi sánh sệt lại thì nêm nếm lại cho vừa khẩu vị.',
+        ],
+        description:
+          'Lăn trứng cút lộn qua lớp bột mỏng rồi chiên sơ nhanh 30 - 45 giây cho se mặt, vớt ra riêng. Phi thơm hành tỏi băm với chút gừng sợi, trút sốt me vào đun lửa nhỏ 2 - 3 phút đến khi sánh kẹo.',
+        tip: 'Thêm vài lát gừng thái chỉ phi cùng hành tỏi là mẹo giúp món cút lộn xào me dậy mùi ấm nồng, không hề bị tanh dù ăn lúc nguội bớt.',
+      },
+      {
+        step: 4,
+        title: 'Rim thấm trứng cút lộn với sốt me, rắc rau răm & đậu phộng thưởng thức',
+        time: '3 phút',
+        heat: 'Lửa nhỏ',
+        goal: 'Từng quả trứng thấm đẫm sốt me nâu óng ánh, dậy mùi rau răm, hành phi và đậu phộng giòn bùi',
+        actionPoints: [
+          'Trút toàn bộ trứng cút lộn vào chảo sốt me, lắc chảo hoặc đảo nhẹ tay 2 phút ở lửa nhỏ cho sốt bám đều quanh từng quả trứng rồi tắt bếp.',
+          'Múc cút lộn xào me nóng hổi ra đĩa sâu lòng, rắc ngập rau răm thái rối, hành phi giòn vàng, đậu phộng rang giã dập và vài lát ớt tươi.',
+          'Thưởng thức ngay khi còn nóng ấm cùng muối tiêu chanh ớt hoặc chấm bánh mì giòn rụm đều cực kỳ bắt vị.',
+        ],
+        description:
+          'Cho trứng cút lộn vào chảo sốt me đảo nhẹ tay ở lửa nhỏ 2 phút cho thấm đều sốt sánh bóng rồi tắt bếp. Bày ra đĩa, rắc rau răm, hành phi, đậu phộng rang và ớt lát để thưởng thức nóng.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết làm Cút Lộn Xào Me siêu ngon tại nhà chuẩn quán: 1. Luộc trứng với chút muối ở lửa nhỏ sau khi sôi 6 - 7 phút và ngâm nước lạnh giúp bóc vỏ dễ dàng, giữ nguyên bọc nước ngọt bên trong; 2. Lăn sơ trứng qua lớp bột mỏng áp chảo 30 - 45 giây giúp trứng không bị nát vỡ và ôm sốt me cực quyện; 3. Phi hành tỏi kèm vài lát gừng sợi giúp khử hoàn toàn mùi tanh đặc trưng của trứng lộn; 4. Cân chỉnh độ chua ngọt từ nước cốt me tươi và đường, nước mắm trước khi thả trứng vào rim lửa nhỏ 2 phút.',
+    recommendedSauce:
+      'Chấm kèm muối tiêu chanh ớt xanh hoặc chuẩn bị thêm bánh mì nóng giòn chấm phần sốt me chua ngọt sánh mịn.',
+  },
 };
 
 /**

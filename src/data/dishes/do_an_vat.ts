@@ -206,9 +206,9 @@ export const DO_AN_VAT_DISHES: Dish[] = [
     priceRange: '20.000đ - 35.000đ',
     estimatedPrice: 25000,
     calories: '250 - 350 kcal',
-    description: 'Ly chè đầy đặn với đậu đỏ bùi bở, thạch sương sáo thanh mát, hạt sen, trân châu dai giòn và nước cốt dừa béo ngậy đá xay mát lạnh.',
+    description: 'Hướng dẫn cách nấu chè thập cẩm thơm ngon chuẩn vị ba miền: đậu đỏ ninh mềm bở, đậu xanh béo bùi, hạt sen bở thơm, thạch sương sáo mát lạnh cùng trân châu dai giòn, quyện nước cốt dừa sánh mịn, đậu phộng rang và đá bào giải nhiệt.',
     image: 'https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=800&auto=format&fit=crop&q=80',
-    popularTags: ['Chè thập cẩm', 'Tráng miệng', 'Giải nhiệt', 'Ăn vặt giải khát'],
-    searchKeyword: 'Chè thập cẩm',
+    popularTags: ['Chè thập cẩm', 'Nước cốt dừa sánh béo', 'Giải nhiệt mùa hè'],
+    searchKeyword: 'Cách nấu chè thập cẩm thơm ngon',
   },
 ];

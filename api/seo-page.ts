@@ -139,6 +139,11 @@ const INTERNAL_LINK_REWRITES: Record<string, string> = {
   '/cach-lam-banh-chuoi-nuong': '/cach-lam-banh-chuoi-nuong-nuoc-cot-dua',
   '/cach-nau-banh-chuoi-nuong': '/cach-lam-banh-chuoi-nuong-nuoc-cot-dua',
   '/cach-nau-banh-chuoi-nuong-nuoc-cot-dua': '/cach-lam-banh-chuoi-nuong-nuoc-cot-dua',
+  '/cach-nau-che-thap-cam-ba-mien': '/cach-nau-che-thap-cam-thom-ngon',
+  '/cach-lam-che-thap-cam-ba-mien': '/cach-nau-che-thap-cam-thom-ngon',
+  '/cach-lam-che-thap-cam-thom-ngon': '/cach-nau-che-thap-cam-thom-ngon',
+  '/cach-nau-che-thap-cam': '/cach-nau-che-thap-cam-thom-ngon',
+  '/cach-lam-che-thap-cam': '/cach-nau-che-thap-cam-thom-ngon',
 };
 
 function normalizeInternalHref(raw: string): string {
@@ -1228,6 +1233,15 @@ const EXPLICIT_301_REDIRECTS: Record<string, string> = {
   '/cach-nau-banh-chuoi-nuong-cot-dua-thom-ngon': '/cach-lam-banh-chuoi-nuong-nuoc-cot-dua',
   '/cach-lam-banh-chuoi-nuong-cot-dua-thom-ngon-do-dep-deo-mem-de-lam': '/cach-lam-banh-chuoi-nuong-nuoc-cot-dua',
   '/cach-nau-banh-chuoi-nuong-cot-dua-thom-ngon-do-dep-deo-mem-de-lam': '/cach-lam-banh-chuoi-nuong-nuoc-cot-dua',
+  '/che-thap-cam-ba-mien': '/cach-nau-che-thap-cam-thom-ngon',
+  '/che-thap-cam': '/cach-nau-che-thap-cam-thom-ngon',
+  '/cach-lam-che-thap-cam-thom-ngon': '/cach-nau-che-thap-cam-thom-ngon',
+  '/cach-nau-che-thap-cam-ba-mien': '/cach-nau-che-thap-cam-thom-ngon',
+  '/cach-lam-che-thap-cam-ba-mien': '/cach-nau-che-thap-cam-thom-ngon',
+  '/cach-nau-che-thap-cam': '/cach-nau-che-thap-cam-thom-ngon',
+  '/cach-lam-che-thap-cam': '/cach-nau-che-thap-cam-thom-ngon',
+  '/cach-lam-che-thap-cam-dam-da-cay-nong-ben-moi-chuan-quan': '/cach-nau-che-thap-cam-thom-ngon',
+  '/cach-nau-che-thap-cam-dam-da-cay-nong-ben-moi-chuan-quan': '/cach-nau-che-thap-cam-thom-ngon',
 };
 
 const AI_ADVISOR_FAQS: Array<{ question: string; answer: string }> = [

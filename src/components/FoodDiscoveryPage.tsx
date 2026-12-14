@@ -1348,7 +1348,8 @@ export const FoodDiscoveryPage: React.FC<FoodDiscoveryPageProps> = ({
             totalTime: totalDurationIso,
             datePublished: '2024-01-15T08:00:00+07:00',
             dateModified:
-              selectedRecipeDish.id === 'banh-chuoi-nuong-nuoc-cot-dua'
+              selectedRecipeDish.id === 'banh-chuoi-nuong-nuoc-cot-dua' ||
+              selectedRecipeDish.id === 'che-thap-cam-ba-mien'
                 ? '2026-12-14T00:00:00+07:00'
                 : selectedRecipeDish.id === 'kem-bo-da-lat' ||
               selectedRecipeDish.id === 'khoai-lang-lac-pho-mai' ||

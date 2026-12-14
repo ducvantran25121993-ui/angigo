@@ -170,7 +170,8 @@ export const CURATED_RECIPE_SEO_TITLES: Record<string, string> = {
   "trung-cut-lon-xao-me": "Cách Làm Cút Lộn Xào Me Siêu Ngon Tại Nhà",
   "banh-flan-caramen-cafe": "Cách Làm Bánh Flan Caramen Cà Phê Thơm Ngon",
   "bingsu-dau-tay-tuyet": "Cách Làm Bingsu Dâu Tây Tuyết Siêu Ngon Tại Nhà",
-  "xoai-non-lac-muoi-tom": "Cách Làm Xoài Non Lắc Muối Tôm Giòn Ngon"
+  "xoai-non-lac-muoi-tom": "Cách Làm Xoài Non Lắc Muối Tôm Giòn Ngon",
+  "che-thap-cam-ba-mien": "Cách Nấu Chè Thập Cẩm Thơm Ngon"
 };
 
 /**
@@ -480,6 +481,8 @@ export const CUSTOM_RECIPE_SLUGS: Record<string, string> = {
   'xoai-non-lac-muoi-tom': 'cach-lam-xoai-non-lac-muoi-tom',
   'xoai-lac-muoi-tom': 'cach-lam-xoai-non-lac-muoi-tom',
   'xoai-non-lac': 'cach-lam-xoai-non-lac-muoi-tom',
+  'che-thap-cam-ba-mien': 'cach-nau-che-thap-cam-thom-ngon',
+  'che-thap-cam': 'cach-nau-che-thap-cam-thom-ngon',
   'bun-mam-mien-tay': 'cach-nau-bun-mam-mien-tay',
   'bun-nuoc-leo-soc-trang': 'cach-nau-bun-nuoc-leo-soc-trang',
   'canh-chua-ca-loc': 'cach-nau-canh-chua-ca-loc',
@@ -1862,6 +1865,16 @@ export const RECIPE_SLUG_ALIASES: Record<string, string> = {
   'cach-nau-xoai-non-lac-muoi-tom-gion-ngon': 'xoai-non-lac-muoi-tom',
   'cach-lam-xoai-non-lac-muoi-tom-dam-da-cay-nong-ben-moi-chuan-quan': 'xoai-non-lac-muoi-tom',
   'cach-nau-xoai-non-lac-muoi-tom-dam-da-cay-nong-ben-moi-chuan-quan': 'xoai-non-lac-muoi-tom',
+  'che-thap-cam-ba-mien': 'che-thap-cam-ba-mien',
+  'che-thap-cam': 'che-thap-cam-ba-mien',
+  'cach-nau-che-thap-cam-thom-ngon': 'che-thap-cam-ba-mien',
+  'cach-lam-che-thap-cam-thom-ngon': 'che-thap-cam-ba-mien',
+  'cach-nau-che-thap-cam-ba-mien': 'che-thap-cam-ba-mien',
+  'cach-lam-che-thap-cam-ba-mien': 'che-thap-cam-ba-mien',
+  'cach-nau-che-thap-cam': 'che-thap-cam-ba-mien',
+  'cach-lam-che-thap-cam': 'che-thap-cam-ba-mien',
+  'cach-lam-che-thap-cam-dam-da-cay-nong-ben-moi-chuan-quan': 'che-thap-cam-ba-mien',
+  'cach-nau-che-thap-cam-dam-da-cay-nong-ben-moi-chuan-quan': 'che-thap-cam-ba-mien',
 };
 
 /**

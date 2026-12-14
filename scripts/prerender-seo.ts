@@ -1173,6 +1173,15 @@ async function generateStaticHtmlPages() {
     '/cach-nau-banh-chuoi-nuong-cot-dua-thom-ngon': '/cach-lam-banh-chuoi-nuong-nuoc-cot-dua',
     '/cach-lam-banh-chuoi-nuong-cot-dua-thom-ngon-do-dep-deo-mem-de-lam': '/cach-lam-banh-chuoi-nuong-nuoc-cot-dua',
     '/cach-nau-banh-chuoi-nuong-cot-dua-thom-ngon-do-dep-deo-mem-de-lam': '/cach-lam-banh-chuoi-nuong-nuoc-cot-dua',
+    '/che-thap-cam-ba-mien': '/cach-nau-che-thap-cam-thom-ngon',
+    '/che-thap-cam': '/cach-nau-che-thap-cam-thom-ngon',
+    '/cach-lam-che-thap-cam-thom-ngon': '/cach-nau-che-thap-cam-thom-ngon',
+    '/cach-nau-che-thap-cam-ba-mien': '/cach-nau-che-thap-cam-thom-ngon',
+    '/cach-lam-che-thap-cam-ba-mien': '/cach-nau-che-thap-cam-thom-ngon',
+    '/cach-nau-che-thap-cam': '/cach-nau-che-thap-cam-thom-ngon',
+    '/cach-lam-che-thap-cam': '/cach-nau-che-thap-cam-thom-ngon',
+    '/cach-lam-che-thap-cam-dam-da-cay-nong-ben-moi-chuan-quan': '/cach-nau-che-thap-cam-thom-ngon',
+    '/cach-nau-che-thap-cam-dam-da-cay-nong-ben-moi-chuan-quan': '/cach-nau-che-thap-cam-thom-ngon',
   };
   for (const [fromPath, toPath] of Object.entries(EXPLICIT_CONSOLIDATION_REDIRECTS)) {
     addAliasRedirect(fromPath, toPath);

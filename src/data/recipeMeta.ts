@@ -847,6 +847,11 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
     "cookTime": "5 phút",
     "difficulty": "Dễ",
     "seoTitle": "Cách Làm Xoài Non Lắc Muối Tôm Giòn Ngon"
+  },
+  "che-thap-cam-ba-mien": {
+    "cookTime": "40 phút",
+    "difficulty": "Trung bình",
+    "seoTitle": "Cách Nấu Chè Thập Cẩm Thơm Ngon"
   }
 };
 

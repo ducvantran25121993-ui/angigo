@@ -1823,13 +1823,13 @@
     </image:image>
   </url>
   <url>
-    <loc>https://angigio.com/cach-nau-che-thap-cam-ba-mien</loc>
-    <lastmod>2026-09-24</lastmod>
+    <loc>https://angigio.com/cach-nau-che-thap-cam-thom-ngon</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=800&amp;auto=format&amp;fit=crop&amp;q=80</image:loc>
-      <image:title>Cách Làm Chè Thập Cẩm Đậm Đà Cay Nồng, Bén Mồi Chuẩn Quán</image:title>
+      <image:title>Cách Nấu Chè Thập Cẩm Thơm Ngon</image:title>
     </image:image>
   </url>
   <url>
@@ -2610,6 +2610,16 @@
     <image:image>
       <image:loc>https://angigio.com/api/blog-sync?img=vuon-thoi-gian-cafe-kem-1796984196214</image:loc>
       <image:title>Tổng Hợp 19 Quán Cafe Bình Tân Siêu Chill Đẹp Hết Nấc</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://angigio.com/kham-pha-23-quan-cafe-tan-binh-dep-chill-hien-nay</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://angigio.com/images/review-cafe-tan-binh-dep-chill.jpg</image:loc>
+      <image:title>Khám Phá 23 Quán Cafe Tân Bình Đẹp Chill Hiện Nay</image:title>
     </image:image>
   </url>
   <url>

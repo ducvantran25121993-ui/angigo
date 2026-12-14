@@ -3877,6 +3877,96 @@
       "permanent": true
     },
     {
+      "source": "/che-thap-cam-ba-mien",
+      "destination": "/cach-nau-che-thap-cam-thom-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/che-thap-cam-ba-mien/",
+      "destination": "/cach-nau-che-thap-cam-thom-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/che-thap-cam",
+      "destination": "/cach-nau-che-thap-cam-thom-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/che-thap-cam/",
+      "destination": "/cach-nau-che-thap-cam-thom-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-che-thap-cam-thom-ngon",
+      "destination": "/cach-nau-che-thap-cam-thom-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-che-thap-cam-thom-ngon/",
+      "destination": "/cach-nau-che-thap-cam-thom-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-che-thap-cam-ba-mien",
+      "destination": "/cach-nau-che-thap-cam-thom-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-che-thap-cam-ba-mien/",
+      "destination": "/cach-nau-che-thap-cam-thom-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-che-thap-cam-ba-mien",
+      "destination": "/cach-nau-che-thap-cam-thom-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-che-thap-cam-ba-mien/",
+      "destination": "/cach-nau-che-thap-cam-thom-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-che-thap-cam",
+      "destination": "/cach-nau-che-thap-cam-thom-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-che-thap-cam/",
+      "destination": "/cach-nau-che-thap-cam-thom-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-che-thap-cam",
+      "destination": "/cach-nau-che-thap-cam-thom-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-che-thap-cam/",
+      "destination": "/cach-nau-che-thap-cam-thom-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-che-thap-cam-dam-da-cay-nong-ben-moi-chuan-quan",
+      "destination": "/cach-nau-che-thap-cam-thom-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-che-thap-cam-dam-da-cay-nong-ben-moi-chuan-quan/",
+      "destination": "/cach-nau-che-thap-cam-thom-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-che-thap-cam-dam-da-cay-nong-ben-moi-chuan-quan",
+      "destination": "/cach-nau-che-thap-cam-thom-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-che-thap-cam-dam-da-cay-nong-ben-moi-chuan-quan/",
+      "destination": "/cach-nau-che-thap-cam-thom-ngon",
+      "permanent": true
+    },
+    {
       "source": "/cach-lam-bun-mam-mien-tay",
       "destination": "/cach-nau-bun-mam-mien-tay",
       "permanent": true

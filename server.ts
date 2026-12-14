@@ -1307,6 +1307,7 @@ function normalizePostInternalLinks(post: any): any {
       .replace(/https:\/\/angigio\.com(\/blog)?\/cach-nau-trung-cut-lon-xao-me(?=[/?#)"'\s<]|$)/gi, "https://angigio.com/cach-lam-trung-cut-lon-xao-me")
       .replace(/https:\/\/angigio\.com(\/blog)?\/cach-nau-banh-flan-caramen-cafe(?=[/?#)"'\s<]|$)/gi, "https://angigio.com/cach-lam-banh-flan-caramen-cafe")
       .replace(/https:\/\/angigio\.com(\/blog)?\/cach-nau-bingsu-dau-tay-tuyet(?=[/?#)"'\s<]|$)/gi, "https://angigio.com/cach-lam-bingsu-dau-tay-tuyet")
+      .replace(/https:\/\/angigio\.com(\/blog)?\/cach-nau-xoai-non-lac-muoi-tom(?=[/?#)"'\s<]|$)/gi, "https://angigio.com/cach-lam-xoai-non-lac-muoi-tom")
       .replace(/\((\/blog)?\/mon-ngon-tu-thit-ba-chi\)/gi, "(/thit-ba-chi-lam-mon-gi-ngon)")
       .replace(/\((\/blog)?\/mon-ngon-tu-thit-bam\)/gi, "(/thit-bam-lam-mon-gi-ngon)")
       .replace(/\((\/blog)?\/cach-nau-com-bo-xao-can-toi\)/gi, "(/cach-lam-com-bo-xao-can-toi)")
@@ -1316,6 +1317,7 @@ function normalizePostInternalLinks(post: any): any {
       .replace(/\((\/blog)?\/cach-nau-trung-cut-lon-xao-me\)/gi, "(/cach-lam-trung-cut-lon-xao-me)")
       .replace(/\((\/blog)?\/cach-nau-banh-flan-caramen-cafe\)/gi, "(/cach-lam-banh-flan-caramen-cafe)")
       .replace(/\((\/blog)?\/cach-nau-bingsu-dau-tay-tuyet\)/gi, "(/cach-lam-bingsu-dau-tay-tuyet)")
+      .replace(/\((\/blog)?\/cach-nau-xoai-non-lac-muoi-tom\)/gi, "(/cach-lam-xoai-non-lac-muoi-tom)")
       .replace(/href="(\/blog)?\/mon-ngon-tu-thit-ba-chi"/gi, 'href="/thit-ba-chi-lam-mon-gi-ngon"')
       .replace(/href="(\/blog)?\/mon-ngon-tu-thit-bam"/gi, 'href="/thit-bam-lam-mon-gi-ngon"')
       .replace(/href="(\/blog)?\/cach-nau-com-bo-xao-can-toi"/gi, 'href="/cach-lam-com-bo-xao-can-toi"')
@@ -1324,7 +1326,8 @@ function normalizePostInternalLinks(post: any): any {
       .replace(/href="(\/blog)?\/cach-nau-bap-xao-bo-tep-mo-hanh"/gi, 'href="/cach-lam-bap-xao-bo-tep-mo-hanh"')
       .replace(/href="(\/blog)?\/cach-nau-trung-cut-lon-xao-me"/gi, 'href="/cach-lam-trung-cut-lon-xao-me"')
       .replace(/href="(\/blog)?\/cach-nau-banh-flan-caramen-cafe"/gi, 'href="/cach-lam-banh-flan-caramen-cafe"')
-      .replace(/href="(\/blog)?\/cach-nau-bingsu-dau-tay-tuyet"/gi, 'href="/cach-lam-bingsu-dau-tay-tuyet"');
+      .replace(/href="(\/blog)?\/cach-nau-bingsu-dau-tay-tuyet"/gi, 'href="/cach-lam-bingsu-dau-tay-tuyet"')
+      .replace(/href="(\/blog)?\/cach-nau-xoai-non-lac-muoi-tom"/gi, 'href="/cach-lam-xoai-non-lac-muoi-tom"');
 
   const next = { ...post };
   if (typeof next.content === "string") next.content = rewriteText(next.content);
@@ -4647,6 +4650,42 @@ async function startServer() {
     "/cach-nau-bingsu-dau-tay-tuyet-dam-da-cay-nong-ben-moi-chuan-quan/",
   ], (_req, res) => {
     return res.redirect(301, "/cach-lam-bingsu-dau-tay-tuyet");
+  });
+
+  // 301 Permanent Redirect for xoai non lac muoi tom
+  app.get([
+    "/xoai-non-lac-muoi-tom",
+    "/xoai-non-lac-muoi-tom/",
+    "/xoai-lac-muoi-tom",
+    "/xoai-lac-muoi-tom/",
+    "/xoai-non-lac",
+    "/xoai-non-lac/",
+    "/xoai-lac",
+    "/xoai-lac/",
+    "/cach-nau-xoai-non-lac-muoi-tom",
+    "/cach-nau-xoai-non-lac-muoi-tom/",
+    "/cach-lam-xoai-lac-muoi-tom",
+    "/cach-lam-xoai-lac-muoi-tom/",
+    "/cach-nau-xoai-lac-muoi-tom",
+    "/cach-nau-xoai-lac-muoi-tom/",
+    "/cach-lam-xoai-non-lac",
+    "/cach-lam-xoai-non-lac/",
+    "/cach-nau-xoai-non-lac",
+    "/cach-nau-xoai-non-lac/",
+    "/cach-lam-xoai-lac",
+    "/cach-lam-xoai-lac/",
+    "/cach-nau-xoai-lac",
+    "/cach-nau-xoai-lac/",
+    "/cach-lam-xoai-non-lac-muoi-tom-gion-ngon",
+    "/cach-lam-xoai-non-lac-muoi-tom-gion-ngon/",
+    "/cach-nau-xoai-non-lac-muoi-tom-gion-ngon",
+    "/cach-nau-xoai-non-lac-muoi-tom-gion-ngon/",
+    "/cach-lam-xoai-non-lac-muoi-tom-dam-da-cay-nong-ben-moi-chuan-quan",
+    "/cach-lam-xoai-non-lac-muoi-tom-dam-da-cay-nong-ben-moi-chuan-quan/",
+    "/cach-nau-xoai-non-lac-muoi-tom-dam-da-cay-nong-ben-moi-chuan-quan",
+    "/cach-nau-xoai-non-lac-muoi-tom-dam-da-cay-nong-ben-moi-chuan-quan/",
+  ], (_req, res) => {
+    return res.redirect(301, "/cach-lam-xoai-non-lac-muoi-tom");
   });
 
   // 301 Permanent Redirect for bun mam mien tay

@@ -3607,6 +3607,156 @@
       "permanent": true
     },
     {
+      "source": "/xoai-non-lac-muoi-tom",
+      "destination": "/cach-lam-xoai-non-lac-muoi-tom",
+      "permanent": true
+    },
+    {
+      "source": "/xoai-non-lac-muoi-tom/",
+      "destination": "/cach-lam-xoai-non-lac-muoi-tom",
+      "permanent": true
+    },
+    {
+      "source": "/xoai-lac-muoi-tom",
+      "destination": "/cach-lam-xoai-non-lac-muoi-tom",
+      "permanent": true
+    },
+    {
+      "source": "/xoai-lac-muoi-tom/",
+      "destination": "/cach-lam-xoai-non-lac-muoi-tom",
+      "permanent": true
+    },
+    {
+      "source": "/xoai-non-lac",
+      "destination": "/cach-lam-xoai-non-lac-muoi-tom",
+      "permanent": true
+    },
+    {
+      "source": "/xoai-non-lac/",
+      "destination": "/cach-lam-xoai-non-lac-muoi-tom",
+      "permanent": true
+    },
+    {
+      "source": "/xoai-lac",
+      "destination": "/cach-lam-xoai-non-lac-muoi-tom",
+      "permanent": true
+    },
+    {
+      "source": "/xoai-lac/",
+      "destination": "/cach-lam-xoai-non-lac-muoi-tom",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-xoai-non-lac-muoi-tom",
+      "destination": "/cach-lam-xoai-non-lac-muoi-tom",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-xoai-non-lac-muoi-tom/",
+      "destination": "/cach-lam-xoai-non-lac-muoi-tom",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-xoai-lac-muoi-tom",
+      "destination": "/cach-lam-xoai-non-lac-muoi-tom",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-xoai-lac-muoi-tom/",
+      "destination": "/cach-lam-xoai-non-lac-muoi-tom",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-xoai-lac-muoi-tom",
+      "destination": "/cach-lam-xoai-non-lac-muoi-tom",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-xoai-lac-muoi-tom/",
+      "destination": "/cach-lam-xoai-non-lac-muoi-tom",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-xoai-non-lac",
+      "destination": "/cach-lam-xoai-non-lac-muoi-tom",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-xoai-non-lac/",
+      "destination": "/cach-lam-xoai-non-lac-muoi-tom",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-xoai-non-lac",
+      "destination": "/cach-lam-xoai-non-lac-muoi-tom",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-xoai-non-lac/",
+      "destination": "/cach-lam-xoai-non-lac-muoi-tom",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-xoai-lac",
+      "destination": "/cach-lam-xoai-non-lac-muoi-tom",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-xoai-lac/",
+      "destination": "/cach-lam-xoai-non-lac-muoi-tom",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-xoai-lac",
+      "destination": "/cach-lam-xoai-non-lac-muoi-tom",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-xoai-lac/",
+      "destination": "/cach-lam-xoai-non-lac-muoi-tom",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-xoai-non-lac-muoi-tom-gion-ngon",
+      "destination": "/cach-lam-xoai-non-lac-muoi-tom",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-xoai-non-lac-muoi-tom-gion-ngon/",
+      "destination": "/cach-lam-xoai-non-lac-muoi-tom",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-xoai-non-lac-muoi-tom-gion-ngon",
+      "destination": "/cach-lam-xoai-non-lac-muoi-tom",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-xoai-non-lac-muoi-tom-gion-ngon/",
+      "destination": "/cach-lam-xoai-non-lac-muoi-tom",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-xoai-non-lac-muoi-tom-dam-da-cay-nong-ben-moi-chuan-quan",
+      "destination": "/cach-lam-xoai-non-lac-muoi-tom",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-xoai-non-lac-muoi-tom-dam-da-cay-nong-ben-moi-chuan-quan/",
+      "destination": "/cach-lam-xoai-non-lac-muoi-tom",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-xoai-non-lac-muoi-tom-dam-da-cay-nong-ben-moi-chuan-quan",
+      "destination": "/cach-lam-xoai-non-lac-muoi-tom",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-xoai-non-lac-muoi-tom-dam-da-cay-nong-ben-moi-chuan-quan/",
+      "destination": "/cach-lam-xoai-non-lac-muoi-tom",
+      "permanent": true
+    },
+    {
       "source": "/cach-lam-bun-mam-mien-tay",
       "destination": "/cach-nau-bun-mam-mien-tay",
       "permanent": true

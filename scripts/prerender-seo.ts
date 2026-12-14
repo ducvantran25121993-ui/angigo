@@ -1146,6 +1146,21 @@ async function generateStaticHtmlPages() {
     '/cach-nau-ca-vien-chien-nuoc-mam-toi-ot-sieu-cuon': '/cach-lam-ca-vien-chien-nuoc-mam',
     '/cach-lam-ca-vien-chien-nuoc-mam-vang-gion-rum-thom-ngon-bat-bai': '/cach-lam-ca-vien-chien-nuoc-mam',
     '/cach-nau-ca-vien-chien-nuoc-mam-vang-gion-rum-thom-ngon-bat-bai': '/cach-lam-ca-vien-chien-nuoc-mam',
+    '/cach-nau-xoai-non-lac-muoi-tom': '/cach-lam-xoai-non-lac-muoi-tom',
+    '/xoai-non-lac-muoi-tom': '/cach-lam-xoai-non-lac-muoi-tom',
+    '/xoai-lac-muoi-tom': '/cach-lam-xoai-non-lac-muoi-tom',
+    '/xoai-non-lac': '/cach-lam-xoai-non-lac-muoi-tom',
+    '/xoai-lac': '/cach-lam-xoai-non-lac-muoi-tom',
+    '/cach-lam-xoai-lac-muoi-tom': '/cach-lam-xoai-non-lac-muoi-tom',
+    '/cach-nau-xoai-lac-muoi-tom': '/cach-lam-xoai-non-lac-muoi-tom',
+    '/cach-lam-xoai-non-lac': '/cach-lam-xoai-non-lac-muoi-tom',
+    '/cach-nau-xoai-non-lac': '/cach-lam-xoai-non-lac-muoi-tom',
+    '/cach-lam-xoai-lac': '/cach-lam-xoai-non-lac-muoi-tom',
+    '/cach-nau-xoai-lac': '/cach-lam-xoai-non-lac-muoi-tom',
+    '/cach-lam-xoai-non-lac-muoi-tom-gion-ngon': '/cach-lam-xoai-non-lac-muoi-tom',
+    '/cach-nau-xoai-non-lac-muoi-tom-gion-ngon': '/cach-lam-xoai-non-lac-muoi-tom',
+    '/cach-lam-xoai-non-lac-muoi-tom-dam-da-cay-nong-ben-moi-chuan-quan': '/cach-lam-xoai-non-lac-muoi-tom',
+    '/cach-nau-xoai-non-lac-muoi-tom-dam-da-cay-nong-ben-moi-chuan-quan': '/cach-lam-xoai-non-lac-muoi-tom',
   };
   for (const [fromPath, toPath] of Object.entries(EXPLICIT_CONSOLIDATION_REDIRECTS)) {
     addAliasRedirect(fromPath, toPath);

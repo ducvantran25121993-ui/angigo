@@ -842,6 +842,11 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
     "cookTime": "10 phút",
     "difficulty": "Dễ",
     "seoTitle": "Cách Làm Bingsu Dâu Tây Tuyết Siêu Ngon Tại Nhà"
+  },
+  "xoai-non-lac-muoi-tom": {
+    "cookTime": "5 phút",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Làm Xoài Non Lắc Muối Tôm Giòn Ngon"
   }
 };
 

@@ -135,6 +135,7 @@ const INTERNAL_LINK_REWRITES: Record<string, string> = {
   '/cach-nau-trung-cut-lon-xao-me': '/cach-lam-trung-cut-lon-xao-me',
   '/cach-nau-banh-flan-caramen-cafe': '/cach-lam-banh-flan-caramen-cafe',
   '/cach-nau-bingsu-dau-tay-tuyet': '/cach-lam-bingsu-dau-tay-tuyet',
+  '/cach-nau-xoai-non-lac-muoi-tom': '/cach-lam-xoai-non-lac-muoi-tom',
 };
 
 function normalizeInternalHref(raw: string): string {
@@ -1197,6 +1198,21 @@ const EXPLICIT_301_REDIRECTS: Record<string, string> = {
   '/cach-nau-ca-vien-chien-nuoc-mam-toi-ot-sieu-cuon': '/cach-lam-ca-vien-chien-nuoc-mam',
   '/cach-lam-ca-vien-chien-nuoc-mam-vang-gion-rum-thom-ngon-bat-bai': '/cach-lam-ca-vien-chien-nuoc-mam',
   '/cach-nau-ca-vien-chien-nuoc-mam-vang-gion-rum-thom-ngon-bat-bai': '/cach-lam-ca-vien-chien-nuoc-mam',
+  '/cach-nau-xoai-non-lac-muoi-tom': '/cach-lam-xoai-non-lac-muoi-tom',
+  '/xoai-non-lac-muoi-tom': '/cach-lam-xoai-non-lac-muoi-tom',
+  '/xoai-lac-muoi-tom': '/cach-lam-xoai-non-lac-muoi-tom',
+  '/xoai-non-lac': '/cach-lam-xoai-non-lac-muoi-tom',
+  '/xoai-lac': '/cach-lam-xoai-non-lac-muoi-tom',
+  '/cach-lam-xoai-lac-muoi-tom': '/cach-lam-xoai-non-lac-muoi-tom',
+  '/cach-nau-xoai-lac-muoi-tom': '/cach-lam-xoai-non-lac-muoi-tom',
+  '/cach-lam-xoai-non-lac': '/cach-lam-xoai-non-lac-muoi-tom',
+  '/cach-nau-xoai-non-lac': '/cach-lam-xoai-non-lac-muoi-tom',
+  '/cach-lam-xoai-lac': '/cach-lam-xoai-non-lac-muoi-tom',
+  '/cach-nau-xoai-lac': '/cach-lam-xoai-non-lac-muoi-tom',
+  '/cach-lam-xoai-non-lac-muoi-tom-gion-ngon': '/cach-lam-xoai-non-lac-muoi-tom',
+  '/cach-nau-xoai-non-lac-muoi-tom-gion-ngon': '/cach-lam-xoai-non-lac-muoi-tom',
+  '/cach-lam-xoai-non-lac-muoi-tom-dam-da-cay-nong-ben-moi-chuan-quan': '/cach-lam-xoai-non-lac-muoi-tom',
+  '/cach-nau-xoai-non-lac-muoi-tom-dam-da-cay-nong-ben-moi-chuan-quan': '/cach-lam-xoai-non-lac-muoi-tom',
 };
 
 const AI_ADVISOR_FAQS: Array<{ question: string; answer: string }> = [

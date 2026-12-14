@@ -20186,6 +20186,111 @@ export const CURATED_RECIPES: Record<string, DishRecipe> = {
     recommendedSauce:
       'Rưới thêm sữa đặc có đường, sốt dâu tây nấu lạnh và kết hợp viên kem vani hoặc sữa chua không đường tùy thích.',
   },
+  'xoai-non-lac-muoi-tom': {
+    dishId: 'xoai-non-lac-muoi-tom',
+    dishName: 'Xoài Non Lắc Muối Tôm',
+    seoTitle: 'Cách Làm Xoài Non Lắc Muối Tôm Giòn Ngon',
+    description:
+      'Hướng dẫn cách làm xoài non lắc muối tôm giòn ngon chuẩn quán vỉa hè: bí quyết ngâm nước đá giữ xoài trắng giòn sần sật, ướp đường chắt nước không chảy nhão, nấu nước mắm đường kẹo để nguội hẳn rồi lắc đều muối tôm Tây Ninh và ớt bột thơm cay hấp dẫn.',
+    prepTime: '15 phút',
+    cookTime: '5 phút',
+    totalTime: '20 phút (chưa tính ngâm lạnh)',
+    servings: '3 - 4 người',
+    difficulty: 'Dễ',
+    calories: '135 kcal',
+    ratingValue: '4.9',
+    reviewCount: 475,
+    ingredients: [
+      {
+        category: 'Phần xoài non & ngâm giữ giòn sần sật',
+        items: [
+          '800g xoài non xanh (xoài keo hoặc xoài tứ quý non chắc thịt, ít xơ, vỏ xanh căng)',
+          '500ml nước đá lạnh + 1 thìa cà phê muối hạt (ngâm khử nhựa và làm săn giòn xoài)',
+          '40g đường cát trắng (ướp sơ giảm chua gắt và rút bớt nước)',
+        ],
+      },
+      {
+        category: 'Phần nước mắm đường kẹo bám vị chuẩn quán',
+        items: [
+          '3 thìa canh nước mắm ngon (loại 35 - 40 độ đạm)',
+          '3 thìa canh đường thốt nốt hoặc đường cát vàng (giúp sốt sánh kẹo màu cánh gián đẹp)',
+          '2 thìa canh nước lọc',
+        ],
+      },
+      {
+        category: 'Phần muối tôm Tây Ninh & ớt bột lắc thơm cay',
+        items: [
+          '2.5 thìa canh muối tôm Tây Ninh hạt vừa (tăng giảm tùy độ mặn mong muốn)',
+          '1 thìa cà phê ớt bột Hàn Quốc (tạo màu đỏ cam đẹp, cay nhẹ)',
+          '1/2 thìa cà phê ớt bột cay + 1 - 2 quả ớt hiểm thái lát (tùy chỉnh độ cay)',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Chọn, cắt xoài non & ngâm nước đá lạnh giữ độ giòn sần sật',
+        time: '10 phút (ngâm 15 phút)',
+        heat: 'Nước đá lạnh',
+        goal: 'Miếng xoài non dày vừa ăn, trắng giòn tự nhiên, hết nhựa mủ và không bị thâm sẫm',
+        actionPoints: [
+          'Chọn xoài keo hoặc xoài tứ quý non cầm nặng tay, vỏ xanh mướt căng bóng, thịt chắc ít xơ (rửa sạch giữ vỏ nếu thích độ giòn dai hoặc gọt lớp vỏ mỏng bên ngoài).',
+          'Cắt bỏ phần cuống có nhựa, bổ tách hạt và thái miếng vát dày vừa ăn khoảng 0.7 - 1cm (tránh thái quá mỏng dễ làm xoài mềm xẹp khi lắc).',
+          'Ngâm ngay toàn bộ xoài vào tô 500ml nước đá lạnh pha 1 thìa cà phê muối khoảng 15 phút cho xoài nhả sạch nhựa và săn giòn sần sật, sau đó vớt ra rổ để thật ráo nước.',
+        ],
+        description:
+          'Thái xoài non thành miếng dày 0.7 - 1cm, ngâm ngay trong 500ml nước đá lạnh pha 1 thìa cà phê muối 15 phút để khử nhựa và giữ giòn rồi vớt ra để thật ráo.',
+        tip: 'Thái miếng dày khoảng 0.7 - 1cm và ngâm nước đá ngay sau khi cắt giúp xoài giữ độ giòn rụm từ trong ra ngoài suốt nhiều giờ.',
+      },
+      {
+        step: 2,
+        title: 'Ướp sơ đường cát & chắt ráo nước chống chảy nhão muối',
+        time: '5 phút (ủ 15 phút)',
+        heat: 'Nhiệt độ phòng',
+        goal: 'Xoài dịu bớt vị chua gắt, tiết bớt nước dư để khi lắc muối tôm bám khô ráo không chảy nước',
+        actionPoints: [
+          'Cho xoài đã ráo nước vào tô sạch, trộn đều cùng 40g đường cát trắng và để nghỉ khoảng 15 - 20 phút cho đường ngấm nhẹ.',
+          'Chắt bỏ hoàn toàn phần nước đường tiết ra ở đáy tô, xóc rổ nhẹ một lượt cho bề mặt miếng xoài thật ráo.',
+        ],
+        description:
+          'Trộn xoài với 40g đường cát trắng ủ 15 - 20 phút cho dịu vị chua gắt rồi chắt bỏ sạch phần nước đường tiết ra.',
+        tip: 'Tuyệt đối đừng bỏ qua bước chắt sạch nước sau khi ướp đường vì nếu còn nước đọng, muối tôm khi lắc vào sẽ bị tan loãng làm xoài nhanh mềm ỉu.',
+      },
+      {
+        step: 3,
+        title: 'Nấu nước mắm đường kẹo sánh bóng & để nguội hoàn toàn',
+        time: '5 phút',
+        heat: 'Lửa nhỏ',
+        goal: 'Nước mắm đường sánh nhẹ màu cánh gián đẹp mắt, mặn ngọt hài hòa và nguội hẳn trước khi trộn',
+        actionPoints: [
+          'Cho 3 thìa canh nước mắm ngon, 3 thìa canh đường vàng (hoặc đường thốt nốt) cùng 2 thìa canh nước lọc vào nồi nhỏ.',
+          'Đun ở lửa nhỏ khuấy nhẹ đến khi đường tan hết và hỗn hợp sôi lăn tăn, hơi sánh kẹo lại thì tắt bếp.',
+          'Trút nước mắm đường ra chén và để NGUỘI HOÀN TOÀN trước khi dùng để đảm bảo xoài luôn giữ được độ giòn.',
+        ],
+        description:
+          'Đun 3 thìa nước mắm, 3 thìa đường vàng và 2 thìa nước lọc ở lửa nhỏ tới khi tan đều hơi sánh kẹo rồi tắt bếp, trút ra chén để thật nguội.',
+        tip: 'Nước mắm đường phải nguội hoàn toàn mới rưới vào xoài; nếu rưới lúc còn ấm nóng, xoài sẽ lập tức bị chín tái và ỉu mềm.',
+      },
+      {
+        step: 4,
+        title: 'Lắc Xoài Non đẫm nước mắm kẹo, Muối Tôm Tây Ninh & ướp lạnh',
+        time: '5 phút (ngâm mát 30 phút)',
+        heat: 'Ngăn mát tủ lạnh',
+        goal: 'Từng miếng xoài non phủ đều lớp muối tôm Tây Ninh đỏ cam hấp dẫn, giòn tan chua cay mặn ngọt bùng vị',
+        actionPoints: [
+          'Cho xoài non vào hộp hoặc thố lớn có nắp đậy kín. Rưới từ từ phần nước mắm đường đã nguội hẳn vào đảo nhẹ cho áo đều một lớp mỏng bám quanh xoài.',
+          'Rắc 2.5 thìa canh muối tôm Tây Ninh, 1 thìa cà phê ớt bột Hàn Quốc, 1/2 thìa cà phê ớt bột cay và ớt tươi thái lát (nếu thích ăn cay nồng).',
+          'Đậy kín nắp hộp và lắc mạnh đều tay 20 - 30 giây cho muối tôm bám phủ kín bề mặt xoài. Cho vào ngăn mát tủ lạnh khoảng 30 - 60 phút rồi bày ra đĩa thưởng thức.',
+        ],
+        description:
+          'Cho xoài vào hộp kín, rưới nước mắm đường đã nguội hoàn toàn rồi thêm muối tôm Tây Ninh, ớt bột Hàn Quốc và ớt bột cay. Đậy nắp lắc đều 20 - 30 giây và ủ mát 30 - 60 phút trước khi ăn.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết làm Xoài Non Lắc Muối Tôm giòn ngon sần sật chuẩn vỉa hè: 1. Thái miếng dày vừa (0.7 - 1cm) và ngâm ngay nước đá pha muối 15 phút để xoài trắng giòn không thâm nhựa; 2. Ướp sơ đường cát 15 phút rồi chắt sạch nước tiết ra giúp hộp xoài lắc khô ráo, để qua ngày vẫn giòn; 3. Nước mắm đường nấu hơi sánh kẹo và phải để nguội hoàn toàn trước khi trộn; 4. Kết hợp muối tôm Tây Ninh với ớt bột Hàn Quốc giúp màu sắc đỏ cam bắt mắt mà thơm cay dễ ăn.',
+    recommendedSauce:
+      'Xoài đã áo đẫm nước mắm đường kẹo và muối tôm Tây Ninh đậm vị; có thể chấm thêm muối tôm hoặc muối ớt xanh tùy sở thích.',
+  },
 };
 
 /**

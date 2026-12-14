@@ -169,7 +169,8 @@ export const CURATED_RECIPE_SEO_TITLES: Record<string, string> = {
   "bap-xao-bo-tep-mo-hanh": "Cách Làm Bắp Xào Bơ Tép Mỡ Hành Thơm Ngon",
   "trung-cut-lon-xao-me": "Cách Làm Cút Lộn Xào Me Siêu Ngon Tại Nhà",
   "banh-flan-caramen-cafe": "Cách Làm Bánh Flan Caramen Cà Phê Thơm Ngon",
-  "bingsu-dau-tay-tuyet": "Cách Làm Bingsu Dâu Tây Tuyết Siêu Ngon Tại Nhà"
+  "bingsu-dau-tay-tuyet": "Cách Làm Bingsu Dâu Tây Tuyết Siêu Ngon Tại Nhà",
+  "xoai-non-lac-muoi-tom": "Cách Làm Xoài Non Lắc Muối Tôm Giòn Ngon"
 };
 
 /**
@@ -476,6 +477,9 @@ export const CUSTOM_RECIPE_SLUGS: Record<string, string> = {
   'bingsu-dau-tay-tuyet': 'cach-lam-bingsu-dau-tay-tuyet',
   'bingsu-dau-tay': 'cach-lam-bingsu-dau-tay-tuyet',
   'bingsu-dau': 'cach-lam-bingsu-dau-tay-tuyet',
+  'xoai-non-lac-muoi-tom': 'cach-lam-xoai-non-lac-muoi-tom',
+  'xoai-lac-muoi-tom': 'cach-lam-xoai-non-lac-muoi-tom',
+  'xoai-non-lac': 'cach-lam-xoai-non-lac-muoi-tom',
   'bun-mam-mien-tay': 'cach-nau-bun-mam-mien-tay',
   'bun-nuoc-leo-soc-trang': 'cach-nau-bun-nuoc-leo-soc-trang',
   'canh-chua-ca-loc': 'cach-nau-canh-chua-ca-loc',
@@ -1834,6 +1838,22 @@ export const RECIPE_SLUG_ALIASES: Record<string, string> = {
   'cach-nau-bingsu-dau-tay-tuyet-sieu-ngon-tai-nha': 'bingsu-dau-tay-tuyet',
   'cach-lam-bingsu-dau-tay-tuyet-dam-da-cay-nong-ben-moi-chuan-quan': 'bingsu-dau-tay-tuyet',
   'cach-nau-bingsu-dau-tay-tuyet-dam-da-cay-nong-ben-moi-chuan-quan': 'bingsu-dau-tay-tuyet',
+  'xoai-non-lac-muoi-tom': 'xoai-non-lac-muoi-tom',
+  'xoai-lac-muoi-tom': 'xoai-non-lac-muoi-tom',
+  'xoai-non-lac': 'xoai-non-lac-muoi-tom',
+  'xoai-lac': 'xoai-non-lac-muoi-tom',
+  'cach-lam-xoai-non-lac-muoi-tom': 'xoai-non-lac-muoi-tom',
+  'cach-nau-xoai-non-lac-muoi-tom': 'xoai-non-lac-muoi-tom',
+  'cach-lam-xoai-lac-muoi-tom': 'xoai-non-lac-muoi-tom',
+  'cach-nau-xoai-lac-muoi-tom': 'xoai-non-lac-muoi-tom',
+  'cach-lam-xoai-non-lac': 'xoai-non-lac-muoi-tom',
+  'cach-nau-xoai-non-lac': 'xoai-non-lac-muoi-tom',
+  'cach-lam-xoai-lac': 'xoai-non-lac-muoi-tom',
+  'cach-nau-xoai-lac': 'xoai-non-lac-muoi-tom',
+  'cach-lam-xoai-non-lac-muoi-tom-gion-ngon': 'xoai-non-lac-muoi-tom',
+  'cach-nau-xoai-non-lac-muoi-tom-gion-ngon': 'xoai-non-lac-muoi-tom',
+  'cach-lam-xoai-non-lac-muoi-tom-dam-da-cay-nong-ben-moi-chuan-quan': 'xoai-non-lac-muoi-tom',
+  'cach-nau-xoai-non-lac-muoi-tom-dam-da-cay-nong-ben-moi-chuan-quan': 'xoai-non-lac-muoi-tom',
 };
 
 /**

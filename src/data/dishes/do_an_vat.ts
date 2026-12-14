@@ -178,10 +178,10 @@ export const DO_AN_VAT_DISHES: Dish[] = [
     priceRange: '20.000đ - 35.000đ',
     estimatedPrice: 25000,
     calories: '110 - 160 kcal',
-    description: 'Xoài keo non giòn tan không xơ, ngâm chua ngọt thấm đẫm muối tôm Tây Ninh cay nồng và nước mắm ớt rim dẻo quyện hấp dẫn.',
+    description: 'Hướng dẫn cách làm xoài non lắc muối tôm giòn ngon chuẩn vỉa hè: xoài keo non thái miếng vừa ăn ngâm nước đá giòn sần sật, ướp đường chắt nước chống ỉu, lắc đẫm nước mắm đường kẹo nguội, muối tôm Tây Ninh và ớt bột lên màu đỏ cam siêu cuốn.',
     image: '/images/xoai_non_lac_muoi_tom.jpg',
-    popularTags: ['Giòn chua đã miệng', 'Muối tôm cay', 'Ăn vui miệng'],
-    searchKeyword: 'Xoài lắc muối tôm',
+    popularTags: ['Xoài non lắc muối tôm', 'Giòn sần sật', 'Muối tôm Tây Ninh'],
+    searchKeyword: 'Cách làm xoài non lắc muối tôm giòn ngon',
   },
   {
     id: 'banh-chuoi-nuong-nuoc-cot-dua',

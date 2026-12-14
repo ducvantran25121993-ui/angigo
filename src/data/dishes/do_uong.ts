@@ -10,10 +10,10 @@ export const DO_UONG_DISHES: Dish[] = [
     priceRange: '35.000đ - 55.000đ',
     estimatedPrice: 40000,
     calories: '380 - 480 kcal',
-    description: 'Trân châu đường đen dẻo dai nấu chậm cùng đường nâu mật mía, quyện sữa tươi thanh trùng béo ngậy và trà ô long đậm đà chuẩn vị.',
+    description: 'Hướng dẫn cách làm trà sữa trân châu đường đen siêu ngon tại nhà: trân châu đen tự nhồi dẻo mềm không cứng khi gặp đá, sên đường đen mật mía sánh bóng tạo vân hổ đẹp mắt, quyện cốt trà ô long đậm vị và sữa tươi béo ngậy.',
     image: '/images/tra_sua_tran_chau_duong_den.jpg',
-    popularTags: ['Trân châu dẻo', 'Đường đen thơm', 'Best-seller'],
-    searchKeyword: 'Trà sữa trân châu đường đen',
+    popularTags: ['Trà sữa trân châu đường đen', 'Trân châu dẻo mềm', 'Vân hổ chuẩn quán'],
+    searchKeyword: 'Cách làm trà sữa trân châu đường đen siêu ngon tại nhà',
   },
   {
     id: 'ca-phe-muoi-hue',

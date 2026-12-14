@@ -657,6 +657,16 @@ export default function App() {
         pathname === '/cach-nau-che-thap-cam-dam-da-cay-nong-ben-moi-chuan-quan'
       ) {
         window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-nau-che-thap-cam-thom-ngon');
+      } else if (
+        pathname === '/tra-sua-tran-chau-duong-den' ||
+        pathname === '/tra-sua-duong-den' ||
+        pathname === '/cach-nau-tra-sua-tran-chau-duong-den' ||
+        pathname === '/cach-lam-tra-sua-duong-den' ||
+        pathname === '/cach-nau-tra-sua-duong-den' ||
+        pathname === '/cach-lam-tra-sua-tran-chau-duong-den-sieu-ngon-tai-nha' ||
+        pathname === '/cach-lam-tra-sua-tran-chau-duong-den-thom-mat-giai-nhiet-don-gian-tai-nha'
+      ) {
+        window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-lam-tra-sua-tran-chau-duong-den');
       } else if (pathname === '/cach-lam-bun-mam-mien-tay' || pathname === '/cach-lam-bun-mam' || pathname === '/cach-nau-bun-mam') {
         window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-nau-bun-mam-mien-tay');
       } else if (pathname === '/cach-nau-bun-nuoc-leo' || pathname === '/cach-lam-bun-nuoc-leo' || pathname === '/cach-lam-bun-nuoc-leo-soc-trang') {

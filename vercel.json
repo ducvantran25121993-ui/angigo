@@ -3967,6 +3967,76 @@
       "permanent": true
     },
     {
+      "source": "/tra-sua-tran-chau-duong-den",
+      "destination": "/cach-lam-tra-sua-tran-chau-duong-den",
+      "permanent": true
+    },
+    {
+      "source": "/tra-sua-tran-chau-duong-den/",
+      "destination": "/cach-lam-tra-sua-tran-chau-duong-den",
+      "permanent": true
+    },
+    {
+      "source": "/tra-sua-duong-den",
+      "destination": "/cach-lam-tra-sua-tran-chau-duong-den",
+      "permanent": true
+    },
+    {
+      "source": "/tra-sua-duong-den/",
+      "destination": "/cach-lam-tra-sua-tran-chau-duong-den",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-tra-sua-tran-chau-duong-den",
+      "destination": "/cach-lam-tra-sua-tran-chau-duong-den",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-tra-sua-tran-chau-duong-den/",
+      "destination": "/cach-lam-tra-sua-tran-chau-duong-den",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-sua-duong-den",
+      "destination": "/cach-lam-tra-sua-tran-chau-duong-den",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-sua-duong-den/",
+      "destination": "/cach-lam-tra-sua-tran-chau-duong-den",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-tra-sua-duong-den",
+      "destination": "/cach-lam-tra-sua-tran-chau-duong-den",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-tra-sua-duong-den/",
+      "destination": "/cach-lam-tra-sua-tran-chau-duong-den",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-sua-tran-chau-duong-den-sieu-ngon-tai-nha",
+      "destination": "/cach-lam-tra-sua-tran-chau-duong-den",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-sua-tran-chau-duong-den-sieu-ngon-tai-nha/",
+      "destination": "/cach-lam-tra-sua-tran-chau-duong-den",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-sua-tran-chau-duong-den-thom-mat-giai-nhiet-don-gian-tai-nha",
+      "destination": "/cach-lam-tra-sua-tran-chau-duong-den",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-sua-tran-chau-duong-den-thom-mat-giai-nhiet-don-gian-tai-nha/",
+      "destination": "/cach-lam-tra-sua-tran-chau-duong-den",
+      "permanent": true
+    },
+    {
       "source": "/cach-lam-bun-mam-mien-tay",
       "destination": "/cach-nau-bun-mam-mien-tay",
       "permanent": true

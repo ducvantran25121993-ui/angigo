@@ -1182,6 +1182,13 @@ async function generateStaticHtmlPages() {
     '/cach-lam-che-thap-cam': '/cach-nau-che-thap-cam-thom-ngon',
     '/cach-lam-che-thap-cam-dam-da-cay-nong-ben-moi-chuan-quan': '/cach-nau-che-thap-cam-thom-ngon',
     '/cach-nau-che-thap-cam-dam-da-cay-nong-ben-moi-chuan-quan': '/cach-nau-che-thap-cam-thom-ngon',
+    '/tra-sua-tran-chau-duong-den': '/cach-lam-tra-sua-tran-chau-duong-den',
+    '/tra-sua-duong-den': '/cach-lam-tra-sua-tran-chau-duong-den',
+    '/cach-nau-tra-sua-tran-chau-duong-den': '/cach-lam-tra-sua-tran-chau-duong-den',
+    '/cach-lam-tra-sua-duong-den': '/cach-lam-tra-sua-tran-chau-duong-den',
+    '/cach-nau-tra-sua-duong-den': '/cach-lam-tra-sua-tran-chau-duong-den',
+    '/cach-lam-tra-sua-tran-chau-duong-den-sieu-ngon-tai-nha': '/cach-lam-tra-sua-tran-chau-duong-den',
+    '/cach-lam-tra-sua-tran-chau-duong-den-thom-mat-giai-nhiet-don-gian-tai-nha': '/cach-lam-tra-sua-tran-chau-duong-den',
   };
   for (const [fromPath, toPath] of Object.entries(EXPLICIT_CONSOLIDATION_REDIRECTS)) {
     addAliasRedirect(fromPath, toPath);

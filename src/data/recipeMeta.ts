@@ -852,6 +852,11 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
     "cookTime": "40 phút",
     "difficulty": "Trung bình",
     "seoTitle": "Cách Nấu Chè Thập Cẩm Thơm Ngon"
+  },
+  "tra-sua-tran-chau-duong-den": {
+    "cookTime": "45 phút",
+    "difficulty": "Trung bình",
+    "seoTitle": "Cách Làm Trà Sữa Trân Châu Đường Đen Siêu Ngon Tại Nhà"
   }
 };
 

@@ -1308,6 +1308,7 @@ function normalizePostInternalLinks(post: any): any {
       .replace(/https:\/\/angigio\.com(\/blog)?\/cach-nau-banh-flan-caramen-cafe(?=[/?#)"'\s<]|$)/gi, "https://angigio.com/cach-lam-banh-flan-caramen-cafe")
       .replace(/https:\/\/angigio\.com(\/blog)?\/cach-nau-bingsu-dau-tay-tuyet(?=[/?#)"'\s<]|$)/gi, "https://angigio.com/cach-lam-bingsu-dau-tay-tuyet")
       .replace(/https:\/\/angigio\.com(\/blog)?\/cach-nau-xoai-non-lac-muoi-tom(?=[/?#)"'\s<]|$)/gi, "https://angigio.com/cach-lam-xoai-non-lac-muoi-tom")
+      .replace(/https:\/\/angigio\.com(\/blog)?\/cach-(lam|nau)-banh-chuoi-nuong(?=[/?#)"'\s<]|$)/gi, "https://angigio.com/cach-lam-banh-chuoi-nuong-nuoc-cot-dua")
       .replace(/\((\/blog)?\/mon-ngon-tu-thit-ba-chi\)/gi, "(/thit-ba-chi-lam-mon-gi-ngon)")
       .replace(/\((\/blog)?\/mon-ngon-tu-thit-bam\)/gi, "(/thit-bam-lam-mon-gi-ngon)")
       .replace(/\((\/blog)?\/cach-nau-com-bo-xao-can-toi\)/gi, "(/cach-lam-com-bo-xao-can-toi)")
@@ -1318,6 +1319,7 @@ function normalizePostInternalLinks(post: any): any {
       .replace(/\((\/blog)?\/cach-nau-banh-flan-caramen-cafe\)/gi, "(/cach-lam-banh-flan-caramen-cafe)")
       .replace(/\((\/blog)?\/cach-nau-bingsu-dau-tay-tuyet\)/gi, "(/cach-lam-bingsu-dau-tay-tuyet)")
       .replace(/\((\/blog)?\/cach-nau-xoai-non-lac-muoi-tom\)/gi, "(/cach-lam-xoai-non-lac-muoi-tom)")
+      .replace(/\((\/blog)?\/cach-(lam|nau)-banh-chuoi-nuong\)/gi, "(/cach-lam-banh-chuoi-nuong-nuoc-cot-dua)")
       .replace(/href="(\/blog)?\/mon-ngon-tu-thit-ba-chi"/gi, 'href="/thit-ba-chi-lam-mon-gi-ngon"')
       .replace(/href="(\/blog)?\/mon-ngon-tu-thit-bam"/gi, 'href="/thit-bam-lam-mon-gi-ngon"')
       .replace(/href="(\/blog)?\/cach-nau-com-bo-xao-can-toi"/gi, 'href="/cach-lam-com-bo-xao-can-toi"')
@@ -1327,7 +1329,8 @@ function normalizePostInternalLinks(post: any): any {
       .replace(/href="(\/blog)?\/cach-nau-trung-cut-lon-xao-me"/gi, 'href="/cach-lam-trung-cut-lon-xao-me"')
       .replace(/href="(\/blog)?\/cach-nau-banh-flan-caramen-cafe"/gi, 'href="/cach-lam-banh-flan-caramen-cafe"')
       .replace(/href="(\/blog)?\/cach-nau-bingsu-dau-tay-tuyet"/gi, 'href="/cach-lam-bingsu-dau-tay-tuyet"')
-      .replace(/href="(\/blog)?\/cach-nau-xoai-non-lac-muoi-tom"/gi, 'href="/cach-lam-xoai-non-lac-muoi-tom"');
+      .replace(/href="(\/blog)?\/cach-nau-xoai-non-lac-muoi-tom"/gi, 'href="/cach-lam-xoai-non-lac-muoi-tom"')
+      .replace(/href="(\/blog)?\/cach-(lam|nau)-banh-chuoi-nuong"/gi, 'href="/cach-lam-banh-chuoi-nuong-nuoc-cot-dua"');
 
   const next = { ...post };
   if (typeof next.content === "string") next.content = rewriteText(next.content);
@@ -4976,20 +4979,34 @@ async function startServer() {
     return res.redirect(301, "/cach-lam-che-buoi");
   });
 
-  // 301 Permanent Redirect for banh chuoi nuong
+  // 301 Permanent Redirect for banh chuoi nuong nuoc cot dua
   app.get([
     "/banh-chuoi-nuong",
     "/banh-chuoi-nuong/",
     "/banh-chuoi-nuong-nuoc-cot-dua",
     "/banh-chuoi-nuong-nuoc-cot-dua/",
+    "/banh-chuoi-nuong-cot-dua",
+    "/banh-chuoi-nuong-cot-dua/",
+    "/cach-lam-banh-chuoi-nuong",
+    "/cach-lam-banh-chuoi-nuong/",
     "/cach-nau-banh-chuoi-nuong",
     "/cach-nau-banh-chuoi-nuong/",
+    "/cach-nau-banh-chuoi-nuong-nuoc-cot-dua",
+    "/cach-nau-banh-chuoi-nuong-nuoc-cot-dua/",
     "/cach-lam-banh-chuoi-nuong-cot-dua",
     "/cach-lam-banh-chuoi-nuong-cot-dua/",
     "/cach-nau-banh-chuoi-nuong-cot-dua",
     "/cach-nau-banh-chuoi-nuong-cot-dua/",
+    "/cach-lam-banh-chuoi-nuong-cot-dua-thom-ngon",
+    "/cach-lam-banh-chuoi-nuong-cot-dua-thom-ngon/",
+    "/cach-nau-banh-chuoi-nuong-cot-dua-thom-ngon",
+    "/cach-nau-banh-chuoi-nuong-cot-dua-thom-ngon/",
+    "/cach-lam-banh-chuoi-nuong-cot-dua-thom-ngon-do-dep-deo-mem-de-lam",
+    "/cach-lam-banh-chuoi-nuong-cot-dua-thom-ngon-do-dep-deo-mem-de-lam/",
+    "/cach-nau-banh-chuoi-nuong-cot-dua-thom-ngon-do-dep-deo-mem-de-lam",
+    "/cach-nau-banh-chuoi-nuong-cot-dua-thom-ngon-do-dep-deo-mem-de-lam/",
   ], (_req, res) => {
-    return res.redirect(301, "/cach-lam-banh-chuoi-nuong");
+    return res.redirect(301, "/cach-lam-banh-chuoi-nuong-nuoc-cot-dua");
   });
 
   // 301 Permanent Redirect for canh chua chay

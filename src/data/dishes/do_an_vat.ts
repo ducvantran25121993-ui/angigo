@@ -192,10 +192,10 @@ export const DO_AN_VAT_DISHES: Dish[] = [
     priceRange: '20.000đ - 35.000đ',
     estimatedPrice: 25000,
     calories: '280 - 360 kcal',
-    description: 'Chuối xiêm chín bùi nướng caramen thơm lừng hòa quyện bánh mì ngâm sữa cốt dừa dẻo mềm, rắc mè rang vàng ruộm béo ngậy.',
+    description: 'Hướng dẫn cách làm bánh chuối nướng cốt dừa thơm ngon chuẩn miền Tây: bí quyết ướp chuối xiêm chín muồi cùng rượu rum và đường vàng giúp ổ bánh lên màu đỏ hồng tự nhiên, cốt bánh mì ngâm nước cốt dừa bơ sữa dẻo mềm béo bùi, nướng vàng ruộm rắc mè rang thơm nức.',
     image: '/images/banh_chuoi_nuong.jpg',
-    popularTags: ['Chuối nướng ngọt bùi', 'Cốt dừa béo ngậy', 'Món quê ấm áp'],
-    searchKeyword: 'Bánh chuối nướng cốt dừa',
+    popularTags: ['Bánh chuối nướng cốt dừa', 'Chuối xiêm ướp rượu rum', 'Dẻo mềm béo bùi'],
+    searchKeyword: 'Cách làm bánh chuối nướng cốt dừa thơm ngon',
   },
   {
     id: 'che-thap-cam-ba-mien',

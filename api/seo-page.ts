@@ -136,6 +136,9 @@ const INTERNAL_LINK_REWRITES: Record<string, string> = {
   '/cach-nau-banh-flan-caramen-cafe': '/cach-lam-banh-flan-caramen-cafe',
   '/cach-nau-bingsu-dau-tay-tuyet': '/cach-lam-bingsu-dau-tay-tuyet',
   '/cach-nau-xoai-non-lac-muoi-tom': '/cach-lam-xoai-non-lac-muoi-tom',
+  '/cach-lam-banh-chuoi-nuong': '/cach-lam-banh-chuoi-nuong-nuoc-cot-dua',
+  '/cach-nau-banh-chuoi-nuong': '/cach-lam-banh-chuoi-nuong-nuoc-cot-dua',
+  '/cach-nau-banh-chuoi-nuong-nuoc-cot-dua': '/cach-lam-banh-chuoi-nuong-nuoc-cot-dua',
 };
 
 function normalizeInternalHref(raw: string): string {
@@ -1213,6 +1216,18 @@ const EXPLICIT_301_REDIRECTS: Record<string, string> = {
   '/cach-nau-xoai-non-lac-muoi-tom-gion-ngon': '/cach-lam-xoai-non-lac-muoi-tom',
   '/cach-lam-xoai-non-lac-muoi-tom-dam-da-cay-nong-ben-moi-chuan-quan': '/cach-lam-xoai-non-lac-muoi-tom',
   '/cach-nau-xoai-non-lac-muoi-tom-dam-da-cay-nong-ben-moi-chuan-quan': '/cach-lam-xoai-non-lac-muoi-tom',
+  '/banh-chuoi-nuong': '/cach-lam-banh-chuoi-nuong-nuoc-cot-dua',
+  '/banh-chuoi-nuong-nuoc-cot-dua': '/cach-lam-banh-chuoi-nuong-nuoc-cot-dua',
+  '/banh-chuoi-nuong-cot-dua': '/cach-lam-banh-chuoi-nuong-nuoc-cot-dua',
+  '/cach-lam-banh-chuoi-nuong': '/cach-lam-banh-chuoi-nuong-nuoc-cot-dua',
+  '/cach-nau-banh-chuoi-nuong': '/cach-lam-banh-chuoi-nuong-nuoc-cot-dua',
+  '/cach-nau-banh-chuoi-nuong-nuoc-cot-dua': '/cach-lam-banh-chuoi-nuong-nuoc-cot-dua',
+  '/cach-lam-banh-chuoi-nuong-cot-dua': '/cach-lam-banh-chuoi-nuong-nuoc-cot-dua',
+  '/cach-nau-banh-chuoi-nuong-cot-dua': '/cach-lam-banh-chuoi-nuong-nuoc-cot-dua',
+  '/cach-lam-banh-chuoi-nuong-cot-dua-thom-ngon': '/cach-lam-banh-chuoi-nuong-nuoc-cot-dua',
+  '/cach-nau-banh-chuoi-nuong-cot-dua-thom-ngon': '/cach-lam-banh-chuoi-nuong-nuoc-cot-dua',
+  '/cach-lam-banh-chuoi-nuong-cot-dua-thom-ngon-do-dep-deo-mem-de-lam': '/cach-lam-banh-chuoi-nuong-nuoc-cot-dua',
+  '/cach-nau-banh-chuoi-nuong-cot-dua-thom-ngon-do-dep-deo-mem-de-lam': '/cach-lam-banh-chuoi-nuong-nuoc-cot-dua',
 };
 
 const AI_ADVISOR_FAQS: Array<{ question: string; answer: string }> = [

@@ -3757,6 +3757,126 @@
       "permanent": true
     },
     {
+      "source": "/banh-chuoi-nuong",
+      "destination": "/cach-lam-banh-chuoi-nuong-nuoc-cot-dua",
+      "permanent": true
+    },
+    {
+      "source": "/banh-chuoi-nuong/",
+      "destination": "/cach-lam-banh-chuoi-nuong-nuoc-cot-dua",
+      "permanent": true
+    },
+    {
+      "source": "/banh-chuoi-nuong-nuoc-cot-dua",
+      "destination": "/cach-lam-banh-chuoi-nuong-nuoc-cot-dua",
+      "permanent": true
+    },
+    {
+      "source": "/banh-chuoi-nuong-nuoc-cot-dua/",
+      "destination": "/cach-lam-banh-chuoi-nuong-nuoc-cot-dua",
+      "permanent": true
+    },
+    {
+      "source": "/banh-chuoi-nuong-cot-dua",
+      "destination": "/cach-lam-banh-chuoi-nuong-nuoc-cot-dua",
+      "permanent": true
+    },
+    {
+      "source": "/banh-chuoi-nuong-cot-dua/",
+      "destination": "/cach-lam-banh-chuoi-nuong-nuoc-cot-dua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-banh-chuoi-nuong",
+      "destination": "/cach-lam-banh-chuoi-nuong-nuoc-cot-dua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-banh-chuoi-nuong/",
+      "destination": "/cach-lam-banh-chuoi-nuong-nuoc-cot-dua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-banh-chuoi-nuong",
+      "destination": "/cach-lam-banh-chuoi-nuong-nuoc-cot-dua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-banh-chuoi-nuong/",
+      "destination": "/cach-lam-banh-chuoi-nuong-nuoc-cot-dua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-banh-chuoi-nuong-nuoc-cot-dua",
+      "destination": "/cach-lam-banh-chuoi-nuong-nuoc-cot-dua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-banh-chuoi-nuong-nuoc-cot-dua/",
+      "destination": "/cach-lam-banh-chuoi-nuong-nuoc-cot-dua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-banh-chuoi-nuong-cot-dua",
+      "destination": "/cach-lam-banh-chuoi-nuong-nuoc-cot-dua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-banh-chuoi-nuong-cot-dua/",
+      "destination": "/cach-lam-banh-chuoi-nuong-nuoc-cot-dua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-banh-chuoi-nuong-cot-dua",
+      "destination": "/cach-lam-banh-chuoi-nuong-nuoc-cot-dua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-banh-chuoi-nuong-cot-dua/",
+      "destination": "/cach-lam-banh-chuoi-nuong-nuoc-cot-dua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-banh-chuoi-nuong-cot-dua-thom-ngon",
+      "destination": "/cach-lam-banh-chuoi-nuong-nuoc-cot-dua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-banh-chuoi-nuong-cot-dua-thom-ngon/",
+      "destination": "/cach-lam-banh-chuoi-nuong-nuoc-cot-dua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-banh-chuoi-nuong-cot-dua-thom-ngon",
+      "destination": "/cach-lam-banh-chuoi-nuong-nuoc-cot-dua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-banh-chuoi-nuong-cot-dua-thom-ngon/",
+      "destination": "/cach-lam-banh-chuoi-nuong-nuoc-cot-dua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-banh-chuoi-nuong-cot-dua-thom-ngon-do-dep-deo-mem-de-lam",
+      "destination": "/cach-lam-banh-chuoi-nuong-nuoc-cot-dua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-banh-chuoi-nuong-cot-dua-thom-ngon-do-dep-deo-mem-de-lam/",
+      "destination": "/cach-lam-banh-chuoi-nuong-nuoc-cot-dua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-banh-chuoi-nuong-cot-dua-thom-ngon-do-dep-deo-mem-de-lam",
+      "destination": "/cach-lam-banh-chuoi-nuong-nuoc-cot-dua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-banh-chuoi-nuong-cot-dua-thom-ngon-do-dep-deo-mem-de-lam/",
+      "destination": "/cach-lam-banh-chuoi-nuong-nuoc-cot-dua",
+      "permanent": true
+    },
+    {
       "source": "/cach-lam-bun-mam-mien-tay",
       "destination": "/cach-nau-bun-mam-mien-tay",
       "permanent": true

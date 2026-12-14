@@ -526,7 +526,7 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
   "banh-chuoi-nuong-nuoc-cot-dua": {
     "cookTime": "60 - 70 phút",
     "difficulty": "Dễ",
-    "seoTitle": "Cách Làm Bánh Chuối Nướng Cốt Dừa Thơm Ngon, Đỏ Đẹp, Dẻo Mềm Dễ Làm"
+    "seoTitle": "Cách Làm Bánh Chuối Nướng Cốt Dừa Thơm Ngon"
   },
   "canh-chua-chay": {
     "cookTime": "20 phút",

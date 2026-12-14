@@ -306,7 +306,9 @@ export function getAllSeoRoutes(): Record<string, RouteSeoMeta> {
       priority: 0.85,
       changefreq: 'weekly',
       lastmod:
-        dish.id === 'kem-bo-da-lat' ||
+        dish.id === 'banh-chuoi-nuong-nuoc-cot-dua'
+          ? '2026-12-14'
+          : dish.id === 'kem-bo-da-lat' ||
         dish.id === 'khoai-lang-lac-pho-mai' ||
         dish.id === 'bap-xao-bo-tep-mo-hanh' ||
         dish.id === 'trung-cut-lon-xao-me' ||

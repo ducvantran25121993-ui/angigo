@@ -832,6 +832,11 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
     "cookTime": "15 phút",
     "difficulty": "Dễ",
     "seoTitle": "Cách Làm Cút Lộn Xào Me Siêu Ngon Tại Nhà"
+  },
+  "banh-flan-caramen-cafe": {
+    "cookTime": "30 phút",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Làm Bánh Flan Caramen Cà Phê Thơm Ngon"
   }
 };
 

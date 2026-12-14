@@ -167,7 +167,8 @@ export const CURATED_RECIPE_SEO_TITLES: Record<string, string> = {
   "kem-bo-da-lat": "Cách Làm Kem Bơ Đà Lạt Siêu Ngon Tại Nhà",
   "khoai-lang-lac-pho-mai": "Cách Làm Khoai Lang Lắc Phô Mai Đơn Giản Siêu Ngon",
   "bap-xao-bo-tep-mo-hanh": "Cách Làm Bắp Xào Bơ Tép Mỡ Hành Thơm Ngon",
-  "trung-cut-lon-xao-me": "Cách Làm Cút Lộn Xào Me Siêu Ngon Tại Nhà"
+  "trung-cut-lon-xao-me": "Cách Làm Cút Lộn Xào Me Siêu Ngon Tại Nhà",
+  "banh-flan-caramen-cafe": "Cách Làm Bánh Flan Caramen Cà Phê Thơm Ngon"
 };
 
 /**
@@ -468,6 +469,9 @@ export const CUSTOM_RECIPE_SLUGS: Record<string, string> = {
   'bap-xao-bo-tep': 'cach-lam-bap-xao-bo-tep-mo-hanh',
   'trung-cut-lon-xao-me': 'cach-lam-trung-cut-lon-xao-me',
   'cut-lon-xao-me': 'cach-lam-trung-cut-lon-xao-me',
+  'banh-flan-caramen-cafe': 'cach-lam-banh-flan-caramen-cafe',
+  'banh-flan-caramen': 'cach-lam-banh-flan-caramen-cafe',
+  'banh-flan-ca-phe': 'cach-lam-banh-flan-caramen-cafe',
   'bun-mam-mien-tay': 'cach-nau-bun-mam-mien-tay',
   'bun-nuoc-leo-soc-trang': 'cach-nau-bun-nuoc-leo-soc-trang',
   'canh-chua-ca-loc': 'cach-nau-canh-chua-ca-loc',
@@ -1793,6 +1797,20 @@ export const RECIPE_SLUG_ALIASES: Record<string, string> = {
   'cach-nau-cut-lon-xao-me-sieu-ngon-tai-nha': 'trung-cut-lon-xao-me',
   'cach-lam-cut-lon-xao-me-gion-ngon-xanh-muot-chuan-bep-truong': 'trung-cut-lon-xao-me',
   'cach-nau-cut-lon-xao-me-gion-ngon-xanh-muot-chuan-bep-truong': 'trung-cut-lon-xao-me',
+  'banh-flan-caramen-cafe': 'banh-flan-caramen-cafe',
+  'banh-flan-caramen': 'banh-flan-caramen-cafe',
+  'banh-flan-ca-phe': 'banh-flan-caramen-cafe',
+  'banh-flan': 'banh-flan-caramen-cafe',
+  'cach-lam-banh-flan-caramen-cafe': 'banh-flan-caramen-cafe',
+  'cach-nau-banh-flan-caramen-cafe': 'banh-flan-caramen-cafe',
+  'cach-lam-banh-flan-caramen': 'banh-flan-caramen-cafe',
+  'cach-nau-banh-flan-caramen': 'banh-flan-caramen-cafe',
+  'cach-lam-banh-flan': 'banh-flan-caramen-cafe',
+  'cach-nau-banh-flan': 'banh-flan-caramen-cafe',
+  'cach-lam-banh-flan-caramen-ca-phe-thom-ngon': 'banh-flan-caramen-cafe',
+  'cach-nau-banh-flan-caramen-ca-phe-thom-ngon': 'banh-flan-caramen-cafe',
+  'cach-lam-banh-flan-caramen-ca-phe-thom-ngon-don-gian-de-lam-tai-nha': 'banh-flan-caramen-cafe',
+  'cach-nau-banh-flan-caramen-ca-phe-thom-ngon-don-gian-de-lam-tai-nha': 'banh-flan-caramen-cafe',
 };
 
 /**

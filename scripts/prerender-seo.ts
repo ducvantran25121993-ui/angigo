@@ -1110,6 +1110,19 @@ async function generateStaticHtmlPages() {
     '/cach-nau-cut-lon-xao-me-sieu-ngon-tai-nha': '/cach-lam-trung-cut-lon-xao-me',
     '/cach-lam-cut-lon-xao-me-gion-ngon-xanh-muot-chuan-bep-truong': '/cach-lam-trung-cut-lon-xao-me',
     '/cach-nau-cut-lon-xao-me-gion-ngon-xanh-muot-chuan-bep-truong': '/cach-lam-trung-cut-lon-xao-me',
+    '/cach-nau-banh-flan-caramen-cafe': '/cach-lam-banh-flan-caramen-cafe',
+    '/banh-flan-caramen-cafe': '/cach-lam-banh-flan-caramen-cafe',
+    '/banh-flan-caramen': '/cach-lam-banh-flan-caramen-cafe',
+    '/banh-flan-ca-phe': '/cach-lam-banh-flan-caramen-cafe',
+    '/banh-flan': '/cach-lam-banh-flan-caramen-cafe',
+    '/cach-lam-banh-flan-caramen': '/cach-lam-banh-flan-caramen-cafe',
+    '/cach-nau-banh-flan-caramen': '/cach-lam-banh-flan-caramen-cafe',
+    '/cach-lam-banh-flan': '/cach-lam-banh-flan-caramen-cafe',
+    '/cach-nau-banh-flan': '/cach-lam-banh-flan-caramen-cafe',
+    '/cach-lam-banh-flan-caramen-ca-phe-thom-ngon': '/cach-lam-banh-flan-caramen-cafe',
+    '/cach-nau-banh-flan-caramen-ca-phe-thom-ngon': '/cach-lam-banh-flan-caramen-cafe',
+    '/cach-lam-banh-flan-caramen-ca-phe-thom-ngon-don-gian-de-lam-tai-nha': '/cach-lam-banh-flan-caramen-cafe',
+    '/cach-nau-banh-flan-caramen-ca-phe-thom-ngon-don-gian-de-lam-tai-nha': '/cach-lam-banh-flan-caramen-cafe',
   };
   for (const [fromPath, toPath] of Object.entries(EXPLICIT_CONSOLIDATION_REDIRECTS)) {
     addAliasRedirect(fromPath, toPath);

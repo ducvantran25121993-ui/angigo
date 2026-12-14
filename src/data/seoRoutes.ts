@@ -309,7 +309,8 @@ export function getAllSeoRoutes(): Record<string, RouteSeoMeta> {
         dish.id === 'kem-bo-da-lat' ||
         dish.id === 'khoai-lang-lac-pho-mai' ||
         dish.id === 'bap-xao-bo-tep-mo-hanh' ||
-        dish.id === 'trung-cut-lon-xao-me'
+        dish.id === 'trung-cut-lon-xao-me' ||
+        dish.id === 'banh-flan-caramen-cafe'
           ? '2026-12-13'
           : dish.id === 'bun-cha-gio-chay' ||
         dish.id === 'com-chay-kho-quet' ||

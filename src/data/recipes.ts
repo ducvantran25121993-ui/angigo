@@ -19965,6 +19965,114 @@ export const CURATED_RECIPES: Record<string, DishRecipe> = {
     recommendedSauce:
       'Chấm kèm muối tiêu chanh ớt xanh hoặc chuẩn bị thêm bánh mì nóng giòn chấm phần sốt me chua ngọt sánh mịn.',
   },
+  'banh-flan-caramen-cafe': {
+    dishId: 'banh-flan-caramen-cafe',
+    dishName: 'Bánh Flan Caramen Cà Phê',
+    seoTitle: 'Cách Làm Bánh Flan Caramen Cà Phê Thơm Ngon',
+    description:
+      'Hướng dẫn cách làm bánh flan caramen cà phê thơm ngon mịn mượt không rỗ tại nhà: bí quyết thắng đường caramen cánh gián không đắng, khuấy trứng sữa nhẹ một chiều lọc rây 2 lần và hấp cách thủy lửa nhỏ nhất 25 - 30 phút rồi chan nước cốt cà phê đắng dịu.',
+    prepTime: '20 phút',
+    cookTime: '30 phút',
+    totalTime: '50 phút (chưa tính làm lạnh)',
+    servings: '10 - 12 khuôn nhỏ',
+    difficulty: 'Dễ',
+    calories: '240 kcal',
+    ratingValue: '4.9',
+    reviewCount: 486,
+    ingredients: [
+      {
+        category: 'Phần caramen đường cánh gián',
+        items: [
+          '100g đường cát trắng',
+          '50ml nước lọc sạch để nấu tan đường',
+          '30ml nước nóng + 1/2 thìa cà phê nước cốt chanh (giúp caramen bóng mượt không bị lại đường)',
+        ],
+      },
+      {
+        category: 'Phần hỗn hợp trứng sữa béo mịn không rỗ',
+        items: [
+          '4 quả trứng gà tươi nguyên quả + 2 lòng đỏ trứng gà (giúp bánh béo ngậy và mịn chắc)',
+          '500ml sữa tươi không đường',
+          '120ml whipping cream (hoặc 100ml nước cốt dừa béo nhẹ nếu thích hương vị truyền thống)',
+          '120g sữa đặc có đường (tăng giảm tùy khẩu vị ngọt)',
+          '1 thìa cà phê tinh chất vani (hoặc 2 ống vani khử hoàn toàn mùi tanh trứng)',
+        ],
+      },
+      {
+        category: 'Phần cà phê & topping thưởng thức chuẩn quán',
+        items: [
+          '20g bột cà phê phin rang xay nguyên chất + 60ml nước sôi 92 - 95°C (hoặc 1 gói cà phê đen hòa tan)',
+          '1 thìa cà phê đường trắng (tùy chọn giảm độ đắng gắt của cà phê)',
+          'Đá bào nhuyễn và chút nước cốt dừa béo (tùy chọn khi dùng lạnh)',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Thắng caramen màu cánh gián đẹp mắt không bị lại đường hay đắng',
+        time: '8 phút',
+        heat: 'Lửa vừa rồi hạ lửa nhỏ',
+        goal: 'Lớp caramen trong bóng màu hổ phách, vị ngọt thanh thơm nhẹ không khét đắng',
+        actionPoints: [
+          'Cho 100g đường trắng và 50ml nước lọc vào nồi đáy dày, lắc nhẹ cho nước thấm ướt đều đường (tuyệt đối KHÔNG dùng đũa khuấy khi đường đang sôi).',
+          'Đun ở lửa vừa nhỏ đến khi nước đường sôi cạn bớt và chuyển sang màu vàng hổ phách (cánh gián vừa) thì tắt bếp ngay.',
+          'Vắt 1/2 thìa cà phê nước cốt chanh và chế từ từ 30ml nước nóng vào nồi (cẩn thận tránh bắn hơi nóng), lắc nhẹ cho hòa quyện rồi rót nhanh một lớp mỏng láng đáy 10 - 12 khuôn flan, để nguội cho đông cứng.',
+        ],
+        description:
+          'Đun 100g đường với 50ml nước ở lửa vừa nhỏ (không khuấy) đến khi chuyển màu cánh gián đẹp thì tắt bếp, thêm cốt chanh và 30ml nước nóng lắc đều rồi tráng mỏng đáy 10 - 12 khuôn, để nguội đông lại.',
+        tip: 'Ngừng đun ngay khi đường vừa chuyển màu nâu hổ phách vì nhiệt dư của nồi sẽ làm caramen sậm thêm vài giây nữa; để quá lửa caramen sẽ bị đắng khét.',
+      },
+      {
+        step: 2,
+        title: 'Khuấy trứng sữa đúng chiều & lọc rây mịn loại bỏ bọt khí',
+        time: '12 phút',
+        heat: 'Lửa nhỏ hâm sữa ấm 60 - 70°C',
+        goal: 'Hỗn hợp trứng sữa đồng nhất láng mịn như kem, không nổi bọt khí và không lợn cợn lòng trắng',
+        actionPoints: [
+          'Đập 4 quả trứng nguyên quả + 2 lòng đỏ vào tô sạch, dùng phới lồng khuấy nhẹ nhàng theo MỘT CHIỀU cho tan đều (tuyệt đối không đánh bông tạo bọt).',
+          'Cho 500ml sữa tươi không đường, 120ml whipping cream và 120g sữa đặc vào nồi đun lửa nhỏ vừa khuấy nhẹ đến khi hỗn hợp nóng ấm khoảng 60 - 70°C (vừa bốc hơi nhẹ, không đun sôi) thì tắt bếp.',
+          'Chế từ từ sữa ấm vào tô trứng vừa đổ vừa khuấy nhẹ đều tay, thêm 1 thìa cà phê tinh chất vani. Lọc hỗn hợp qua rây mịn 2 - 3 lần để loại bỏ hoàn toàn dây trắng và bọt khí, để nghỉ 10 phút rồi hớt sạch bọt mặt.',
+        ],
+        description:
+          'Khuấy nhẹ 4 trứng + 2 lòng đỏ theo một chiều (không đánh bông). Hâm ấm sữa tươi, whipping cream và sữa đặc lên 60 - 70°C rồi rót từ từ vào trứng khuấy đều, thêm vani và lọc rây 2 - 3 lần cho thật mịn.',
+        tip: 'Rây lọc kỹ 2 - 3 lần và không đánh bông trứng là yếu tố then chốt giúp ruột bánh flan mịn màng tan trong miệng không bị rỗ lỗ tổ ong.',
+      },
+      {
+        step: 3,
+        title: 'Rót khuôn & hấp cách thủy lửa nhỏ nhất cho bánh mịn như nhung',
+        time: '30 phút',
+        heat: 'Lửa nhỏ nhất (hơi nước lăn tăn nhẹ)',
+        goal: 'Bánh chín đều núng nính từ ngoài vào tâm, bề mặt phẳng mịn không rỗ do nước nhỏ giọt hay nhiệt quá cao',
+        actionPoints: [
+          'Rót nhẹ hỗn hợp trứng sữa vào từng khuôn (nghiêng nhẹ dòng chảy sát thành khuôn để hạn chế bọt), hớt bỏ bọt li ti nếu còn rồi đậy nắp khuôn hoặc bọc kín bằng màng bọc thực phẩm chịu nhiệt.',
+          'Xếp khuôn vào xửng hấp khi nước trong nồi bắt đầu sôi lăn tăn nhẹ. Phủ một chiếc khăn bông sạch ngang miệng nồi trước khi đậy vung (hoặc lau khô nắp mỗi 8 phút) để hơi nước không rơi xuống làm rỗ mặt bánh.',
+          'Hấp ở LỬA NHỎ NHẤT khoảng 25 - 30 phút. Xăm nhẹ tăm tre vào tâm bánh, thấy tăm sạch khô và bánh rung nhẹ núng nính là chín. Nhấc ra để nguội hẳn rồi làm lạnh tủ mát 3 - 4 giờ.',
+        ],
+        description:
+          'Rót hỗn hợp vào khuôn đã có caramen, đậy nắp hoặc bọc màng chịu nhiệt. Hấp cách thủy ở lửa nhỏ nhất 25 - 30 phút (lót khăn trên miệng nồi chống đọng nước nhỏ giọt), kiểm tra bằng tăm khô sạch rồi để nguội, ủ mát 3 - 4 giờ.',
+        tip: 'Nhiệt độ hấp quá cao sẽ làm hỗn hợp trứng sữa sôi bên trong tạo thành vô số lỗ rỗ khí; hãy luôn giữ lửa nhỏ nhất và hé nhẹ nắp nếu thấy hơi nước quá mạnh.',
+      },
+      {
+        step: 4,
+        title: 'Pha nước cốt cà phê thơm đậm & thưởng thức bánh flan mát lạnh',
+        time: '5 phút',
+        heat: 'Nước sôi 92 - 95°C pha cà phê',
+        goal: 'Bánh flan úp ra đĩa nguyên vẹn núng nính, hòa quyện caramen ngọt thơm cùng cà phê đắng dịu mát lạnh',
+        actionPoints: [
+          'Pha 20g cà phê rang xay với 60ml nước sôi lấy nước cốt đậm (có thể thêm 1 thìa cà phê đường khuấy tan rồi để nguội lạnh).',
+          'Dùng mũi dao mỏng lách nhẹ quanh mép khuôn, úp ngược khuôn bánh flan ra đĩa sâu lòng để lớp caramen tự nhiên chảy tràn xuống bánh.',
+          'Chan 1 - 2 thìa canh nước cốt cà phê đen (thêm chút nước cốt dừa béo nếu thích) và rắc đá bào nhuyễn lên trên rồi thưởng thức ngay.',
+        ],
+        description:
+          'Pha nước cốt cà phê đen đậm để nguội lạnh. Lách nhẹ mép khuôn úp ngược bánh flan ra đĩa, chan nước cốt cà phê, thêm chút nước cốt dừa tùy thích cùng đá bào nhuyễn để thưởng thức.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết làm Bánh Flan Caramen Cà Phê thơm ngon mịn mướt không rỗ bất bại: 1. Không khuấy khi đang thắng đường caramen và tắt bếp ngay lúc vừa lên màu cánh gián để tránh lại đường hay đắng khét; 2. Khuấy trứng nhẹ theo một chiều (tuyệt đối không đánh bông) và lọc qua rây mịn 2 - 3 lần; 3. Hấp cách thủy ở lửa nhỏ nhất kèm khăn lót dưới nắp nồi chống nước đọng nhỏ giọt làm rỗ mặt bánh; 4. Làm lạnh bánh tối thiểu 3 - 4 giờ trước khi úp đĩa và chan cà phê đá bào để đạt độ chắc mịn hoàn hảo.',
+    recommendedSauce:
+      'Chan trực tiếp nước cốt cà phê phin đen đậm kết hợp 1 thìa nước cốt dừa béo nhẹ và đá bào nhuyễn.',
+  },
 };
 
 /**

@@ -133,6 +133,7 @@ const INTERNAL_LINK_REWRITES: Record<string, string> = {
   '/cach-nau-khoai-lang-lac-pho-mai': '/cach-lam-khoai-lang-lac-pho-mai',
   '/cach-nau-bap-xao-bo-tep-mo-hanh': '/cach-lam-bap-xao-bo-tep-mo-hanh',
   '/cach-nau-trung-cut-lon-xao-me': '/cach-lam-trung-cut-lon-xao-me',
+  '/cach-nau-banh-flan-caramen-cafe': '/cach-lam-banh-flan-caramen-cafe',
 };
 
 function normalizeInternalHref(raw: string): string {
@@ -1159,6 +1160,19 @@ const EXPLICIT_301_REDIRECTS: Record<string, string> = {
   '/cach-nau-cut-lon-xao-me-sieu-ngon-tai-nha': '/cach-lam-trung-cut-lon-xao-me',
   '/cach-lam-cut-lon-xao-me-gion-ngon-xanh-muot-chuan-bep-truong': '/cach-lam-trung-cut-lon-xao-me',
   '/cach-nau-cut-lon-xao-me-gion-ngon-xanh-muot-chuan-bep-truong': '/cach-lam-trung-cut-lon-xao-me',
+  '/cach-nau-banh-flan-caramen-cafe': '/cach-lam-banh-flan-caramen-cafe',
+  '/banh-flan-caramen-cafe': '/cach-lam-banh-flan-caramen-cafe',
+  '/banh-flan-caramen': '/cach-lam-banh-flan-caramen-cafe',
+  '/banh-flan-ca-phe': '/cach-lam-banh-flan-caramen-cafe',
+  '/banh-flan': '/cach-lam-banh-flan-caramen-cafe',
+  '/cach-lam-banh-flan-caramen': '/cach-lam-banh-flan-caramen-cafe',
+  '/cach-nau-banh-flan-caramen': '/cach-lam-banh-flan-caramen-cafe',
+  '/cach-lam-banh-flan': '/cach-lam-banh-flan-caramen-cafe',
+  '/cach-nau-banh-flan': '/cach-lam-banh-flan-caramen-cafe',
+  '/cach-lam-banh-flan-caramen-ca-phe-thom-ngon': '/cach-lam-banh-flan-caramen-cafe',
+  '/cach-nau-banh-flan-caramen-ca-phe-thom-ngon': '/cach-lam-banh-flan-caramen-cafe',
+  '/cach-lam-banh-flan-caramen-ca-phe-thom-ngon-don-gian-de-lam-tai-nha': '/cach-lam-banh-flan-caramen-cafe',
+  '/cach-nau-banh-flan-caramen-ca-phe-thom-ngon-don-gian-de-lam-tai-nha': '/cach-lam-banh-flan-caramen-cafe',
 };
 
 const AI_ADVISOR_FAQS: Array<{ question: string; answer: string }> = [

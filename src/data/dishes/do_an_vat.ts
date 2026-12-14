@@ -136,10 +136,10 @@ export const DO_AN_VAT_DISHES: Dish[] = [
     priceRange: '15.000đ - 30.000đ',
     estimatedPrice: 20000,
     calories: '200 - 270 kcal',
-    description: 'Bánh flan mềm mịn không rỗ, đẫm caramen thơm cháy nhẹ, chan nước cốt cà phê đắng dịu và đá bào mát lạnh tạo dư vị quyến rũ bất tận.',
+    description: 'Hướng dẫn cách làm bánh flan caramen cà phê thơm ngon mịn mượt không rỗ tại nhà: cốt trứng sữa vani béo ngậy hấp cách thủy lửa nhỏ chuẩn kỹ thuật, quyện caramen cánh gián thơm lừng, chan nước cốt cà phê đắng dịu và đá bào mát lạnh.',
     image: '/images/banh_flan_caramen.jpg',
-    popularTags: ['Mềm tan béo ngậy', 'Caramen thơm', 'Cà phê đá bào'],
-    searchKeyword: 'Bánh flan caramen',
+    popularTags: ['Bánh flan caramen cà phê', 'Mịn không rỗ', 'Tráng miệng mát lạnh'],
+    searchKeyword: 'Cách làm bánh flan caramen cà phê thơm ngon',
   },
   {
     id: 'bingsu-dau-tay-tuyet',

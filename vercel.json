@@ -3257,6 +3257,136 @@
       "permanent": true
     },
     {
+      "source": "/banh-flan-caramen-cafe",
+      "destination": "/cach-lam-banh-flan-caramen-cafe",
+      "permanent": true
+    },
+    {
+      "source": "/banh-flan-caramen-cafe/",
+      "destination": "/cach-lam-banh-flan-caramen-cafe",
+      "permanent": true
+    },
+    {
+      "source": "/banh-flan-caramen",
+      "destination": "/cach-lam-banh-flan-caramen-cafe",
+      "permanent": true
+    },
+    {
+      "source": "/banh-flan-caramen/",
+      "destination": "/cach-lam-banh-flan-caramen-cafe",
+      "permanent": true
+    },
+    {
+      "source": "/banh-flan-ca-phe",
+      "destination": "/cach-lam-banh-flan-caramen-cafe",
+      "permanent": true
+    },
+    {
+      "source": "/banh-flan-ca-phe/",
+      "destination": "/cach-lam-banh-flan-caramen-cafe",
+      "permanent": true
+    },
+    {
+      "source": "/banh-flan",
+      "destination": "/cach-lam-banh-flan-caramen-cafe",
+      "permanent": true
+    },
+    {
+      "source": "/banh-flan/",
+      "destination": "/cach-lam-banh-flan-caramen-cafe",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-banh-flan-caramen-cafe",
+      "destination": "/cach-lam-banh-flan-caramen-cafe",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-banh-flan-caramen-cafe/",
+      "destination": "/cach-lam-banh-flan-caramen-cafe",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-banh-flan-caramen",
+      "destination": "/cach-lam-banh-flan-caramen-cafe",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-banh-flan-caramen/",
+      "destination": "/cach-lam-banh-flan-caramen-cafe",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-banh-flan-caramen",
+      "destination": "/cach-lam-banh-flan-caramen-cafe",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-banh-flan-caramen/",
+      "destination": "/cach-lam-banh-flan-caramen-cafe",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-banh-flan",
+      "destination": "/cach-lam-banh-flan-caramen-cafe",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-banh-flan/",
+      "destination": "/cach-lam-banh-flan-caramen-cafe",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-banh-flan",
+      "destination": "/cach-lam-banh-flan-caramen-cafe",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-banh-flan/",
+      "destination": "/cach-lam-banh-flan-caramen-cafe",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-banh-flan-caramen-ca-phe-thom-ngon",
+      "destination": "/cach-lam-banh-flan-caramen-cafe",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-banh-flan-caramen-ca-phe-thom-ngon/",
+      "destination": "/cach-lam-banh-flan-caramen-cafe",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-banh-flan-caramen-ca-phe-thom-ngon",
+      "destination": "/cach-lam-banh-flan-caramen-cafe",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-banh-flan-caramen-ca-phe-thom-ngon/",
+      "destination": "/cach-lam-banh-flan-caramen-cafe",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-banh-flan-caramen-ca-phe-thom-ngon-don-gian-de-lam-tai-nha",
+      "destination": "/cach-lam-banh-flan-caramen-cafe",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-banh-flan-caramen-ca-phe-thom-ngon-don-gian-de-lam-tai-nha/",
+      "destination": "/cach-lam-banh-flan-caramen-cafe",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-banh-flan-caramen-ca-phe-thom-ngon-don-gian-de-lam-tai-nha",
+      "destination": "/cach-lam-banh-flan-caramen-cafe",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-banh-flan-caramen-ca-phe-thom-ngon-don-gian-de-lam-tai-nha/",
+      "destination": "/cach-lam-banh-flan-caramen-cafe",
+      "permanent": true
+    },
+    {
       "source": "/cach-lam-bun-mam-mien-tay",
       "destination": "/cach-nau-bun-mam-mien-tay",
       "permanent": true

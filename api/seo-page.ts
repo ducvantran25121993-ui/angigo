@@ -1186,6 +1186,17 @@ const EXPLICIT_301_REDIRECTS: Record<string, string> = {
   '/cach-nau-bingsu-dau-tay-tuyet-sieu-ngon-tai-nha': '/cach-lam-bingsu-dau-tay-tuyet',
   '/cach-lam-bingsu-dau-tay-tuyet-dam-da-cay-nong-ben-moi-chuan-quan': '/cach-lam-bingsu-dau-tay-tuyet',
   '/cach-nau-bingsu-dau-tay-tuyet-dam-da-cay-nong-ben-moi-chuan-quan': '/cach-lam-bingsu-dau-tay-tuyet',
+  '/ca-vien-chien-nuoc-mam': '/cach-lam-ca-vien-chien-nuoc-mam',
+  '/ca-vien-chien': '/cach-lam-ca-vien-chien-nuoc-mam',
+  '/cach-nau-ca-vien-chien-nuoc-mam': '/cach-lam-ca-vien-chien-nuoc-mam',
+  '/cach-lam-ca-vien-chien': '/cach-lam-ca-vien-chien-nuoc-mam',
+  '/cach-nau-ca-vien-chien': '/cach-lam-ca-vien-chien-nuoc-mam',
+  '/cach-lam-ca-vien-chien-nuoc-mam-toi-ot': '/cach-lam-ca-vien-chien-nuoc-mam',
+  '/cach-nau-ca-vien-chien-nuoc-mam-toi-ot': '/cach-lam-ca-vien-chien-nuoc-mam',
+  '/cach-lam-ca-vien-chien-nuoc-mam-toi-ot-sieu-cuon': '/cach-lam-ca-vien-chien-nuoc-mam',
+  '/cach-nau-ca-vien-chien-nuoc-mam-toi-ot-sieu-cuon': '/cach-lam-ca-vien-chien-nuoc-mam',
+  '/cach-lam-ca-vien-chien-nuoc-mam-vang-gion-rum-thom-ngon-bat-bai': '/cach-lam-ca-vien-chien-nuoc-mam',
+  '/cach-nau-ca-vien-chien-nuoc-mam-vang-gion-rum-thom-ngon-bat-bai': '/cach-lam-ca-vien-chien-nuoc-mam',
 };
 
 const AI_ADVISOR_FAQS: Array<{ question: string; answer: string }> = [

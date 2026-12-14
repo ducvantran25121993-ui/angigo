@@ -2337,6 +2337,106 @@
       "permanent": true
     },
     {
+      "source": "/ca-vien-chien-nuoc-mam",
+      "destination": "/cach-lam-ca-vien-chien-nuoc-mam",
+      "permanent": true
+    },
+    {
+      "source": "/ca-vien-chien-nuoc-mam/",
+      "destination": "/cach-lam-ca-vien-chien-nuoc-mam",
+      "permanent": true
+    },
+    {
+      "source": "/ca-vien-chien",
+      "destination": "/cach-lam-ca-vien-chien-nuoc-mam",
+      "permanent": true
+    },
+    {
+      "source": "/ca-vien-chien/",
+      "destination": "/cach-lam-ca-vien-chien-nuoc-mam",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-ca-vien-chien",
+      "destination": "/cach-lam-ca-vien-chien-nuoc-mam",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-ca-vien-chien/",
+      "destination": "/cach-lam-ca-vien-chien-nuoc-mam",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-ca-vien-chien",
+      "destination": "/cach-lam-ca-vien-chien-nuoc-mam",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-ca-vien-chien/",
+      "destination": "/cach-lam-ca-vien-chien-nuoc-mam",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-ca-vien-chien-nuoc-mam-toi-ot",
+      "destination": "/cach-lam-ca-vien-chien-nuoc-mam",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-ca-vien-chien-nuoc-mam-toi-ot/",
+      "destination": "/cach-lam-ca-vien-chien-nuoc-mam",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-ca-vien-chien-nuoc-mam-toi-ot",
+      "destination": "/cach-lam-ca-vien-chien-nuoc-mam",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-ca-vien-chien-nuoc-mam-toi-ot/",
+      "destination": "/cach-lam-ca-vien-chien-nuoc-mam",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-ca-vien-chien-nuoc-mam-toi-ot-sieu-cuon",
+      "destination": "/cach-lam-ca-vien-chien-nuoc-mam",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-ca-vien-chien-nuoc-mam-toi-ot-sieu-cuon/",
+      "destination": "/cach-lam-ca-vien-chien-nuoc-mam",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-ca-vien-chien-nuoc-mam-toi-ot-sieu-cuon",
+      "destination": "/cach-lam-ca-vien-chien-nuoc-mam",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-ca-vien-chien-nuoc-mam-toi-ot-sieu-cuon/",
+      "destination": "/cach-lam-ca-vien-chien-nuoc-mam",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-ca-vien-chien-nuoc-mam-vang-gion-rum-thom-ngon-bat-bai",
+      "destination": "/cach-lam-ca-vien-chien-nuoc-mam",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-ca-vien-chien-nuoc-mam-vang-gion-rum-thom-ngon-bat-bai/",
+      "destination": "/cach-lam-ca-vien-chien-nuoc-mam",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-ca-vien-chien-nuoc-mam-vang-gion-rum-thom-ngon-bat-bai",
+      "destination": "/cach-lam-ca-vien-chien-nuoc-mam",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-ca-vien-chien-nuoc-mam-vang-gion-rum-thom-ngon-bat-bai/",
+      "destination": "/cach-lam-ca-vien-chien-nuoc-mam",
+      "permanent": true
+    },
+    {
       "source": "/cach-nau-banh-trang-tron-sa-te",
       "destination": "/cach-lam-banh-trang-tron",
       "permanent": true

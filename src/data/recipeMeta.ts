@@ -171,7 +171,7 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
   "ca-vien-chien-nuoc-mam": {
     "cookTime": "20 phút",
     "difficulty": "Dễ",
-    "seoTitle": "Cách Làm Cá Viên Chiên Nước Mắm Vàng Giòn Rụm, Thơm Ngon Bất Bại"
+    "seoTitle": "Cách Làm Cá Viên Chiên Nước Mắm Tỏi Ớt Siêu Cuốn"
   },
   "banh-trang-tron-sa-te": {
     "cookTime": "10 phút",

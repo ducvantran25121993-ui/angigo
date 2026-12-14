@@ -448,7 +448,19 @@ export default function App() {
         window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-nau-bun-mang-vit');
       } else if (pathname === '/cach-nau-oc-huong-xao-bo-toi') {
         window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-lam-oc-huong-xao-bo-toi');
-      } else if (pathname === '/cach-nau-ca-vien-chien-nuoc-mam' || pathname === '/cach-lam-ca-vien-chien' || pathname === '/cach-nau-ca-vien-chien') {
+      } else if (
+        pathname === '/ca-vien-chien-nuoc-mam' ||
+        pathname === '/ca-vien-chien' ||
+        pathname === '/cach-nau-ca-vien-chien-nuoc-mam' ||
+        pathname === '/cach-lam-ca-vien-chien' ||
+        pathname === '/cach-nau-ca-vien-chien' ||
+        pathname === '/cach-lam-ca-vien-chien-nuoc-mam-toi-ot' ||
+        pathname === '/cach-nau-ca-vien-chien-nuoc-mam-toi-ot' ||
+        pathname === '/cach-lam-ca-vien-chien-nuoc-mam-toi-ot-sieu-cuon' ||
+        pathname === '/cach-nau-ca-vien-chien-nuoc-mam-toi-ot-sieu-cuon' ||
+        pathname === '/cach-lam-ca-vien-chien-nuoc-mam-vang-gion-rum-thom-ngon-bat-bai' ||
+        pathname === '/cach-nau-ca-vien-chien-nuoc-mam-vang-gion-rum-thom-ngon-bat-bai'
+      ) {
         window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-lam-ca-vien-chien-nuoc-mam');
       } else if (
         pathname === '/banh-trang-tron' ||

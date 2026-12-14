@@ -164,10 +164,10 @@ export const DO_AN_VAT_DISHES: Dish[] = [
     priceRange: '30.000đ - 60.000đ',
     estimatedPrice: 40000,
     calories: '380 - 520 kcal',
-    description: 'Thập cẩm bò viên, cá viên, tôm viên, đậu bắp chiên phồng xóc nước mắm tỏi ớt kẹo ngọt thơm nức mũi, rắc hành tây giòn ngọt.',
+    description: 'Hướng dẫn cách làm cá viên chiên nước mắm tỏi ớt siêu cuốn chuẩn hàng quán: thập cẩm cá viên, bò viên, tôm viên khía hoa chiên phồng giòn rụm, xóc đẫm sốt mắm bơ tỏi ớt sánh kẹo óng ánh cùng đậu bắp, cọng rau muống xanh giòn và tỏi phi thơm nức.',
     image: '/images/ca_vien_chien_nuoc_mam.jpg',
-    popularTags: ['Sốt mắm tỏi ớt kẹo', 'Thập cẩm giòn dai', 'Ăn vặt bạn bè'],
-    searchKeyword: 'Cá viên chiên sốt nước mắm',
+    popularTags: ['Cá viên chiên nước mắm tỏi ớt', 'Sốt bơ mắm kẹo', 'Ăn vặt siêu cuốn'],
+    searchKeyword: 'Cách làm cá viên chiên nước mắm tỏi ớt siêu cuốn',
   },
   {
     id: 'xoai-non-lac-muoi-tom',

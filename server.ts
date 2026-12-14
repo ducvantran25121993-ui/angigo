@@ -4347,12 +4347,28 @@ async function startServer() {
 
   // 301 Permanent Redirect for ca vien chien nuoc mam
   app.get([
+    "/ca-vien-chien-nuoc-mam",
+    "/ca-vien-chien-nuoc-mam/",
+    "/ca-vien-chien",
+    "/ca-vien-chien/",
     "/cach-nau-ca-vien-chien-nuoc-mam",
     "/cach-nau-ca-vien-chien-nuoc-mam/",
     "/cach-lam-ca-vien-chien",
     "/cach-lam-ca-vien-chien/",
     "/cach-nau-ca-vien-chien",
     "/cach-nau-ca-vien-chien/",
+    "/cach-lam-ca-vien-chien-nuoc-mam-toi-ot",
+    "/cach-lam-ca-vien-chien-nuoc-mam-toi-ot/",
+    "/cach-nau-ca-vien-chien-nuoc-mam-toi-ot",
+    "/cach-nau-ca-vien-chien-nuoc-mam-toi-ot/",
+    "/cach-lam-ca-vien-chien-nuoc-mam-toi-ot-sieu-cuon",
+    "/cach-lam-ca-vien-chien-nuoc-mam-toi-ot-sieu-cuon/",
+    "/cach-nau-ca-vien-chien-nuoc-mam-toi-ot-sieu-cuon",
+    "/cach-nau-ca-vien-chien-nuoc-mam-toi-ot-sieu-cuon/",
+    "/cach-lam-ca-vien-chien-nuoc-mam-vang-gion-rum-thom-ngon-bat-bai",
+    "/cach-lam-ca-vien-chien-nuoc-mam-vang-gion-rum-thom-ngon-bat-bai/",
+    "/cach-nau-ca-vien-chien-nuoc-mam-vang-gion-rum-thom-ngon-bat-bai",
+    "/cach-nau-ca-vien-chien-nuoc-mam-vang-gion-rum-thom-ngon-bat-bai/",
   ], (_req, res) => {
     return res.redirect(301, "/cach-lam-ca-vien-chien-nuoc-mam");
   });

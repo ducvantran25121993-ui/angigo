@@ -150,10 +150,10 @@ export const DO_AN_VAT_DISHES: Dish[] = [
     priceRange: '45.000đ - 75.000đ',
     estimatedPrice: 55000,
     calories: '250 - 340 kcal',
-    description: 'Tuyết sữa bào mịn như nhung phủ kín dâu tây Đà Lạt tươi mọng đỏ au, rưới sốt dâu chua ngọt và viên kem vani mát lạnh trên đỉnh tháp.',
+    description: 'Hướng dẫn cách làm bingsu dâu tây tuyết siêu ngon tại nhà: tuyết sữa tươi whipping cream bào mịn như bông không bị dăm đá, kết hợp sốt dâu tây Đà Lạt rim chua ngọt sánh đỏ, dâu tươi cắt lát, kem vani mát lạnh và sữa đặc béo thơm.',
     image: '/images/bingsu_dau_tay.jpg',
-    popularTags: ['Tuyết sữa mịn', 'Dâu tây tươi ngọt', 'Mát lạnh giải nhiệt'],
-    searchKeyword: 'Bingsu dâu tây',
+    popularTags: ['Bingsu dâu tây tuyết', 'Tuyết sữa mịn tơi', 'Giải nhiệt chuẩn quán'],
+    searchKeyword: 'Cách làm bingsu dâu tây tuyết siêu ngon tại nhà',
   },
   {
     id: 'ca-vien-chien-nuoc-mam',

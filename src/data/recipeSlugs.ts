@@ -168,7 +168,8 @@ export const CURATED_RECIPE_SEO_TITLES: Record<string, string> = {
   "khoai-lang-lac-pho-mai": "Cách Làm Khoai Lang Lắc Phô Mai Đơn Giản Siêu Ngon",
   "bap-xao-bo-tep-mo-hanh": "Cách Làm Bắp Xào Bơ Tép Mỡ Hành Thơm Ngon",
   "trung-cut-lon-xao-me": "Cách Làm Cút Lộn Xào Me Siêu Ngon Tại Nhà",
-  "banh-flan-caramen-cafe": "Cách Làm Bánh Flan Caramen Cà Phê Thơm Ngon"
+  "banh-flan-caramen-cafe": "Cách Làm Bánh Flan Caramen Cà Phê Thơm Ngon",
+  "bingsu-dau-tay-tuyet": "Cách Làm Bingsu Dâu Tây Tuyết Siêu Ngon Tại Nhà"
 };
 
 /**
@@ -472,6 +473,9 @@ export const CUSTOM_RECIPE_SLUGS: Record<string, string> = {
   'banh-flan-caramen-cafe': 'cach-lam-banh-flan-caramen-cafe',
   'banh-flan-caramen': 'cach-lam-banh-flan-caramen-cafe',
   'banh-flan-ca-phe': 'cach-lam-banh-flan-caramen-cafe',
+  'bingsu-dau-tay-tuyet': 'cach-lam-bingsu-dau-tay-tuyet',
+  'bingsu-dau-tay': 'cach-lam-bingsu-dau-tay-tuyet',
+  'bingsu-dau': 'cach-lam-bingsu-dau-tay-tuyet',
   'bun-mam-mien-tay': 'cach-nau-bun-mam-mien-tay',
   'bun-nuoc-leo-soc-trang': 'cach-nau-bun-nuoc-leo-soc-trang',
   'canh-chua-ca-loc': 'cach-nau-canh-chua-ca-loc',
@@ -1811,6 +1815,19 @@ export const RECIPE_SLUG_ALIASES: Record<string, string> = {
   'cach-nau-banh-flan-caramen-ca-phe-thom-ngon': 'banh-flan-caramen-cafe',
   'cach-lam-banh-flan-caramen-ca-phe-thom-ngon-don-gian-de-lam-tai-nha': 'banh-flan-caramen-cafe',
   'cach-nau-banh-flan-caramen-ca-phe-thom-ngon-don-gian-de-lam-tai-nha': 'banh-flan-caramen-cafe',
+  'bingsu-dau-tay-tuyet': 'bingsu-dau-tay-tuyet',
+  'bingsu-dau-tay': 'bingsu-dau-tay-tuyet',
+  'bingsu-dau': 'bingsu-dau-tay-tuyet',
+  'cach-lam-bingsu-dau-tay-tuyet': 'bingsu-dau-tay-tuyet',
+  'cach-nau-bingsu-dau-tay-tuyet': 'bingsu-dau-tay-tuyet',
+  'cach-lam-bingsu-dau-tay': 'bingsu-dau-tay-tuyet',
+  'cach-nau-bingsu-dau-tay': 'bingsu-dau-tay-tuyet',
+  'cach-lam-bingsu-dau': 'bingsu-dau-tay-tuyet',
+  'cach-nau-bingsu-dau': 'bingsu-dau-tay-tuyet',
+  'cach-lam-bingsu-dau-tay-tuyet-sieu-ngon-tai-nha': 'bingsu-dau-tay-tuyet',
+  'cach-nau-bingsu-dau-tay-tuyet-sieu-ngon-tai-nha': 'bingsu-dau-tay-tuyet',
+  'cach-lam-bingsu-dau-tay-tuyet-dam-da-cay-nong-ben-moi-chuan-quan': 'bingsu-dau-tay-tuyet',
+  'cach-nau-bingsu-dau-tay-tuyet-dam-da-cay-nong-ben-moi-chuan-quan': 'bingsu-dau-tay-tuyet',
 };
 
 /**

@@ -3387,6 +3387,126 @@
       "permanent": true
     },
     {
+      "source": "/bingsu-dau-tay-tuyet",
+      "destination": "/cach-lam-bingsu-dau-tay-tuyet",
+      "permanent": true
+    },
+    {
+      "source": "/bingsu-dau-tay-tuyet/",
+      "destination": "/cach-lam-bingsu-dau-tay-tuyet",
+      "permanent": true
+    },
+    {
+      "source": "/bingsu-dau-tay",
+      "destination": "/cach-lam-bingsu-dau-tay-tuyet",
+      "permanent": true
+    },
+    {
+      "source": "/bingsu-dau-tay/",
+      "destination": "/cach-lam-bingsu-dau-tay-tuyet",
+      "permanent": true
+    },
+    {
+      "source": "/bingsu-dau",
+      "destination": "/cach-lam-bingsu-dau-tay-tuyet",
+      "permanent": true
+    },
+    {
+      "source": "/bingsu-dau/",
+      "destination": "/cach-lam-bingsu-dau-tay-tuyet",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-bingsu-dau-tay-tuyet",
+      "destination": "/cach-lam-bingsu-dau-tay-tuyet",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-bingsu-dau-tay-tuyet/",
+      "destination": "/cach-lam-bingsu-dau-tay-tuyet",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-bingsu-dau-tay",
+      "destination": "/cach-lam-bingsu-dau-tay-tuyet",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-bingsu-dau-tay/",
+      "destination": "/cach-lam-bingsu-dau-tay-tuyet",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-bingsu-dau-tay",
+      "destination": "/cach-lam-bingsu-dau-tay-tuyet",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-bingsu-dau-tay/",
+      "destination": "/cach-lam-bingsu-dau-tay-tuyet",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-bingsu-dau",
+      "destination": "/cach-lam-bingsu-dau-tay-tuyet",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-bingsu-dau/",
+      "destination": "/cach-lam-bingsu-dau-tay-tuyet",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-bingsu-dau",
+      "destination": "/cach-lam-bingsu-dau-tay-tuyet",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-bingsu-dau/",
+      "destination": "/cach-lam-bingsu-dau-tay-tuyet",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-bingsu-dau-tay-tuyet-sieu-ngon-tai-nha",
+      "destination": "/cach-lam-bingsu-dau-tay-tuyet",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-bingsu-dau-tay-tuyet-sieu-ngon-tai-nha/",
+      "destination": "/cach-lam-bingsu-dau-tay-tuyet",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-bingsu-dau-tay-tuyet-sieu-ngon-tai-nha",
+      "destination": "/cach-lam-bingsu-dau-tay-tuyet",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-bingsu-dau-tay-tuyet-sieu-ngon-tai-nha/",
+      "destination": "/cach-lam-bingsu-dau-tay-tuyet",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-bingsu-dau-tay-tuyet-dam-da-cay-nong-ben-moi-chuan-quan",
+      "destination": "/cach-lam-bingsu-dau-tay-tuyet",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-bingsu-dau-tay-tuyet-dam-da-cay-nong-ben-moi-chuan-quan/",
+      "destination": "/cach-lam-bingsu-dau-tay-tuyet",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-bingsu-dau-tay-tuyet-dam-da-cay-nong-ben-moi-chuan-quan",
+      "destination": "/cach-lam-bingsu-dau-tay-tuyet",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-bingsu-dau-tay-tuyet-dam-da-cay-nong-ben-moi-chuan-quan/",
+      "destination": "/cach-lam-bingsu-dau-tay-tuyet",
+      "permanent": true
+    },
+    {
       "source": "/cach-lam-bun-mam-mien-tay",
       "destination": "/cach-nau-bun-mam-mien-tay",
       "permanent": true

@@ -1123,6 +1123,18 @@ async function generateStaticHtmlPages() {
     '/cach-nau-banh-flan-caramen-ca-phe-thom-ngon': '/cach-lam-banh-flan-caramen-cafe',
     '/cach-lam-banh-flan-caramen-ca-phe-thom-ngon-don-gian-de-lam-tai-nha': '/cach-lam-banh-flan-caramen-cafe',
     '/cach-nau-banh-flan-caramen-ca-phe-thom-ngon-don-gian-de-lam-tai-nha': '/cach-lam-banh-flan-caramen-cafe',
+    '/cach-nau-bingsu-dau-tay-tuyet': '/cach-lam-bingsu-dau-tay-tuyet',
+    '/bingsu-dau-tay-tuyet': '/cach-lam-bingsu-dau-tay-tuyet',
+    '/bingsu-dau-tay': '/cach-lam-bingsu-dau-tay-tuyet',
+    '/bingsu-dau': '/cach-lam-bingsu-dau-tay-tuyet',
+    '/cach-lam-bingsu-dau-tay': '/cach-lam-bingsu-dau-tay-tuyet',
+    '/cach-nau-bingsu-dau-tay': '/cach-lam-bingsu-dau-tay-tuyet',
+    '/cach-lam-bingsu-dau': '/cach-lam-bingsu-dau-tay-tuyet',
+    '/cach-nau-bingsu-dau': '/cach-lam-bingsu-dau-tay-tuyet',
+    '/cach-lam-bingsu-dau-tay-tuyet-sieu-ngon-tai-nha': '/cach-lam-bingsu-dau-tay-tuyet',
+    '/cach-nau-bingsu-dau-tay-tuyet-sieu-ngon-tai-nha': '/cach-lam-bingsu-dau-tay-tuyet',
+    '/cach-lam-bingsu-dau-tay-tuyet-dam-da-cay-nong-ben-moi-chuan-quan': '/cach-lam-bingsu-dau-tay-tuyet',
+    '/cach-nau-bingsu-dau-tay-tuyet-dam-da-cay-nong-ben-moi-chuan-quan': '/cach-lam-bingsu-dau-tay-tuyet',
   };
   for (const [fromPath, toPath] of Object.entries(EXPLICIT_CONSOLIDATION_REDIRECTS)) {
     addAliasRedirect(fromPath, toPath);

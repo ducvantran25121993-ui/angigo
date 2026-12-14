@@ -837,6 +837,11 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
     "cookTime": "30 phút",
     "difficulty": "Dễ",
     "seoTitle": "Cách Làm Bánh Flan Caramen Cà Phê Thơm Ngon"
+  },
+  "bingsu-dau-tay-tuyet": {
+    "cookTime": "10 phút",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Làm Bingsu Dâu Tây Tuyết Siêu Ngon Tại Nhà"
   }
 };
 

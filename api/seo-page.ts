@@ -134,6 +134,7 @@ const INTERNAL_LINK_REWRITES: Record<string, string> = {
   '/cach-nau-bap-xao-bo-tep-mo-hanh': '/cach-lam-bap-xao-bo-tep-mo-hanh',
   '/cach-nau-trung-cut-lon-xao-me': '/cach-lam-trung-cut-lon-xao-me',
   '/cach-nau-banh-flan-caramen-cafe': '/cach-lam-banh-flan-caramen-cafe',
+  '/cach-nau-bingsu-dau-tay-tuyet': '/cach-lam-bingsu-dau-tay-tuyet',
 };
 
 function normalizeInternalHref(raw: string): string {
@@ -1173,6 +1174,18 @@ const EXPLICIT_301_REDIRECTS: Record<string, string> = {
   '/cach-nau-banh-flan-caramen-ca-phe-thom-ngon': '/cach-lam-banh-flan-caramen-cafe',
   '/cach-lam-banh-flan-caramen-ca-phe-thom-ngon-don-gian-de-lam-tai-nha': '/cach-lam-banh-flan-caramen-cafe',
   '/cach-nau-banh-flan-caramen-ca-phe-thom-ngon-don-gian-de-lam-tai-nha': '/cach-lam-banh-flan-caramen-cafe',
+  '/cach-nau-bingsu-dau-tay-tuyet': '/cach-lam-bingsu-dau-tay-tuyet',
+  '/bingsu-dau-tay-tuyet': '/cach-lam-bingsu-dau-tay-tuyet',
+  '/bingsu-dau-tay': '/cach-lam-bingsu-dau-tay-tuyet',
+  '/bingsu-dau': '/cach-lam-bingsu-dau-tay-tuyet',
+  '/cach-lam-bingsu-dau-tay': '/cach-lam-bingsu-dau-tay-tuyet',
+  '/cach-nau-bingsu-dau-tay': '/cach-lam-bingsu-dau-tay-tuyet',
+  '/cach-lam-bingsu-dau': '/cach-lam-bingsu-dau-tay-tuyet',
+  '/cach-nau-bingsu-dau': '/cach-lam-bingsu-dau-tay-tuyet',
+  '/cach-lam-bingsu-dau-tay-tuyet-sieu-ngon-tai-nha': '/cach-lam-bingsu-dau-tay-tuyet',
+  '/cach-nau-bingsu-dau-tay-tuyet-sieu-ngon-tai-nha': '/cach-lam-bingsu-dau-tay-tuyet',
+  '/cach-lam-bingsu-dau-tay-tuyet-dam-da-cay-nong-ben-moi-chuan-quan': '/cach-lam-bingsu-dau-tay-tuyet',
+  '/cach-nau-bingsu-dau-tay-tuyet-dam-da-cay-nong-ben-moi-chuan-quan': '/cach-lam-bingsu-dau-tay-tuyet',
 };
 
 const AI_ADVISOR_FAQS: Array<{ question: string; answer: string }> = [

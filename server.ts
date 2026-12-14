@@ -1306,6 +1306,7 @@ function normalizePostInternalLinks(post: any): any {
       .replace(/https:\/\/angigio\.com(\/blog)?\/cach-nau-bap-xao-bo-tep-mo-hanh(?=[/?#)"'\s<]|$)/gi, "https://angigio.com/cach-lam-bap-xao-bo-tep-mo-hanh")
       .replace(/https:\/\/angigio\.com(\/blog)?\/cach-nau-trung-cut-lon-xao-me(?=[/?#)"'\s<]|$)/gi, "https://angigio.com/cach-lam-trung-cut-lon-xao-me")
       .replace(/https:\/\/angigio\.com(\/blog)?\/cach-nau-banh-flan-caramen-cafe(?=[/?#)"'\s<]|$)/gi, "https://angigio.com/cach-lam-banh-flan-caramen-cafe")
+      .replace(/https:\/\/angigio\.com(\/blog)?\/cach-nau-bingsu-dau-tay-tuyet(?=[/?#)"'\s<]|$)/gi, "https://angigio.com/cach-lam-bingsu-dau-tay-tuyet")
       .replace(/\((\/blog)?\/mon-ngon-tu-thit-ba-chi\)/gi, "(/thit-ba-chi-lam-mon-gi-ngon)")
       .replace(/\((\/blog)?\/mon-ngon-tu-thit-bam\)/gi, "(/thit-bam-lam-mon-gi-ngon)")
       .replace(/\((\/blog)?\/cach-nau-com-bo-xao-can-toi\)/gi, "(/cach-lam-com-bo-xao-can-toi)")
@@ -1314,6 +1315,7 @@ function normalizePostInternalLinks(post: any): any {
       .replace(/\((\/blog)?\/cach-nau-bap-xao-bo-tep-mo-hanh\)/gi, "(/cach-lam-bap-xao-bo-tep-mo-hanh)")
       .replace(/\((\/blog)?\/cach-nau-trung-cut-lon-xao-me\)/gi, "(/cach-lam-trung-cut-lon-xao-me)")
       .replace(/\((\/blog)?\/cach-nau-banh-flan-caramen-cafe\)/gi, "(/cach-lam-banh-flan-caramen-cafe)")
+      .replace(/\((\/blog)?\/cach-nau-bingsu-dau-tay-tuyet\)/gi, "(/cach-lam-bingsu-dau-tay-tuyet)")
       .replace(/href="(\/blog)?\/mon-ngon-tu-thit-ba-chi"/gi, 'href="/thit-ba-chi-lam-mon-gi-ngon"')
       .replace(/href="(\/blog)?\/mon-ngon-tu-thit-bam"/gi, 'href="/thit-bam-lam-mon-gi-ngon"')
       .replace(/href="(\/blog)?\/cach-nau-com-bo-xao-can-toi"/gi, 'href="/cach-lam-com-bo-xao-can-toi"')
@@ -1321,7 +1323,8 @@ function normalizePostInternalLinks(post: any): any {
       .replace(/href="(\/blog)?\/cach-nau-khoai-lang-lac-pho-mai"/gi, 'href="/cach-lam-khoai-lang-lac-pho-mai"')
       .replace(/href="(\/blog)?\/cach-nau-bap-xao-bo-tep-mo-hanh"/gi, 'href="/cach-lam-bap-xao-bo-tep-mo-hanh"')
       .replace(/href="(\/blog)?\/cach-nau-trung-cut-lon-xao-me"/gi, 'href="/cach-lam-trung-cut-lon-xao-me"')
-      .replace(/href="(\/blog)?\/cach-nau-banh-flan-caramen-cafe"/gi, 'href="/cach-lam-banh-flan-caramen-cafe"');
+      .replace(/href="(\/blog)?\/cach-nau-banh-flan-caramen-cafe"/gi, 'href="/cach-lam-banh-flan-caramen-cafe"')
+      .replace(/href="(\/blog)?\/cach-nau-bingsu-dau-tay-tuyet"/gi, 'href="/cach-lam-bingsu-dau-tay-tuyet"');
 
   const next = { ...post };
   if (typeof next.content === "string") next.content = rewriteText(next.content);
@@ -4598,6 +4601,36 @@ async function startServer() {
     "/cach-nau-banh-flan-caramen-ca-phe-thom-ngon-don-gian-de-lam-tai-nha/",
   ], (_req, res) => {
     return res.redirect(301, "/cach-lam-banh-flan-caramen-cafe");
+  });
+
+  // 301 Permanent Redirect for bingsu dau tay tuyet
+  app.get([
+    "/bingsu-dau-tay-tuyet",
+    "/bingsu-dau-tay-tuyet/",
+    "/bingsu-dau-tay",
+    "/bingsu-dau-tay/",
+    "/bingsu-dau",
+    "/bingsu-dau/",
+    "/cach-nau-bingsu-dau-tay-tuyet",
+    "/cach-nau-bingsu-dau-tay-tuyet/",
+    "/cach-lam-bingsu-dau-tay",
+    "/cach-lam-bingsu-dau-tay/",
+    "/cach-nau-bingsu-dau-tay",
+    "/cach-nau-bingsu-dau-tay/",
+    "/cach-lam-bingsu-dau",
+    "/cach-lam-bingsu-dau/",
+    "/cach-nau-bingsu-dau",
+    "/cach-nau-bingsu-dau/",
+    "/cach-lam-bingsu-dau-tay-tuyet-sieu-ngon-tai-nha",
+    "/cach-lam-bingsu-dau-tay-tuyet-sieu-ngon-tai-nha/",
+    "/cach-nau-bingsu-dau-tay-tuyet-sieu-ngon-tai-nha",
+    "/cach-nau-bingsu-dau-tay-tuyet-sieu-ngon-tai-nha/",
+    "/cach-lam-bingsu-dau-tay-tuyet-dam-da-cay-nong-ben-moi-chuan-quan",
+    "/cach-lam-bingsu-dau-tay-tuyet-dam-da-cay-nong-ben-moi-chuan-quan/",
+    "/cach-nau-bingsu-dau-tay-tuyet-dam-da-cay-nong-ben-moi-chuan-quan",
+    "/cach-nau-bingsu-dau-tay-tuyet-dam-da-cay-nong-ben-moi-chuan-quan/",
+  ], (_req, res) => {
+    return res.redirect(301, "/cach-lam-bingsu-dau-tay-tuyet");
   });
 
   // 301 Permanent Redirect for bun mam mien tay

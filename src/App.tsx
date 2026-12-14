@@ -585,6 +585,21 @@ export default function App() {
         pathname === '/cach-nau-banh-flan-caramen-ca-phe-thom-ngon-don-gian-de-lam-tai-nha'
       ) {
         window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-lam-banh-flan-caramen-cafe');
+      } else if (
+        pathname === '/bingsu-dau-tay-tuyet' ||
+        pathname === '/bingsu-dau-tay' ||
+        pathname === '/bingsu-dau' ||
+        pathname === '/cach-nau-bingsu-dau-tay-tuyet' ||
+        pathname === '/cach-lam-bingsu-dau-tay' ||
+        pathname === '/cach-nau-bingsu-dau-tay' ||
+        pathname === '/cach-lam-bingsu-dau' ||
+        pathname === '/cach-nau-bingsu-dau' ||
+        pathname === '/cach-lam-bingsu-dau-tay-tuyet-sieu-ngon-tai-nha' ||
+        pathname === '/cach-nau-bingsu-dau-tay-tuyet-sieu-ngon-tai-nha' ||
+        pathname === '/cach-lam-bingsu-dau-tay-tuyet-dam-da-cay-nong-ben-moi-chuan-quan' ||
+        pathname === '/cach-nau-bingsu-dau-tay-tuyet-dam-da-cay-nong-ben-moi-chuan-quan'
+      ) {
+        window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-lam-bingsu-dau-tay-tuyet');
       } else if (pathname === '/cach-lam-bun-mam-mien-tay' || pathname === '/cach-lam-bun-mam' || pathname === '/cach-nau-bun-mam') {
         window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-nau-bun-mam-mien-tay');
       } else if (pathname === '/cach-nau-bun-nuoc-leo' || pathname === '/cach-lam-bun-nuoc-leo' || pathname === '/cach-lam-bun-nuoc-leo-soc-trang') {

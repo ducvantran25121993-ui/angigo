@@ -28,6 +28,7 @@ import {
   buildAppHubSsrHtml,
   buildWebPageBreadcrumbJsonLd,
   BlogSsrCardItem,
+  BLOG_POSTS_PER_PAGE,
 } from "./src/utils/ssrPageContent";
 import indexNowHandler from "./api/indexnow";
 
@@ -1815,10 +1816,72 @@ async function fetchSinglePostFromServerFirestore(slug: string): Promise<any | n
 }
 
 function injectSeoMeta(html: string, requestedPath: string, overrideCustomPost?: any): string {
-  const cleanPath = requestedPath.replace(/\/$/, "") || "/";
+  const [rawReqPathname, rawReqQuery = ""] = requestedPath.split("?");
+  const cleanPath = rawReqPathname.replace(/\/$/, "") || "/";
+  const reqSearchParams = new URLSearchParams(rawReqQuery);
+  const rawBlogPage = parseInt(reqSearchParams.get("page") || "1", 10);
+  const requestedBlogPage = Number.isFinite(rawBlogPage) && rawBlogPage > 1 ? rawBlogPage : 1;
   const slug = cleanPath.replace(/^\//, "").replace(/^\/?blog\//, "").toLowerCase().trim();
 
   const customPosts = loadCustomBlogPosts();
+  const deletedPosts = loadDeletedPostSlugs();
+
+  // Helper: merged active blog posts for /blog SSR listing
+  const getActiveMergedBlogPosts = (): BlogSsrCardItem[] => {
+    const deletedSet = new Set(
+      (Array.isArray(deletedPosts) ? deletedPosts : []).map((s: string) =>
+        String(s || "").toLowerCase().trim().replace(/^\//, "").replace(/\/$/, "")
+      )
+    );
+    const items: BlogSsrCardItem[] = [];
+    const seen = new Set<string>();
+    const overridden = new Set<string>();
+    for (const cp of customPosts) {
+      const s = String(cp.slug || "").toLowerCase().trim().replace(/^\//, "").replace(/\/$/, "");
+      const id = String(cp.id || "").toLowerCase().trim();
+      const oldS = String(cp.oldSlug || cp.previousSlug || "").toLowerCase().trim();
+      if (s) overridden.add(s);
+      if (id) overridden.add(id);
+      if (oldS) overridden.add(oldS);
+      if (s && !cp.noIndex && !deletedSet.has(s) && !deletedSet.has(id) && !seen.has(s)) {
+        seen.add(s);
+        items.push({
+          slug: s,
+          title: cp.title,
+          excerpt: cp.excerpt,
+          category: cp.category,
+          publishDate: cp.publishDate,
+          updatedAt: cp.updatedAt,
+        });
+      }
+    }
+    for (const p of INITIAL_BLOG_POSTS) {
+      const s = String(p.slug || "").toLowerCase().trim().replace(/^\//, "").replace(/\/$/, "");
+      const id = String(p.id || "").toLowerCase().trim();
+      if (!s || deletedSet.has(s) || deletedSet.has(id) || overridden.has(s) || overridden.has(id) || seen.has(s)) {
+        continue;
+      }
+      seen.add(s);
+      items.push({
+        slug: s,
+        title: p.title,
+        excerpt: p.excerpt,
+        category: p.category,
+        publishDate: p.publishDate,
+      });
+    }
+    return items;
+  };
+
+  let cachedBlogPostsForSsr: BlogSsrCardItem[] | null = null;
+  let blogSafePage = 1;
+  let blogTotalPages = 1;
+  if (cleanPath === "/blog") {
+    cachedBlogPostsForSsr = getActiveMergedBlogPosts();
+    const totalGridPosts = Math.max(0, cachedBlogPostsForSsr.length - 1);
+    blogTotalPages = cachedBlogPostsForSsr.length <= 1 ? 1 : Math.max(1, Math.ceil(totalGridPosts / BLOG_POSTS_PER_PAGE));
+    blogSafePage = Math.min(Math.max(1, requestedBlogPage), blogTotalPages);
+  }
 
   // 1. Check custom posts first so any newly published or edited admin posts take immediate effect (only for non-root paths)
   let customMatch = overrideCustomPost || undefined;
@@ -1848,6 +1911,16 @@ function injectSeoMeta(html: string, requestedPath: string, overrideCustomPost?:
         canonicalPath: `/${customMatch.slug}`,
       }
     : SEO_ROUTES_CONFIG[cleanPath];
+
+  if (cleanPath === "/blog" && meta && blogSafePage > 1) {
+    meta = {
+      ...meta,
+      path: `/blog?page=${blogSafePage}`,
+      canonicalPath: `/blog?page=${blogSafePage}`,
+      title: `Blog Ẩm Thực - Trang ${blogSafePage} | Ăn Gì Giờ`,
+      description: `Trang ${blogSafePage} - ${meta.description}`,
+    };
+  }
 
   const isRecipeRoute =
     !customMatch &&
@@ -1945,6 +2018,20 @@ function injectSeoMeta(html: string, requestedPath: string, overrideCustomPost?:
     .replace(/<meta\s+name="twitter:description"\s+content=".*?"\s*\/?>/i, `<meta name="twitter:description" content="${safeDesc}" />`)
     .replace(/<meta\s+name="twitter:url"\s+content=".*?"\s*\/?>/i, `<meta name="twitter:url" content="${fullUrl}" />`)
     .replace(/<meta\s+name="twitter:image"\s+content=".*?"\s*\/?>/i, `<meta name="twitter:image" content="${safeImageUrl}" />`);
+
+  if (cleanPath === "/blog" && blogTotalPages > 1) {
+    const prevLinkTag =
+      blogSafePage > 1
+        ? `    <link rel="prev" href="https://angigio.com${blogSafePage - 1 <= 1 ? "/blog" : `/blog?page=${blogSafePage - 1}`}" />\n`
+        : "";
+    const nextLinkTag =
+      blogSafePage < blogTotalPages
+        ? `    <link rel="next" href="https://angigio.com/blog?page=${blogSafePage + 1}" />\n`
+        : "";
+    if (prevLinkTag || nextLinkTag) {
+      updatedHtml = updatedHtml.replace("</head>", `${prevLinkTag}${nextLinkTag}  </head>`);
+    }
+  }
 
   if (customMatch?.noIndex) {
     updatedHtml = updatedHtml.replace(
@@ -2238,7 +2325,6 @@ function injectSeoMeta(html: string, requestedPath: string, overrideCustomPost?:
 
   // Inject compact deleted posts list only on blog/home routes when tiny (<= 8 KB)
   updatedHtml = updatedHtml.replace(/\s*<script>window\.__INITIAL_DELETED_POSTS__\s*=[\s\S]*?<\/script>/g, '');
-  const deletedPosts = loadDeletedPostSlugs();
   if (deletedPosts && Array.isArray(deletedPosts) && deletedPosts.length > 0 && (cleanPath === '/' || cleanPath === '/blog' || meta.isArticle)) {
     const serializedDeleted = JSON.stringify(deletedPosts).replace(/</g, '\\u003c');
     if (serializedDeleted.length <= 8192) {
@@ -2249,55 +2335,7 @@ function injectSeoMeta(html: string, requestedPath: string, overrideCustomPost?:
     }
   }
 
-  // Helper: merged active blog posts for /blog SSR listing
-  const getActiveMergedBlogPosts = (): BlogSsrCardItem[] => {
-    const deletedSet = new Set(
-      (Array.isArray(deletedPosts) ? deletedPosts : []).map((s: string) =>
-        String(s || "").toLowerCase().trim().replace(/^\//, "").replace(/\/$/, "")
-      )
-    );
-    const items: BlogSsrCardItem[] = [];
-    const seen = new Set<string>();
-    const overridden = new Set<string>();
-    for (const cp of customPosts) {
-      const s = String(cp.slug || "").toLowerCase().trim().replace(/^\//, "").replace(/\/$/, "");
-      const id = String(cp.id || "").toLowerCase().trim();
-      const oldS = String(cp.oldSlug || cp.previousSlug || "").toLowerCase().trim();
-      if (s) overridden.add(s);
-      if (id) overridden.add(id);
-      if (oldS) overridden.add(oldS);
-      if (s && !cp.noIndex && !deletedSet.has(s) && !deletedSet.has(id) && !seen.has(s)) {
-        seen.add(s);
-        items.push({
-          slug: s,
-          title: cp.title,
-          excerpt: cp.excerpt,
-          category: cp.category,
-          publishDate: cp.publishDate,
-          updatedAt: cp.updatedAt,
-        });
-      }
-    }
-    for (const p of INITIAL_BLOG_POSTS) {
-      const s = String(p.slug || "").toLowerCase().trim().replace(/^\//, "").replace(/\/$/, "");
-      const id = String(p.id || "").toLowerCase().trim();
-      if (!s || deletedSet.has(s) || deletedSet.has(id) || overridden.has(s) || overridden.has(id) || seen.has(s)) {
-        continue;
-      }
-      seen.add(s);
-      items.push({
-        slug: s,
-        title: p.title,
-        excerpt: p.excerpt,
-        category: p.category,
-        publishDate: p.publishDate,
-      });
-    }
-    return items;
-  };
-
   // Inject route-specific JSON-LD for /ai-goi-y-mon-an, /blog, /lien-he and hub/trust pages
-  let cachedBlogPostsForSsr: BlogSsrCardItem[] | null = null;
   if (cleanPath === "/ai-goi-y-mon-an") {
     const aiSchema = buildAiAdvisorSchemaJsonLd();
     updatedHtml = updatedHtml.replace(
@@ -2305,8 +2343,9 @@ function injectSeoMeta(html: string, requestedPath: string, overrideCustomPost?:
       `    <script id="ai-advisor-jsonld" type="application/ld+json">\n${JSON.stringify(aiSchema, null, 2)}\n    </script>\n  </head>`
     );
   } else if (cleanPath === "/blog") {
-    cachedBlogPostsForSsr = getActiveMergedBlogPosts();
-    const blogSchema = buildBlogIndexSchemaJsonLd(cachedBlogPostsForSsr);
+    const blogPosts = cachedBlogPostsForSsr || getActiveMergedBlogPosts();
+    cachedBlogPostsForSsr = blogPosts;
+    const blogSchema = buildBlogIndexSchemaJsonLd(blogPosts, blogSafePage);
     updatedHtml = updatedHtml.replace(
       "</head>",
       `    <script id="blog-index-jsonld" type="application/ld+json">\n${JSON.stringify(blogSchema, null, 2)}\n    </script>\n  </head>`
@@ -2340,7 +2379,7 @@ function injectSeoMeta(html: string, requestedPath: string, overrideCustomPost?:
   if (cleanPath === "/ai-goi-y-mon-an") {
     fullArticleHtmlWrapper = buildAiAdvisorSsrHtml();
   } else if (cleanPath === "/blog") {
-    fullArticleHtmlWrapper = buildBlogIndexSsrHtml(cachedBlogPostsForSsr || getActiveMergedBlogPosts());
+    fullArticleHtmlWrapper = buildBlogIndexSsrHtml(cachedBlogPostsForSsr || getActiveMergedBlogPosts(), blogSafePage);
   } else if (cleanPath === "/lien-he") {
     fullArticleHtmlWrapper = buildContactSsrHtml();
   } else if (cleanPath === "/gioi-thieu") {
@@ -4972,6 +5011,12 @@ async function startServer() {
       ) {
         try {
           const cleanReq = req.path.replace(/\/$/, "") || "/";
+          if (cleanReq === "/blog" && req.query.page !== undefined) {
+            const qPage = parseInt(String(req.query.page), 10);
+            if (!Number.isFinite(qPage) || qPage <= 1) {
+              return res.redirect(301, "/blog");
+            }
+          }
           const slug = cleanReq.replace(/^\//, "").replace(/^blog\//, "").toLowerCase().trim();
           let overridePost: any = undefined;
           if (slug && cleanReq !== "/" && cleanReq !== "/blog" && !SEO_ROUTES_CONFIG[cleanReq] && !slug.startsWith("cach-")) {
@@ -4982,7 +5027,7 @@ async function startServer() {
           }
           const rawHtml = fs.readFileSync(path.join(process.cwd(), "index.html"), "utf-8");
           const transformedHtml = await vite.transformIndexHtml(req.originalUrl, rawHtml);
-          const seoHtml = injectSeoMeta(transformedHtml, req.path, overridePost);
+          const seoHtml = injectSeoMeta(transformedHtml, req.originalUrl || req.path, overridePost);
           return res.status(200).set({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "no-cache, no-store, must-revalidate",
@@ -5031,6 +5076,12 @@ async function startServer() {
       const indexPath = path.join(distPath, "index.html");
       if (fs.existsSync(indexPath)) {
         const cleanReq = req.path.replace(/\/$/, "") || "/";
+        if (cleanReq === "/blog" && req.query.page !== undefined) {
+          const qPage = parseInt(String(req.query.page), 10);
+          if (!Number.isFinite(qPage) || qPage <= 1) {
+            return res.redirect(301, "/blog");
+          }
+        }
         const slug = cleanReq.replace(/^\//, "").replace(/^blog\//, "").toLowerCase().trim();
         let overridePost: any = undefined;
         if (slug && cleanReq !== "/" && cleanReq !== "/blog" && !SEO_ROUTES_CONFIG[cleanReq] && !slug.startsWith("cach-")) {
@@ -5040,7 +5091,7 @@ async function startServer() {
           }
         }
         const rawHtml = fs.readFileSync(indexPath, "utf-8");
-        const seoHtml = injectSeoMeta(rawHtml, req.path, overridePost);
+        const seoHtml = injectSeoMeta(rawHtml, req.originalUrl || req.path, overridePost);
         res.setHeader("Content-Type", "text/html; charset=utf-8");
         res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
         return res.send(seoHtml);

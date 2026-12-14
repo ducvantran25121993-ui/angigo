@@ -394,10 +394,38 @@ function applyMetaToDOM(meta: TabMeta): void {
 }
 
 /**
+ * Set or remove rel="prev" / rel="next" pagination links in <head>
+ */
+export function setBlogPaginationHeadLinks(prevUrl: string | null, nextUrl: string | null): void {
+  if (typeof document === 'undefined') return;
+  const updateRel = (rel: 'prev' | 'next', href: string | null) => {
+    const existing = document.querySelector(`link[rel="${rel}"]`);
+    if (href) {
+      if (existing) {
+        existing.setAttribute('href', href);
+      } else {
+        const el = document.createElement('link');
+        el.setAttribute('rel', rel);
+        el.setAttribute('href', href);
+        document.head.appendChild(el);
+      }
+    } else if (existing) {
+      existing.remove();
+    }
+  };
+  updateRel('prev', prevUrl);
+  updateRel('next', nextUrl);
+}
+
+/**
  * Update document title, meta tags, and canonical link for SEO on tab change
  */
 export function updateTabSEO(tab: TabType): void {
   if (typeof document === 'undefined') return;
+
+  if (tab !== 'blog') {
+    setBlogPaginationHeadLinks(null, null);
+  }
 
   if (tab === 'discover') {
     const currentPath =
@@ -421,6 +449,25 @@ export function updateTabSEO(tab: TabType): void {
 
   const meta = TAB_CONFIG[tab];
   if (!meta) return;
+
+  if (tab === 'blog' && typeof window !== 'undefined') {
+    const currentPath = window.location.pathname.replace(/\/$/, '') || '/';
+    if (currentPath === '/blog') {
+      const params = new URLSearchParams(window.location.search);
+      const parsedPage = parseInt(params.get('page') || '1', 10);
+      const pageNum = Number.isFinite(parsedPage) && parsedPage > 1 ? parsedPage : 1;
+      if (pageNum > 1) {
+        applyMetaToDOM({
+          ...meta,
+          path: `/blog?page=${pageNum}`,
+          title: `Blog Ẩm Thực - Trang ${pageNum} | Ăn Gì Giờ`,
+          description: `Trang ${pageNum} - ${meta.description}`,
+        });
+        return;
+      }
+    }
+  }
+
   applyMetaToDOM(meta);
 }
 

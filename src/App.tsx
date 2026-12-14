@@ -615,7 +615,11 @@ export default function App() {
     } else if (newTab === 'blog') {
       targetPath = '/blog';
     }
-    if (window.location.pathname !== targetPath) {
+    const shouldPushHistory =
+      newTab === 'blog'
+        ? window.location.pathname + window.location.search !== targetPath
+        : window.location.pathname !== targetPath;
+    if (shouldPushHistory) {
       window.history.pushState({ tab: newTab }, '', targetPath);
       window.dispatchEvent(new Event('locationchange'));
     }

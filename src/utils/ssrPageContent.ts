@@ -242,18 +242,126 @@ export function renderBlogSsrCardLi(post: BlogSsrCardItem): string {
           </li>`;
 }
 
-export function buildBlogIndexSchemaJsonLd(posts: BlogSsrCardItem[]): Record<string, any> {
-  const activePosts = posts.filter((p) => p && p.slug).slice(0, 40);
+export const BLOG_POSTS_PER_PAGE = 15;
+
+export function buildBlogPageHref(page: number): string {
+  return page <= 1 ? '/blog' : `/blog?page=${page}`;
+}
+
+export function renderBlogSsrPaginationNav(safePage: number, totalPages: number): string {
+  if (totalPages <= 1) return '';
+  const items: Array<number | 'ellipsis'> = [];
+  if (totalPages <= 7) {
+    for (let i = 1; i <= totalPages; i++) items.push(i);
+  } else {
+    items.push(1);
+    const left = Math.max(2, safePage - 1);
+    const right = Math.min(totalPages - 1, safePage + 1);
+    if (left > 2) items.push('ellipsis');
+    for (let p = left; p <= right; p++) items.push(p);
+    if (right < totalPages - 1) items.push('ellipsis');
+    items.push(totalPages);
+  }
+
+  const parts: string[] = [];
+  if (safePage > 1) {
+    parts.push(`<a href="${buildBlogPageHref(safePage - 1)}" rel="prev" style="padding: 0.4rem 0.75rem; border: 1px solid #e7e5e4; border-radius: 0.5rem; color: #44403c; text-decoration: none; font-weight: 600;">&larr; Trang trước</a>`);
+  }
+  for (const item of items) {
+    if (item === 'ellipsis') {
+      parts.push(`<span style="padding: 0.4rem 0.35rem; color: #78716c;">&hellip;</span>`);
+      continue;
+    }
+    if (item === safePage) {
+      parts.push(`<a href="${buildBlogPageHref(item)}" aria-current="page" style="padding: 0.4rem 0.75rem; border: 1px solid #ea580c; background: #ea580c; color: #ffffff; border-radius: 0.5rem; text-decoration: none; font-weight: 700;">${item}</a>`);
+    } else {
+      parts.push(`<a href="${buildBlogPageHref(item)}" style="padding: 0.4rem 0.75rem; border: 1px solid #e7e5e4; background: #ffffff; color: #44403c; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">${item}</a>`);
+    }
+  }
+  if (safePage < totalPages) {
+    parts.push(`<a href="${buildBlogPageHref(safePage + 1)}" rel="next" style="padding: 0.4rem 0.75rem; border: 1px solid #e7e5e4; border-radius: 0.5rem; color: #44403c; text-decoration: none; font-weight: 600;">Trang sau &rarr;</a>`);
+  }
+
+  return `<nav id="blog-ssr-pagination" aria-label="Phân trang Blog" style="margin-top: 1.5rem; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.45rem; font-size: 0.9rem;">
+            ${parts.join('\n            ')}
+          </nav>`;
+}
+
+function dedupeBlogSsrPosts(posts: BlogSsrCardItem[]): BlogSsrCardItem[] {
+  const seen = new Set<string>();
+  const uniquePosts: BlogSsrCardItem[] = [];
+  for (const post of posts) {
+    const cleanSlug = String(post.slug || '')
+      .toLowerCase()
+      .trim()
+      .replace(/^\//, '')
+      .replace(/\/$/, '');
+    if (!cleanSlug || seen.has(cleanSlug)) continue;
+    seen.add(cleanSlug);
+    uniquePosts.push({ ...post, slug: cleanSlug });
+  }
+  return uniquePosts;
+}
+
+export function sliceBlogSsrPage(
+  uniquePosts: BlogSsrCardItem[],
+  pageNum = 1
+): { pagePosts: BlogSsrCardItem[]; safePage: number; totalPages: number } {
+  const totalGridPosts = Math.max(0, uniquePosts.length - 1);
+  const totalPages = uniquePosts.length <= 1 ? 1 : Math.max(1, Math.ceil(totalGridPosts / BLOG_POSTS_PER_PAGE));
+  const safePage = Math.min(Math.max(1, pageNum), totalPages);
+  const pagePosts =
+    safePage === 1
+      ? uniquePosts.slice(0, 1 + BLOG_POSTS_PER_PAGE)
+      : uniquePosts.slice(1 + (safePage - 1) * BLOG_POSTS_PER_PAGE, 1 + safePage * BLOG_POSTS_PER_PAGE);
+  return { pagePosts, safePage, totalPages };
+}
+
+export function buildBlogIndexSchemaJsonLd(posts: BlogSsrCardItem[], pageNum = 1): Record<string, any> {
+  const uniquePosts = dedupeBlogSsrPosts(posts);
+  const { pagePosts, safePage } = sliceBlogSsrPage(uniquePosts, pageNum);
+  const pageHref = buildBlogPageHref(safePage);
+  const pageCanonical = `https://angigio.com${pageHref}`;
+  const pageName =
+    safePage > 1
+      ? `Blog Ẩm Thực - Trang ${safePage} | Ăn Gì Giờ`
+      : 'Blog Ẩm Thực - Cẩm Nang Món Ngon & Mẹo Bếp | Ăn Gì Giờ';
+  const baseDesc =
+    'Khám phá Blog Ẩm Thực chia sẻ cẩm nang nấu ăn chuẩn vị, mẹo vặt nhà bếp, gợi ý thực đơn gia đình, kiến thức dinh dưỡng và văn hóa ẩm thực Việt Nam.';
+  const pageDesc = safePage > 1 ? `Trang ${safePage} - ${baseDesc}` : baseDesc;
+
+  const breadcrumbItems: Array<Record<string, any>> = [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Trang Chủ',
+      item: 'https://angigio.com/',
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Blog Ẩm Thực',
+      item: 'https://angigio.com/blog',
+    },
+  ];
+  if (safePage > 1) {
+    breadcrumbItems.push({
+      '@type': 'ListItem',
+      position: 3,
+      name: `Trang ${safePage}`,
+      item: pageCanonical,
+    });
+  }
+
   return {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'CollectionPage',
-        '@id': 'https://angigio.com/blog#webpage',
-        url: 'https://angigio.com/blog',
-        name: 'Blog Ẩm Thực - Cẩm Nang Món Ngon & Mẹo Bếp | Ăn Gì Giờ',
-        description:
-          'Khám phá Blog Ẩm Thực chia sẻ cẩm nang nấu ăn chuẩn vị, mẹo vặt nhà bếp, gợi ý thực đơn gia đình, kiến thức dinh dưỡng và văn hóa ẩm thực Việt Nam.',
+        '@id': `${pageCanonical}#webpage`,
+        url: pageCanonical,
+        name: pageName,
+        description: pageDesc,
         inLanguage: 'vi-VN',
         isPartOf: {
           '@type': 'WebSite',
@@ -274,9 +382,9 @@ export function buildBlogIndexSchemaJsonLd(posts: BlogSsrCardItem[]): Record<str
       },
       {
         '@type': 'ItemList',
-        '@id': 'https://angigio.com/blog#itemlist',
-        numberOfItems: activePosts.length,
-        itemListElement: activePosts.map((post, idx) => {
+        '@id': `${pageCanonical}#itemlist`,
+        numberOfItems: pagePosts.length,
+        itemListElement: pagePosts.map((post, idx) => {
           const cleanSlug = String(post.slug).toLowerCase().trim().replace(/^\//, '').replace(/\/$/, '');
           return {
             '@type': 'ListItem',
@@ -288,60 +396,41 @@ export function buildBlogIndexSchemaJsonLd(posts: BlogSsrCardItem[]): Record<str
       },
       {
         '@type': 'BreadcrumbList',
-        '@id': 'https://angigio.com/blog#breadcrumb',
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Trang Chủ',
-            item: 'https://angigio.com/',
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'Blog Ẩm Thực',
-            item: 'https://angigio.com/blog',
-          },
-        ],
+        '@id': `${pageCanonical}#breadcrumb`,
+        itemListElement: breadcrumbItems,
       },
     ],
   };
 }
 
-export function buildBlogIndexSsrHtml(posts: BlogSsrCardItem[]): string {
-  const seen = new Set<string>();
-  const uniquePosts: BlogSsrCardItem[] = [];
-  for (const post of posts) {
-    const cleanSlug = String(post.slug || '')
-      .toLowerCase()
-      .trim()
-      .replace(/^\//, '')
-      .replace(/\/$/, '');
-    if (!cleanSlug || seen.has(cleanSlug)) continue;
-    seen.add(cleanSlug);
-    uniquePosts.push({ ...post, slug: cleanSlug });
-  }
-
-  const listItemsHtml = uniquePosts.map(renderBlogSsrCardLi).join('\n');
+export function buildBlogIndexSsrHtml(posts: BlogSsrCardItem[], pageNum?: number): string {
+  const uniquePosts = dedupeBlogSsrPosts(posts);
+  const isPaginatedRender = typeof pageNum === 'number';
+  const { pagePosts, safePage, totalPages } = sliceBlogSsrPage(uniquePosts, pageNum || 1);
+  // Keep full list when building dist/blog-base.html (pageNum omitted) so api/seo-page.ts has every static post
+  const listPosts = isPaginatedRender ? pagePosts : uniquePosts;
+  const listItemsHtml = listPosts.map(renderBlogSsrCardLi).join('\n');
+  const paginationNavHtml = renderBlogSsrPaginationNav(safePage, totalPages);
 
   return `<main id="prerender-content" style="max-width: 60rem; margin: 2rem auto; padding: 0 1rem; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #1c1917; line-height: 1.7;">
         <nav aria-label="Breadcrumb" style="font-size: 0.85rem; color: #78716c; margin-bottom: 1rem;">
           <a href="/" style="color: #ea580c; text-decoration: none;">Trang chủ</a> &rsaquo;
-          <span>Blog Ẩm Thực</span>
+          ${safePage > 1 ? `<a href="/blog" style="color: #ea580c; text-decoration: none;">Blog Ẩm Thực</a> &rsaquo; <span>Trang ${safePage}</span>` : `<span>Blog Ẩm Thực</span>`}
         </nav>
 
         <header style="margin-bottom: 1.75rem; padding-bottom: 1.25rem; border-bottom: 1px solid #e7e5e4;">
-          <h1 style="font-size: 1.9rem; font-weight: 800; line-height: 1.3; margin: 0 0 0.75rem 0; color: #0c0a09;">Blog Ẩm Thực - Cẩm Nang Món Ngon &amp; Bí Quyết Nấu Nướng</h1>
+          <h1 style="font-size: 1.9rem; font-weight: 800; line-height: 1.3; margin: 0 0 0.75rem 0; color: #0c0a09;">Blog Ẩm Thực - Cẩm Nang Món Ngon &amp; Bí Quyết Nấu Nướng${safePage > 1 ? ` (Trang ${safePage})` : ''}</h1>
           <p style="color: #57534e; font-size: 0.98rem; line-height: 1.65; margin: 0;">
             Chuyên trang chia sẻ kiến thức ẩm thực Việt Nam, gợi ý thực đơn cơm nhà hằng ngày, bí quyết sơ chế thực phẩm sạch ngon và hàng trăm công thức món ngon dễ làm cho gia đình.
           </p>
         </header>
 
         <section aria-label="Danh sách bài viết Blog Ẩm Thực">
-          <h2 style="font-size: 1.3rem; font-weight: 800; margin: 0 0 1rem 0; color: #0c0a09;">Tất Cả Bài Viết &amp; Cẩm Nang Nấu Ăn (${uniquePosts.length} bài viết)</h2>
+          <h2 style="font-size: 1.3rem; font-weight: 800; margin: 0 0 1rem 0; color: #0c0a09;">Tất Cả Bài Viết &amp; Cẩm Nang Nấu Ăn (${uniquePosts.length} bài viết${totalPages > 1 && isPaginatedRender ? ` - Trang ${safePage}/${totalPages}` : ''})</h2>
           <ul id="blog-ssr-list" style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem;">
             ${listItemsHtml}
           </ul>
+          ${paginationNavHtml}
         </section>
 
         <footer style="margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid #e7e5e4; font-size: 0.92rem; color: #57534e;">

@@ -312,7 +312,11 @@ export function getAllSeoRoutes(): Record<string, RouteSeoMeta> {
         dish.id === 'ca-phe-muoi-hue' ||
         dish.id === 'ca-phe-sua-da-sai-gon' ||
         dish.id === 'tra-dao-cam-sa' ||
-        dish.id === 'tra-sen-vang-kem-cheese'
+        dish.id === 'tra-sen-vang-kem-cheese' ||
+        dish.id === 'tra-mang-cau-xiem' ||
+        dish.id === 'sinh-to-bo-dak-lak' ||
+        dish.id === 'nuoc-mia-sau-rieng' ||
+        dish.id === 'nuoc-dua-xiem-tac'
           ? '2026-12-14'
           : dish.id === 'kem-bo-da-lat' ||
         dish.id === 'khoai-lang-lac-pho-mai' ||

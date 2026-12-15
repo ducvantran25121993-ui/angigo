@@ -20916,6 +20916,388 @@ export const CURATED_RECIPES: Record<string, DishRecipe> = {
     recommendedSauce:
       'Thưởng thức ngay khi trà còn mát lạnh cùng hạt sen bở bùi, củ năng giòn sần sật và lớp kem cheese béo mặn.',
   },
+  'tra-mang-cau-xiem': {
+    dishId: 'tra-mang-cau-xiem',
+    dishName: 'Trà Mãng Cầu Xiêm',
+    seoTitle: 'Cách Làm Trà Mãng Cầu Xiêm Thơm Ngon Thanh Mát',
+    description:
+      'Hướng dẫn cách làm trà mãng cầu xiêm thơm ngon thanh mát chuẩn quán: bí quyết chọn mãng cầu chín vừa, tách tép ướp đường muối chống thâm giữ độ sần sật, ủ trà lài 80 - 85°C không chát và lắc cùng nước cốt tắc giải nhiệt cực đã.',
+    prepTime: '20 phút',
+    cookTime: '15 phút',
+    totalTime: '35 phút',
+    servings: '3 - 4 ly',
+    difficulty: 'Dễ',
+    calories: '175 kcal',
+    ratingValue: '4.9',
+    reviewCount: 412,
+    ingredients: [
+      {
+        category: 'Phần mãng cầu xiêm ngâm đường giữ tép sần sật',
+        items: [
+          '400g thịt mãng cầu xiêm tươi chín vừa (đã gọt vỏ, bỏ lõi và tách sạch hạt)',
+          '120g đường cát trắng hoặc đường phèn giã mịn',
+          '1/4 thìa cà phê muối tinh (giúp dịu vị chua gắt và đậm hậu)',
+          '1/2 quả tắc (quất) hoặc chanh tươi vắt lấy nước (giữ mãng cầu trắng đẹp không thâm)',
+        ],
+      },
+      {
+        category: 'Phần cốt trà lài thanh hương & pha lắc',
+        items: [
+          '15g lục trà lài nguyên lá (hoặc 3 gói trà lài túi lọc)',
+          '600ml nước nóng 80 - 85°C để ủ trà',
+          '30 - 40ml nước đường cát trắng (tùy chỉnh theo độ chua của mãng cầu)',
+          '30ml nước cốt tắc tươi lọc bỏ hạt (khoảng 3 - 4 quả tắc)',
+          'Đá viên sạch & vài nhánh lá bạc hà, lát tắc tươi trang trí',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Tách tép mãng cầu xiêm & ướp đường giữ độ giòn sần sật',
+        time: '20 phút',
+        heat: 'Ủ mát',
+        goal: 'Tép mãng cầu trắng đẹp không bị thâm, thấm ngọt dịu và tiết siro tự nhiên',
+        actionPoints: [
+          'Chọn trái mãng cầu xiêm chín vừa (gai nở thưa, ấn nhẹ có độ đàn hồi), gọt vỏ, bỏ phần lõi xơ ở giữa, gỡ sạch hạt và tách nhẹ thành từng tép vừa ăn.',
+          'Trộn 400g thịt mãng cầu với 120g đường, 1/4 thìa cà phê muối tinh và nước cốt 1/2 quả tắc; ủ ngăn mát tủ lạnh 1 - 2 tiếng (hoặc tối thiểu 30 phút) để đường tan tạo thành siro sánh thơm.',
+        ],
+        description:
+          'Gọt vỏ, bỏ lõi và tách sạch hạt mãng cầu thành từng tép tươi; trộn 400g thịt mãng cầu cùng 120g đường, 1/4 thìa muối và nước cốt 1/2 quả tắc, ủ lạnh 1 - 2 tiếng cho ra siro ngọt dịu.',
+        tip: 'Không xay nhuyễn toàn bộ mãng cầu để giữ tép thịt sần sật tự nhiên; thêm chút muối và nước tắc giúp thịt mãng cầu trắng sáng và vị chua ngọt hài hòa.',
+      },
+      {
+        step: 2,
+        title: 'Ủ lục trà lài ở 80 - 85°C trong thanh không chát',
+        time: '10 phút',
+        heat: 'Nước nóng 80 - 85°C',
+        goal: 'Nước cốt trà vàng xanh trong trẻo, thơm ngát hoa lài và không bị chát đắng',
+        actionPoints: [
+          'Tráng ấm với nước ấm, cho 15g lục trà lài vào bình, rót 600ml nước nóng 80 - 85°C đậy nắp ủ đúng 6 - 8 phút.',
+          'Lọc qua rây mịn bỏ xác trà (tuyệt đối không ép mạnh xác trà), để cốt trà nguội tự nhiên hoặc ủ lạnh hoàn toàn trước khi pha.',
+        ],
+        description:
+          'Ủ 15g lục trà lài với 600ml nước nóng 80 - 85°C trong 6 - 8 phút rồi lọc qua rây bỏ xác, để nguội hẳn hoặc làm mát trong tủ lạnh.',
+        tip: 'Lục trà lài rất nhạy nhiệt; tránh pha bằng nước sôi 100°C hoặc ngâm trà quá 10 phút vì dễ bị nồng chát và đục màu.',
+      },
+      {
+        step: 3,
+        title: 'Dầm nhẹ, lắc trà mãng cầu cùng nước cốt tắc',
+        time: '3 phút',
+        heat: 'Lắc lạnh (Shake)',
+        goal: 'Cốt trà, siro mãng cầu và hương tắc hòa quyện mịn mượt, mát lạnh sâu',
+        actionPoints: [
+          'Múc 2 - 3 muỗng canh mãng cầu ngâm (gồm cả thịt tép và nước siro) vào bình lắc, dùng chày dầm nhẹ khoảng 1/4 lượng thịt cho dậy mùi thơm mà vẫn giữ nguyên đa số tép tươi.',
+          'Thêm 150ml cốt trà lài nguội, 10ml nước cốt tắc tươi, 10 - 15ml nước đường (gia giảm theo khẩu vị) và đá viên đầy bình, đậy kín lắc mạnh 10 - 15 giây.',
+        ],
+        description:
+          'Cho mãng cầu ngâm đường vào bình lắc dầm nhẹ vài cái, thêm 150ml cốt trà lài nguội, 10ml nước cốt tắc, chút nước đường và đá viên rồi lắc mạnh 10 - 15 giây.',
+        tip: 'Dùng nước cốt tắc thay chanh sẽ tạo mùi thơm đặc trưng rất hợp với hương hoa lài và vị chua thanh của mãng cầu xiêm.',
+      },
+      {
+        step: 4,
+        title: 'Rót ly, thêm topping tép tươi & thưởng thức',
+        time: '2 phút',
+        heat: 'Dùng lạnh',
+        goal: 'Ly trà mãng cầu vàng óng bắt mắt, tép mãng cầu mọng trắng thanh mát giải nhiệt',
+        actionPoints: [
+          'Rót hỗn hợp trà mãng cầu và đá từ bình lắc ra ly thủy tinh cao.',
+          'Múc thêm 1 - 2 muỗng tép mãng cầu ngâm lên mặt ly, trang trí thêm lát tắc cắt mỏng cùng nhánh bạc hà tươi và thưởng thức ngay khi lạnh.',
+        ],
+        description:
+          'Rót trà mãng cầu đã lắc ra ly cao, thêm 1 - 2 muỗng tép mãng cầu tươi lên trên, trang trí lát tắc và lá bạc hà rồi thưởng thức ngay.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết làm Trà Mãng Cầu Xiêm thơm ngon thanh mát chuẩn quán: 1. Chọn trái mãng cầu chín tới còn độ dai giòn, ướp cùng đường, chút muối và vài giọt tắc để tép trắng đẹp và dịu vị chua gắt; 2. Chỉ dầm nhẹ một phần nhỏ mãng cầu khi lắc để giữ lại độ sần sật của từng múi tép; 3. Ủ lục trà lài đúng ngưỡng 80 - 85°C trong 6 - 8 phút giúp nước trà thơm thoang thoảng không bị chát đắng; 4. Kết hợp nước cốt tắc tươi khi lắc mạnh với đá giúp thức uống bùng nổ hương thơm sảng khoái.',
+    recommendedSauce:
+      'Thưởng thức lạnh ngay sau khi pha để cảm nhận vị chua ngọt thanh mát cùng tép mãng cầu giòn mọng.',
+  },
+  'sinh-to-bo-dak-lak': {
+    dishId: 'sinh-to-bo-dak-lak',
+    dishName: 'Sinh Tố Bơ Sáp',
+    seoTitle: 'Cách Làm Sinh Tố Bơ Thơm Dẻo Béo Ngậy',
+    description:
+      'Hướng dẫn cách làm sinh tố bơ thơm dẻo béo ngậy chuẩn quán: bí quyết chọn bơ sáp chín tới nạo đúng cách không bị đắng, xay 2 nhịp với sữa đặc, sữa tươi, nước cốt dừa và chút muối tinh để sánh dẻo mịn mượt không tách nước.',
+    prepTime: '10 phút',
+    cookTime: '5 phút',
+    totalTime: '15 phút',
+    servings: '2 - 3 ly',
+    difficulty: 'Dễ',
+    calories: '360 kcal',
+    ratingValue: '4.9',
+    reviewCount: 448,
+    ingredients: [
+      {
+        category: 'Phần bơ sáp & nguyên liệu xay sánh dẻo',
+        items: [
+          '350g thịt bơ sáp Đắk Lắk chín vừa (từ khoảng 2 quả bơ tươi)',
+          '70 - 80g sữa đặc có đường',
+          '100ml sữa tươi không đường (giữ lạnh)',
+          '40ml nước cốt dừa béo',
+          '1 nhúm muối tinh mịn (khoảng 1g giúp vị béo ngọt đậm đà, không ngán)',
+          '180 - 200g đá viên nhỏ hoặc đá bào sạch',
+        ],
+      },
+      {
+        category: 'Phần topping dừa khô giòn & trang trí',
+        items: [
+          '40g dừa sợi khô (hoặc dừa khô giòn đóng gói)',
+          '2 - 3 lát bơ tươi mỏng & 1 ít sữa đặc rưới thành ly',
+          '1/2 thìa cà phê mè đen rang hoặc đậu phộng rang (tùy thích)',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Chọn bơ sáp chín tới & tách thịt không bị đắng',
+        time: '5 phút',
+        heat: 'Sơ chế tươi',
+        goal: 'Lấy được phần thịt bơ sáp vàng xanh dẻo quánh, không dính màng hạt hay phần vỏ xanh gây đắng',
+        actionPoints: [
+          'Chọn quả bơ sáp da căng, lắc nhẹ nghe hạt rơ nhẹ, ấn đầu cuống mềm vừa; bổ đôi tách bỏ hạt và bóc sạch lớp màng lụa nâu bám trong lòng quả.',
+          'Dùng muỗng nạo gọn phần thịt bơ vàng dẻo, tránh cạo quá sát lớp vỏ xanh sẫm bên ngoài để sinh tố không bị hậu vị đắng; có thể vắt thêm 3 giọt chanh nếu để lâu tránh thâm.',
+        ],
+        description:
+          'Bổ đôi 2 quả bơ sáp chín tới, bỏ hạt và lớp màng lụa nâu, dùng muỗng nạo lấy 350g thịt bơ vàng xanh (tránh cạo sát vỏ xanh dễ bị đắng).',
+        tip: 'Tuyệt đối không ép nạo lớp thịt sát vỏ bơ và nhớ bóc sạch vỏ lụa của hạt để sinh tố giữ vị ngọt bùi thuần khiết.',
+      },
+      {
+        step: 2,
+        title: 'Rang vàng giòn dừa khô làm topping',
+        time: '5 phút',
+        heat: 'Lửa nhỏ',
+        goal: 'Dừa khô vàng ươm, thơm bùi và giòn rụm',
+        actionPoints: [
+          'Nếu dùng dừa sợi sấy chưa rang giòn, cho vào chảo khô đảo đều tay trên lửa nhỏ liu riu 4 - 5 phút cho đến khi dừa chuyển vàng nhẹ và dậy mùi thơm.',
+          'Đổ ngay dừa ra đĩa rộng cho nguội hoàn toàn để dừa giữ độ giòn lâu (bỏ qua bước này nếu dùng dừa khô ăn liền).',
+        ],
+        description:
+          'Đảo 40g dừa sợi khô trên chảo lửa nhỏ 4 - 5 phút đến khi vàng thơm giòn rụm rồi trút ra đĩa để nguội hẳn.',
+        tip: 'Canh lửa nhỏ và đảo liên tục vì dừa khô rất nhanh cháy ở 1 phút cuối.',
+      },
+      {
+        step: 3,
+        title: 'Xay sinh tố bơ 2 nhịp để dẻo mịn không tách nước',
+        time: '3 phút',
+        heat: 'Xay lạnh',
+        goal: 'Hỗn hợp sinh tố bơ sánh dẻo, mịn như kem và không bị loãng tách nước',
+        actionPoints: [
+          'Cho 350g thịt bơ, 75g sữa đặc, 100ml sữa tươi lạnh, 40ml nước cốt dừa và 1 nhúm muối nhỏ vào cối xay sinh tố, xay tốc độ vừa 15 - 20 giây cho nhuyễn mịn đồng nhất.',
+          'Thêm 180 - 200g đá bào hoặc đá viên nhỏ vào cối, bấm xay tốc độ cao thêm 20 - 25 giây đến khi hỗn hợp sệt dẻo và bông mịn thì tắt máy ngay.',
+        ],
+        description:
+          'Xay nhuyễn thịt bơ cùng sữa đặc, sữa tươi, nước cốt dừa và nhúm muối trong 15 - 20 giây trước, sau đó mới thêm đá nhỏ xay nhanh 20 - 25 giây cho hỗn hợp sệt dẻo mịn mượt.',
+        tip: 'Xay bơ với sữa trước rồi mới cho đá giúp bơ sánh dẻo như kem; không xay đá quá lâu hoặc cho quá nhiều đá làm sinh tố bị loãng tách nước.',
+      },
+      {
+        step: 4,
+        title: 'Rót ly, phủ dừa khô rang giòn & thưởng thức',
+        time: '2 phút',
+        heat: 'Dùng lạnh',
+        goal: 'Ly sinh tố bơ xanh mướt sánh dẻo, rưới sữa đặc béo thơm và phủ dừa khô giòn rụm',
+        actionPoints: [
+          'Rưới một vòng sữa đặc mỏng quanh thành trong của ly thủy tinh rồi rót sinh tố bơ sánh mịn vào đầy ly.',
+          'Xếp lát bơ tươi lên miệng ly, rắc dừa khô rang giòn cùng chút mè đen lên trên và thưởng thức ngay khi mát lạnh.',
+        ],
+        description:
+          'Xoay ít sữa đặc lên thành ly, rót sinh tố bơ vào đầy ly, đặt lát bơ tươi và rắc dừa khô rang giòn lên mặt thưởng thức ngay.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết làm Sinh Tố Bơ thơm dẻo béo ngậy chuẩn quán: 1. Dùng bơ sáp chín vừa và không cạo sát vỏ xanh giúp sinh tố xanh mướt, không bị đắng; 2. Kết hợp bộ ba sữa đặc + sữa tươi lạnh + nước cốt dừa tạo độ dẻo thơm mà không ngấy; 3. Thêm 1 nhúm muối tinh cực nhỏ làm nổi bật vị ngọt béo tự nhiên của bơ; 4. Xay 2 nhịp (xay bơ với sữa trước, cho đá nhỏ sau) để sinh tố dẻo quánh mịn mượt và không tách nước.',
+    recommendedSauce:
+      'Thưởng thức ngay khi vừa xay xong để cảm nhận độ dẻo lạnh mịn mượt quyện dừa khô giòn rụm.',
+  },
+  'nuoc-mia-sau-rieng': {
+    dishId: 'nuoc-mia-sau-rieng',
+    dishName: 'Nước Mía Sầu Riêng',
+    seoTitle: 'Cách Làm Nước Mía Sầu Riêng Thơm Mát Giải Nhiệt',
+    description:
+      'Hướng dẫn cách làm nước mía sầu riêng thơm mát giải nhiệt chuẩn quán: bí quyết chọn nước mía tươi ép kèm tắc thanh ngọt, cơm sầu riêng Ri6 dẻo béo xay mịn không tách bọt và thêm topping cơm sầu riêng tươi cực cuốn.',
+    prepTime: '10 phút',
+    cookTime: '5 phút',
+    totalTime: '15 phút',
+    servings: '2 - 3 ly',
+    difficulty: 'Dễ',
+    calories: '245 kcal',
+    ratingValue: '4.9',
+    reviewCount: 389,
+    ingredients: [
+      {
+        category: 'Phần nước mía tươi & cơm sầu riêng Ri6',
+        items: [
+          '600ml nước mía tươi nguyên chất (ưu tiên ép kèm 1 - 2 quả tắc để vị ngọt thanh không gắt)',
+          '120 - 150g cơm sầu riêng Ri6 chín cây (tách sạch hạt, chọn múi vàng dẻo thơm)',
+          '20ml nước cốt dừa béo hoặc 1 thìa cà phê sữa đặc (tạo độ sánh quyện mượt mà)',
+          '1 nhúm muối tinh cực nhỏ (~0.5g giúp hậu vị thanh dịu, đỡ ngấy)',
+        ],
+      },
+      {
+        category: 'Phần đá lạnh & trang trí thơm mát',
+        items: [
+          'Đá viên nhỏ hoặc đá bi sạch',
+          '1 quả tắc tươi & 2 nhánh lá dứa (hoặc lá bạc hà) trang trí',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Lọc nước mía tươi & tách cơm sầu riêng Ri6',
+        time: '5 phút',
+        heat: 'Sơ chế tươi',
+        goal: 'Nước mía trong ngọt thanh không lợn cợn bã; cơm sầu riêng vàng ươm chia 2 phần hợp lý',
+        actionPoints: [
+          'Rót 600ml nước mía mới ép qua rây lọc mịn để loại bỏ sạch bã vụn và lớp bọt dày giúp nước mía óng vàng.',
+          'Tách 120 - 150g cơm sầu riêng Ri6 bỏ hạt; giữ riêng khoảng 40g cơm sầu riêng nguyên miếng dẻo để làm topping, phần 80 - 110g còn lại xé nhỏ cho dễ xay mịn.',
+        ],
+        description:
+          'Lọc sạch bã nước mía qua rây; tách bỏ hạt 120 - 150g cơm sầu riêng Ri6, chừa lại khoảng 40g để nguyên topping và xé nhỏ phần còn lại.',
+        tip: 'Nên chọn nước mía có ép sẵn chút tắc hoặc thơm (dứa) giúp nước mía thơm dịu, hạn chế bị gắt cổ khi uống cùng sầu riêng béo.',
+      },
+      {
+        step: 2,
+        title: 'Xay mịn cơm sầu riêng với một phần nước mía',
+        time: '3 phút',
+        heat: 'Xay lạnh',
+        goal: 'Cơm sầu riêng tan mịn mượt như kem, hòa quyện đều mà không làm nước mía nổi quá nhiều bọt',
+        actionPoints: [
+          'Cho 80 - 110g cơm sầu riêng xé nhỏ vào cối xay cùng 250ml nước mía ướp lạnh, 20ml nước cốt dừa (hoặc 1 thìa cà phê sữa đặc) và 1 nhúm muối nhỏ.',
+          'Bấm xay tốc độ vừa 10 - 15 giây đến khi sầu riêng nhuyễn mịn mượt hoàn toàn thành hỗn hợp sánh vàng.',
+        ],
+        description:
+          'Xay 80 - 110g cơm sầu riêng cùng 250ml nước mía lạnh, 20ml nước cốt dừa và nhúm muối tinh trong 10 - 15 giây đến khi thật mịn mượt.',
+        tip: 'Không xay chung toàn bộ nước mía và đá trong cối vì máy xay làm nổi nhiều bọt và tách lớp; chỉ xay sầu riêng với một phần nước mía sẽ cho ly nước sánh mịn đẹp hơn.',
+      },
+      {
+        step: 3,
+        title: 'Hòa quyện cùng nước mía tươi & cân vị thanh mát',
+        time: '2 phút',
+        heat: 'Khuấy lạnh',
+        goal: 'Nước mía sầu riêng thơm béo hài hòa, thanh ngọt tự nhiên',
+        actionPoints: [
+          'Rót phần sầu riêng đã xay mịn vào bình lắc hoặc ca lớn cùng 350ml nước mía tươi còn lại.',
+          'Vắt thêm 2 - 3 giọt nước cốt tắc tươi nếu thích vị thanh nhẹ rồi khuấy hoặc lắc nhẹ với vài viên đá cho hỗn hợp lạnh đều.',
+        ],
+        description:
+          'Hòa phần nước sầu riêng xay mịn vào 350ml nước mía còn lại, có thể thêm vài giọt nước cốt tắc và khuấy đều cho hòa quyện.',
+        tip: 'Nên dùng nước mía mới ép trong ngày và giữ lạnh trước khi pha để giữ vị ngọt thanh tự nhiên, không bị lên men chua.',
+      },
+      {
+        step: 4,
+        title: 'Rót ly, thêm topping sầu riêng nguyên múi & thưởng thức',
+        time: '2 phút',
+        heat: 'Dùng lạnh',
+        goal: 'Ly nước mía sầu riêng vàng ươm mát lạnh, dậy hương thơm lừng chuẩn đặc sản',
+        actionPoints: [
+          'Cho đá bi hoặc đá viên nhỏ vào 2/3 ly cao, rót hỗn hợp nước mía sầu riêng vàng sánh vào ly.',
+          'Múc phần cơm sầu riêng nguyên múi để riêng đặt lên trên, cắm thêm lá dứa xanh trang trí và thưởng thức ngay bằng ống hút lớn.',
+        ],
+        description:
+          'Thêm đá viên vào ly, rót nước mía sầu riêng vào, xếp phần cơm sầu riêng nguyên múi lên mặt cùng lá dứa trang trí rồi thưởng thức ngay khi lạnh.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết làm Nước Mía Sầu Riêng thơm mát giải nhiệt chuẩn quán: 1. Chọn nước mía ép kèm 1 - 2 quả tắc giúp vị ngọt thanh dịu, không khé cổ; 2. Chọn cơm sầu riêng Ri6 chín cây vàng dẻo để mùi thơm nồng nàn và màu nước đẹp mắt; 3. Xay sầu riêng với 1/3 lượng nước mía và chút nước cốt dừa + muối trước khi hòa phần nước mía còn lại giúp ly nước sánh mịn, không nổi bọt trắng; 4. Chừa lại ít cơm sầu riêng nguyên múi xếp trên mặt ly để tăng cảm giác béo bùi khi thưởng thức.',
+    recommendedSauce:
+      'Thưởng thức ngay khi nước còn mát lạnh cùng phần cơm sầu riêng béo thơm tan ngay đầu lưỡi.',
+  },
+  'nuoc-dua-xiem-tac': {
+    dishId: 'nuoc-dua-xiem-tac',
+    dishName: 'Nước Dừa Xiêm Tắc',
+    seoTitle: 'Cách Làm Nước Dừa Xiêm Tắc Thơm Mát Giải Nhiệt',
+    description:
+      'Hướng dẫn cách làm nước dừa xiêm tắc thơm mát giải nhiệt chuẩn quán: bí quyết chọn dừa xiêm Bến Tre nhiều nước cơm non dẻo, nấu nước đường phèn muối dịu, vắt tắc lọc hạt không bị đắng vỏ và ngâm cơm dừa sợi giòn thơm.',
+    prepTime: '10 phút',
+    cookTime: '5 phút',
+    totalTime: '15 phút',
+    servings: '2 - 3 ly',
+    difficulty: 'Dễ',
+    calories: '115 kcal',
+    ratingValue: '4.9',
+    reviewCount: 405,
+    ingredients: [
+      {
+        category: 'Phần dừa xiêm tươi & cơm dừa non',
+        items: [
+          '2 trái dừa xiêm xanh Bến Tre tươi (thu được khoảng 650ml nước dừa tươi và 120g cơm dừa non)',
+          '5 - 6 quả tắc (quất) tươi mọng nước (rửa sạch vỏ với nước muối loãng)',
+          'Đá viên sạch & vài lá tắc non trang trí',
+        ],
+      },
+      {
+        category: 'Phần nước đường phèn thanh dịu cân vị',
+        items: [
+          '60g đường phèn giã nhỏ (tạo vị ngọt thanh mát)',
+          '60ml nước lọc sạch',
+          '1/4 thìa cà phê muối tinh (giúp cân bằng vị ngọt và bù điện giải tự nhiên)',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Lấy nước dừa xiêm & nạo cơm dừa non thành sợi mỏng',
+        time: '5 phút',
+        heat: 'Sơ chế tươi',
+        goal: 'Nước dừa trong ngọt mát và sợi cơm dừa non trắng mềm vừa ăn không dính vỏ cứng',
+        actionPoints: [
+          'Chặt miệng 2 trái dừa xiêm xanh, trút khoảng 650ml nước dừa qua rây mịn vào ca giữ lạnh cho thơm mát.',
+          'Bổ đôi trái dừa, dùng dụng cụ bào hoặc muỗng nạo cơm dừa non thành sợi dài vừa ăn (gọt sạch phần màng vỏ nâu nếu còn dính trên cơm dừa).',
+        ],
+        description:
+          'Lấy nước 2 trái dừa xiêm tươi lọc qua rây giữ lạnh, sau đó bổ trái nạo lấy phần cơm dừa non thành từng sợi mỏng đều đẹp.',
+        tip: 'Nên chọn trái dừa xiêm vừa tới (cơm dừa mềm dẻo có độ giòn nhẹ); tránh chọn dừa quá già làm cơm cứng hoặc dừa quá non ít cơm.',
+      },
+      {
+        step: 2,
+        title: 'Nấu nước đường phèn muối dịu & ướp cơm dừa non',
+        time: '5 phút',
+        heat: 'Lửa nhỏ',
+        goal: 'Nước đường phèn trong thanh, đậm hậu nhẹ và cơm dừa non ngấm ngọt bóng đẹp',
+        actionPoints: [
+          'Cho 60g đường phèn, 60ml nước lọc và 1/4 thìa cà phê muối tinh vào nồi nhỏ, đun lửa nhỏ 4 - 5 phút cho đường tan hoàn toàn rồi tắt bếp để nguội.',
+          'Trộn cơm dừa non nạo sợi với 1 - 2 thìa canh nước đường phèn nguội khoảng 10 phút giúp sợi dừa thấm vị ngọt thanh và không bị thâm.',
+        ],
+        description:
+          'Nấu tan 60g đường phèn với 60ml nước lọc và 1/4 thìa muối trong 4 - 5 phút rồi để nguội hẳn; trộn ít nước đường với cơm dừa sợi cho ngấm ngọt.',
+        tip: 'Chờ nước đường phèn nguội hoàn toàn trước khi pha vào nước dừa tươi để tránh làm biến đổi mùi thơm tự nhiên của dừa.',
+      },
+      {
+        step: 3,
+        title: 'Vắt tắc lọc hạt & pha tỷ lệ Nước Dừa Xiêm Tắc chuẩn vị',
+        time: '3 phút',
+        heat: 'Pha lạnh',
+        goal: 'Nước dừa tắc thơm nức, chua ngọt hài hòa và tuyệt đối không bị nhân nhẩn đắng',
+        actionPoints: [
+          'Cắt đôi 4 quả tắc vắt nhẹ lấy nước cốt qua rây lọc bỏ sạch hạt (khoảng 25 - 30ml), giữ lại 2 quả cắt khoanh tròn mỏng bỏ hạt để trang trí.',
+          'Cho 650ml nước dừa xiêm lạnh vào bình lớn, thêm 30 - 40ml nước đường phèn muối nguội (gia giảm tùy độ ngọt của trái dừa) và 25 - 30ml nước cốt tắc tươi, khuấy nhẹ đều tay.',
+        ],
+        description:
+          'Vắt 4 quả tắc qua rây bỏ sạch hạt, hòa cùng 650ml nước dừa xiêm lạnh và 30 - 40ml nước đường phèn muối sao cho chua ngọt thanh dịu vừa miệng.',
+        tip: 'Khi vắt tắc chỉ bóp nhẹ tay, không bóp kiệt phần vỏ xanh khiến tinh dầu vỏ tiết ra làm ly nước dừa bị đắng.',
+      },
+      {
+        step: 4,
+        title: 'Rót ly, xếp cơm dừa sợi & thưởng thức giải nhiệt',
+        time: '2 phút',
+        heat: 'Dùng lạnh',
+        goal: 'Ly nước dừa xiêm tắc mát lạnh trong vắt, sợi cơm dừa trắng muốt bắt mắt',
+        actionPoints: [
+          'Cho đá viên sạch vào 2/3 ly thủy tinh cao rồi rót nước dừa xiêm tắc đã pha đều vào ly.',
+          'Xếp cơm dừa non nạo sợi lên mặt ly, thêm 2 - 3 lát tắc cắt khoanh mỏng cùng lá tắc non và thưởng thức ngay khi lạnh sâu.',
+        ],
+        description:
+          'Thêm đá viên vào ly, rót nước dừa xiêm tắc lên trên, xếp cơm dừa non nạo sợi và vài lát tắc mỏng trang trí rồi thưởng thức ngay.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết làm Nước Dừa Xiêm Tắc thơm mát giải nhiệt chuẩn quán: 1. Chọn dừa xiêm xanh Bến Tre có cơm dừa non dẻo mềm giúp thức uống ngọt thanh tự nhiên; 2. Nấu nước đường phèn kèm một chút muối tinh vừa cân bằng vị chua ngọt vừa giúp bù khoáng giải nhiệt cực tốt; 3. Vắt tắc nhẹ tay qua rây loại bỏ hoàn toàn hạt để giữ hương thơm tinh khiết và không bị đắng vỏ; 4. Ướp sơ cơm dừa non với chút nước đường phèn nguội giúp từng sợi dừa ngọt đậm và bóng đẹp hơn.',
+    recommendedSauce:
+      'Thưởng thức ngay khi nước còn mát lạnh cùng cơm dừa non giòn ngọt và hương tắc thơm dịu.',
+  },
 };
 
 /**

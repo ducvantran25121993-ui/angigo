@@ -877,6 +877,26 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
     "cookTime": "30 phút",
     "difficulty": "Trung bình",
     "seoTitle": "Cách Làm Trà Sen Vàng Macchiato Thanh Mát Thơm Ngon"
+  },
+  "tra-mang-cau-xiem": {
+    "cookTime": "15 phút",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Làm Trà Mãng Cầu Xiêm Thơm Ngon Thanh Mát"
+  },
+  "sinh-to-bo-dak-lak": {
+    "cookTime": "5 phút",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Làm Sinh Tố Bơ Thơm Dẻo Béo Ngậy"
+  },
+  "nuoc-mia-sau-rieng": {
+    "cookTime": "5 phút",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Làm Nước Mía Sầu Riêng Thơm Mát Giải Nhiệt"
+  },
+  "nuoc-dua-xiem-tac": {
+    "cookTime": "5 phút",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Làm Nước Dừa Xiêm Tắc Thơm Mát Giải Nhiệt"
   }
 };
 

@@ -1354,7 +1354,11 @@ export const FoodDiscoveryPage: React.FC<FoodDiscoveryPageProps> = ({
               selectedRecipeDish.id === 'ca-phe-muoi-hue' ||
               selectedRecipeDish.id === 'ca-phe-sua-da-sai-gon' ||
               selectedRecipeDish.id === 'tra-dao-cam-sa' ||
-              selectedRecipeDish.id === 'tra-sen-vang-kem-cheese'
+              selectedRecipeDish.id === 'tra-sen-vang-kem-cheese' ||
+              selectedRecipeDish.id === 'tra-mang-cau-xiem' ||
+              selectedRecipeDish.id === 'sinh-to-bo-dak-lak' ||
+              selectedRecipeDish.id === 'nuoc-mia-sau-rieng' ||
+              selectedRecipeDish.id === 'nuoc-dua-xiem-tac'
                 ? '2026-12-14T00:00:00+07:00'
                 : selectedRecipeDish.id === 'kem-bo-da-lat' ||
               selectedRecipeDish.id === 'khoai-lang-lac-pho-mai' ||

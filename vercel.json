@@ -4677,6 +4677,336 @@
       "permanent": true
     },
     {
+      "source": "/tra-o-long-sua-nuong",
+      "destination": "/cach-lam-tra-o-long-sieu-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/tra-o-long-sua-nuong/",
+      "destination": "/cach-lam-tra-o-long-sieu-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/tra-o-long",
+      "destination": "/cach-lam-tra-o-long-sieu-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/tra-o-long/",
+      "destination": "/cach-lam-tra-o-long-sieu-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-tra-o-long-sua-nuong",
+      "destination": "/cach-lam-tra-o-long-sieu-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-tra-o-long-sua-nuong/",
+      "destination": "/cach-lam-tra-o-long-sieu-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-o-long-sua-nuong",
+      "destination": "/cach-lam-tra-o-long-sieu-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-o-long-sua-nuong/",
+      "destination": "/cach-lam-tra-o-long-sieu-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-o-long",
+      "destination": "/cach-lam-tra-o-long-sieu-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-o-long/",
+      "destination": "/cach-lam-tra-o-long-sieu-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-tra-o-long",
+      "destination": "/cach-lam-tra-o-long-sieu-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-tra-o-long/",
+      "destination": "/cach-lam-tra-o-long-sieu-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-sua-o-long-nuong",
+      "destination": "/cach-lam-tra-o-long-sieu-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-sua-o-long-nuong/",
+      "destination": "/cach-lam-tra-o-long-sieu-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-tra-sua-o-long-nuong",
+      "destination": "/cach-lam-tra-o-long-sieu-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-tra-sua-o-long-nuong/",
+      "destination": "/cach-lam-tra-o-long-sieu-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-o-long-sua-nuong-da-gion-thit-mem-thom-lung-khoi-than",
+      "destination": "/cach-lam-tra-o-long-sieu-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-o-long-sua-nuong-da-gion-thit-mem-thom-lung-khoi-than/",
+      "destination": "/cach-lam-tra-o-long-sieu-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-o-long-sieu-ngon-tai-nha",
+      "destination": "/cach-lam-tra-o-long-sieu-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-o-long-sieu-ngon-tai-nha/",
+      "destination": "/cach-lam-tra-o-long-sieu-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/rau-ma-dau-xanh-sua-dua",
+      "destination": "/cach-lam-rau-ma-dau-xanh-sua-dua",
+      "permanent": true
+    },
+    {
+      "source": "/rau-ma-dau-xanh-sua-dua/",
+      "destination": "/cach-lam-rau-ma-dau-xanh-sua-dua",
+      "permanent": true
+    },
+    {
+      "source": "/rau-ma-dau-xanh",
+      "destination": "/cach-lam-rau-ma-dau-xanh-sua-dua",
+      "permanent": true
+    },
+    {
+      "source": "/rau-ma-dau-xanh/",
+      "destination": "/cach-lam-rau-ma-dau-xanh-sua-dua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-rau-ma-dau-xanh-sua-dua",
+      "destination": "/cach-lam-rau-ma-dau-xanh-sua-dua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-rau-ma-dau-xanh-sua-dua/",
+      "destination": "/cach-lam-rau-ma-dau-xanh-sua-dua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-rau-ma-dau-xanh",
+      "destination": "/cach-lam-rau-ma-dau-xanh-sua-dua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-rau-ma-dau-xanh/",
+      "destination": "/cach-lam-rau-ma-dau-xanh-sua-dua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-rau-ma-dau-xanh",
+      "destination": "/cach-lam-rau-ma-dau-xanh-sua-dua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-rau-ma-dau-xanh/",
+      "destination": "/cach-lam-rau-ma-dau-xanh-sua-dua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-rau-ma",
+      "destination": "/cach-lam-rau-ma-dau-xanh-sua-dua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-rau-ma/",
+      "destination": "/cach-lam-rau-ma-dau-xanh-sua-dua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-rau-ma",
+      "destination": "/cach-lam-rau-ma-dau-xanh-sua-dua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-rau-ma/",
+      "destination": "/cach-lam-rau-ma-dau-xanh-sua-dua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-rau-ma-dau-xanh-sua-dua-thom-mat-giai-nhiet",
+      "destination": "/cach-lam-rau-ma-dau-xanh-sua-dua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-rau-ma-dau-xanh-sua-dua-thom-mat-giai-nhiet/",
+      "destination": "/cach-lam-rau-ma-dau-xanh-sua-dua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-rau-ma-dau-xanh-sua-dua-thom-mat-giai-nhiet-don-gian-tai-nha",
+      "destination": "/cach-lam-rau-ma-dau-xanh-sua-dua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-rau-ma-dau-xanh-sua-dua-thom-mat-giai-nhiet-don-gian-tai-nha/",
+      "destination": "/cach-lam-rau-ma-dau-xanh-sua-dua",
+      "permanent": true
+    },
+    {
+      "source": "/nuoc-ep-dua-hau-bac-ha",
+      "destination": "/cach-lam-nuoc-ep-dua-hau-bac-ha",
+      "permanent": true
+    },
+    {
+      "source": "/nuoc-ep-dua-hau-bac-ha/",
+      "destination": "/cach-lam-nuoc-ep-dua-hau-bac-ha",
+      "permanent": true
+    },
+    {
+      "source": "/nuoc-ep-dua-hau",
+      "destination": "/cach-lam-nuoc-ep-dua-hau-bac-ha",
+      "permanent": true
+    },
+    {
+      "source": "/nuoc-ep-dua-hau/",
+      "destination": "/cach-lam-nuoc-ep-dua-hau-bac-ha",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-nuoc-ep-dua-hau-bac-ha",
+      "destination": "/cach-lam-nuoc-ep-dua-hau-bac-ha",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-nuoc-ep-dua-hau-bac-ha/",
+      "destination": "/cach-lam-nuoc-ep-dua-hau-bac-ha",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-nuoc-ep-dua-hau",
+      "destination": "/cach-lam-nuoc-ep-dua-hau-bac-ha",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-nuoc-ep-dua-hau/",
+      "destination": "/cach-lam-nuoc-ep-dua-hau-bac-ha",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-nuoc-ep-dua-hau",
+      "destination": "/cach-lam-nuoc-ep-dua-hau-bac-ha",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-nuoc-ep-dua-hau/",
+      "destination": "/cach-lam-nuoc-ep-dua-hau-bac-ha",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-nuoc-ep-dua-hau-bac-ha-thom-mat-giai-nhiet",
+      "destination": "/cach-lam-nuoc-ep-dua-hau-bac-ha",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-nuoc-ep-dua-hau-bac-ha-thom-mat-giai-nhiet/",
+      "destination": "/cach-lam-nuoc-ep-dua-hau-bac-ha",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-nuoc-ep-dua-hau-bac-ha-thom-mat-giai-nhiet-don-gian-tai-nha",
+      "destination": "/cach-lam-nuoc-ep-dua-hau-bac-ha",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-nuoc-ep-dua-hau-bac-ha-thom-mat-giai-nhiet-don-gian-tai-nha/",
+      "destination": "/cach-lam-nuoc-ep-dua-hau-bac-ha",
+      "permanent": true
+    },
+    {
+      "source": "/tra-dau-tam-tuyet",
+      "destination": "/cach-lam-tra-dau-tam-tuyet",
+      "permanent": true
+    },
+    {
+      "source": "/tra-dau-tam-tuyet/",
+      "destination": "/cach-lam-tra-dau-tam-tuyet",
+      "permanent": true
+    },
+    {
+      "source": "/tra-dau-tam",
+      "destination": "/cach-lam-tra-dau-tam-tuyet",
+      "permanent": true
+    },
+    {
+      "source": "/tra-dau-tam/",
+      "destination": "/cach-lam-tra-dau-tam-tuyet",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-tra-dau-tam-tuyet",
+      "destination": "/cach-lam-tra-dau-tam-tuyet",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-tra-dau-tam-tuyet/",
+      "destination": "/cach-lam-tra-dau-tam-tuyet",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-dau-tam",
+      "destination": "/cach-lam-tra-dau-tam-tuyet",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-dau-tam/",
+      "destination": "/cach-lam-tra-dau-tam-tuyet",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-tra-dau-tam",
+      "destination": "/cach-lam-tra-dau-tam-tuyet",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-tra-dau-tam/",
+      "destination": "/cach-lam-tra-dau-tam-tuyet",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-dau-tam-tuyet-thanh-mat-giai-nhiet",
+      "destination": "/cach-lam-tra-dau-tam-tuyet",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-dau-tam-tuyet-thanh-mat-giai-nhiet/",
+      "destination": "/cach-lam-tra-dau-tam-tuyet",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-dau-tam-tuyet-thom-mat-giai-nhiet-don-gian-tai-nha",
+      "destination": "/cach-lam-tra-dau-tam-tuyet",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-dau-tam-tuyet-thom-mat-giai-nhiet-don-gian-tai-nha/",
+      "destination": "/cach-lam-tra-dau-tam-tuyet",
+      "permanent": true
+    },
+    {
       "source": "/cach-lam-bun-mam-mien-tay",
       "destination": "/cach-nau-bun-mam-mien-tay",
       "permanent": true

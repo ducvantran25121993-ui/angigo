@@ -897,6 +897,26 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
     "cookTime": "5 phút",
     "difficulty": "Dễ",
     "seoTitle": "Cách Làm Nước Dừa Xiêm Tắc Thơm Mát Giải Nhiệt"
+  },
+  "tra-o-long-sua-nuong": {
+    "cookTime": "40 phút",
+    "difficulty": "Trung bình",
+    "seoTitle": "Cách Làm Trà Ô Long Siêu Ngon Tại Nhà"
+  },
+  "rau-ma-dau-xanh-sua-dua": {
+    "cookTime": "25 phút",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Làm Rau Má Đậu Xanh Sữa Dừa Thơm Mát Giải Nhiệt"
+  },
+  "nuoc-ep-dua-hau-bac-ha": {
+    "cookTime": "5 phút",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Làm Nước Ép Dưa Hấu Bạc Hà Thơm Mát Giải Nhiệt"
+  },
+  "tra-dau-tam-tuyet": {
+    "cookTime": "15 phút",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Làm Trà Dâu Tằm Tuyết Thanh Mát Giải Nhiệt"
   }
 };
 

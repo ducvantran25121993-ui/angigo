@@ -21298,6 +21298,410 @@ export const CURATED_RECIPES: Record<string, DishRecipe> = {
     recommendedSauce:
       'Thưởng thức ngay khi nước còn mát lạnh cùng cơm dừa non giòn ngọt và hương tắc thơm dịu.',
   },
+  'tra-o-long-sua-nuong': {
+    dishId: 'tra-o-long-sua-nuong',
+    dishName: 'Trà Ô Long Sữa Nướng',
+    seoTitle: 'Cách Làm Trà Ô Long Siêu Ngon Tại Nhà',
+    description:
+      'Hướng dẫn cách làm trà ô long siêu ngon tại nhà chuẩn vị trà sữa nướng trân châu hoàng kim: bí quyết rang nhẹ lá trà ô long ủ 90 - 93°C không chát, thắng caramel nướng kết hợp sữa đặc, sữa tươi ủ lạnh và luộc trân châu ngâm mật ong dẻo giòn.',
+    prepTime: '15 phút',
+    cookTime: '40 phút',
+    totalTime: '55 phút',
+    servings: '3 - 4 ly',
+    difficulty: 'Trung bình',
+    calories: '365 kcal',
+    ratingValue: '4.9',
+    reviewCount: 432,
+    ingredients: [
+      {
+        category: 'Phần cốt trà ô long rang & sốt caramel nướng',
+        items: [
+          '25g trà ô long rang đậm (hoặc ô long Thiết Quan Âm nguyên lá)',
+          '500ml nước nóng 90 - 93°C để ủ trà',
+          '30g đường cát trắng hoặc đường nâu (để thắng caramel nướng)',
+          '1 nhúm muối tinh nhỏ (~1g giúp vị trà sữa béo đậm không ngấy)',
+        ],
+      },
+      {
+        category: 'Phần pha sữa béo sánh mượt',
+        items: [
+          '80g bột kem béo (hoặc 100ml kem béo thực vật Rich\'s)',
+          '50g sữa đặc có đường',
+          '80ml sữa tươi không đường',
+        ],
+      },
+      {
+        category: 'Phần trân châu hoàng kim mật ong & đá lạnh',
+        items: [
+          '150g trân châu hoàng kim',
+          '40ml mật ong nguyên chất + 20g đường cát trắng',
+          'Đá viên sạch (và 50ml kem cheese mặn nhẹ phủ mặt nếu thích)',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Luộc trân châu hoàng kim dẻo giòn & ngâm mật ong',
+        time: '40 phút',
+        heat: 'Lửa vừa / Ủ kín',
+        goal: 'Hạt trân châu vàng óng trong veo từ lõi, dẻo dai sần sật và không dính bết',
+        actionPoints: [
+          'Đun sôi 1 lít nước, từ từ thả 150g trân châu hoàng kim vào khuấy nhẹ cho tơi rời; luộc lửa vừa 20 phút (thỉnh thoảng đảo nhẹ) rồi tắt bếp đậy nắp ủ kín thêm 20 phút.',
+          'Vớt trân châu xả qua nước lọc mát cho ráo, trộn ngay với 40ml mật ong và 20g đường để hạt bóng đẹp, thơm ngọt tự nhiên.',
+        ],
+        description:
+          'Luộc 150g trân châu hoàng kim 20 phút rồi đậy nắp ủ tiếp 20 phút cho chín dẻo tận lõi; xả sạch nhớt rồi ngâm cùng 40ml mật ong và 20g đường.',
+        tip: 'Bước ủ kín 20 phút sau khi luộc giúp trân châu chín đều mà không bị nát bên ngoài hay sượng cứng lõi bên trong.',
+      },
+      {
+        step: 2,
+        title: 'Rang thơm lá trà ô long & ủ cốt trà ở 90 - 93°C',
+        time: '15 phút',
+        heat: 'Lửa nhỏ / Ủ trà 90°C',
+        goal: 'Cốt trà ô long vàng hổ phách đậm vị, dậy hương khói rang thơm nồng không chát',
+        actionPoints: [
+          'Cho 25g trà ô long vào nồi khô đáy dày đảo nhẹ trên lửa nhỏ 1 - 2 phút đến khi lá trà tỏa mùi thơm rang ấm nồng.',
+          'Rót 500ml nước nóng 90 - 93°C vào nồi trà, đậy kín nắp ủ trong 10 - 12 phút rồi lọc qua rây bỏ xác trà (không bóp nát lá trà).',
+        ],
+        description:
+          'Đảo nóng nhanh 25g trà ô long trong 1 - 2 phút cho dậy hương rồi rót 500ml nước 90 - 93°C đậy nắp ủ 10 - 12 phút, lọc lấy nước cốt trong.',
+        tip: 'Rang sơ trà khô trước khi ủ giúp bùng nổ hương trà nướng đặc trưng mà không làm cháy lá hay đắng gắt.',
+      },
+      {
+        step: 3,
+        title: 'Thắng caramel nướng & pha trà sữa ủ lạnh',
+        time: '10 phút',
+        heat: 'Lửa nhỏ',
+        goal: 'Trà sữa ô long nướng sánh mượt, hòa quyện hương caramel nướng và độ béo dịu êm',
+        actionPoints: [
+          'Đun chảy 30g đường với 1 thìa canh nước trên chảo nhỏ ở lửa vừa đến khi chuyển màu cánh gián thơm mùi caramel nướng, tắt bếp rót nhanh 50ml cốt trà nóng vào khuấy tan.',
+          'Hòa sốt caramel nướng cùng 450ml cốt trà ô long còn ấm (60 - 70°C), 80g bột kem béo, 50g sữa đặc, 80ml sữa tươi không đường và 1 nhúm muối tinh; khuấy tan hoàn toàn rồi ủ lạnh 1 - 2 tiếng cho đậm vị.',
+        ],
+        description:
+          'Thắng 30g đường thành caramel cánh gián, hòa với nước cốt trà còn ấm cùng bột kem béo, sữa đặc, sữa tươi và nhúm muối rồi ủ lạnh 1 - 2 tiếng.',
+        tip: 'Để trà sữa nghỉ trong ngăn mát 1 - 2 tiếng trước khi uống giúp vị trà, caramel nướng và sữa quyện mịn hơn rõ rệt.',
+      },
+      {
+        step: 4,
+        title: 'Lên ly cùng trân châu hoàng kim & thưởng thức',
+        time: '3 phút',
+        heat: 'Dùng lạnh',
+        goal: 'Ly trà ô long sữa nướng thơm nức, béo ngậy hòa cùng trân châu hoàng kim dẻo dai',
+        actionPoints: [
+          'Múc 2 - 3 muỗng trân châu hoàng kim ngâm mật ong vào đáy ly thủy tinh cao, thêm đá viên đầy 2/3 ly.',
+          'Rót trà ô long sữa nướng ướp lạnh lên trên (có thể phủ thêm lớp kem sữa béo rắc đường khò nhẹ và vài lá trà ô long trang trí) rồi thưởng thức ngay.',
+        ],
+        description:
+          'Xếp trân châu hoàng kim xuống đáy ly, thêm đá viên, rót trà ô long sữa nướng ướp lạnh lên trên (phủ kem sữa khò nếu thích) và thưởng thức ngay.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết làm Trà Ô Long Siêu Ngon Tại Nhà chuẩn vị sữa nướng: 1. Rang nóng nhẹ lá trà ô long khô 1 - 2 phút trước khi ủ ở 90 - 93°C giúp dậy mùi hương trà nướng cực thơm; 2. Thắng đường màu cánh gián tạo sốt caramel nướng tự nhiên mà không cần phụ gia; 3. Pha sữa khi cốt trà ở khoảng 60 - 70°C kèm một nhúm muối tinh và ủ lạnh 1 - 2 tiếng giúp vị trà sữa mượt mà, không ngán; 4. Luộc trân châu hoàng kim 20 phút + ủ kín 20 phút rồi ngâm mật ong để dẻo dai lâu khi uống với đá.',
+    recommendedSauce:
+      'Thưởng thức lạnh cùng trân châu hoàng kim ngâm mật ong dẻo dai hoặc thêm lớp kem cheese khò đường thơm nức.',
+  },
+  'rau-ma-dau-xanh-sua-dua': {
+    dishId: 'rau-ma-dau-xanh-sua-dua',
+    dishName: 'Rau Má Đậu Xanh Sữa Dừa',
+    seoTitle: 'Cách Làm Rau Má Đậu Xanh Sữa Dừa Thơm Mát Giải Nhiệt',
+    description:
+      'Hướng dẫn cách làm rau má đậu xanh sữa dừa thơm mát giải nhiệt chuẩn quán: bí quyết hấp đậu xanh cà vỏ xay mịn béo bùi, xay rau má cùng nước lạnh và nước dừa giữ màu xanh tươi không hăng, kết hợp sốt sữa dừa béo thơm 3 tầng đẹp mắt.',
+    prepTime: '20 phút',
+    cookTime: '25 phút',
+    totalTime: '45 phút',
+    servings: '3 - 4 ly',
+    difficulty: 'Dễ',
+    calories: '210 kcal',
+    ratingValue: '4.9',
+    reviewCount: 396,
+    ingredients: [
+      {
+        category: 'Phần nước cốt rau má xanh mướt',
+        items: [
+          '200g rau má tươi (chọn cọng lá non vừa, bỏ rễ và lá úa)',
+          '300ml nước dừa tươi + 300ml nước lọc ướp lạnh (giúp rau má ngọt thanh và xanh tươi)',
+          '30g đường phèn giã nhỏ hoặc đường cát trắng',
+          '1 nhúm muối tinh cực nhỏ (~0.5g giúp giảm mùi hăng)',
+        ],
+      },
+      {
+        category: 'Phần đậu xanh xay béo bùi',
+        items: [
+          '100g đậu xanh cà vỏ (đã ngâm nở mềm 2 - 4 tiếng)',
+          '1 cọng lá dứa thắt nút (tạo mùi thơm tự nhiên khi hấp)',
+          '80ml nước lọc (hoặc nước dừa tươi) + 40g sữa đặc + 15g đường cát',
+          '1/4 thìa cà phê muối tinh',
+        ],
+      },
+      {
+        category: 'Phần sữa dừa béo thơm & đá lạnh',
+        items: [
+          '100ml nước cốt dừa béo (giữ lạnh)',
+          '40ml sữa tươi không đường',
+          '20g sữa đặc có đường + đá viên sạch',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Hấp chín bở đậu xanh & xay nhuyễn mịn mượt',
+        time: '25 phút',
+        heat: 'Hấp lửa vừa',
+        goal: 'Đậu xanh chín bở, xay mịn như kem sệt, thơm béo và không bị lợn cợn hay tách nước',
+        actionPoints: [
+          'Vo sạch 100g đậu xanh cà vỏ đã ngâm mềm, trộn cùng 1/4 thìa cà phê muối, đặt cọng lá dứa lên trên rồi hấp cách thủy 20 - 25 phút cho chín bở tơi.',
+          'Cho đậu xanh còn ấm vào máy xay cùng 80ml nước lọc, 40g sữa đặc và 15g đường; xay nhuyễn mịn mượt thành hỗn hợp sánh dẻo rồi trút ra tô để nguội hoàn toàn.',
+        ],
+        description:
+          'Hấp chín bở 100g đậu xanh ngâm mềm cùng chút muối và lá dứa trong 20 - 25 phút, sau đó xay nhuyễn mịn cùng 80ml nước, 40g sữa đặc và 15g đường rồi để nguội.',
+        tip: 'Hấp đậu xanh cách thủy thay vì luộc nhiều nước sẽ giữ trọn độ bùi béo và giúp phần đáy đậu xanh sánh mịn khi xếp tầng.',
+      },
+      {
+        step: 2,
+        title: 'Xay rau má tươi với nước lạnh giữ màu xanh mướt',
+        time: '10 phút',
+        heat: 'Xay lạnh',
+        goal: 'Nước rau má xanh tươi bắt mắt, thanh mát ngọt dịu, không bị đen sẫm hay nồng hăng',
+        actionPoints: [
+          'Rửa sạch 200g rau má qua nước muối loãng, để ráo hoàn toàn. Cho rau má vào máy xay cùng 300ml nước dừa tươi, 300ml nước lọc ướp lạnh, 30g đường phèn, vài viên đá và 1 nhúm muối nhỏ.',
+          'Xay nhanh 20 - 25 giây rồi lọc qua túi vải hoặc rây mịn (bóp nhẹ tay vừa đủ lấy cốt, bỏ xác bã) để giữ được nước rau má xanh tươi trong mát.',
+        ],
+        description:
+          'Xay 200g rau má với 300ml nước dừa tươi, 300ml nước lạnh, 30g đường, vài viên đá và xíu muối trong 20 - 25 giây rồi lọc bỏ bã qua túi vải hoặc rây mịn.',
+        tip: 'Dùng nước ướp lạnh kèm vài viên đá khi xay giúp rau má không bị nóng sẫm màu; kết hợp nước dừa tươi giúp vị ngọt thanh dịu tự nhiên.',
+      },
+      {
+        step: 3,
+        title: 'Pha hỗn hợp sữa dừa béo mịn',
+        time: '3 phút',
+        heat: 'Khuấy lạnh',
+        goal: 'Sốt sữa dừa trắng sánh, béo thơm hài hòa quyện vị rau má',
+        actionPoints: [
+          'Cho 100ml nước cốt dừa béo, 40ml sữa tươi không đường và 20g sữa đặc vào chén, khuấy tan đều đến khi hỗn hợp sánh mịn.',
+          'Cho hỗn hợp sữa dừa vào ngăn mát tủ lạnh khoảng 10 - 15 phút để sánh nhẹ và mát lạnh.',
+        ],
+        description:
+          'Khuấy tan đều 100ml nước cốt dừa, 40ml sữa tươi không đường và 20g sữa đặc rồi giữ lạnh trước khi rót lên ly.',
+        tip: 'Nếu dùng nước cốt dừa tươi tự vắt, bạn có thể đun ấm nhẹ 2 phút với xíu muối rồi để nguội lạnh cho béo thơm và bảo quản lâu hơn.',
+      },
+      {
+        step: 4,
+        title: 'Rót ly Rau Má Đậu Xanh Sữa Dừa 3 tầng & thưởng thức',
+        time: '3 phút',
+        heat: 'Dùng lạnh',
+        goal: 'Ly nước 3 tầng vàng - xanh - trắng cực đẹp mắt, mát lành béo bùi',
+        actionPoints: [
+          'Múc 2 - 3 muỗng đậu xanh xay mịn dàn xuống đáy ly thủy tinh cao, thêm đá viên sạch đầy 2/3 ly.',
+          'Rót từ từ 150 - 180ml nước cốt rau má lên trên mặt đá, cuối cùng rưới 30 - 40ml hỗn hợp sữa dừa béo lên trên cùng, cài nhánh rau má tươi trang trí và thưởng thức ngay.',
+        ],
+        description:
+          'Múc đậu xanh mịn vào đáy ly, thêm đá viên, rót nước cốt rau má rồi rưới sữa dừa béo lên trên tạo 3 tầng đẹp mắt và khuấy đều thưởng thức.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết làm Rau Má Đậu Xanh Sữa Dừa thơm mát giải nhiệt chuẩn quán: 1. Hấp cách thủy đậu xanh cùng chút muối và lá dứa giúp nhân đậu bùi béo dẻo mịn không bị nhão nước; 2. Xay rau má với nước lạnh, đá viên và nước dừa tươi giúp nước xanh mướt không bị thâm sẫm và thơm ngọt tự nhiên; 3. Vắt rau má nhẹ tay qua túi vải để lấy hết tinh chất mà không bị chát hăng xác xơ; 4. Kết hợp sốt sữa dừa + sữa đặc + sữa tươi lạnh giúp cân bằng vị mát thanh và béo ngậy hài hòa.',
+    recommendedSauce:
+      'Khuấy đều cả 3 tầng đậu xanh, rau má và sữa dừa trước khi uống để cảm nhận hương vị mát lành béo bùi.',
+  },
+  'nuoc-ep-dua-hau-bac-ha': {
+    dishId: 'nuoc-ep-dua-hau-bac-ha',
+    dishName: 'Nước Ép Dưa Hấu Bạc Hà',
+    seoTitle: 'Cách Làm Nước Ép Dưa Hấu Bạc Hà Thơm Mát Giải Nhiệt',
+    description:
+      'Hướng dẫn cách làm nước ép dưa hấu bạc hà thơm mát giải nhiệt cực dễ tại nhà: chọn dưa hấu chín đỏ ngọt thanh, bí quyết dầm nhẹ lá bạc hà tươi với nước cốt chanh và nhúm muối nhỏ giúp vị ngọt bật sắc sảng khoái không bị ngái hay đắng.',
+    prepTime: '10 phút',
+    cookTime: '5 phút',
+    totalTime: '15 phút',
+    servings: '2 - 3 ly',
+    difficulty: 'Dễ',
+    calories: '95 kcal',
+    ratingValue: '4.9',
+    reviewCount: 384,
+    ingredients: [
+      {
+        category: 'Phần dưa hấu & bạc hà tươi',
+        items: [
+          '1kg thịt dưa hấu đỏ chín ngọt (khoảng 1/2 quả vừa, đã ướp lạnh trước)',
+          '12 - 15 lá bạc hà tươi (hoặc húng lủi thơm mát, chọn lá non xanh mướt)',
+          '15 - 20ml nước cốt chanh tươi (hoặc 2 quả tắc lọc bỏ hạt)',
+        ],
+      },
+      {
+        category: 'Gia vị cân bằng & phục vụ',
+        items: [
+          '10 - 20ml siro đường cát trắng (tùy chỉnh hoặc bỏ qua nếu dưa đã ngọt đậm)',
+          '1 nhúm muối tinh cực nhỏ (~0.5g giúp bật vị ngọt thanh)',
+          'Đá viên sạch, 2 lát dưa hấu tam giác và ngọn bạc hà trang trí',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Sơ chế dưa hấu ướp lạnh & rửa lá bạc hà',
+        time: '8 phút',
+        heat: 'Nhiệt độ lạnh',
+        goal: 'Dưa hấu sạch vỏ hạt, mát lạnh; lá bạc hà tươi sạch không dập nát',
+        actionPoints: [
+          'Chọn dưa hấu vỏ xanh đậm căng bóng, rốn lõm và phần đáy rám vàng, ướp nguyên quả trong ngăn mát tủ lạnh 1 - 2 tiếng trước khi ép để giữ trọn vitamin.',
+          'Gọt bỏ vỏ xanh và phần cùi trắng sát vỏ (chỉ lấy phần ruột đỏ ngọt), cắt miếng vuông 3 - 4cm và gạt bớt hạt đen to để nước ép không bị chát.',
+          'Rửa sạch lá bạc hà qua nước muối loãng rồi vẩy ráo; chừa lại 2 - 3 ngọn đẹp để trang trí miệng ly.',
+        ],
+        description:
+          'Gọt vỏ cùi trắng của 1kg dưa hấu đã ướp lạnh, cắt miếng vừa ép và gạt bớt hạt lớn; rửa sạch lá bạc hà tươi với nước muối loãng rồi để ráo.',
+        tip: 'Gọt sạch phần cùi trắng giúp ly nước ép có màu đỏ ruby rực rỡ và ngọt thanh tự nhiên, không bị hăng vỏ dưa.',
+      },
+      {
+        step: 2,
+        title: 'Dầm nhẹ lá bạc hà tiết tinh dầu thơm mát',
+        time: '2 phút',
+        heat: 'Lực vừa tay',
+        goal: 'Lá bạc hà dậy hương thơm the mát dịu nhẹ mà không bị nát vụn hay đắng ngái',
+        actionPoints: [
+          'Cho 10 - 12 lá bạc hà tươi vào bình lắc (shaker) hoặc cối nhỏ cùng 15 - 20ml nước cốt chanh tươi và 10 - 20ml siro đường.',
+          'Dùng chày gỗ ấn và xoay nhẹ 4 - 5 vòng vừa đủ để lá bạc hà dập nhẹ tiết tinh dầu thơm.',
+        ],
+        description:
+          'Cho lá bạc hà vào bình cùng nước cốt chanh và siro đường, dùng chày dầm ấn nhẹ 4 - 5 vòng cho lá dậy tinh dầu thơm mát.',
+        tip: 'Tuyệt đối không giã nát nhừ hay xay chung lá bạc hà ở tốc độ cao vì dễ làm đứt gân lá gây vị đắng ngái và làm nước ép bị lợn cợn thâm xỉn.',
+      },
+      {
+        step: 3,
+        title: 'Ép chậm dưa hấu lấy nước cốt đỏ mịn',
+        time: '3 phút',
+        heat: 'Ép lạnh',
+        goal: 'Nước ép dưa hấu sánh mịn nguyên chất, ít bọt và giữ nguyên vị ngọt tự nhiên',
+        actionPoints: [
+          'Cho từng miếng dưa hấu vào máy ép chậm (có thể thả kèm 2 - 3 lá bạc hà tươi vào giữa lượt ép) để thu khoảng 550 - 650ml nước ép nguyên chất màu đỏ rực.',
+          'Nếu dùng máy xay sinh tố, bấm xay nhồi 15 giây (không thêm nước), sau đó lọc bỏ bã qua rây lưới mịn và hớt nhẹ lớp bọt trắng trên mặt.',
+        ],
+        description:
+          'Ép chậm 1kg thịt dưa hấu để thu 550 - 650ml nước ép đỏ tươi mịn mượt; nếu xay bằng máy sinh tố thì lọc kỹ qua rây mịn và hớt bọt.',
+        tip: 'Nên hớt bỏ phần bọt mịn ngay sau khi ép để ly nước ép trong veo, mượt mà và chậm tách lớp hơn.',
+      },
+      {
+        step: 4,
+        title: 'Pha chế nước ép dưa hấu bạc hà, lắc lạnh & thưởng thức',
+        time: '2 phút',
+        heat: 'Dùng lạnh',
+        goal: 'Ly nước ép đỏ ruby trong mát, vị ngọt thanh cân bằng hoàn hảo với hương bạc hà the dịu',
+        actionPoints: [
+          'Rót phần nước ép dưa hấu vào bình có sẵn hỗn hợp bạc hà - chanh - đường, rắc thêm 1 nhúm muối tinh cực nhỏ (~0.5g) rồi khuấy hoặc lắc nhẹ 5 giây cùng vài viên đá.',
+          'Rót ra ly thủy tinh cao có sẵn đá viên sạch (lọc qua rây thưa nếu thích nước trong không lẫn lá dầm), cài lát dưa hấu tam giác và ngọn bạc hà tươi lên miệng ly rồi thưởng thức ngay.',
+        ],
+        description:
+          'Hòa nước ép dưa hấu với hỗn hợp bạc hà chanh đường và nhúm muối nhỏ, lắc nhẹ với vài viên đá rồi rót ra ly, trang trí dưa hấu tươi và thưởng thức lạnh.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết làm Nước Ép Dưa Hấu Bạc Hà thơm mát giải nhiệt chuẩn quán: 1. Ướp lạnh dưa hấu trước khi ép và gọt sạch phần cùi trắng giúp màu nước ép đỏ đẹp, ngọt thanh tự nhiên; 2. Chỉ dầm nhẹ lá bạc hà với nước cốt chanh để tiết tinh dầu the mát, tránh xay nát làm đắng và sẫm màu; 3. Thêm 1 nhúm muối tinh cực nhỏ (~0.5g) giúp bật vị ngọt đậm đà và khử hẳn mùi ngái của dưa; 4. Uống ngay sau khi pha để cảm nhận độ tươi ngon và hạn chế tách nước.',
+    recommendedSauce:
+      'Thưởng thức lạnh ngay sau khi ép cùng vài viên đá nhỏ hoặc thêm chút hạt chia ngâm nở để tăng độ thanh mát.',
+  },
+  'tra-dau-tam-tuyet': {
+    dishId: 'tra-dau-tam-tuyet',
+    dishName: 'Trà Dâu Tằm Tuyết',
+    seoTitle: 'Cách Làm Trà Dâu Tằm Tuyết Thanh Mát Giải Nhiệt',
+    description:
+      'Hướng dẫn cách làm trà dâu tằm tuyết thanh mát giải nhiệt chuẩn vị Đà Lạt: sên dâu tằm chín mọng với đường phèn giữ nguyên quả và màu tím ruby rực rỡ, ủ trà lài ở 80 - 85°C thơm ngát không chát, pha cùng nước cốt chanh và phủ đá tuyết xốp mịn.',
+    prepTime: '40 phút (gồm ướp đường dâu tằm)',
+    cookTime: '15 phút',
+    totalTime: '55 phút',
+    servings: '3 - 4 ly',
+    difficulty: 'Dễ',
+    calories: '155 kcal',
+    ratingValue: '4.9',
+    reviewCount: 412,
+    ingredients: [
+      {
+        category: 'Phần siro mứt dâu tằm ngâm',
+        items: [
+          '400g dâu tằm chín đen mọng (nhặt sạch cuống dập, rửa nhẹ rồi để ráo)',
+          '180g đường phèn giã nhỏ hoặc đường cát trắng',
+          '1/4 thìa cà phê muối tinh + 10ml nước cốt chanh tươi',
+        ],
+      },
+      {
+        category: 'Phần cốt trà lài thơm thanh',
+        items: [
+          '12g trà lài khô (trà xanh ướp hoa nhài thơm dịu)',
+          '450ml nước nóng 80 - 85°C',
+        ],
+      },
+      {
+        category: 'Pha chế, đá tuyết & trang trí',
+        items: [
+          '15 - 20ml nước cốt chanh tươi hoặc tắc lọc hạt',
+          '200g đá viên sạch xay mịn làm đá tuyết (và đá viên vừa cho đáy ly)',
+          'Vài trái dâu tằm nguyên quả và 3 - 4 ngọn lá bạc hà tươi trang trí',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Ướp đường & sên siro dâu tằm nguyên trái',
+        time: '40 phút',
+        heat: 'Lửa nhỏ',
+        goal: 'Nước cốt dâu tằm sánh nhẹ tím ruby đẹp mắt, trái dâu mềm mọng không nát vụn',
+        actionPoints: [
+          'Rửa nhẹ 400g dâu tằm chín qua nước muối loãng rồi vớt ra rổ thưa để thật ráo nước.',
+          'Trộn đều dâu tằm với 180g đường phèn và 1/4 thìa cà phê muối, ướp 30 phút cho đường tan ra nước cốt tím đậm.',
+          'Bắc nồi lên bếp đun lửa nhỏ 10 - 12 phút (lắc nhẹ nồi, hạn chế đảo mạnh để giữ nguyên trái), gần tắt bếp thêm 10ml nước cốt chanh cho sắc tím tươi óng và không bị lại đường rồi để nguội hẳn.',
+        ],
+        description:
+          'Ướp 400g dâu tằm chín với 180g đường và chút muối trong 30 phút cho tan đường, sau đó sên lửa nhỏ 10 - 12 phút với 10ml nước cốt chanh để lấy siro dâu tằm nguyên trái rồi để nguội.',
+        tip: 'Tránh khuấy đảo mạnh tay khi sên để giữ nguyên những trái dâu tằm căng mọng vừa đẹp mắt vừa ăn giòn mềm rất ngon.',
+      },
+      {
+        step: 2,
+        title: 'Ủ cốt trà lài chuẩn nhiệt độ 80 - 85°C',
+        time: '10 phút',
+        heat: 'Nước nóng 80 - 85°C',
+        goal: 'Cốt trà lài trong vàng, thơm dịu mùi hoa tự nhiên và hoàn toàn không bị đắng chát',
+        actionPoints: [
+          'Cho 12g trà lài vào bình, tráng nhanh qua nước nóng rồi châm 450ml nước nóng 80 - 85°C, đậy nắp ủ đúng 6 - 7 phút.',
+          'Lọc bỏ bã trà ngay qua rây mịn, thêm vài viên đá sạch hoặc cho vào ngăn mát để làm lạnh nhanh cốt trà.',
+        ],
+        description:
+          'Ủ 12g trà lài với 450ml nước 80 - 85°C trong 6 - 7 phút rồi lọc bỏ bã, làm lạnh nhanh để giữ hương hoa lài thanh dịu không chát.',
+        tip: 'Không dùng nước sôi 100°C hay ủ quá 8 phút vì sẽ làm trà bị nồng chát và át mất hương thanh tao của dâu tằm.',
+      },
+      {
+        step: 3,
+        title: 'Lắc trà dâu tằm & xay đá tuyết mịn xốp',
+        time: '3 phút',
+        heat: 'Lắc lạnh & xay tuyết',
+        goal: 'Trà hòa quyện siro chua ngọt cân bằng; đá tuyết tơi mịn trắng hồng bắt mắt',
+        actionPoints: [
+          'Cho 110ml cốt trà lài lạnh, 35 - 40ml siro dâu tằm và 5ml nước cốt chanh vào bình lắc (shaker) cùng ít đá viên, lắc đều tay 8 - 10 giây cho sủi bọt mịn và lạnh sâu.',
+          'Xay nhanh 150g đá viên sạch với 10ml nước cốt dâu tằm trong cối xay công suất cao 12 - 15 giây để tạo lớp đá tuyết tơi xốp mịn.',
+        ],
+        description:
+          'Lắc đều 110ml cốt trà lài với 35 - 40ml siro dâu tằm và 5ml nước cốt chanh cùng đá viên trong 8 - 10 giây; đồng thời xay mịn đá sạch với xíu siro dâu làm lớp đá tuyết phủ mặt.',
+        tip: 'Thêm chút nước cốt chanh tươi khi lắc giúp hương dâu tằm bật vị chua ngọt sảng khoái và hậu vị thanh mát hơn hẳn.',
+      },
+      {
+        step: 4,
+        title: 'Phân tầng ly Trà Dâu Tằm Tuyết & thưởng thức',
+        time: '2 phút',
+        heat: 'Dùng lạnh',
+        goal: 'Ly trà đỏ tím óng ả phủ lớp đá tuyết tơi xốp, điểm dâu tằm nguyên trái và lá bạc hà tươi mát',
+        actionPoints: [
+          'Múc 1 thìa mứt dâu tằm nguyên trái cho xuống đáy ly thủy tinh cao, thêm đá viên sạch gần đầy ly rồi rót phần trà dâu tằm vừa lắc vào.',
+          'Vun lớp đá tuyết tơi xốp lên trên miệng ly, rưới nhẹ thêm 1 thìa nước cốt dâu tằm tím lên đỉnh tuyết, xếp 3 - 4 trái dâu tằm ngâm cùng nhánh bạc hà tươi rồi thưởng thức ngay.',
+        ],
+        description:
+          'Cho mứt dâu tằm và đá vào đáy ly, rót trà dâu tằm lên trên, vun đầy đá tuyết mịn rồi trang trí trái dâu tằm ngâm và lá bạc hà tươi.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết làm Trà Dâu Tằm Tuyết thanh mát chuẩn quán: 1. Ướp đường phèn và muối trước khi sên giúp dâu tiết trọn mật tím đậm và giữ vị ngọt thanh sâu; 2. Thêm chút nước cốt chanh vào cuối lúc sên và khi lắc trà để màu tím ruby lên chuẩn sắc và vị chua ngọt hài hòa; 3. Ủ trà lài ở 80 - 85°C đúng 6 - 7 phút để cốt trà thơm ngát không chát; 4. Xay đá tuyết thật nhanh trước khi phục vụ để đá tơi xốp mịn, tan từ từ giữ lạnh suốt ly trà.',
+    recommendedSauce:
+      'Khuấy nhẹ lớp đá tuyết tan quyện vào cốt trà trước khi uống và thưởng thức kèm dâu tằm sên dẻo ngọt.',
+  },
 };
 
 /**

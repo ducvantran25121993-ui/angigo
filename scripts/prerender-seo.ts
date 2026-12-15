@@ -1336,18 +1336,28 @@ async function generateStaticHtmlPages() {
       count++;
     } else {
       const cleanSub = routePath.replace(/^\//, '');
-      const subDir = path.join(distDir, cleanSub);
-      if (!fs.existsSync(subDir)) {
-        fs.mkdirSync(subDir, { recursive: true });
-      }
       const customizedHtml = injectMeta(baseHtml, meta, matchedCustomPost, compactDeletedJson, mergedActiveBlogPosts, imageMetaCache);
-      fs.writeFileSync(path.join(subDir, 'index.html'), customizedHtml, 'utf-8');
       const htmlFlatPath = path.join(distDir, `${cleanSub}.html`);
       const htmlFlatDir = path.dirname(htmlFlatPath);
       if (!fs.existsSync(htmlFlatDir)) {
         fs.mkdirSync(htmlFlatDir, { recursive: true });
       }
       fs.writeFileSync(htmlFlatPath, customizedHtml, 'utf-8');
+
+      const subDir = path.join(distDir, cleanSub);
+      if (process.env.VERCEL || process.env.VERCEL_ENV) {
+        // On Vercel (cleanUrls: true, trailingSlash: false), keep only dist/<slug>.html to halve HTML storage
+        try {
+          if (fs.existsSync(subDir)) {
+            fs.rmSync(subDir, { recursive: true, force: true });
+          }
+        } catch {}
+      } else {
+        if (!fs.existsSync(subDir)) {
+          fs.mkdirSync(subDir, { recursive: true });
+        }
+        fs.writeFileSync(path.join(subDir, 'index.html'), customizedHtml, 'utf-8');
+      }
       count++;
     }
   }
@@ -1384,15 +1394,18 @@ async function generateStaticHtmlPages() {
     if (fs.existsSync(distSitemap)) {
       fs.unlinkSync(distSitemap);
     }
+    const distAistudioAssets = path.join(distDir, 'assets', 'aistudio');
+    if (fs.existsSync(distAistudioAssets)) {
+      fs.rmSync(distAistudioAssets, { recursive: true, force: true });
+    }
   } else {
     fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf-8');
+    const vercelJsonPath = path.resolve(process.cwd(), 'vercel.json');
+    if (fs.existsSync(vercelJsonPath)) {
+      fs.copyFileSync(vercelJsonPath, path.join(distDir, 'vercel.json'));
+    }
   }
 
-  // Copy vercel.json and create _redirects for static hosts
-  const vercelJsonPath = path.resolve(process.cwd(), 'vercel.json');
-  if (fs.existsSync(vercelJsonPath)) {
-    fs.copyFileSync(vercelJsonPath, path.join(distDir, 'vercel.json'));
-  }
   const redirectsContent = '/*    /index.html   200\n';
   fs.writeFileSync(path.join(distDir, '_redirects'), redirectsContent, 'utf-8');
   if (fs.existsSync(publicDir)) {

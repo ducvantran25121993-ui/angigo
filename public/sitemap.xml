@@ -153,16 +153,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://angigio.com/admin</loc>
-    <lastmod>2026-10-02</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.10</priority>
-    <image:image>
-      <image:loc>https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1200&amp;auto=format&amp;fit=crop&amp;q=80</image:loc>
-      <image:title>Trang Quản Trị Hôm Nay Ăn Gì</image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://angigio.com/am-thuc-mien-bac</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>weekly</changefreq>

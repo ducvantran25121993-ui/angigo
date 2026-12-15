@@ -4,3 +4,6 @@ node_modules
 public/assets/aistudio
 dist/assets/aistudio
 src/assets/images
+.aistudio
+dist/server.cjs
+dist/server.cjs.map

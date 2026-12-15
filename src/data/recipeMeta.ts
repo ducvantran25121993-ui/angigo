@@ -899,7 +899,7 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
     "seoTitle": "Cách Làm Nước Dừa Xiêm Tắc Thơm Mát Giải Nhiệt"
   },
   "tra-o-long-sua-nuong": {
-    "cookTime": "40 phút",
+    "cookTime": "45 phút",
     "difficulty": "Trung bình",
     "seoTitle": "Cách Làm Trà Ô Long Siêu Ngon Tại Nhà"
   },

@@ -136,7 +136,7 @@ export const DO_UONG_DISHES: Dish[] = [
     priceRange: '35.000đ - 55.000đ',
     estimatedPrice: 42000,
     calories: '320 - 410 kcal',
-    description: 'Hướng dẫn cách làm trà ô long siêu ngon tại nhà chuẩn vị trà sữa nướng: rang nhẹ lá trà ô long ủ 90 - 93°C thơm khói nồng nàn, thắng sốt caramel nướng quyện sữa béo mịn và trân châu hoàng kim ngâm mật ong dẻo giòn.',
+    description: 'Hướng dẫn cách làm trà ô long siêu ngon tại nhà chuẩn vị trà sữa nướng: rang nhẹ lá trà ô long ủ 90 - 93°C thơm khói nồng nàn, thắng sốt caramel nướng quyện sữa béo mịn, kem cheese mặn khò đường và trân châu hoàng kim ngâm mật ong dẻo giòn.',
     image: '/images/tra_o_long_sua_nuong.jpg',
     popularTags: ['Trà ô long sữa nướng', 'Trân châu hoàng kim', 'Sốt caramel nướng'],
     searchKeyword: 'Cách làm trà ô long siêu ngon tại nhà',

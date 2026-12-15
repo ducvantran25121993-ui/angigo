@@ -296,7 +296,7 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
   "nem-nuong-nha-trang": {
     "cookTime": "30 phút",
     "difficulty": "Trung bình",
-    "seoTitle": "Cách Làm Nem Nướng Nha Trang Cuốn Bánh Tráng & Nước Sốt Tương"
+    "seoTitle": "Cách Làm Nem Nướng Nha Trang Cuốn Bánh Tráng & Nước Sốt Tương Gan Chuẩn Vị"
   },
   "nem-lui-nuong-cuon": {
     "cookTime": "20 phút",
@@ -857,6 +857,26 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
     "cookTime": "45 phút",
     "difficulty": "Trung bình",
     "seoTitle": "Cách Làm Trà Sữa Trân Châu Đường Đen Siêu Ngon Tại Nhà"
+  },
+  "ca-phe-muoi-hue": {
+    "cookTime": "10 phút",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Làm Cà Phê Muối Thơm Béo Siêu Ngon"
+  },
+  "ca-phe-sua-da-sai-gon": {
+    "cookTime": "10 phút",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Làm Cà Phê Sữa Đá Thơm Ngon"
+  },
+  "tra-dao-cam-sa": {
+    "cookTime": "12 phút",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Làm Trà Đào Cam Sả Thơm Mát"
+  },
+  "tra-sen-vang-kem-cheese": {
+    "cookTime": "30 phút",
+    "difficulty": "Trung bình",
+    "seoTitle": "Cách Làm Trà Sen Vàng Macchiato Thanh Mát Thơm Ngon"
   }
 };
 

@@ -1843,43 +1843,43 @@
     </image:image>
   </url>
   <url>
-    <loc>https://angigio.com/cach-nau-ca-phe-muoi-hue</loc>
-    <lastmod>2026-09-24</lastmod>
+    <loc>https://angigio.com/cach-lam-ca-phe-muoi</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
       <image:loc>https://angigio.com/images/ca_phe_muoi.jpg</image:loc>
-      <image:title>Cách Làm Cà Phê Muối Béo Mặn Kem Sữa Thơm Mát Giải Nhiệt, Đơn Giản Tại Nhà</image:title>
+      <image:title>Cách Làm Cà Phê Muối Thơm Béo Siêu Ngon</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://angigio.com/cach-nau-ca-phe-sua-da-sai-gon</loc>
-    <lastmod>2026-09-24</lastmod>
+    <loc>https://angigio.com/cach-lam-ca-phe-sua-da-thom-ngon</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
       <image:loc>https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=800&amp;auto=format&amp;fit=crop&amp;q=80</image:loc>
-      <image:title>Cách Làm Cà Phê Sữa Đá Sài Gòn Thơm Mát Giải Nhiệt, Đơn Giản Tại Nhà</image:title>
+      <image:title>Cách Làm Cà Phê Sữa Đá Thơm Ngon</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://angigio.com/cach-nau-tra-dao-cam-sa</loc>
-    <lastmod>2026-09-24</lastmod>
+    <loc>https://angigio.com/cach-lam-tra-dao-cam-sa</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
       <image:loc>https://angigio.com/images/tra_dao_cam_sa.jpg</image:loc>
-      <image:title>Cách Làm Trà Đào Cam Sả Thơm Mát Giải Nhiệt, Đơn Giản Tại Nhà</image:title>
+      <image:title>Cách Làm Trà Đào Cam Sả Thơm Mát</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://angigio.com/cach-nau-tra-sen-vang-kem-cheese</loc>
-    <lastmod>2026-09-24</lastmod>
+    <loc>https://angigio.com/cach-lam-tra-sen-vang-macchiato</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
       <image:loc>https://angigio.com/images/tra_sen_vang.jpg</image:loc>
-      <image:title>Cách Làm Trà Sen Vàng Macchiato Thơm Mát Giải Nhiệt, Đơn Giản Tại Nhà</image:title>
+      <image:title>Cách Làm Trà Sen Vàng Macchiato Thanh Mát Thơm Ngon</image:title>
     </image:image>
   </url>
   <url>
@@ -2620,6 +2620,16 @@
     <image:image>
       <image:loc>https://angigio.com/api/blog-sync?img=kham-pha-23-quan-cafe-tan-binh-dep-chill-hien-nay-1797240705950</image:loc>
       <image:title>Khám Phá 23 Quán Cafe Tân Bình Đẹp Chill Hiện Nay</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://angigio.com/gioi-thieu-18-quan-cafe-quan-11-dang-duoc-nhieu-nguoi-yeu-thich</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://angigio.com/api/blog-sync?img=cafe-san-vuon-quan-11-1986-coffee-1797255565245</image:loc>
+      <image:title>Giới Thiệu 18 Quán Cafe Quận 11 Đang Được Nhiều Người Yêu Thích</image:title>
     </image:image>
   </url>
   <url>

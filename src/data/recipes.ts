@@ -20511,6 +20511,411 @@ export const CURATED_RECIPES: Record<string, DishRecipe> = {
     recommendedSauce:
       'Thưởng thức cùng trân châu đường đen sên mật mía dẻo ấm, có thể thêm lớp kem cheese béo mặn phủ trên mặt ly.',
   },
+  'ca-phe-muoi-hue': {
+    dishId: 'ca-phe-muoi-hue',
+    dishName: 'Cà Phê Muối',
+    seoTitle: 'Cách Làm Cà Phê Muối Thơm Béo Siêu Ngon',
+    description:
+      'Hướng dẫn cách làm cà phê muối thơm béo siêu ngon chuẩn vị cố đô Huế: bí quyết pha cà phê phin đậm đặc không chua khét và công thức đánh kem muối Rich\'s pha whipping cream mặn béo sánh mịn lâu tan trên đá.',
+    prepTime: '10 phút',
+    cookTime: '10 phút',
+    totalTime: '20 phút',
+    servings: '2 ly',
+    difficulty: 'Dễ',
+    calories: '210 kcal',
+    ratingValue: '4.9',
+    reviewCount: 547,
+    ingredients: [
+      {
+        category: 'Phần cốt cà phê phin đậm đặc',
+        items: [
+          '50g bột cà phê nguyên chất pha phin (tỷ lệ 70% Robusta đậm vị - 30% Arabica thơm dịu)',
+          '140ml nước nóng 92 - 96°C (chia 40ml để ủ nở và 100ml để chiết xuất)',
+          '50g sữa đặc có đường (chia đều 25g cho mỗi ly)',
+        ],
+      },
+      {
+        category: 'Phần kem muối béo mặn chuẩn quán Huế',
+        items: [
+          '100ml kem béo thực vật Rich\'s (giữ lạnh sâu)',
+          '40ml whipping cream (kem sữa tươi béo ngậy, giữ lạnh)',
+          '30ml sữa tươi không đường (giữ lạnh)',
+          '2g muối tinh mịn (khoảng 1/2 thìa cà phê gạt ngang)',
+          '15g đường cát trắng hoặc 15ml syrup đường',
+        ],
+      },
+      {
+        category: 'Topping hoàn thiện & đồ dùng kèm',
+        items: [
+          '1 thìa cà phê bột ca cao nguyên chất (rắc mặt kem)',
+          'Đá viên nhỏ hoặc đá bi sạch',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Ủ nở & pha cà phê phin đậm đặc chuẩn nhiệt 92 - 96°C',
+        time: '10 phút',
+        heat: 'Nước nóng 92 - 96°C',
+        goal: 'Cốt cà phê sánh thơm đậm vị, không bị chua gắt hay khét đắng',
+        actionPoints: [
+          'Tráng nóng phin và ly thủy tinh bằng nước sôi để giữ nhiệt ổn định. Cho 50g bột cà phê vào phin, lắc phẳng mặt và ấn nhẹ nắp gài vừa tay.',
+          'Rót từ từ 40ml nước nóng 92 - 96°C để thấm đều bột cà phê, đậy nắp ủ trong 2 phút cho cà phê nở bung.',
+          'Châm tiếp 100ml nước nóng còn lại, đậy nắp chờ nhỏ giọt chậm thu được khoảng 70 - 80ml nước cốt cà phê đậm đặc (chia 35 - 40ml mỗi ly).',
+        ],
+        description:
+          'Tráng nóng phin, cho 50g cà phê vào ủ nở 2 phút với 40ml nước 92 - 96°C rồi châm 100ml nước nóng chiết xuất lấy 70 - 80ml cốt cà phê đậm.',
+        tip: 'Không nén nắp gài quá chặt làm nghẹt dòng chảy, cũng không rót nước sôi 100°C trực tiếp để tránh làm cháy bột cà phê gây vị đắng khét.',
+      },
+      {
+        step: 2,
+        title: 'Đánh bông nhẹ lớp kem muối béo mặn sánh mượt',
+        time: '5 phút',
+        heat: 'Nguyên liệu giữ lạnh 4 - 8°C',
+        goal: 'Kem muối bông mịn sánh dẻo chảy thành dòng mượt, vị mặn ngọt béo cân bằng',
+        actionPoints: [
+          'Cho 100ml kem béo Rich\'s, 40ml whipping cream, 30ml sữa tươi không đường, 15g đường và 2g muối tinh mịn vào ca sâu lòng đã làm lạnh.',
+          'Dùng máy đánh trứng cầm tay đánh ở tốc độ vừa theo 1 chiều khoảng 2 - 3 phút đến khi hỗn hợp bông sánh mịn như sữa chua lỏng (nhấc que đánh lên kem chảy dẻo thành dòng là đạt).',
+          'Không đánh quá đặc thành kem bơ cứng để lớp kem dễ hòa quyện khi uống cùng cà phê đá.',
+        ],
+        description:
+          'Cho kem Rich\'s, whipping cream, sữa tươi, đường và 2g muối lạnh vào ca đánh tốc độ vừa 2 - 3 phút đến khi sánh mượt chảy dòng dẻo.',
+        tip: 'Giữ lạnh sâu cả ca đánh và các loại kem sữa giúp kem nhanh bông mịn, đứng form đẹp trên mặt đá mà không bị tách nước.',
+      },
+      {
+        step: 3,
+        title: 'Rót tầng cà phê muối 3 lớp chuẩn quán',
+        time: '3 phút',
+        heat: 'Dùng lạnh với đá viên',
+        goal: 'Ly cà phê muối phân 3 tầng rõ đẹp: trắng sữa đặc, nâu hổ phách và kem muối trắng ngà',
+        actionPoints: [
+          'Rót 25g sữa đặc xuống đáy mỗi ly thủy tinh cao, thêm đá viên đầy khoảng 2/3 ly.',
+          'Đổ nhẹ 35 - 40ml nước cốt cà phê phin lên trên đá (có thể pha nóng vào mùa lạnh bằng cách bỏ đá, dùng cốt cà phê nóng khuấy sữa đặc rồi phủ kem muối).',
+          'Nhẹ nhàng rót 60 - 70ml kem muối phủ dày 2 - 3cm lên trên cùng.',
+        ],
+        description:
+          'Cho 25g sữa đặc xuống đáy ly, thêm đá viên, rót 35 - 40ml cốt cà phê phin rồi phủ nhẹ 60 - 70ml lớp kem muối lên trên cùng.',
+      },
+      {
+        step: 4,
+        title: 'Rắc bột ca cao & thưởng thức trọn vị',
+        time: '2 phút',
+        heat: 'Thưởng thức ngay',
+        goal: 'Hòa quyện vị béo mặn mượt mà của kem muối với cà phê đắng thơm và hậu ngọt sữa đặc',
+        actionPoints: [
+          'Rây một lớp bột ca cao mỏng lên mặt kem muối để tăng hương thơm và thẩm mỹ (có thể điểm vài hạt muối biển thô mịn).',
+          'Nhấp một ngụm trực tiếp trước khi khuấy để cảm nhận kem muối béo mặn tan trên đầu lưỡi, sau đó khuấy nhẹ theo chiều dọc để các tầng hòa quyện đều.',
+        ],
+        description:
+          'Rây bột ca cao lên mặt kem muối, thưởng thức ngay lớp kem béo mặn rồi khuấy đều các tầng sữa đặc và cà phê đậm thơm.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết làm Cà Phê Muối thơm béo siêu ngon chuẩn Huế: 1. Phối 70% Robusta - 30% Arabica và ủ phin trước 2 phút ở 92 - 96°C để cốt cà phê đậm mà thơm thanh; 2. Tỷ lệ chuẩn kem muối là 100ml Rich\'s + 40ml whipping cream + 30ml sữa tươi + 2g muối mịn giữ lạnh sâu; 3. Chỉ đánh kem vừa sánh dẻo chảy dòng (soft peak) giúp lớp kem ôm đá lâu tan và không bị tách vón; 4. Lượng muối 2g đủ để kích ngọt sữa đặc và khử đắng gắt của cà phê.',
+    recommendedSauce:
+      'Rắc nhẹ bột ca cao nguyên chất lên mặt kem; ngon nhất khi thưởng thức lạnh cùng đá bi hoặc pha nóng không đá vào ngày se lạnh.',
+  },
+  'ca-phe-sua-da-sai-gon': {
+    dishId: 'ca-phe-sua-da-sai-gon',
+    dishName: 'Cà Phê Sữa Đá',
+    seoTitle: 'Cách Làm Cà Phê Sữa Đá Thơm Ngon',
+    description:
+      'Hướng dẫn cách làm cà phê sữa đá thơm ngon chuẩn vị Sài Gòn: bí quyết chọn tỷ lệ Robusta - Arabica pha phin nhôm, ủ nở cà phê đúng nhiệt 92 - 96°C, đánh tan sữa đặc nổi bọt mịn và dùng cùng đá bi lâu tan.',
+    prepTime: '5 phút',
+    cookTime: '10 phút',
+    totalTime: '15 phút',
+    servings: '1 ly lớn',
+    difficulty: 'Dễ',
+    calories: '185 kcal',
+    ratingValue: '4.9',
+    reviewCount: 684,
+    ingredients: [
+      {
+        category: 'Phần cốt cà phê phin đậm vị',
+        items: [
+          '25g bột cà phê nguyên chất pha phin (tỷ lệ chuẩn Sài Gòn 80% Robusta đậm đắng - 20% Arabica thơm thanh)',
+          '75ml nước nóng 92 - 96°C (chia 20ml để ủ nở bột cà phê và 55ml để chiết xuất)',
+          '1 nhúm muối tinh cực nhỏ (vài hạt — tùy chọn giúp làm dịu vị gắt và tôn hương cà phê)',
+        ],
+      },
+      {
+        category: 'Phần sữa đặc & đá lạnh',
+        items: [
+          '25ml - 30ml sữa đặc có đường (loại đặc sánh béo, điều chỉnh độ ngọt tùy khẩu vị)',
+          'Đá viên già hoặc đá mi (đá bi đặc ruột lâu tan giữ vị đậm đà)',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Tráng nóng phin & đong bột cà phê đúng lực nén',
+        time: '2 phút',
+        heat: 'Nước sôi',
+        goal: 'Phin và ly giữ nhiệt ổn định, mặt bột cà phê phẳng mịn cho dòng chảy đều',
+        actionPoints: [
+          'Rót nước sôi tráng qua thân phin nhôm, nắp gài, đĩa lọc và ly thủy tinh hứng cà phê để giữ nhiệt ổn định trong suốt quá trình chiết xuất.',
+          'Cho 25g bột cà phê vào phin, lắc nhẹ cho bề mặt bột phẳng đều rồi đặt nắp gài ấn nhẹ vừa tay (không nén quá chặt làm nghẹt dòng, cũng không quá lỏng làm trôi nhanh bị nhạt).',
+        ],
+        description:
+          'Tráng nóng phin và ly bằng nước sôi, cho 25g bột cà phê vào phin lắc phẳng mặt rồi đặt nắp gài ấn nhẹ vừa tay.',
+        tip: 'Dùng phin nhôm truyền thống thay cho phin inox mỏng giúp giữ nhiệt tốt hơn, cho nước cốt cà phê sánh đậm và thơm lâu.',
+      },
+      {
+        step: 2,
+        title: 'Ủ nở cà phê (Bloom) & chiết xuất phin nhỏ giọt',
+        time: '8 phút',
+        heat: 'Nước nóng 92 - 96°C',
+        goal: 'Thu được 40 - 45ml nước cốt cà phê màu cánh gián đậm thơm, không bị chua khét',
+        actionPoints: [
+          'Đặt phin lên miệng ly chứa sẵn 25 - 30ml sữa đặc (hoặc hứng cốt cà phê vào ly riêng). Rót từ từ 20ml nước nóng 92 - 96°C theo vòng tròn từ tâm ra ngoài và thêm 1 thìa cà phê nước nóng vào đĩa hứng dưới đáy phin, đậy nắp ủ đúng 2 phút.',
+          'Khi bột cà phê đã hút đủ nước và nở bung, châm tiếp 55ml nước nóng 92 - 96°C còn lại, đậy nắp chờ nhỏ giọt chậm (khoảng 1 giọt/giây) thu được 40 - 45ml nước cốt đậm đặc.',
+        ],
+        description:
+          'Rót 20ml nước 92 - 96°C đậy nắp ủ 2 phút cho cà phê nở đều, sau đó châm tiếp 55ml nước nóng và chờ nhỏ giọt chậm lấy 40 - 45ml nước cốt.',
+        tip: 'Tuyệt đối không dùng nước vừa sôi sùng sục 100°C để tránh làm cháy bột cà phê gây vị đắng khét, và không vắt cạn vài giọt cuối dễ bị chua.',
+      },
+      {
+        step: 3,
+        title: 'Đánh tan sữa đặc nổi lớp bọt nâu mịn',
+        time: '2 phút',
+        heat: 'Khi cốt cà phê còn ấm nóng',
+        goal: 'Sữa đặc tan hoàn toàn không lắng đáy, bề mặt có lớp bọt nâu mịn hấp dẫn',
+        actionPoints: [
+          'Nhấc phin ra khi nước cốt vừa chảy xong; nếu hứng vào ly riêng thì rót cốt cà phê còn nóng vào ly sữa đặc.',
+          'Dùng thìa khuấy nhanh tay hoặc dùng máy đánh bọt cầm tay đánh khoảng 15 - 20 giây cho đến khi hỗn hợp cà phê sữa quyện mượt và nổi lớp bọt nâu mịn trên mặt.',
+        ],
+        description:
+          'Khuấy mạnh tay hoặc đánh bọt 15 - 20 giây ngay khi cốt cà phê còn nóng để sữa đặc tan mịn và tạo lớp bọt nâu hấp dẫn.',
+        tip: 'Khuấy sữa đặc lúc cà phê đang nóng giúp dậy hương caramel béo ngậy hơn hẳn so với khi pha nguội.',
+      },
+      {
+        step: 4,
+        title: 'Rót qua đá bi & thưởng thức chuẩn vị Sài Gòn',
+        time: '1 phút',
+        heat: 'Dùng lạnh với đá bi',
+        goal: 'Ly cà phê sữa đá mát lạnh, giữ trọn vị đậm đà cân bằng béo ngọt từ ngụm đầu đến ngụm cuối',
+        actionPoints: [
+          'Cho đá viên già hoặc đá mi đặc ruột đầy một ly thủy tinh cao.',
+          'Đổ hỗn hợp cà phê sữa vừa đánh bọt vào ly đá, khuấy nhẹ vài vòng cho mát đều rồi thưởng thức ngay khi bọt cà phê còn sánh mịn.',
+        ],
+        description:
+          'Chuẩn bị ly cao đầy đá mi đặc ruột, rót hỗn hợp cà phê sữa vừa đánh bọt vào khuấy nhẹ và thưởng thức ngay.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết pha Cà Phê Sữa Đá Sài Gòn thơm ngon chuẩn gu: 1. Chọn cà phê rang mộc phối 80% Robusta - 20% Arabica ở độ xay vừa để nước nhỏ giọt đều không lợn cợn; 2. Tráng nóng phin nhôm và ủ nở 20ml nước 92 - 96°C trong 2 phút trước khi châm nước lần hai giúp chiết xuất trọn hương thơm; 3. Đánh tan sữa đặc ngay khi nước cốt còn nóng để nổi lớp bọt nâu béo thơm; 4. Dùng đá mi hoặc đá viên đặc ruột lâu tan để giữ hậu vị cà phê đậm đà.',
+    recommendedSauce:
+      'Dùng kèm đá mi đặc ruột và một ly trà đá thanh mát bên cạnh theo đúng phong cách thưởng thức Sài Gòn.',
+  },
+  'tra-dao-cam-sa': {
+    dishId: 'tra-dao-cam-sa',
+    dishName: 'Trà Đào Cam Sả',
+    seoTitle: 'Cách Làm Trà Đào Cam Sả Thơm Mát',
+    description:
+      'Hướng dẫn cách làm trà đào cam sả thơm mát chuẩn quán giải nhiệt cực đã: bí quyết nấu nước sả riêng rồi ủ trà ở 90 - 95°C không đắng chát, pha nước cam vàng khi trà đã nguội cùng siro đào, đào miếng giòn sần sật.',
+    prepTime: '10 phút',
+    cookTime: '12 phút',
+    totalTime: '22 phút',
+    servings: '3 - 4 ly',
+    difficulty: 'Dễ',
+    calories: '145 kcal',
+    ratingValue: '4.9',
+    reviewCount: 519,
+    ingredients: [
+      {
+        category: 'Phần nước cốt trà & tinh dầu sả tươi',
+        items: [
+          '3 gói trà túi lọc hương đào (hoặc 15g trà đen / hồng trà nguyên lá)',
+          '4 cây sả tươi (rửa sạch, 3 cây đập dập cắt khúc 5cm để nấu và 1 cây chẻ ngọn trang trí)',
+          '750ml nước lọc (400ml để nấu nước sả và 350ml pha giữ nhiệt 90 - 95°C ủ trà)',
+        ],
+      },
+      {
+        category: 'Phần cam vàng, đào miếng & siro cân vị',
+        items: [
+          '1 hộp đào ngâm (lấy 6 - 8 miếng đào giòn thái lát + 90ml nước ngâm đào)',
+          '1.5 quả cam vàng Navel mọng nước (vắt 80ml nước cam tươi + 4 lát cam tròn mỏng trang trí)',
+          '60ml siro đào (tạo hương đào đậm và màu hổ phách đẹp mắt)',
+          '30ml - 40ml nước đường hoặc mật ong (điều chỉnh độ ngọt tùy khẩu vị)',
+          '1/2 quả chanh tươi hoặc 1 quả tắc (tạo vị chua thanh dịu)',
+        ],
+      },
+      {
+        category: 'Đồ dùng kèm & trang trí',
+        items: [
+          'Đá viên sạch',
+          'Vài nhánh lá bạc hà hoặc húng lủi tươi',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Nấu nước sả thơm nồng & ủ trà ở 90 - 95°C không chát',
+        time: '12 phút',
+        heat: 'Lửa vừa rồi ủ nóng',
+        goal: 'Nước cốt trà màu hổ phách trong đẹp, dậy hương sả thơm nồng mà hậu không đắng chát',
+        actionPoints: [
+          'Cho 3 cây sả đập dập vào nồi cùng 400ml nước lọc, đun sôi rồi hạ lửa vừa nấu thêm 5 - 7 phút cho sả tiết trọn tinh dầu. Tắt bếp vớt bỏ xác sả, hòa thêm 350ml nước ấm hoặc chờ nước sả hạ nhiệt xuống khoảng 90 - 95°C.',
+          'Ngâm 3 gói trà đào vào phần nước sả nóng khoảng 8 - 10 phút rồi nhấc túi trà ra nhẹ nhàng (không vắt ép túi trà để tránh tiết chất chát), để cốt trà sả nguội hoàn toàn.',
+        ],
+        description:
+          'Nấu 3 cây sả đập dập với 400ml nước 5 - 7 phút lấy tinh dầu, hạ nhiệt về 90 - 95°C (thêm 350ml nước) rồi ủ 3 túi trà đào 8 - 10 phút và để nguội hẳn.',
+        tip: 'Không đun sôi túi trà trực tiếp trên bếp và tuyệt đối không bóp mạnh túi trà khi vớt để giữ vị trà thanh nhẹ.',
+      },
+      {
+        step: 2,
+        title: 'Sơ chế cam vàng mọng nước & cắt miếng đào giòn',
+        time: '5 phút',
+        heat: 'Sơ chế nguội',
+        goal: 'Nước cam tươi thơm ngọt không lẫn tinh dầu vỏ đắng; miếng đào giòn đẹp',
+        actionPoints: [
+          'Cam vàng chà muối rửa sạch vỏ, cắt 4 lát tròn mỏng trang trí thành ly; phần còn lại vắt lấy 80ml nước cốt cam tươi và lọc bỏ hạt (vắt vừa tay không bóp sát vỏ trắng).',
+          'Vớt 6 - 8 miếng đào ngâm cắt lát dày vừa ăn, giữ lại 90ml nước ngâm đào trong hộp. Cây sả tươi còn lại chẻ nhẹ phần đầu ngọn để cắm ly.',
+        ],
+        description:
+          'Cắt lát mỏng cam vàng trang trí, phần còn lại vắt lấy 80ml nước cam; cắt lát đào ngâm, giữ 90ml nước đào và chẻ 1 cây sả trang trí.',
+      },
+      {
+        step: 3,
+        title: 'Lắc hòa quyện trà đào cam sả cùng đá viên',
+        time: '5 phút',
+        heat: 'Lắc lạnh với đá',
+        goal: 'Trà đào cam sả cân bằng hoàn hảo chua - ngọt - thơm sả, nổi bọt tăm nhẹ tươi mát',
+        actionPoints: [
+          'Khi nước cốt trà sả đã nguội hoàn toàn, cho vào bình lắc cùng 80ml nước cam tươi, 60ml siro đào, 90ml nước ngâm đào, 30ml nước đường và nước cốt 1/2 quả chanh.',
+          'Thêm một ít đá viên vào bình, đậy nắp lắc mạnh 10 - 15 giây cho các tầng hương hòa quyện mát lạnh.',
+        ],
+        description:
+          'Cho cốt trà sả đã nguội vào bình lắc cùng nước cam, siro đào, nước ngâm đào, nước đường, chút nước chanh và đá viên rồi lắc mạnh 10 - 15 giây.',
+        tip: 'Bắt buộc đợi cốt trà nguội hẳn mới pha nước cam; trộn cam vào trà còn nóng sẽ gây vị đắng và làm mất mùi thơm tự nhiên.',
+      },
+      {
+        step: 4,
+        title: 'Xếp ly topping & thưởng thức mát lạnh',
+        time: '3 phút',
+        heat: 'Dùng lạnh',
+        goal: 'Ly trà đào cam sả bắt mắt chuẩn quán, mát rượi giải nhiệt tức thì',
+        actionPoints: [
+          'Đặt lát cam vàng tươi áp sát thành ly cao, cho đá viên đầy 3/4 ly rồi rót hỗn hợp trà đào cam sả vừa lắc lên trên.',
+          'Xếp 2 - 3 miếng đào giòn lên mặt ly, cắm 1 nhánh sả tươi và vài lá bạc hà rồi thưởng thức ngay khi mát lạnh.',
+        ],
+        description:
+          'Xếp lát cam vàng áp thành ly và đá viên, rót trà đào cam sả vừa lắc vào rồi đặt đào miếng, nhánh sả tươi và lá bạc hà lên mặt thưởng thức.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết làm Trà Đào Cam Sả thơm mát chuẩn quán: 1. Nấu sả riêng 5 - 7 phút lấy tinh dầu rồi mới ủ trà ở 90 - 95°C và không bóp xác trà để nước trà trong thanh không chát; 2. Đợi cốt trà sả nguội hẳn mới pha nước cam tươi tránh bị đắng; 3. Kết hợp nước ngâm đào cùng vài giọt nước cốt chanh hoặc tắc giúp vị ngọt sâu và thanh thoát hơn; 4. Lắc mạnh với đá 15 giây giúp thức uống mát lạnh đồng đều và dậy mùi thơm quyến rũ.',
+    recommendedSauce:
+      'Thưởng thức lạnh ngay cùng miếng đào ngâm giòn sần sật và lát cam vàng tươi mát.',
+  },
+  'tra-sen-vang-kem-cheese': {
+    dishId: 'tra-sen-vang-kem-cheese',
+    dishName: 'Trà Sen Vàng Macchiato',
+    seoTitle: 'Cách Làm Trà Sen Vàng Macchiato Thanh Mát Thơm Ngon',
+    description:
+      'Hướng dẫn cách làm trà sen vàng macchiato thanh mát thơm ngon chuẩn quán Highlands: bí quyết ủ trà ô long 85 - 90°C không chát, luộc hạt sen bở rim đường phèn, làm thạch củ năng giòn sần sật và đánh lớp kem cheese béo mặn sánh mượt.',
+    prepTime: '15 phút',
+    cookTime: '30 phút',
+    totalTime: '45 phút',
+    servings: '3 - 4 ly',
+    difficulty: 'Trung bình',
+    calories: '285 kcal',
+    ratingValue: '4.9',
+    reviewCount: 486,
+    ingredients: [
+      {
+        category: 'Phần cốt trà ô long thanh mát',
+        items: [
+          '20g trà ô long xanh nguyên lá (hoặc 4 gói trà ô long túi lọc)',
+          '600ml nước nóng 85 - 90°C để ủ trà',
+          '40ml - 50ml nước đường phèn (hoặc dùng chính nước đường rim hạt sen để ngọt thanh)',
+        ],
+      },
+      {
+        category: 'Phần hạt sen bùi thơm & thạch củ năng giòn sần sật',
+        items: [
+          '150g hạt sen tươi (hoặc hạt sen khô đã bỏ sạch tâm sen tránh bị đắng)',
+          '80g đường phèn + 1/4 thìa cà phê muối tinh',
+          '150g củ năng tươi gọt vỏ (cắt hạt lựu 0.8cm)',
+          '60g bột năng mịn + 1 thìa canh đường cát trắng',
+        ],
+      },
+      {
+        category: 'Phần kem cheese macchiato béo mặn & đá lạnh',
+        items: [
+          '100ml kem béo thực vật Rich\'s (giữ lạnh sâu)',
+          '60ml whipping cream (giữ lạnh)',
+          '40ml sữa tươi không đường (giữ lạnh)',
+          '25g cream cheese hoặc phô mai con bò cười đánh nhuyễn',
+          '2g muối tinh mịn + 15g đường cát + đá viên sạch',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Luộc mềm hạt sen & rim đường phèn bở bùi',
+        time: '25 phút',
+        heat: 'Lửa nhỏ',
+        goal: 'Hạt sen chín bở bùi, ngọt thanh và giữ nguyên hạt đẹp không bị vỡ nát',
+        actionPoints: [
+          'Rửa sạch hạt sen, kiểm tra bỏ sạch tim sen. Cho vào nồi ngập nước cùng 1/4 thìa cà phê muối, luộc ở lửa nhỏ 15 - 20 phút đến khi hạt chín mềm bở.',
+          'Chắt giữ lại khoảng 100ml nước luộc, thêm 80g đường phèn vào rim lửa nhỏ 5 phút cho hạt sen thấm ngọt thanh và bóng đẹp rồi để nguội.',
+        ],
+        description:
+          'Luộc hạt sen cùng chút muối trên lửa nhỏ 15 - 20 phút cho chín mềm bở, sau đó chắt bớt nước và rim với 80g đường phèn thêm 5 phút rồi để nguội.',
+        tip: 'Chỉ cho đường phèn vào rim sau khi hạt sen đã chín mềm; nêm đường từ đầu sẽ khiến hạt sen bị sượng cứng lâu nhừ.',
+      },
+      {
+        step: 2,
+        title: 'Làm thạch củ năng áo bột giòn sần sật',
+        time: '15 phút',
+        heat: 'Nước sôi lớn',
+        goal: 'Thạch củ năng lớp vỏ ngoài trong dẻo dai, bên trong giòn mát sần sật',
+        actionPoints: [
+          'Ướp củ năng cắt hạt lựu với 1 thìa canh đường khoảng 10 phút cho ngấm nhẹ rồi chắt ráo, xóc đều cùng 60g bột năng và rây bỏ bột thừa.',
+          'Đun sôi nồi nước lớn, thả củ năng áo bột vào luộc 3 - 4 phút đến khi lớp bột chuyển trong veo thì vớt ngay ra tô nước đá lạnh ngâm 5 phút cho giòn, vớt ráo.',
+        ],
+        description:
+          'Ướp củ năng với 1 thìa đường rồi áo đều 60g bột năng, rây bỏ bột dư, luộc 3 - 4 phút đến khi lớp áo trong veo thì ngâm ngay vào nước đá lạnh.',
+        tip: 'Rây sạch bột năng thừa trước khi luộc và sốc nước đá ngay khi vớt giúp từng viên thạch trong đẹp, tơi rời và giòn lâu.',
+      },
+      {
+        step: 3,
+        title: 'Ủ trà ô long 85 - 90°C & đánh kem cheese macchiato',
+        time: '15 phút',
+        heat: 'Nước nóng 85 - 90°C / Đánh lạnh',
+        goal: 'Trà ô long vàng trong thơm dịu không chát; kem cheese sánh dẻo béo mặn hài hòa',
+        actionPoints: [
+          'Ủ 20g trà ô long với 600ml nước nóng 85 - 90°C trong 8 - 10 phút rồi lọc bỏ xác trà, hòa tan 40 - 50ml nước đường phèn (hoặc nước đường rim sen) và để lạnh hoàn toàn.',
+          'Đánh nhuyễn 25g cream cheese với 40ml sữa tươi trong ca lạnh, thêm 100ml kem Rich\'s, 60ml whipping cream, 15g đường và 2g muối mịn đánh tốc độ vừa 2 - 3 phút đến khi bông sánh chảy dòng mượt.',
+        ],
+        description:
+          'Ủ trà ô long ở 85 - 90°C trong 8 - 10 phút rồi pha ngọt thanh làm lạnh; đánh nhuyễn cream cheese cùng Rich\'s, whipping cream, sữa tươi, đường và muối lạnh đến độ sánh chảy dòng.',
+        tip: 'Không ủ trà ô long bằng nước sôi 100°C để tránh chát đắng, và giữ thật lạnh nguyên liệu kem sữa trước khi đánh.',
+      },
+      {
+        step: 4,
+        title: 'Xếp ly Trà Sen Vàng Macchiato & thưởng thức mát lạnh',
+        time: '3 phút',
+        heat: 'Dùng lạnh',
+        goal: 'Ly trà 3 tầng bắt mắt: topping sen vàng củ năng, trà ô long trong mát và kem cheese trắng mịn',
+        actionPoints: [
+          'Múc 2 - 3 muỗng hạt sen rim và 2 muỗng thạch củ năng vào đáy ly thủy tinh cao, thêm đá viên đầy 2/3 ly rồi rót 150ml trà ô long ướp lạnh lên trên.',
+          'Nhẹ nhàng rót 50 - 60ml kem cheese macchiato phủ kín mặt ly, xếp vài hạt sen lên trên mặt và thưởng thức ngay khi mát lạnh.',
+        ],
+        description:
+          'Xếp hạt sen rim và thạch củ năng xuống đáy ly, thêm đá viên, rót trà ô long ướp lạnh rồi phủ lớp kem cheese macchiato sánh mịn lên trên thưởng thức.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết làm Trà Sen Vàng Macchiato thanh mát thơm ngon chuẩn quán: 1. Ủ trà ô long ở 85 - 90°C trong 8 - 10 phút để giữ trọn hương hoa nhẹ và màu trà vàng óng không chát; 2. Ninh hạt sen chín mềm bở trước khi rim đường phèn giúp hạt bùi ngọt thấm đều; 3. Áo củ năng với bột năng luộc trong veo rồi xả nước đá để đạt độ giòn sần sật chuẩn quán; 4. Đánh cream cheese cùng Rich\'s, whipping cream và 2g muối lạnh đến độ sánh chảy dòng (soft peak) giúp lớp macchiato quyện trà cực êm.',
+    recommendedSauce:
+      'Thưởng thức ngay khi trà còn mát lạnh cùng hạt sen bở bùi, củ năng giòn sần sật và lớp kem cheese béo mặn.',
+  },
 };
 
 /**

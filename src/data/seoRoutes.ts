@@ -308,7 +308,11 @@ export function getAllSeoRoutes(): Record<string, RouteSeoMeta> {
       lastmod:
         dish.id === 'banh-chuoi-nuong-nuoc-cot-dua' ||
         dish.id === 'che-thap-cam-ba-mien' ||
-        dish.id === 'tra-sua-tran-chau-duong-den'
+        dish.id === 'tra-sua-tran-chau-duong-den' ||
+        dish.id === 'ca-phe-muoi-hue' ||
+        dish.id === 'ca-phe-sua-da-sai-gon' ||
+        dish.id === 'tra-dao-cam-sa' ||
+        dish.id === 'tra-sen-vang-kem-cheese'
           ? '2026-12-14'
           : dish.id === 'kem-bo-da-lat' ||
         dish.id === 'khoai-lang-lac-pho-mai' ||

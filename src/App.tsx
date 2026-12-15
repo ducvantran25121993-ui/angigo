@@ -667,6 +667,50 @@ export default function App() {
         pathname === '/cach-lam-tra-sua-tran-chau-duong-den-thom-mat-giai-nhiet-don-gian-tai-nha'
       ) {
         window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-lam-tra-sua-tran-chau-duong-den');
+      } else if (
+        pathname === '/ca-phe-muoi-hue' ||
+        pathname === '/ca-phe-muoi' ||
+        pathname === '/cach-nau-ca-phe-muoi' ||
+        pathname === '/cach-lam-ca-phe-muoi-hue' ||
+        pathname === '/cach-nau-ca-phe-muoi-hue' ||
+        pathname === '/cach-lam-ca-phe-muoi-thom-beo-sieu-ngon' ||
+        pathname === '/cach-lam-ca-phe-muoi-beo-man-kem-sua-thom-mat-giai-nhiet-don-gian-tai-nha'
+      ) {
+        window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-lam-ca-phe-muoi');
+      } else if (
+        pathname === '/ca-phe-sua-da-sai-gon' ||
+        pathname === '/ca-phe-sua-da' ||
+        pathname === '/cach-nau-ca-phe-sua-da-thom-ngon' ||
+        pathname === '/cach-nau-ca-phe-sua-da-sai-gon' ||
+        pathname === '/cach-lam-ca-phe-sua-da-sai-gon' ||
+        pathname === '/cach-lam-ca-phe-sua-da' ||
+        pathname === '/cach-nau-ca-phe-sua-da' ||
+        pathname === '/cach-lam-ca-phe-sua-da-sai-gon-thom-mat-giai-nhiet-don-gian-tai-nha'
+      ) {
+        window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-lam-ca-phe-sua-da-thom-ngon');
+      } else if (
+        pathname === '/tra-dao-cam-sa' ||
+        pathname === '/tra-dao' ||
+        pathname === '/cach-nau-tra-dao-cam-sa' ||
+        pathname === '/cach-lam-tra-dao' ||
+        pathname === '/cach-nau-tra-dao' ||
+        pathname === '/cach-lam-tra-dao-cam-sa-thom-mat' ||
+        pathname === '/cach-lam-tra-dao-cam-sa-thom-mat-giai-nhiet-don-gian-tai-nha'
+      ) {
+        window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-lam-tra-dao-cam-sa');
+      } else if (
+        pathname === '/tra-sen-vang-kem-cheese' ||
+        pathname === '/tra-sen-vang-macchiato' ||
+        pathname === '/tra-sen-vang' ||
+        pathname === '/cach-nau-tra-sen-vang-macchiato' ||
+        pathname === '/cach-nau-tra-sen-vang-kem-cheese' ||
+        pathname === '/cach-lam-tra-sen-vang-kem-cheese' ||
+        pathname === '/cach-lam-tra-sen-vang' ||
+        pathname === '/cach-nau-tra-sen-vang' ||
+        pathname === '/cach-lam-tra-sen-vang-macchiato-thanh-mat-thom-ngon' ||
+        pathname === '/cach-lam-tra-sen-vang-macchiato-thom-mat-giai-nhiet-don-gian-tai-nha'
+      ) {
+        window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-lam-tra-sen-vang-macchiato');
       } else if (pathname === '/cach-lam-bun-mam-mien-tay' || pathname === '/cach-lam-bun-mam' || pathname === '/cach-nau-bun-mam') {
         window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-nau-bun-mam-mien-tay');
       } else if (pathname === '/cach-nau-bun-nuoc-leo' || pathname === '/cach-lam-bun-nuoc-leo' || pathname === '/cach-lam-bun-nuoc-leo-soc-trang') {

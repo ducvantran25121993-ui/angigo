@@ -5317,6 +5317,246 @@
       "permanent": true
     },
     {
+      "source": "/tra-xoai-macchiato",
+      "destination": "/cach-lam-tra-xoai-macchiato-kem-cheese",
+      "permanent": true
+    },
+    {
+      "source": "/tra-xoai-macchiato/",
+      "destination": "/cach-lam-tra-xoai-macchiato-kem-cheese",
+      "permanent": true
+    },
+    {
+      "source": "/tra-xoai-macchiato-kem-cheese",
+      "destination": "/cach-lam-tra-xoai-macchiato-kem-cheese",
+      "permanent": true
+    },
+    {
+      "source": "/tra-xoai-macchiato-kem-cheese/",
+      "destination": "/cach-lam-tra-xoai-macchiato-kem-cheese",
+      "permanent": true
+    },
+    {
+      "source": "/tra-xoai",
+      "destination": "/cach-lam-tra-xoai-macchiato-kem-cheese",
+      "permanent": true
+    },
+    {
+      "source": "/tra-xoai/",
+      "destination": "/cach-lam-tra-xoai-macchiato-kem-cheese",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-tra-xoai-macchiato",
+      "destination": "/cach-lam-tra-xoai-macchiato-kem-cheese",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-tra-xoai-macchiato/",
+      "destination": "/cach-lam-tra-xoai-macchiato-kem-cheese",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-xoai-macchiato",
+      "destination": "/cach-lam-tra-xoai-macchiato-kem-cheese",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-xoai-macchiato/",
+      "destination": "/cach-lam-tra-xoai-macchiato-kem-cheese",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-tra-xoai-macchiato-kem-cheese",
+      "destination": "/cach-lam-tra-xoai-macchiato-kem-cheese",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-tra-xoai-macchiato-kem-cheese/",
+      "destination": "/cach-lam-tra-xoai-macchiato-kem-cheese",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-xoai",
+      "destination": "/cach-lam-tra-xoai-macchiato-kem-cheese",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-xoai/",
+      "destination": "/cach-lam-tra-xoai-macchiato-kem-cheese",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-tra-xoai",
+      "destination": "/cach-lam-tra-xoai-macchiato-kem-cheese",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-tra-xoai/",
+      "destination": "/cach-lam-tra-xoai-macchiato-kem-cheese",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-xoai-macchiato-kem-cheese-thanh-mat-giai-nhiet",
+      "destination": "/cach-lam-tra-xoai-macchiato-kem-cheese",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-xoai-macchiato-kem-cheese-thanh-mat-giai-nhiet/",
+      "destination": "/cach-lam-tra-xoai-macchiato-kem-cheese",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-xoai-macchiato-kem-cheese-thom-mat-giai-nhiet-don-gian-tai-nha",
+      "destination": "/cach-lam-tra-xoai-macchiato-kem-cheese",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-xoai-macchiato-kem-cheese-thom-mat-giai-nhiet-don-gian-tai-nha/",
+      "destination": "/cach-lam-tra-xoai-macchiato-kem-cheese",
+      "permanent": true
+    },
+    {
+      "source": "/tra-oi-hong-xi-muoi",
+      "destination": "/cach-lam-tra-oi-hong-xi-muoi",
+      "permanent": true
+    },
+    {
+      "source": "/tra-oi-hong-xi-muoi/",
+      "destination": "/cach-lam-tra-oi-hong-xi-muoi",
+      "permanent": true
+    },
+    {
+      "source": "/tra-oi-hong",
+      "destination": "/cach-lam-tra-oi-hong-xi-muoi",
+      "permanent": true
+    },
+    {
+      "source": "/tra-oi-hong/",
+      "destination": "/cach-lam-tra-oi-hong-xi-muoi",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-tra-oi-hong-xi-muoi",
+      "destination": "/cach-lam-tra-oi-hong-xi-muoi",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-tra-oi-hong-xi-muoi/",
+      "destination": "/cach-lam-tra-oi-hong-xi-muoi",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-oi-hong",
+      "destination": "/cach-lam-tra-oi-hong-xi-muoi",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-oi-hong/",
+      "destination": "/cach-lam-tra-oi-hong-xi-muoi",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-tra-oi-hong",
+      "destination": "/cach-lam-tra-oi-hong-xi-muoi",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-tra-oi-hong/",
+      "destination": "/cach-lam-tra-oi-hong-xi-muoi",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-oi-hong-xi-muoi-thom-ngon-giai-nhiet",
+      "destination": "/cach-lam-tra-oi-hong-xi-muoi",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-oi-hong-xi-muoi-thom-ngon-giai-nhiet/",
+      "destination": "/cach-lam-tra-oi-hong-xi-muoi",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-oi-hong-xi-muoi-thom-mat-giai-nhiet",
+      "destination": "/cach-lam-tra-oi-hong-xi-muoi",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-oi-hong-xi-muoi-thom-mat-giai-nhiet/",
+      "destination": "/cach-lam-tra-oi-hong-xi-muoi",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-oi-hong-xi-muoi-thom-mat-giai-nhiet-don-gian-tai-nha",
+      "destination": "/cach-lam-tra-oi-hong-xi-muoi",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-oi-hong-xi-muoi-thom-mat-giai-nhiet-don-gian-tai-nha/",
+      "destination": "/cach-lam-tra-oi-hong-xi-muoi",
+      "permanent": true
+    },
+    {
+      "source": "/nuoc-ep-cam-ca-rot",
+      "destination": "/cach-lam-nuoc-ep-cam-ca-rot",
+      "permanent": true
+    },
+    {
+      "source": "/nuoc-ep-cam-ca-rot/",
+      "destination": "/cach-lam-nuoc-ep-cam-ca-rot",
+      "permanent": true
+    },
+    {
+      "source": "/cam-ca-rot",
+      "destination": "/cach-lam-nuoc-ep-cam-ca-rot",
+      "permanent": true
+    },
+    {
+      "source": "/cam-ca-rot/",
+      "destination": "/cach-lam-nuoc-ep-cam-ca-rot",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-nuoc-ep-cam-ca-rot",
+      "destination": "/cach-lam-nuoc-ep-cam-ca-rot",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-nuoc-ep-cam-ca-rot/",
+      "destination": "/cach-lam-nuoc-ep-cam-ca-rot",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-cam-ca-rot",
+      "destination": "/cach-lam-nuoc-ep-cam-ca-rot",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-cam-ca-rot/",
+      "destination": "/cach-lam-nuoc-ep-cam-ca-rot",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-nuoc-ep-cam-ca-rot-thom-mat-giai-nhiet",
+      "destination": "/cach-lam-nuoc-ep-cam-ca-rot",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-nuoc-ep-cam-ca-rot-thom-mat-giai-nhiet/",
+      "destination": "/cach-lam-nuoc-ep-cam-ca-rot",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-nuoc-ep-cam-ca-rot-thom-mat-giai-nhiet-don-gian-tai-nha",
+      "destination": "/cach-lam-nuoc-ep-cam-ca-rot",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-nuoc-ep-cam-ca-rot-thom-mat-giai-nhiet-don-gian-tai-nha/",
+      "destination": "/cach-lam-nuoc-ep-cam-ca-rot",
+      "permanent": true
+    },
+    {
       "source": "/cach-lam-bun-mam-mien-tay",
       "destination": "/cach-nau-bun-mam-mien-tay",
       "permanent": true

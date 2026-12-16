@@ -937,6 +937,21 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
     "cookTime": "10 phút",
     "difficulty": "Dễ",
     "seoTitle": "Cách Làm Trà Vải Lài Thơm Mát Giải Nhiệt"
+  },
+  "tra-xoai-macchiato": {
+    "cookTime": "10 phút",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Làm Trà Xoài Macchiato Kem Cheese Thanh Mát Giải Nhiệt"
+  },
+  "tra-oi-hong-xi-muoi": {
+    "cookTime": "8 phút",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Làm Trà Ổi Hồng Xí Muội Thơm Ngon Giải Nhiệt"
+  },
+  "nuoc-ep-cam-ca-rot": {
+    "cookTime": "5 phút",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Làm Nước Ép Cam Cà Rốt Thơm Mát Giải Nhiệt"
   }
 };
 

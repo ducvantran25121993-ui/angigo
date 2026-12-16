@@ -22136,6 +22136,313 @@ export const CURATED_RECIPES: Record<string, DishRecipe> = {
     recommendedSauce:
       'Thưởng thức ngay khi trà còn lạnh sâu và nhâm nhi cùng những trái vải thiều giòn ngọt mọng nước.',
   },
+  'tra-xoai-macchiato': {
+    dishId: 'tra-xoai-macchiato',
+    dishName: 'Trà Xoài Macchiato Kem Cheese',
+    seoTitle: 'Cách Làm Trà Xoài Macchiato Kem Cheese Thanh Mát Giải Nhiệt',
+    description:
+      'Hướng dẫn cách làm trà xoài macchiato kem cheese thanh mát giải nhiệt chuẩn quán tại nhà: ủ trà Ô Long 80 - 85°C thơm thanh không chát, làm sốt xoài cát chín sánh mượt với nước cốt chanh giữ sắc vàng tươi và đánh lớp kem cheese mặn béo mịn màng.',
+    prepTime: '15 phút',
+    cookTime: '10 phút',
+    totalTime: '25 phút',
+    servings: '3 ly',
+    difficulty: 'Dễ',
+    calories: '265 kcal',
+    ratingValue: '4.9',
+    reviewCount: 418,
+    ingredients: [
+      {
+        category: 'Phần cốt trà Ô Long & sốt xoài cát chín',
+        items: [
+          '12g trà Ô Long xanh (hoặc phối 8g Ô Long + 4g trà Lài khô)',
+          '450ml nước nóng 80 - 85°C (ủ cốt trà thơm thanh không chát)',
+          '450g thịt xoài cát chín vàng (chia 330g làm sốt, 120g cắt hạt lựu ~0.5cm làm topping)',
+          '40g đường cát + 10ml nước cốt chanh tươi + 1 nhúm muối tinh cực nhỏ (~0.3g)',
+        ],
+      },
+      {
+        category: 'Phần kem cheese mặn béo mịn (Cheese Foam)',
+        items: [
+          '40g phô mai kem cream cheese (để mềm nhiệt độ phòng)',
+          '80ml kem béo whipping cream lạnh',
+          '40ml sữa tươi không đường lạnh',
+          '15ml sữa đặc + 1.5g muối biển mịn (~1/3 thìa cà phê)',
+        ],
+      },
+      {
+        category: 'Pha chế & hoàn thiện',
+        items: [
+          '20 - 30ml siro đường pha chế (gia giảm theo độ ngọt của xoài)',
+          '350g đá viên sạch và 3 ngọn lá bạc hà tươi trang trí',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Ủ cốt trà Ô Long ở 80 - 85°C & sốc lạnh giữ hương',
+        time: '8 phút',
+        heat: 'Nước nóng 80 - 85°C',
+        goal: 'Cốt trà vàng sáng trong veo, thơm thanh hậu ngọt dịu và không bị chát gắt',
+        actionPoints: [
+          'Cho 12g trà Ô Long xanh vào bình, tráng nhanh 5 giây với ít nước nóng 80°C rồi chắt bỏ nước đầu.',
+          'Châm 450ml nước nóng 80 - 85°C, đậy kín nắp ủ đúng 6 - 7 phút rồi lọc bỏ bã ngay qua rây mịn.',
+          'Thêm 100g đá viên sạch vào cốt trà vừa lọc (hoặc ngâm bình trong tô đá) để sốc lạnh khóa hương trà.',
+        ],
+        description:
+          'Tráng nhanh 12g trà Ô Long xanh rồi ủ với 450ml nước nóng 80 - 85°C trong 6 - 7 phút, lọc bỏ bã ngay và sốc lạnh giữ hương thơm thanh.',
+        tip: 'Không dùng nước sôi 100°C hay ngâm bã quá lâu vì trà bị chát sẽ lấn mất mùi thơm dịu của xoài chín.',
+      },
+      {
+        step: 2,
+        title: 'Xay nấu sốt xoài chín vàng óng & cắt xoài hạt lựu',
+        time: '7 phút',
+        heat: 'Lửa nhỏ 3 - 4 phút',
+        goal: 'Sốt xoài sánh mượt vàng rực không bị thâm xỉn, topping xoài hạt lựu giòn mọng thơm ngọt',
+        actionPoints: [
+          'Cắt 120g thịt xoài chín thành hạt lựu vuông 0.5cm, trộn nhẹ với 10g đường và vài giọt nước cốt chanh rồi cất ngăn mát tủ lạnh.',
+          'Xay nhuyễn 330g thịt xoài còn lại với 40ml nước lọc, 30g đường cát, 10ml nước cốt chanh tươi và 1 nhúm muối tinh cực nhỏ.',
+          'Đun hỗn hợp xoài xay trên lửa nhỏ 3 - 4 phút, khuấy đều tay đến khi sốt sôi nhẹ sánh bóng thì tắt bếp và để nguội mát.',
+        ],
+        description:
+          'Cắt 120g xoài hạt lựu ướp lạnh; xay nhuyễn 330g xoài với đường, nước cốt chanh và chút muối rồi đun lửa nhỏ 3 - 4 phút cho sốt sánh óng và để nguội.',
+        tip: 'Chanh tươi giúp sốt xoài giữ được sắc vàng óng bắt mắt không bị oxy hóa sẫm màu và giúp vị xoài thanh hơn, không ngọt gắt.',
+      },
+      {
+        step: 3,
+        title: 'Đánh kem cheese mặn béo mịn màng sánh mượt',
+        time: '5 phút',
+        heat: 'Đánh lạnh tốc độ vừa',
+        goal: 'Kem cheese bông sánh mượt, dẻo chảy nhẹ trên miệng ly, béo thơm mặn dịu không lợn cợn',
+        actionPoints: [
+          'Dùng phới đánh nhuyễn 40g cream cheese đã để mềm ở nhiệt độ phòng cùng 15ml sữa đặc cho tan hoàn toàn không vón cục.',
+          'Cho tiếp 80ml whipping cream lạnh, 40ml sữa tươi không đường lạnh và 1.5g muối biển mịn vào, dùng máy đánh trứng đánh tốc độ vừa 45 - 60 giây đến khi hỗn hợp sánh mịn chảy ruy-băng nhẹ.',
+        ],
+        description:
+          'Đánh tan 40g cream cheese với sữa đặc trước rồi thêm whipping cream lạnh, sữa tươi và 1.5g muối biển đánh 45 - 60 giây đến độ sánh mịn.',
+        tip: 'Phải để cream cheese hết lạnh trước khi đánh tan với sữa đặc, sau đó mới cho whipping cream lạnh vào đánh chung để lớp foam mịn tuyệt đối.',
+      },
+      {
+        step: 4,
+        title: 'Lắc trà xoài, rót phân tầng kem cheese & thưởng thức',
+        time: '5 phút',
+        heat: 'Lắc lạnh & phân tầng',
+        goal: 'Ly trà 3 tầng vàng - trắng nổi bật với lớp kem cheese mặn béo và xoài tươi hạt lựu',
+        actionPoints: [
+          'Quét 1 - 2 thìa sốt xoài xuống đáy và quanh thành ly thủy tinh cao để tạo vân màu đẹp.',
+          'Lắc đều 110ml cốt trà Ô Long lạnh với 35ml sốt xoài, 5 - 10ml siro đường và ít nước cốt tắc cùng đá viên trong 8 - 10 giây rồi rót ra ly.',
+          'Phủ 2 - 3 thìa kem cheese béo mặn lên đỉnh ly, rắc xoài hạt lựu tươi cùng nhánh bạc hà lên trên và thưởng thức lạnh ngay.',
+        ],
+        description:
+          'Quét sốt xoài vào ly, lắc lạnh 110ml cốt trà Ô Long với sốt xoài rồi rót vào ly, phủ kem cheese mịn, xoài hạt lựu và lá bạc hà tươi.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết làm Trà Xoài Macchiato Kem Cheese thanh mát giải nhiệt chuẩn quán: 1. Chọn xoài cát chín tự nhiên ít xơ và thêm nước cốt chanh khi nấu sốt để giữ màu vàng tươi và cân vị thanh; 2. Ủ trà Ô Long xanh ở 80 - 85°C đúng 6 - 7 phút rồi sốc lạnh để cốt trà thơm dịu không chát; 3. Đánh nhuyễn cream cheese ở nhiệt độ phòng trước khi đánh cùng whipping cream lạnh giúp lớp kem cheese mịn mượt tuyệt đối; 4. Quét chút sốt xoài quanh thành ly giúp phân tầng màu sắc đẹp mắt.',
+    recommendedSauce:
+      'Nghiêng ly thưởng thức lớp kem cheese mặn béo cùng trà xoài thanh mát trước rồi dùng thìa ăn kèm xoài tươi hạt lựu.',
+  },
+  'tra-oi-hong-xi-muoi': {
+    dishId: 'tra-oi-hong-xi-muoi',
+    dishName: 'Trà Ổi Hồng Xí Muội',
+    seoTitle: 'Cách Làm Trà Ổi Hồng Xí Muội Thơm Ngon Giải Nhiệt',
+    description:
+      'Hướng dẫn cách làm trà ổi hồng xí muội thơm ngon giải nhiệt chuẩn quán tại nhà: ủ trà xanh hoa lài ở 80 - 85°C không chát, bí quyết ép ổi hồng tươi với nước cốt chanh giữ màu hồng đẹp không thâm và lắc lạnh cùng xí muội chua mặn thanh mát.',
+    prepTime: '12 phút',
+    cookTime: '8 phút',
+    totalTime: '20 phút',
+    servings: '3 ly',
+    difficulty: 'Dễ',
+    calories: '135 kcal',
+    ratingValue: '4.9',
+    reviewCount: 405,
+    ingredients: [
+      {
+        category: 'Phần cốt trà xanh nhài & nước ép ổi hồng',
+        items: [
+          '12g lục trà hoa lài khô (hoặc phối 8g lục trà lài + 4g Ô Long xanh)',
+          '450ml nước nóng 80 - 85°C (ủ cốt trà thơm dịu không bị đắng chát)',
+          '600g ổi hồng chín vừa tươi giòn (khoảng 2 quả vừa, gọt núm bỏ hạt)',
+          '10ml nước cốt chanh hoặc tắc tươi (chống thâm giữ màu hồng tự nhiên)',
+        ],
+      },
+      {
+        category: 'Phần xí muội & gia vị cân vị',
+        items: [
+          '4 - 5 quả xí muội mặn ngọt (hoặc ô mai mơ dẻo chua mặn)',
+          '45ml siro đường pha chế (hoặc thêm 20ml siro ổi hồng tùy thích)',
+          '30ml nước ấm để ngâm dầm xí muội tiết vị chua mặn dịu',
+        ],
+      },
+      {
+        category: 'Trang trí & phục vụ',
+        items: [
+          '350g đá viên sạch',
+          'Vài lát ổi hồng mỏng, xíu muối xí muội (hoặc muối ớt) và 3 ngọn lá bạc hà tươi',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Ủ cốt trà xanh hoa lài ở 80 - 85°C & sốc lạnh',
+        time: '8 phút',
+        heat: 'Nước nóng 80 - 85°C',
+        goal: 'Cốt trà vàng sáng trong veo, thơm thanh hương hoa nhài và không có vị chát gắt',
+        actionPoints: [
+          'Cho 12g lục trà hoa lài vào bình, tráng nhanh 5 giây với ít nước nóng 80°C rồi chắt bỏ nước đầu.',
+          'Châm 450ml nước nóng 80 - 85°C, đậy kín nắp ủ đúng 6 phút rồi lọc bỏ bã ngay qua rây lưới mịn.',
+          'Cho 100g đá viên sạch vào cốt trà vừa lọc (hoặc ngâm bình trong tô đá) để sốc lạnh khóa hương trà.',
+        ],
+        description:
+          'Tráng nhanh 12g trà xanh hoa lài rồi ủ với 450ml nước nóng 80 - 85°C đúng 6 phút, lọc bỏ bã ngay và sốc lạnh giữ màu vàng sáng không chát.',
+        tip: 'Không dùng nước sôi 100°C hay ủ quá lâu vì trà đắng sẽ làm át mất hương thơm dịu ngọt của ổi hồng tươi.',
+      },
+      {
+        step: 2,
+        title: 'Ép ổi hồng tươi với nước cốt chanh giữ sắc hồng đẹp',
+        time: '6 phút',
+        heat: 'Ép lạnh',
+        goal: 'Thu 250 - 300ml nước ép ổi hồng mịn mượt, sắc hồng đào tươi tắn không bị thâm nâu',
+        actionPoints: [
+          'Ngâm rửa sạch ổi hồng qua nước muối loãng, chừa 1 miếng cắt lát mỏng để trang trí; phần còn lại bổ múi cau và nạo bỏ phần lõi hạt cứng.',
+          'Cho sẵn 10ml nước cốt chanh tươi vào ca hứng nước ép trước rồi ép chậm phần thịt ổi hồng (nếu dùng máy xay sinh tố thì xay cùng 80ml cốt trà nguội rồi lọc kỹ qua rây mịn).',
+          'Hớt nhẹ lớp bọt trên mặt để nước ép ổi hồng sánh mịn và không bị tách lớp.',
+        ],
+        description:
+          'Loại bỏ hạt ổi hồng rồi ép chậm trực tiếp vào ca đã có sẵn 10ml nước cốt chanh để chống oxy hóa, lọc bỏ cặn bọt thu nước ép hồng mịn mượt.',
+        tip: 'Chọn ổi hồng còn giòn thơm vừa chín tới sẽ nhiều nước và màu hồng đẹp; vắt chanh sẵn vào ca hứng giúp nước ép ổi không bị thâm xỉn.',
+      },
+      {
+        step: 3,
+        title: 'Ngâm dầm xí muội & lắc lạnh Trà Ổi Hồng Xí Muội',
+        time: '3 phút',
+        heat: 'Lắc lạnh (Shake)',
+        goal: 'Cốt trà ổi hồng mịn bọt, quyện vị chua mặn dịu của xí muội và ngọt thanh tự nhiên',
+        actionPoints: [
+          'Ngâm 4 - 5 quả xí muội với 30ml nước ấm khoảng 3 phút, dầm nhẹ 2 - 3 quả cho tiết hết vị chua mặn ngọt (giữ lại 2 - 3 quả nguyên trang trí).',
+          'Cho vào bình lắc (shaker) phần nguyên liệu 1 ly: 100ml cốt trà lài lạnh, 75ml nước ép ổi hồng, 15ml siro đường, 10ml nước dầm xí muội, 5ml nước cốt tắc và 120g đá viên, lắc dứt khoát 8 - 10 giây.',
+        ],
+        description:
+          'Ngâm dầm nhẹ xí muội với nước ấm cho tiết vị rồi lắc đều 100ml cốt trà lài lạnh, 75ml nước ép ổi hồng, 15ml siro đường và nước xí muội cùng đá trong 8 - 10 giây.',
+        tip: 'Điều chỉnh lượng siro đường và nước xí muội tùy theo độ mặn ngọt của loại xí muội bạn dùng để ly trà hài hòa thanh mát nhất.',
+      },
+      {
+        step: 4,
+        title: 'Rót ly Trà Ổi Hồng Xí Muội, trang trí & thưởng thức',
+        time: '3 phút',
+        heat: 'Dùng lạnh',
+        goal: 'Ly trà sắc hồng phấn bắt mắt, hương thơm ổi chín nồng nàn hòa vị chua mặn sảng khoái',
+        actionPoints: [
+          'Có thể quét nhẹ miệng ly bằng lát chanh rồi nhúng qua chút muối xí muội (hoặc giữ miệng ly trơn tùy thích).',
+          'Rót trà ổi hồng vừa lắc ra ly thủy tinh cao đầy đá, đặt 1 quả xí muội nguyên trái, 2 lát ổi hồng tươi và nhánh bạc hà lên trên rồi thưởng thức lạnh ngay.',
+        ],
+        description:
+          'Rót trà ổi hồng xí muội ra ly cao, trang trí thêm quả xí muội, lát ổi hồng mỏng và nhánh lá bạc hà tươi rồi thưởng thức lạnh.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết làm Trà Ổi Hồng Xí Muội thơm ngon giải nhiệt chuẩn quán: 1. Chọn ổi hồng chín vừa còn độ giòn và bỏ phần lõi hạt trước khi ép giúp nước ép sánh mịn, không bị bột hay chát; 2. Hứng nước ép trực tiếp vào ca có sẵn nước cốt chanh để giữ màu hồng đào tự nhiên không thâm; 3. Ủ lục trà lài 80 - 85°C đúng 6 phút giúp hậu trà thanh dịu tôn mùi thơm đặc trưng của ổi; 4. Ngâm dầm xí muội với nước ấm trước khi lắc để vị chua mặn hòa tan đều vào trà.',
+    recommendedSauce:
+      'Khuấy nhẹ cho vị chua mặn từ quả xí muội hòa đều trước khi uống và thưởng thức kèm lát ổi hồng giòn mát.',
+  },
+  'nuoc-ep-cam-ca-rot': {
+    dishId: 'nuoc-ep-cam-ca-rot',
+    dishName: 'Nước Ép Cam Cà Rốt',
+    seoTitle: 'Cách Làm Nước Ép Cam Cà Rốt Thơm Mát Giải Nhiệt',
+    description:
+      'Hướng dẫn cách làm nước ép cam cà rốt thơm mát giải nhiệt tại nhà chuẩn vị thanh ngọt, không bị đắng vỏ cam hay hăng mùi cà rốt: bí quyết vắt riêng cam tươi, ép chậm cà rốt Đà Lạt cùng một lát gừng mỏng khử hăng và cân vị bằng mật ong nguyên chất.',
+    prepTime: '10 phút',
+    cookTime: '5 phút',
+    totalTime: '15 phút',
+    servings: '2 ly',
+    difficulty: 'Dễ',
+    calories: '115 kcal',
+    ratingValue: '4.9',
+    reviewCount: 418,
+    ingredients: [
+      {
+        category: 'Nguyên liệu ép tươi chính (tỷ lệ chuẩn vị)',
+        items: [
+          '350g cà rốt Đà Lạt tươi (khoảng 2 - 3 củ vừa, vỏ láng mịn, màu cam đậm)',
+          '3 - 4 quả cam sành hoặc cam vàng Navel mọng nước (thu khoảng 220 - 250ml nước cốt)',
+          '1 lát gừng tươi mỏng (khoảng 3 - 5g, gọt vỏ giúp khử mùi hăng cà rốt và làm dịu dạ dày)',
+        ],
+      },
+      {
+        category: 'Cân vị & phục vụ mát lạnh',
+        items: [
+          '15 - 20ml mật ong nguyên chất hoặc siro đường phèn (điều chỉnh theo độ ngọt của cam)',
+          '5ml nước cốt chanh tươi (tăng hương thơm và giữ vitamin C bền màu)',
+          '1 nhúm siêu nhỏ muối tinh (khoảng 0.2g để làm bật vị ngọt tự nhiên)',
+          '200g đá viên già hoặc ướp lạnh trước nguyên liệu (uống nguyên chất càng đậm vị)',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Sơ chế cà rốt không hăng & chuẩn bị cam tươi',
+        time: '5 phút',
+        heat: 'Sơ chế lạnh',
+        goal: 'Cà rốt sạch giòn, hết nhựa hăng ở đầu cuống và cam sẵn sàng để vắt không lẫn tinh dầu đắng',
+        actionPoints: [
+          'Cà rốt rửa sạch đất, gọt lớp vỏ mỏng bên ngoài, cắt bỏ 1cm phần đầu cuống xanh cứng dễ gây hăng rồi chẻ dọc thành thanh vừa ống tiếp nguyên liệu.',
+          'Ngâm thanh cà rốt trong tô nước lọc mát pha vài viên đá khoảng 3 - 5 phút rồi vớt ráo để tăng độ giòn ngọt và giảm mùi hăng đất.',
+          'Cam rửa sạch vỏ, lăn nhẹ trên mặt bàn cho mềm múi rồi cắt đôi theo chiều ngang (nếu muốn giữ 2 lát mỏng trang trí thì cắt khoanh tròn từ giữa quả).',
+        ],
+        description:
+          'Gọt vỏ mỏng cà rốt, bỏ phần cuống xanh, chẻ thanh dọc rồi ngâm nước lạnh vài phút cho giòn ngọt bớt hăng; cam rửa sạch lăn mềm rồi bổ đôi.',
+        tip: 'Nên ướp lạnh cam và cà rốt trong ngăn mát tủ lạnh khoảng 1 - 2 giờ trước khi ép để giữ trọn vitamin và hạn chế phải cho quá nhiều đá làm nhạt vị.',
+      },
+      {
+        step: 2,
+        title: 'Vắt cam riêng tránh tinh dầu đắng từ vỏ',
+        time: '3 phút',
+        heat: 'Vắt tay / Máy vắt cam',
+        goal: 'Thu 220 - 250ml nước cam nguyên chất ngọt thanh, hoàn toàn không bị đắng hậu hay lợn cợn hạt',
+        actionPoints: [
+          'Dùng dụng cụ vắt cam xoay nhẹ vừa đủ hết phần tép nước; tuyệt đối không ấn mạnh sát vào phần vỏ trắng để tránh tiết tinh dầu vỏ làm đắng nước ép.',
+          'Lọc nước cam qua rây thưa để bỏ sạch hạt (nếu thích uống cả tép cam mọng thì gạn hạt thôi, giữ lại tép).',
+        ],
+        description:
+          'Vắt riêng từng nửa quả cam với lực vừa phải để không tiết tinh dầu đắng từ cùi vỏ, lọc bỏ hạt thu nước cam vàng tươi.',
+        tip: 'Nếu ép cam chung bằng máy ép chậm, bạn phải gọt sạch toàn bộ lớp vỏ xanh và cùi trắng rồi tách bỏ hết hạt, vì hạt cam bị nghiền nát cũng gây vị đắng.',
+      },
+      {
+        step: 3,
+        title: 'Ép chậm cà rốt cùng lát gừng khử hăng',
+        time: '4 phút',
+        heat: 'Ép chậm',
+        goal: 'Thu 160 - 180ml nước ép cà rốt cam đậm sánh mịn, dậy hương thơm dịu dễ uống',
+        actionPoints: [
+          'Cho xen kẽ thanh cà rốt và 1 lát gừng mỏng vào máy ép chậm để thu phần nước cốt cà rốt đậm màu nhất (nếu dùng máy xay sinh tố, xay cà rốt với 80ml nước lọc mát rồi vắt qua túi lọc vải mịn).',
+          'Hòa tan 15 - 20ml mật ong, 5ml nước cốt chanh và 1 nhúm siêu nhỏ muối tinh vào phần nước ép cà rốt vừa thu được.',
+        ],
+        description:
+          'Ép chậm cà rốt cùng 1 lát gừng tươi nhỏ rồi khuấy tan đều với mật ong nguyên chất, nước cốt chanh và một nhúm nhỏ muối tinh.',
+        tip: 'Chỉ dùng 1 lát gừng mỏng khoảng 3 - 5g đủ làm ấm hương và triệt tiêu mùi hăng ngái của cà rốt mà không bị cay nồng lấn át vị cam.',
+      },
+      {
+        step: 4,
+        title: 'Phối tầng Nước Ép Cam Cà Rốt & thưởng thức tươi',
+        time: '3 phút',
+        heat: 'Dùng lạnh',
+        goal: 'Ly nước ép 2 tầng cam đỏ - vàng tươi rực rỡ, hòa quyện chua ngọt mát lành giàu vitamin',
+        actionPoints: [
+          'Rót phần nước ép cà rốt đã pha mật ong xuống đáy 2 ly thủy tinh cao, thêm đá viên già vào khoảng 1/2 - 2/3 ly.',
+          'Rót từ từ phần nước cam tươi qua lưng muỗng lên phía trên để tạo hai tầng màu đẹp mắt (hoặc khuấy đều ngay nếu thích đồng nhất hương vị).',
+          'Cài 1 lát cam vàng tươi và nhánh lá bạc hà lên thành ly rồi dùng ngay trong 30 phút để hấp thu tối đa vitamin C.',
+        ],
+        description:
+          'Rót nước ép cà rốt xuống đáy ly cùng đá viên, rót nhẹ nước cam qua lưng muỗng tạo hai tầng đẹp mắt, trang trí lát cam tươi rồi thưởng thức ngay.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết làm Nước Ép Cam Cà Rốt thơm mát giải nhiệt ngon chuẩn tiệm: 1. Vắt cam riêng và không ép sát cùi trắng hay xay nát hạt để ly nước ngọt thanh tuyệt đối không đắng hậu; 2. Bỏ phần đầu cuống xanh của cà rốt và ép kèm 1 lát gừng mỏng 3 - 5g giúp khử sạch mùi hăng nồng khó uống; 3. Làm lạnh cam và cà rốt trước khi ép để ít phải thêm đá, giữ độ đậm đặc tự nhiên; 4. Thêm 1 nhúm muối siêu nhỏ và vài giọt chanh giúp vị ngọt của cam cà rốt sắc nét và tươi màu lâu hơn.',
+    recommendedSauce:
+      'Khuấy đều hai tầng cam - cà rốt trước khi uống; phù hợp dùng vào buổi sáng sau ăn hoặc buổi trưa giải nhiệt bổ sung vitamin.',
+  },
 };
 
 /**

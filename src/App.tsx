@@ -847,6 +847,39 @@ export default function App() {
         pathname === '/cach-lam-tra-vai-lai-thom-mat-giai-nhiet-don-gian-tai-nha'
       ) {
         window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-lam-tra-vai-lai');
+      } else if (
+        pathname === '/tra-xoai-macchiato' ||
+        pathname === '/tra-xoai-macchiato-kem-cheese' ||
+        pathname === '/tra-xoai' ||
+        pathname === '/cach-nau-tra-xoai-macchiato' ||
+        pathname === '/cach-lam-tra-xoai-macchiato' ||
+        pathname === '/cach-nau-tra-xoai-macchiato-kem-cheese' ||
+        pathname === '/cach-lam-tra-xoai' ||
+        pathname === '/cach-nau-tra-xoai' ||
+        pathname === '/cach-lam-tra-xoai-macchiato-kem-cheese-thanh-mat-giai-nhiet' ||
+        pathname === '/cach-lam-tra-xoai-macchiato-kem-cheese-thom-mat-giai-nhiet-don-gian-tai-nha'
+      ) {
+        window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-lam-tra-xoai-macchiato-kem-cheese');
+      } else if (
+        pathname === '/tra-oi-hong-xi-muoi' ||
+        pathname === '/tra-oi-hong' ||
+        pathname === '/cach-nau-tra-oi-hong-xi-muoi' ||
+        pathname === '/cach-lam-tra-oi-hong' ||
+        pathname === '/cach-nau-tra-oi-hong' ||
+        pathname === '/cach-lam-tra-oi-hong-xi-muoi-thom-ngon-giai-nhiet' ||
+        pathname === '/cach-lam-tra-oi-hong-xi-muoi-thom-mat-giai-nhiet' ||
+        pathname === '/cach-lam-tra-oi-hong-xi-muoi-thom-mat-giai-nhiet-don-gian-tai-nha'
+      ) {
+        window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-lam-tra-oi-hong-xi-muoi');
+      } else if (
+        pathname === '/nuoc-ep-cam-ca-rot' ||
+        pathname === '/cam-ca-rot' ||
+        pathname === '/cach-nau-nuoc-ep-cam-ca-rot' ||
+        pathname === '/cach-lam-cam-ca-rot' ||
+        pathname === '/cach-lam-nuoc-ep-cam-ca-rot-thom-mat-giai-nhiet' ||
+        pathname === '/cach-lam-nuoc-ep-cam-ca-rot-thom-mat-giai-nhiet-don-gian-tai-nha'
+      ) {
+        window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-lam-nuoc-ep-cam-ca-rot');
       } else if (pathname === '/cach-lam-bun-mam-mien-tay' || pathname === '/cach-lam-bun-mam' || pathname === '/cach-nau-bun-mam') {
         window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-nau-bun-mam-mien-tay');
       } else if (pathname === '/cach-nau-bun-nuoc-leo' || pathname === '/cach-lam-bun-nuoc-leo' || pathname === '/cach-lam-bun-nuoc-leo-soc-trang') {

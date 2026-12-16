@@ -15,6 +15,7 @@ import {
   isAutoDetectLocationEnabled,
 } from './utils/location';
 import { getTabFromUrl, updateTabSEO, updateRegionSEO, TAB_CONFIG, TabType, isBlogPostSlug } from './utils/navigation';
+import { initNavigationHistory, restoreScrollForCurrentEntry } from './utils/navigationHistory';
 import { getRegionFromUrl, isRegionPath } from './data/regionalCuisine';
 import { findDishByRecipeSlug } from './data/recipeSlugs';
 import { OfflineIndicator } from './components/OfflineIndicator';
@@ -77,6 +78,9 @@ const DeferredSeoContentFaq: React.FC<{ activeTab: TabType; onNavigate: (tab: Ta
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<TabType>(() => {
+    if (typeof window !== 'undefined') {
+      initNavigationHistory();
+    }
     const tab = getTabFromUrl();
     if (typeof window !== 'undefined') {
       const pathname = window.location.pathname.replace(/\/$/, '') || '/';
@@ -1011,7 +1015,7 @@ export default function App() {
       }
     }
 
-    const handlePopState = () => {
+    const syncFromLocation = () => {
       const currentTab = getTabFromUrl();
       setActiveTab(currentTab);
       const isPopRecipe =
@@ -1026,13 +1030,20 @@ export default function App() {
       } else if (popRegionId) {
         updateRegionSEO(popRegionId);
       }
+    };
 
-      // Do NOT scroll to top if user is working inside the admin dashboard
+    const handlePopState = () => {
+      const currentTab = getTabFromUrl();
+      syncFromLocation();
+
+      // Restore exact scroll position saved for this history entry on browser Back/Forward
       if (currentTab !== 'admin' && !window.location.pathname.startsWith('/admin')) {
-        requestAnimationFrame(() => {
-          window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-        });
+        restoreScrollForCurrentEntry();
       }
+    };
+
+    const handleLocationChange = () => {
+      syncFromLocation();
     };
 
     const handleCustomPostsUpdated = () => {
@@ -1074,12 +1085,12 @@ export default function App() {
     };
 
     window.addEventListener('popstate', handlePopState);
-    window.addEventListener('locationchange', handlePopState);
+    window.addEventListener('locationchange', handleLocationChange);
     window.addEventListener('custom-posts-updated', handleCustomPostsUpdated);
     window.addEventListener('keydown', handleKeyDown);
     return () => {
       window.removeEventListener('popstate', handlePopState);
-      window.removeEventListener('locationchange', handlePopState);
+      window.removeEventListener('locationchange', handleLocationChange);
       window.removeEventListener('custom-posts-updated', handleCustomPostsUpdated);
       window.removeEventListener('keydown', handleKeyDown);
     };

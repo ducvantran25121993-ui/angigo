@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import {
   Search,
   MapPin,
@@ -32,6 +32,7 @@ import {
 } from 'lucide-react';
 import { SAMPLE_SPONSORED_PARTNERS } from '../data/sponsoredPartners';
 import { SponsoredPartner, UserLocation } from '../types';
+import { getCurrentNavSnapshot, setActiveViewPatch, restoreScrollTarget } from '../utils/navigationHistory';
 
 interface RestaurantsPageProps {
   userLocation?: UserLocation;
@@ -71,12 +72,56 @@ export const RestaurantsPage: React.FC<RestaurantsPageProps> = ({
   onSelectDish,
   onNavigateContact,
 }) => {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<string>('Quán Ăn');
-  const [selectedCity, setSelectedCity] = useState<string>('Tất Cả Thành Phố');
-  const [onlyPromo, setOnlyPromo] = useState(false);
-  const [onlyHighRating, setOnlyHighRating] = useState(false);
-  const [viewMode, setViewMode] = useState<'list' | 'map'>('list');
+  const initSnap = typeof window !== 'undefined' ? getCurrentNavSnapshot()?.restaurants : undefined;
+  const [searchQuery, setSearchQuery] = useState(() => initSnap?.search ?? '');
+  const [selectedCategory, setSelectedCategory] = useState<string>(() => initSnap?.category ?? 'Quán Ăn');
+  const [selectedCity, setSelectedCity] = useState<string>(() => initSnap?.city ?? 'Tất Cả Thành Phố');
+  const [onlyPromo, setOnlyPromo] = useState(() => initSnap?.onlyPromo ?? false);
+  const [onlyHighRating, setOnlyHighRating] = useState(() => initSnap?.onlyHighRating ?? false);
+  const [viewMode, setViewMode] = useState<'list' | 'map'>(() => initSnap?.viewMode ?? 'list');
+  const savedListScrollRef = useRef<number>(0);
+
+  const handleEnterMapView = () => {
+    savedListScrollRef.current = window.scrollY || document.documentElement.scrollTop || 0;
+    setViewMode('map');
+  };
+
+  const handleBackToListView = () => {
+    const prevY = savedListScrollRef.current;
+    setViewMode('list');
+    if (prevY > 0) {
+      restoreScrollTarget(prevY);
+    }
+  };
+
+  useEffect(() => {
+    setActiveViewPatch({
+      restaurants: {
+        category: selectedCategory,
+        city: selectedCity,
+        onlyPromo,
+        onlyHighRating,
+        viewMode,
+        search: searchQuery,
+      },
+    });
+  }, [selectedCategory, selectedCity, onlyPromo, onlyHighRating, viewMode, searchQuery]);
+
+  useEffect(() => {
+    const onPop = () => {
+      const snap = getCurrentNavSnapshot()?.restaurants;
+      if (snap) {
+        setSelectedCategory(snap.category);
+        setSelectedCity(snap.city);
+        setOnlyPromo(snap.onlyPromo);
+        setOnlyHighRating(snap.onlyHighRating);
+        setViewMode(snap.viewMode);
+        setSearchQuery(snap.search);
+      }
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
 
   // Count restaurants in each category
   const categoryCounts = useMemo(() => {
@@ -279,7 +324,7 @@ export const RestaurantsPage: React.FC<RestaurantsPageProps> = ({
                   type="button"
                   role="tab"
                   aria-selected={viewMode === 'list'}
-                  onClick={() => setViewMode('list')}
+                  onClick={handleBackToListView}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                     viewMode === 'list'
                       ? 'bg-white text-stone-900 shadow-xs ring-1 ring-stone-200/80'
@@ -293,7 +338,7 @@ export const RestaurantsPage: React.FC<RestaurantsPageProps> = ({
                   type="button"
                   role="tab"
                   aria-selected={viewMode === 'map'}
-                  onClick={() => setViewMode('map')}
+                  onClick={handleEnterMapView}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                     viewMode === 'map'
                       ? 'bg-gradient-to-r from-orange-600 to-amber-500 text-white shadow-sm shadow-orange-500/25'
@@ -331,7 +376,7 @@ export const RestaurantsPage: React.FC<RestaurantsPageProps> = ({
               <div className="flex flex-wrap items-center gap-2 shrink-0">
                 <button
                   type="button"
-                  onClick={() => setViewMode('list')}
+                  onClick={handleBackToListView}
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-stone-50 text-stone-700 border border-stone-200 text-xs font-bold transition-colors cursor-pointer"
                 >
                   <LayoutGrid className="w-3.5 h-3.5 text-orange-600" />

@@ -1,8 +1,9 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Search, UtensilsCrossed, Flame, ShoppingBag, ExternalLink, Filter, MapPin, CalendarDays, Coffee } from 'lucide-react';
 import { INITIAL_DISHES } from '../data/dishes';
 import { Dish, AffiliateConfig, UserLocation } from '../types';
 import { TabType } from '../utils/navigation';
+import { getCurrentNavSnapshot, setActiveViewPatch } from '../utils/navigationHistory';
 import { trackAndOpenAffiliateLink, formatVND } from '../utils/affiliate';
 
 interface DishCatalogProps {
@@ -22,9 +23,33 @@ export const DishCatalog: React.FC<DishCatalogProps> = ({
   selectedDish,
   onNavigate,
 }) => {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
-  const [selectedMeal, setSelectedMeal] = useState<string>('all');
+  const initSnap = typeof window !== 'undefined' ? getCurrentNavSnapshot()?.catalog : undefined;
+  const [searchQuery, setSearchQuery] = useState(() => initSnap?.search ?? '');
+  const [selectedCategory, setSelectedCategory] = useState<string>(() => initSnap?.category ?? 'all');
+  const [selectedMeal, setSelectedMeal] = useState<string>(() => initSnap?.meal ?? 'all');
+
+  useEffect(() => {
+    setActiveViewPatch({
+      catalog: {
+        category: selectedCategory,
+        meal: selectedMeal,
+        search: searchQuery,
+      },
+    });
+  }, [selectedCategory, selectedMeal, searchQuery]);
+
+  useEffect(() => {
+    const onPop = () => {
+      const snap = getCurrentNavSnapshot()?.catalog;
+      if (snap) {
+        setSelectedCategory(snap.category);
+        setSelectedMeal(snap.meal);
+        setSearchQuery(snap.search);
+      }
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
 
   // Trang Món Ngon chỉ hiển thị các món ăn mặn/chay chính, loại bỏ đồ uống và ăn vặt vì trang Đồ Uống & Ăn Vặt đã có riêng
   const foodDishes = useMemo(() => {

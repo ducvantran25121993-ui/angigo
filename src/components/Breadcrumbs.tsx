@@ -217,6 +217,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
                       returnRegion.path
                     );
                     window.dispatchEvent(new Event('locationchange'));
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
                   itemProp="item"
                   className="hover:text-orange-600 transition-colors"

@@ -39,6 +39,14 @@ import { INITIAL_DISHES } from '../data/dishes';
 import { findDishByRecipeSlug, getRecipePath } from '../data/recipeSlugs';
 import { Dish } from '../types';
 import { TabType, setBlogPaginationHeadLinks } from '../utils/navigation';
+import {
+  getCurrentNavKey,
+  getOriginNavKey,
+  getOriginUrl,
+  getCurrentNavSnapshot,
+  saveCurrentViewState,
+  setActiveViewPatch,
+} from '../utils/navigationHistory';
 import { getRelatedDishesForPost, isDrinkFocusedPost } from '../utils/relatedDishes';
 
 interface BlogPageProps {
@@ -79,9 +87,10 @@ function getPaginationItems(current: number, total: number): Array<number | 'ell
 }
 
 export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) => {
-  const [selectedCategory, setSelectedCategory] = useState<string>('Tất Cả');
-  const [searchQuery, setSearchQuery] = useState<string>('');
-  const [currentPage, setCurrentPage] = useState<number>(() => parseBlogPageFromLocation());
+  const initialBlogSnap = typeof window !== 'undefined' ? getCurrentNavSnapshot()?.blog : undefined;
+  const [selectedCategory, setSelectedCategory] = useState<string>(() => initialBlogSnap?.category || 'Tất Cả');
+  const [searchQuery, setSearchQuery] = useState<string>(() => initialBlogSnap?.search || '');
+  const [currentPage, setCurrentPage] = useState<number>(() => initialBlogSnap?.page || parseBlogPageFromLocation());
   const postsListRef = useRef<HTMLDivElement>(null);
   const [customPosts, setCustomPosts] = useState<BlogPost[]>(() => {
     return getCustomBlogPosts().map(normalizeBlogPost);
@@ -250,6 +259,18 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
     const start = (safePage - 1) * POSTS_PER_PAGE;
     return gridPosts.slice(start, start + POSTS_PER_PAGE);
   }, [gridPosts, safePage]);
+
+  // Continuously sync list state so leaving via ANY link saves exact page/filters
+  useEffect(() => {
+    if (activePost) return;
+    setActiveViewPatch({
+      blog: {
+        page: safePage,
+        category: selectedCategory,
+        search: searchQuery,
+      },
+    });
+  }, [activePost, safePage, selectedCategory, searchQuery]);
 
   const handleCategoryChange = (cat: string) => {
     setSelectedCategory(cat);
@@ -437,13 +458,20 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
 
   // Sync browser back/forward and URL change
   useEffect(() => {
-    const handleUrlChange = () => {
+    const handleUrlChange = (ev: Event) => {
       const pathname = window.location.pathname.replace(/\/$/, '') || '';
       if (pathname === '/blog' || pathname === '') {
         setActivePost(null);
         activePostRef.current = null;
         setIsSyncingPost(false);
-        setCurrentPage(parseBlogPageFromLocation());
+        const snap = ev.type === 'popstate' ? getCurrentNavSnapshot() : null;
+        if (snap?.blog) {
+          setSelectedCategory(snap.blog.category);
+          setSearchQuery(snap.blog.search);
+          setCurrentPage(snap.blog.page);
+        } else {
+          setCurrentPage(parseBlogPageFromLocation());
+        }
       } else {
         const resolved = resolvePostFromPath(pathname);
         const missingBody =
@@ -809,7 +837,19 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
   }, [activePost, safePage, totalPages, isUnfilteredView, featuredPost, paginatedPosts]);
 
   // Open an article detail (Concise root URL without blog/)
-  const handleOpenPost = (post: BlogPost) => {
+  const handleOpenPost = (post: BlogPost, anchorId?: string) => {
+    saveCurrentViewState({
+      anchorId: anchorId || (!activePost ? `blog-card-${post.slug}` : undefined),
+      ...(activePost
+        ? {}
+        : {
+            blog: {
+              page: safePage,
+              category: selectedCategory,
+              search: searchQuery,
+            },
+          }),
+    });
     setActivePost(post);
     activePostRef.current = post;
     const targetUrl = `/${post.slug}`;
@@ -817,11 +857,17 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
       window.history.pushState({ tab: 'blog', slug: post.slug }, '', targetUrl);
     }
     window.dispatchEvent(new Event('locationchange'));
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
-  // Back to blog list
+  // Back to exact previous place (list page + filters + scrollY, or previous post/page)
   const handleBackToList = () => {
+    const originKey = getOriginNavKey();
+    if (originKey) {
+      window.history.back();
+      return;
+    }
+
     setActivePost(null);
     activePostRef.current = null;
     setCurrentPage(1);
@@ -831,6 +877,15 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
     window.dispatchEvent(new Event('locationchange'));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  const blogBackButtonLabel = useMemo(() => {
+    const originKey = getOriginNavKey();
+    const originUrl = getOriginUrl();
+    if (!originKey || !originUrl) return 'Tất cả bài viết';
+    if (originUrl === '/') return 'Quay lại trang chủ';
+    if (originUrl.startsWith('/blog')) return 'Quay lại danh sách bài viết';
+    return 'Quay lại bài viết trước';
+  }, [activePost]);
 
   // Copy share link
   const handleCopyShareLink = () => {
@@ -988,8 +1043,23 @@ ${newContent}
         // 1. Check if this link points to a dish recipe (e.g. /suon-nuong-bbq or /cach-nau-suon-nuong-bbq)
         const matchedDish = findDishByRecipeSlug(targetPath, INITIAL_DISHES);
         if (matchedDish) {
+          saveCurrentViewState();
+          const originNavKey = getCurrentNavKey();
+          const returnPath = `${window.location.pathname}${window.location.search}`;
           const targetRecipePath = getRecipePath(matchedDish);
-          window.history.pushState({ section: 'recipe', dishId: matchedDish.id }, '', targetRecipePath);
+          window.history.pushState(
+            {
+              tab: 'discover',
+              section: 'recipe',
+              dishId: matchedDish.id,
+              returnPath,
+              returnTab: 'blog',
+              returnLabel: activePost ? 'bài viết trước' : 'Blog Ẩm Thực',
+              returnNavKey: originNavKey,
+            },
+            '',
+            targetRecipePath
+          );
           window.dispatchEvent(new Event('locationchange'));
           if (onSelectDish) onSelectDish(matchedDish);
           if (onNavigate) onNavigate('discover');
@@ -1678,7 +1748,7 @@ ${newContent}
               className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-stone-600 hover:text-orange-600 bg-white hover:bg-orange-50 px-3.5 py-2 rounded-xl border border-stone-200 shadow-2xs transition-all cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>Tất cả bài viết</span>
+              <span>{blogBackButtonLabel}</span>
             </button>
 
             <div className="flex items-center gap-2">
@@ -2531,6 +2601,7 @@ ${newContent}
           {/* Featured Post Card (Show only on Page 1 when viewing "Tất Cả" and no search query) */}
           {isUnfilteredView && safePage === 1 && featuredPost && (
             <a
+              id={`blog-card-${featuredPost.slug}`}
               href={`/${featuredPost.slug}`}
               onClick={(e) => {
                 if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && (e.button === 0 || e.button === undefined)) {
@@ -2666,6 +2737,7 @@ ${newContent}
                 {paginatedPosts.map((post) => (
                 <a
                   key={post.slug || post.id}
+                  id={`blog-card-${post.slug}`}
                   href={`/${post.slug}`}
                   onClick={(e) => {
                     if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && (e.button === 0 || e.button === undefined)) {

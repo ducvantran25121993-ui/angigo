@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   Search,
   Coffee,
@@ -18,6 +18,7 @@ import {
 import { DO_UONG_DISHES, DO_AN_VAT_DISHES } from '../data/dishes';
 import { Dish, AffiliateConfig, UserLocation } from '../types';
 import { TabType } from '../utils/navigation';
+import { getCurrentNavSnapshot, setActiveViewPatch } from '../utils/navigationHistory';
 import { trackAndOpenAffiliateLink, formatVND } from '../utils/affiliate';
 
 interface SnacksTeaPageProps {
@@ -37,9 +38,37 @@ export const SnacksTeaPage: React.FC<SnacksTeaPageProps> = ({
   selectedDish,
   onNavigate,
 }) => {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [activeFilter, setActiveFilter] = useState<'all' | 'tra_sua' | 'an_vat'>('all');
-  const [priceFilter, setPriceFilter] = useState<'all' | 'under30' | '30to50' | 'above50'>('all');
+  const initSnap = typeof window !== 'undefined' ? getCurrentNavSnapshot()?.snacks : undefined;
+  const [searchQuery, setSearchQuery] = useState(() => initSnap?.search ?? '');
+  const [activeFilter, setActiveFilter] = useState<'all' | 'tra_sua' | 'an_vat'>(
+    () => initSnap?.filter ?? 'all'
+  );
+  const [priceFilter, setPriceFilter] = useState<'all' | 'under30' | '30to50' | 'above50'>(
+    () => initSnap?.priceFilter ?? 'all'
+  );
+
+  useEffect(() => {
+    setActiveViewPatch({
+      snacks: {
+        filter: activeFilter,
+        priceFilter,
+        search: searchQuery,
+      },
+    });
+  }, [activeFilter, priceFilter, searchQuery]);
+
+  useEffect(() => {
+    const onPop = () => {
+      const snap = getCurrentNavSnapshot()?.snacks;
+      if (snap) {
+        setActiveFilter(snap.filter);
+        setPriceFilter(snap.priceFilter);
+        setSearchQuery(snap.search);
+      }
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
 
   // Combine beverages and street snacks into curated list, ensuring no duplicate items
   const allSnacksAndDrinks = useMemo(() => {

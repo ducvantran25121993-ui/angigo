@@ -44,6 +44,15 @@ import {
   updateRegionSEO,
   updateRecipeArticleSEO,
 } from '../utils/navigation';
+import {
+  getCurrentNavKey,
+  getOriginNavKey,
+  getCurrentNavSnapshot,
+  getNavSnapshot,
+  saveCurrentViewState,
+  setActiveViewPatch,
+  restoreScrollTarget,
+} from '../utils/navigationHistory';
 import { INITIAL_DISHES } from '../data/dishes';
 import {
   REGIONAL_CUISINES,
@@ -270,8 +279,10 @@ function formatRecipeIngredientsForSchema(
 interface RecipeNavigationSource {
   path: string;
   sectionTab: DiscoverSubSection;
+  tab?: TabType;
   regionId?: RegionId;
   label: string;
+  navKey?: string | null;
 }
 
 interface FoodDiscoveryPageProps {
@@ -296,7 +307,7 @@ export const FoodDiscoveryPage: React.FC<FoodDiscoveryPageProps> = ({
     () => currentSubSection || getDiscoverSubSectionFromUrl()
   );
 
-  // Source where the user navigated from (e.g. Ẩm thực miền Bắc, Vùng Miền, Thực đơn mỗi ngày...)
+  // Source where the user navigated from (e.g. Ẩm thực miền Bắc, Vùng Miền, Thực đơn mỗi ngày, Blog...)
   const [recipeReturnSource, setRecipeReturnSource] = useState<RecipeNavigationSource | null>(() => {
     if (typeof window !== 'undefined') {
       const state = window.history.state;
@@ -304,8 +315,10 @@ export const FoodDiscoveryPage: React.FC<FoodDiscoveryPageProps> = ({
         return {
           path: state.returnPath,
           sectionTab: state.returnSection || 'region',
+          tab: state.returnTab,
           regionId: state.returnRegion,
           label: state.returnLabel || 'Danh sách món',
+          navKey: state.returnNavKey ?? state.__originKey ?? null,
         };
       }
     }
@@ -321,7 +334,18 @@ export const FoodDiscoveryPage: React.FC<FoodDiscoveryPageProps> = ({
 
   // Listen to browser Back/Forward navigation for sub-sections & regional routes
   useEffect(() => {
-    const handlePopState = () => {
+    const handlePopState = (ev: Event) => {
+      const isRealPop = ev.type === 'popstate';
+      const snap = isRealPop ? getCurrentNavSnapshot() : null;
+      if (snap?.discover) {
+        setSelectedRegionId(snap.discover.regionId);
+        setSelectedRecipeCategory(snap.discover.recipeCategory);
+        setRecipeSearchQuery(snap.discover.recipeSearch);
+        setRecipeDisplayLimit(snap.discover.recipeLimit);
+        setSelectedDayId(snap.discover.dayId);
+        setMealSlotTab(snap.discover.mealSlot);
+      }
+
       const regionId = getRegionFromUrl();
       if (regionId) {
         setSelectedRegionId(regionId);
@@ -360,6 +384,17 @@ export const FoodDiscoveryPage: React.FC<FoodDiscoveryPageProps> = ({
           pathname.startsWith('/cach-nau-mon-ngon/'));
       if (isIndividualRecipeRoute) {
         setSectionTab('recipe');
+        const state = window.history.state;
+        if (state?.returnPath) {
+          setRecipeReturnSource({
+            path: state.returnPath,
+            sectionTab: state.returnSection || 'recipe',
+            tab: state.returnTab,
+            regionId: state.returnRegion,
+            label: state.returnLabel || 'Danh sách món',
+            navKey: state.returnNavKey ?? null,
+          });
+        }
         if (onSubSectionChange) {
           onSubSectionChange('recipe');
         }
@@ -427,7 +462,7 @@ export const FoodDiscoveryPage: React.FC<FoodDiscoveryPageProps> = ({
 
   // Sub-state for Regional Cuisine
   const [selectedRegionId, setSelectedRegionId] = useState<RegionId>(() => {
-    return getRegionFromUrl() || 'bac';
+    return getRegionFromUrl() || getCurrentNavSnapshot()?.discover?.regionId || 'bac';
   });
 
   // Switch region tab with clean URL, history push, and SEO update
@@ -449,8 +484,12 @@ export const FoodDiscoveryPage: React.FC<FoodDiscoveryPageProps> = ({
 
   // Sub-state for Daily Menus - Tự động nhận diện thứ trong ngày hôm nay & bữa trưa/tối
   const todayDayId = useMemo(() => getCurrentDayId(), []);
-  const [selectedDayId, setSelectedDayId] = useState<string>(() => getCurrentDayId());
+  const [selectedDayId, setSelectedDayId] = useState<string>(
+    () => getCurrentNavSnapshot()?.discover?.dayId || getCurrentDayId()
+  );
   const [mealSlotTab, setMealSlotTab] = useState<'lunch' | 'dinner'>(() => {
+    const saved = getCurrentNavSnapshot()?.discover?.mealSlot;
+    if (saved) return saved;
     if (typeof window === 'undefined') return 'lunch';
     const hour = new Date().getHours();
     return hour >= 14 ? 'dinner' : 'lunch';
@@ -481,8 +520,12 @@ export const FoodDiscoveryPage: React.FC<FoodDiscoveryPageProps> = ({
   };
 
   // Sub-state for Cooking Recipes (Cách Nấu)
-  const [recipeSearchQuery, setRecipeSearchQuery] = useState<string>('');
-  const [selectedRecipeCategory, setSelectedRecipeCategory] = useState<string>('all');
+  const [recipeSearchQuery, setRecipeSearchQuery] = useState<string>(
+    () => getCurrentNavSnapshot()?.discover?.recipeSearch ?? ''
+  );
+  const [selectedRecipeCategory, setSelectedRecipeCategory] = useState<string>(
+    () => getCurrentNavSnapshot()?.discover?.recipeCategory ?? 'all'
+  );
   const [selectedRecipeDish, setSelectedRecipeDish] = useState<Dish>(() => {
     if (typeof window !== 'undefined') {
       const pathname = window.location.pathname;
@@ -532,9 +575,36 @@ export const FoodDiscoveryPage: React.FC<FoodDiscoveryPageProps> = ({
     }
     return false;
   });
-  const [recipeDisplayLimit, setRecipeDisplayLimit] = useState<number>(24);
+  const [recipeDisplayLimit, setRecipeDisplayLimit] = useState<number>(
+    () => getCurrentNavSnapshot()?.discover?.recipeLimit ?? 24
+  );
   const [copiedRecipe, setCopiedRecipe] = useState(false);
   const [copiedFamilyDishRecipe, setCopiedFamilyDishRecipe] = useState<string | null>(null);
+
+  // Sync current hub filters & scroll limits continuously so leaving via ANY link preserves state
+  useEffect(() => {
+    if (viewingRecipeArticle) return;
+    setActiveViewPatch({
+      discover: {
+        sectionTab,
+        regionId: selectedRegionId,
+        recipeCategory: selectedRecipeCategory,
+        recipeSearch: recipeSearchQuery,
+        recipeLimit: recipeDisplayLimit,
+        dayId: selectedDayId,
+        mealSlot: mealSlotTab,
+      },
+    });
+  }, [
+    viewingRecipeArticle,
+    sectionTab,
+    selectedRegionId,
+    selectedRecipeCategory,
+    recipeSearchQuery,
+    recipeDisplayLimit,
+    selectedDayId,
+    mealSlotTab,
+  ]);
 
   const [loadedRecipeEntry, setLoadedRecipeEntry] = useState<{ dishId: string; recipe: DishRecipe } | null>(() => {
     const initialCached = getCachedDishRecipe(selectedRecipeDish);
@@ -620,18 +690,34 @@ export const FoodDiscoveryPage: React.FC<FoodDiscoveryPageProps> = ({
 
   // Click on a dish card to open the article with SEO clean URL
   const handleSelectDishRecipe = (dish: Dish) => {
-    setSelectedRecipeDish(dish);
-    setViewingRecipeArticle(true);
+    const currentNavKey = getCurrentNavKey();
+    const discoverState = {
+      sectionTab,
+      regionId: selectedRegionId,
+      recipeCategory: selectedRecipeCategory,
+      recipeSearch: recipeSearchQuery,
+      recipeLimit: recipeDisplayLimit,
+      dayId: selectedDayId,
+      mealSlot: mealSlotTab,
+    };
+    saveCurrentViewState({
+      anchorId: viewingRecipeArticle ? undefined : `recipe-card-${dish.id}`,
+      ...(viewingRecipeArticle ? {} : { discover: discoverState }),
+    });
 
-    // If not already from an external section (e.g. region or daily), track default recipe source
+    // Preserve original hub source if jumping from one recipe to a related recipe
     const effectiveSource: RecipeNavigationSource = recipeReturnSource || {
       path: DISCOVER_SUB_CONFIG.recipe.path,
       sectionTab: 'recipe',
       label: 'Cách Nấu Món Ngon',
+      navKey: currentNavKey,
     };
     if (!recipeReturnSource) {
       setRecipeReturnSource(effectiveSource);
     }
+
+    setSelectedRecipeDish(dish);
+    setViewingRecipeArticle(true);
 
     const targetPath = getRecipePath(dish);
     window.history.pushState(
@@ -641,8 +727,10 @@ export const FoodDiscoveryPage: React.FC<FoodDiscoveryPageProps> = ({
         dishId: dish.id,
         returnPath: effectiveSource.path,
         returnSection: effectiveSource.sectionTab,
+        returnTab: effectiveSource.tab,
         returnRegion: effectiveSource.regionId,
         returnLabel: effectiveSource.label,
+        returnNavKey: effectiveSource.navKey,
       },
       '',
       targetPath
@@ -650,17 +738,71 @@ export const FoodDiscoveryPage: React.FC<FoodDiscoveryPageProps> = ({
     window.dispatchEvent(new Event('locationchange'));
     const immediateRecipe = getCachedDishRecipe(dish) || generateFallbackRecipe(dish);
     updateRecipeArticleSEO(dish, immediateRecipe);
-    const el = document.getElementById('recipe-article-container');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } else {
-      window.scrollTo({ top: 350, behavior: 'smooth' });
-    }
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    });
   };
 
-  // Back to previous list / origin section with clean SEO URL
+  // Back to previous list / origin section with exact scroll & filter restoration
   const handleBackToRecipeList = () => {
+    const originKey = getOriginNavKey();
+
+    // 1. If came from another app tab (e.g. Blog post, Home, Món Ngon) and 1 hop away -> history.back()
+    if (recipeReturnSource?.tab && recipeReturnSource.tab !== 'discover' && originKey) {
+      window.history.back();
+      return;
+    }
+
+    // 2. If 1 hop away from the list/region/daily view -> native browser back restores exact entry + scrollY
+    if (
+      originKey &&
+      (!recipeReturnSource?.navKey || originKey === recipeReturnSource.navKey)
+    ) {
+      window.history.back();
+      return;
+    }
+
     setViewingRecipeArticle(false);
+
+    // 3. Multi-hop inside related recipes -> jump straight back to origin hub with saved state + scrollY
+    if (recipeReturnSource && recipeReturnSource.navKey) {
+      const hubSnap = getNavSnapshot(recipeReturnSource.navKey);
+      const { path: returnPath, sectionTab: returnTab, regionId: returnRegion } = recipeReturnSource;
+
+      if (hubSnap?.discover) {
+        setSectionTab(hubSnap.discover.sectionTab);
+        setSelectedRegionId(hubSnap.discover.regionId);
+        setSelectedRecipeCategory(hubSnap.discover.recipeCategory);
+        setRecipeSearchQuery(hubSnap.discover.recipeSearch);
+        setRecipeDisplayLimit(hubSnap.discover.recipeLimit);
+        setSelectedDayId(hubSnap.discover.dayId);
+        setMealSlotTab(hubSnap.discover.mealSlot);
+      } else {
+        setSectionTab(returnTab);
+        if (returnRegion) setSelectedRegionId(returnRegion);
+      }
+
+      if (returnRegion) {
+        updateRegionSEO(returnRegion);
+      } else {
+        updateDiscoverSubSEO(returnTab);
+      }
+
+      window.history.pushState(
+        { tab: 'discover', sub: returnTab, region: returnRegion },
+        '',
+        returnPath
+      );
+      window.dispatchEvent(new Event('locationchange'));
+      setRecipeReturnSource(null);
+
+      if (hubSnap) {
+        restoreScrollTarget(hubSnap.scrollY, hubSnap.anchorId);
+      } else {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      }
+      return;
+    }
 
     if (recipeReturnSource && recipeReturnSource.sectionTab !== 'recipe') {
       const { path: returnPath, sectionTab: returnTab, regionId: returnRegion } = recipeReturnSource;
@@ -679,47 +821,29 @@ export const FoodDiscoveryPage: React.FC<FoodDiscoveryPageProps> = ({
       );
       window.dispatchEvent(new Event('locationchange'));
       setRecipeReturnSource(null);
-
-      setTimeout(() => {
-        if (returnTab === 'region') {
-          const el = document.getElementById('regional-cuisine-section');
-          if (el) {
-            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            return;
-          }
-        } else if (returnTab === 'daily') {
-          const el = document.getElementById('daily-menu-section');
-          if (el) {
-            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            return;
-          }
-        }
-        window.scrollTo({ top: 350, behavior: 'smooth' });
-      }, 50);
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       return;
     }
 
-    // Default fallback: Back to /cach-nau-mon-ngon
+    // 4. Direct external entry fallback -> open /cach-nau-mon-ngon
     setSectionTab('recipe');
     setRecipeReturnSource(null);
     window.history.pushState({ tab: 'discover', sub: 'recipe' }, '', DISCOVER_SUB_CONFIG.recipe.path);
     window.dispatchEvent(new Event('locationchange'));
     updateDiscoverSubSEO('recipe');
-    const el = document.getElementById('recipe-discovery-section');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } else {
-      window.scrollTo({ top: 350, behavior: 'smooth' });
-    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   };
 
   const backButtonLabel = useMemo(() => {
     if (!recipeReturnSource) return 'Quay lại danh sách món ngon';
-    if (recipeReturnSource.regionId) {
-      const reg = getRegionById(recipeReturnSource.regionId);
-      return `Quay lại ${reg ? reg.name : 'ẩm thực vùng miền'}`;
+    if (recipeReturnSource.tab && recipeReturnSource.tab !== 'discover') {
+      return `Quay lại ${recipeReturnSource.label}`;
     }
     if (recipeReturnSource.sectionTab === 'region') {
+      if (recipeReturnSource.regionId) {
+        const reg = getRegionById(recipeReturnSource.regionId);
+        return `Quay lại ${reg ? reg.name : 'ẩm thực vùng miền'}`;
+      }
       return 'Quay lại ẩm thực vùng miền';
     }
     if (recipeReturnSource.sectionTab === 'daily') {
@@ -1118,6 +1242,19 @@ export const FoodDiscoveryPage: React.FC<FoodDiscoveryPageProps> = ({
 
   // Helper to jump to a recipe from another section (e.g. Ẩm thực vùng miền, Miền Bắc, Thực đơn mỗi ngày,...)
   const handleViewDishRecipe = (dish: Dish) => {
+    saveCurrentViewState({
+      anchorId: `region-dish-${dish.id}`,
+      discover: {
+        sectionTab,
+        regionId: selectedRegionId,
+        recipeCategory: selectedRecipeCategory,
+        recipeSearch: recipeSearchQuery,
+        recipeLimit: recipeDisplayLimit,
+        dayId: selectedDayId,
+        mealSlot: mealSlotTab,
+      },
+    });
+    const currentNavKey = getCurrentNavKey();
     const currentPath = window.location.pathname;
     let label = 'Ẩm Thực Vùng Miền';
     if (sectionTab === 'region') {
@@ -1132,6 +1269,7 @@ export const FoodDiscoveryPage: React.FC<FoodDiscoveryPageProps> = ({
       sectionTab,
       regionId: selectedRegionId,
       label,
+      navKey: currentNavKey,
     };
     setRecipeReturnSource(source);
 
@@ -1149,6 +1287,7 @@ export const FoodDiscoveryPage: React.FC<FoodDiscoveryPageProps> = ({
         returnSection: sectionTab,
         returnRegion: selectedRegionId,
         returnLabel: label,
+        returnNavKey: currentNavKey,
       },
       '',
       targetPath
@@ -1156,7 +1295,9 @@ export const FoodDiscoveryPage: React.FC<FoodDiscoveryPageProps> = ({
     window.dispatchEvent(new Event('locationchange'));
     const immediateRecipe = getCachedDishRecipe(dish) || generateFallbackRecipe(dish);
     updateRecipeArticleSEO(dish, immediateRecipe);
-    window.scrollTo({ top: 350, behavior: 'smooth' });
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    });
   };
 
   // Helper to jump to recipe by dish ID
@@ -1657,6 +1798,7 @@ export const FoodDiscoveryPage: React.FC<FoodDiscoveryPageProps> = ({
                 {regionDishes.map((dish) => (
                   <div
                     key={dish.id}
+                    id={`region-dish-${dish.id}`}
                     className="group bg-stone-50 hover:bg-white rounded-2xl border border-stone-200 hover:border-orange-300 p-3.5 transition-all hover:shadow-md flex flex-col justify-between"
                   >
                     <div>

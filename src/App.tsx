@@ -815,6 +815,38 @@ export default function App() {
         pathname === '/cach-lam-tra-chanh-gia-tay-thom-mat-giai-nhiet-don-gian-tai-nha'
       ) {
         window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-lam-tra-chanh-gia-tay');
+      } else if (
+        pathname === '/cacao-dam-tran-chau' ||
+        pathname === '/cacao-dam' ||
+        pathname === '/cach-nau-cacao-dam-tran-chau' ||
+        pathname === '/cach-lam-cacao-dam' ||
+        pathname === '/cach-nau-cacao-dam' ||
+        pathname === '/cach-lam-cacao-dam-tran-chau-thom-mat' ||
+        pathname === '/cach-lam-cacao-dam-tran-chau-thom-mat-giai-nhiet' ||
+        pathname === '/cach-lam-cacao-dam-tran-chau-thom-mat-giai-nhiet-don-gian-tai-nha'
+      ) {
+        window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-lam-cacao-dam-tran-chau');
+      } else if (
+        pathname === '/matcha-latte-kem-sua' ||
+        pathname === '/matcha-latte' ||
+        pathname === '/cach-nau-matcha-latte-kem-sua' ||
+        pathname === '/cach-lam-matcha-latte' ||
+        pathname === '/cach-nau-matcha-latte' ||
+        pathname === '/cach-lam-matcha-latte-kem-sua-thom-mat-tai-nha' ||
+        pathname === '/cach-lam-matcha-latte-kem-sua-thom-mat-giai-nhiet' ||
+        pathname === '/cach-lam-matcha-latte-kem-sua-thom-mat-giai-nhiet-don-gian-tai-nha'
+      ) {
+        window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-lam-matcha-latte-kem-sua');
+      } else if (
+        pathname === '/tra-vai-lai' ||
+        pathname === '/tra-vai' ||
+        pathname === '/cach-nau-tra-vai-lai' ||
+        pathname === '/cach-lam-tra-vai' ||
+        pathname === '/cach-nau-tra-vai' ||
+        pathname === '/cach-lam-tra-vai-lai-thom-mat-giai-nhiet' ||
+        pathname === '/cach-lam-tra-vai-lai-thom-mat-giai-nhiet-don-gian-tai-nha'
+      ) {
+        window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-lam-tra-vai-lai');
       } else if (pathname === '/cach-lam-bun-mam-mien-tay' || pathname === '/cach-lam-bun-mam' || pathname === '/cach-nau-bun-mam') {
         window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-nau-bun-mam-mien-tay');
       } else if (pathname === '/cach-nau-bun-nuoc-leo' || pathname === '/cach-lam-bun-nuoc-leo' || pathname === '/cach-lam-bun-nuoc-leo-soc-trang') {

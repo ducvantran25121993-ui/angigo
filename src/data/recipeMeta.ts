@@ -922,6 +922,21 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
     "cookTime": "10 phút",
     "difficulty": "Dễ",
     "seoTitle": "Cách Làm Trà Chanh Giã Tay Thơm Mát Giải Nhiệt"
+  },
+  "cacao-dam-tran-chau": {
+    "cookTime": "25 phút",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Làm Cacao Dầm Trân Châu Thơm Mát"
+  },
+  "matcha-latte-kem-sua": {
+    "cookTime": "10 phút (hoặc 40 phút nếu tự hầm đậu đỏ)",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Làm Matcha Latte Kem Sữa Thơm Mát Tại Nhà"
+  },
+  "tra-vai-lai": {
+    "cookTime": "10 phút",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Làm Trà Vải Lài Thơm Mát Giải Nhiệt"
   }
 };
 

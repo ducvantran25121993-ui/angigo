@@ -21823,6 +21823,319 @@ export const CURATED_RECIPES: Record<string, DishRecipe> = {
     recommendedSauce:
       'Thưởng thức lạnh ngay sau khi lắc để cảm nhận rõ hương tinh dầu chanh tươi và vị chát dịu thanh mát của trà Ô Long.',
   },
+  'cacao-dam-tran-chau': {
+    dishId: 'cacao-dam-tran-chau',
+    dishName: 'Cacao Dầm Trân Châu',
+    seoTitle: 'Cách Làm Cacao Dầm Trân Châu Thơm Mát',
+    description:
+      'Hướng dẫn cách làm cacao dầm trân châu thơm mát chuẩn quán tại nhà: đánh sốt cacao nguyên chất 80 - 85°C sánh mịn không vón cục, luộc và ủ trân châu nhân phô mai dẻo giòn sần sật, kết hợp đá bào nhuyễn và sữa tươi béo ngậy.',
+    prepTime: '20 phút',
+    cookTime: '25 phút',
+    totalTime: '45 phút',
+    servings: '2 - 3 ly',
+    difficulty: 'Dễ',
+    calories: '345 kcal',
+    ratingValue: '4.9',
+    reviewCount: 426,
+    ingredients: [
+      {
+        category: 'Phần sốt cacao sánh mịn đậm vị',
+        items: [
+          '30g bột cacao nguyên chất không đường (chọn loại nguyên chất đắng thơm đậm)',
+          '60ml nước nóng 80 - 85°C (hòa tan bột cacao mượt mịn không khét)',
+          '70ml sữa đặc có đường',
+          '35ml kem béo thực vật hoặc whipping cream + 1 nhúm muối tinh cực nhỏ (~0.3g)',
+        ],
+      },
+      {
+        category: 'Phần trân châu phô mai dẻo dai (hoặc trân châu đen)',
+        items: [
+          '80g bột năng mịn + 10g bột gạo nếp dẻo + 5g bột cacao nguyên chất',
+          '40g phô mai viên hoặc phô mai con bò cười cắt hạt lựu ~0.8cm',
+          '55 - 65ml nước thật sôi (nhào bột chín dẻo) + 20g đường nâu hoặc mật ong trộn trân châu',
+        ],
+      },
+      {
+        category: 'Phần đá bào, sữa tươi & phủ mặt',
+        items: [
+          '180ml sữa tươi không đường ướp lạnh',
+          '300g đá viên sạch xay mịn thành đá bào tuyết',
+          '5g bột cacao nguyên chất (rây phủ mặt ly) hoặc ít vụn bánh quy/dừa sấy giòn',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Nhồi bột & luộc ủ trân châu phô mai dẻo dai',
+        time: '25 phút',
+        heat: 'Nước sôi già & lửa vừa',
+        goal: 'Viên trân châu bọc phô mai tròn đều, bên ngoài dẻo dai sần sật, lõi trong chín thấu không cứng sượng',
+        actionPoints: [
+          'Trộn đều 80g bột năng, 10g bột nếp và 5g bột cacao; chế từ từ 55 - 65ml nước thật sôi vào khuấy rồi nhồi tay đến khi khối bột dẻo mịn không dính tay (nếu dùng trân châu đen đóng gói sẵn thì bỏ qua công đoạn nhồi).',
+          'Chia bột thành từng viên nhỏ, ấn dẹt bọc viên phô mai vào giữa và vo tròn lại; áo qua một lớp mỏng bột năng khô để không dính vào nhau.',
+          'Đun sôi già khoảng 800ml nước mới thả trân châu vào khuấy nhẹ tránh dính đáy; luộc lửa vừa 15 phút (hoặc 20 phút với trân châu khô) rồi tắt bếp, đậy kín vung ủ thêm 10 phút cho chín đều tận lõi.',
+          'Vớt trân châu ngâm ngay vào tô nước đá lạnh 2 phút để tạo độ giòn dai, sau đó vớt ráo và trộn đều với 20g đường nâu cho bóng thơm không kết dính.',
+        ],
+        description:
+          'Nhồi bột năng cacao với nước thật sôi để bọc nhân phô mai, luộc 15 phút rồi tắt bếp ủ 10 phút, sốc nước đá lạnh cho dẻo giòn và trộn đường nâu tạo độ bóng.',
+        tip: 'Bắt buộc dùng nước đang sôi sùng sục khi trộn bột năng và chỉ thả trân châu khi nồi nước đã sôi mạnh để viên trân châu không bị bở nát hay vữa bột.',
+      },
+      {
+        step: 2,
+        title: 'Đánh sốt cacao đắng ngọt đặc sánh chuẩn quán',
+        time: '5 phút',
+        heat: 'Nước nóng 80 - 85°C',
+        goal: 'Sốt cacao nâu bóng mịn mượt, không lợn cợn vón cục và cân bằng vị đắng thơm - béo ngọt',
+        actionPoints: [
+          'Rây 30g bột cacao nguyên chất qua rây nhỏ vào tô sạch để bột tơi mịn.',
+          'Rót từ từ 60ml nước nóng 80 - 85°C vào, dùng phới lồng đánh mạnh tay đến khi hỗn hợp cacao tan hoàn toàn và sánh bóng.',
+          'Cho tiếp 70ml sữa đặc, 35ml kem béo và 1 nhúm muối tinh cực nhỏ (~0.3g) vào khuấy đều (có thể chưng ấm nhẹ 1 - 2 phút nếu muốn sốt sánh dẻo hơn) rồi để nguội mát.',
+        ],
+        description:
+          'Rây mịn 30g bột cacao nguyên chất, đánh tan với 60ml nước nóng 80 - 85°C trước rồi phối sữa đặc, kem béo và nhúm muối nhỏ thành hỗn hợp sốt sánh bóng.',
+        tip: 'Không pha bột cacao với nước sôi 100°C vì dễ làm cháy mùi cacao và mất hương thơm dịu; thêm xíu muối giúp hậu vị cacao đậm đà đỡ ngấy hơn hẳn.',
+      },
+      {
+        step: 3,
+        title: 'Xay đá bào nhuyễn mịn & chuẩn bị sữa lạnh',
+        time: '3 phút',
+        heat: 'Xay lạnh tốc độ cao',
+        goal: 'Đá bào tơi mịn xốp như tuyết giúp giữ lạnh lâu và thấm sốt nhanh khi dầm',
+        actionPoints: [
+          'Cho 300g đá viên sạch vào máy xay đá bào hoặc máy xay sinh tố công suất cao, bấm xay nhồi 10 - 15 giây đến khi đá tơi mịn đều.',
+          'Chuẩn bị sẵn 180ml sữa tươi không đường ướp lạnh sâu ở ngăn mát tủ lạnh để giữ đá bào lâu tan hơn khi pha.',
+        ],
+        description:
+          'Xay 300g đá viên sạch thành đá bào tơi mịn và giữ lạnh sẵn 180ml sữa tươi không đường.',
+        tip: 'Nên xay đá bào ngay trước bước trình bày và dùng ly thủy tinh dày đã ướp lạnh để phần đá không bị chảy nước quá nhanh.',
+      },
+      {
+        step: 4,
+        title: 'Xếp ly 3 tầng Cacao Dầm Trân Châu & thưởng thức',
+        time: '3 phút',
+        heat: 'Dùng lạnh',
+        goal: 'Ly cacao dầm đầy đặn, rưới sốt cacao nâu bóng phủ đá bào trắng và trân châu dẻo bắt mắt',
+        actionPoints: [
+          'Múc một lớp trân châu phô mai dẻo xuống đáy ly, thêm đá bào mịn đầy 2/3 ly rồi rót từ từ 80 - 90ml sữa tươi lạnh quanh mặt đá.',
+          'Múc phần trân châu phô mai còn lại phủ lên trên đá bào, rưới ngập sốt cacao sánh mịn lên đỉnh ly.',
+          'Rây nhẹ 1 lớp mỏng bột cacao nguyên chất khô lên trên cùng, dùng thìa dầm đều cùng đá bào và thưởng thức ngay khi còn mát lạnh.',
+        ],
+        description:
+          'Cho trân châu, đá bào mịn và sữa tươi lạnh vào ly, phủ thêm trân châu phô mai lên trên, rưới đẫm sốt cacao sánh mịn rồi rây bột cacao khô và dầm đều thưởng thức.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết làm Cacao Dầm Trân Châu thơm mát chuẩn quán: 1. Hòa tan bột cacao nguyên chất bằng nước nóng 80 - 85°C trước khi thêm sữa đặc và kem béo để sốt sánh mịn không vón cục; 2. Thêm 1 nhúm muối tinh cực nhỏ vào sốt cacao giúp bật vị đậm đà mà không bị gắt cổ; 3. Ủ kín trân châu 10 phút sau khi luộc rồi ngâm nước đá lạnh giúp hạt trân châu trong dẻo dai sần sật, nhân phô mai béo ngậy; 4. Xay đá bào thật mịn và dùng sữa tươi ướp lạnh để ly cacao dầm hòa quyện mát lạnh mà không bị loãng nước.',
+    recommendedSauce:
+      'Dùng thìa dài dầm đều sốt cacao đặc quánh, sữa tươi lạnh và trân châu phô mai cùng đá bào trước khi thưởng thức.',
+  },
+  'matcha-latte-kem-sua': {
+    dishId: 'matcha-latte-kem-sua',
+    dishName: 'Matcha Latte Kem Sữa',
+    seoTitle: 'Cách Làm Matcha Latte Kem Sữa Thơm Mát Tại Nhà',
+    description:
+      'Hướng dẫn cách làm matcha latte kem sữa thơm mát tại nhà chuẩn barista: rây mịn và đánh tan bột matcha Uji với nước ấm 70 - 75°C để xanh ngọc không chát, đánh lớp kem sữa béo mặn sánh mượt và phân tầng đẹp mắt cùng sữa tươi lạnh và đậu đỏ bùi ngọt.',
+    prepTime: '15 phút',
+    cookTime: '10 phút (hoặc 40 phút nếu tự hầm đậu đỏ)',
+    totalTime: '25 phút',
+    servings: '2 ly',
+    difficulty: 'Dễ',
+    calories: '255 kcal',
+    ratingValue: '4.9',
+    reviewCount: 448,
+    ingredients: [
+      {
+        category: 'Phần cốt Matcha Uji xanh ngọc',
+        items: [
+          '8g bột matcha Uji Nhật Bản nguyên chất (khoảng 4g/ly)',
+          '90ml nước nóng 70 - 75°C (tuyệt đối không dùng nước sôi 100°C làm cháy đắng trà)',
+          '260 - 280ml sữa tươi thanh trùng không đường ướp lạnh + 25ml sữa đặc hoặc siro đường',
+        ],
+      },
+      {
+        category: 'Phần lớp kem sữa mịn béo (Milk Foam)',
+        items: [
+          '60ml kem béo whipping cream lạnh',
+          '40ml sữa tươi không đường lạnh',
+          '15ml sữa đặc (hoặc 10g đường bột) + 1g muối biển mịn (~1/4 thìa cà phê)',
+        ],
+      },
+      {
+        category: 'Topping đậu đỏ & hoàn thiện',
+        items: [
+          '80g đậu đỏ hầm mềm ngọt bùi (tùy chọn dùng đậu đỏ đóng hộp hoặc tự ninh với đường phèn)',
+          '250g đá viên sạch',
+          '1 chút bột matcha khô để rây trang trí mặt ly',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Chuẩn bị đậu đỏ bùi mềm & hỗn hợp sữa nền lạnh',
+        time: '8 phút',
+        heat: 'Nhiệt độ lạnh',
+        goal: 'Sữa tươi thanh trùng lạnh sâu hòa vị ngọt dịu vừa phải; đậu đỏ chín mềm giữ nguyên hạt',
+        actionPoints: [
+          'Nếu tự nấu đậu đỏ: ngâm mềm 100g đậu đỏ 4 tiếng rồi hầm chín bùi cùng 35g đường phèn và để nguội mát (hoặc dùng sẵn 80g đậu đỏ đóng hộp cho nhanh gọn).',
+          'Khuấy tan 260ml sữa tươi thanh trùng lạnh với 25ml sữa đặc (hoặc siro đường) rồi giữ lạnh sẵn để ly matcha phân tầng sắc nét.',
+        ],
+        description:
+          'Chuẩn bị sẵn 80g đậu đỏ hầm mềm ngọt bùi và khuấy tan 260ml sữa tươi lạnh với 25ml sữa đặc hoặc siro đường.',
+        tip: 'Sữa tươi thanh trùng giữ lạnh sâu giúp ly matcha latte có độ ngậy thanh nhẹ tự nhiên, không át đi hương thơm đặc trưng của bột trà xanh Nhật.',
+      },
+      {
+        step: 2,
+        title: 'Đánh lớp kem sữa béo mặn sánh mượt',
+        time: '4 phút',
+        heat: 'Đánh lạnh tốc độ vừa',
+        goal: 'Lớp kem sữa trắng mịn, sánh dẻo chảy nhẹ trên mặt ly mà không bị bông cứng hoặc tách nước',
+        actionPoints: [
+          'Cho 60ml whipping cream lạnh, 40ml sữa tươi không đường lạnh, 15ml sữa đặc và 1g muối biển mịn vào ca đánh sạch đã làm lạnh.',
+          'Dùng máy đánh trứng cầm tay hoặc cây đánh bọt đánh tốc độ vừa trong 40 - 60 giây cho đến khi kem bông sánh dẻo, nhấc que lên tạo đường vân chảy chậm là đạt.',
+        ],
+        description:
+          'Đánh lạnh 60ml whipping cream với 40ml sữa tươi, 15ml sữa đặc và 1g muối biển mịn trong 40 - 60 giây đến khi kem sánh mượt dẻo mịn.',
+        tip: 'Không đánh kem quá lâu đến mức bông cứng như kem trang trí bánh vì sẽ khiến lớp kem khó hòa quyện với nước matcha bên dưới khi uống.',
+      },
+      {
+        step: 3,
+        title: 'Rây mịn & đánh tan bột Matcha với nước 70 - 75°C',
+        time: '3 phút',
+        heat: 'Nước ấm 70 - 75°C',
+        goal: 'Cốt matcha xanh ngọc bóng mượt, dậy hương cốm trà tươi, hoàn toàn không bị vón cục hay chát gắt',
+        actionPoints: [
+          'Rây 8g bột matcha qua rây lưới mịn vào chén nhỏ để loại bỏ hoàn toàn các hạt bột vón cục.',
+          'Chế từ từ 90ml nước nóng 70 - 75°C vào, dùng chổi tre Chasen (hoặc máy đánh bọt cầm tay) đánh nhanh theo hình chữ M/W trong 20 - 30 giây cho đến khi matcha tan mịn và nổi lớp bọt li ti xanh mướt.',
+        ],
+        description:
+          'Rây mịn 8g bột matcha qua lưới nhỏ, chế 90ml nước ấm 70 - 75°C rồi dùng chổi tre hoặc máy tạo bọt đánh tan mịn đến khi nổi bọt xanh ngọc.',
+        tip: 'Nhiệt độ nước 70 - 75°C là bí quyết giữ màu xanh ngọc tươi đẹp và vị umami ngọt hậu của matcha, tránh nước sôi 100°C làm trà bị đắng gắt và xỉn màu.',
+      },
+      {
+        step: 4,
+        title: 'Rót phân tầng Matcha Latte Kem Sữa & thưởng thức',
+        time: '3 phút',
+        heat: 'Dùng lạnh',
+        goal: 'Ly nước 4 tầng đẹp mắt (đậu đỏ - sữa trắng - matcha xanh ngọc - kem sữa mịn) thơm mát hài hòa',
+        actionPoints: [
+          'Múc 2 thìa đậu đỏ hầm xuống đáy mỗi ly thủy tinh cao, thêm đá viên sạch đầy 2/3 ly rồi rót 130ml hỗn hợp sữa tươi lạnh lên đá.',
+          'Rót chậm rãi cốt matcha xanh ngọc lên trên mặt sữa đá để tạo 2 tầng màu trắng - xanh tách lớp đẹp mắt.',
+          'Phủ 2 - 3 thìa kem sữa béo mịn lên trên cùng, rây nhẹ xíu bột matcha khô trang trí và khuấy nhẹ để thưởng thức lạnh ngay.',
+        ],
+        description:
+          'Xếp đậu đỏ và đá vào đáy ly, rót sữa tươi lạnh, đổ từ từ cốt matcha tạo tầng rồi phủ lớp kem sữa mịn và rây nhẹ bột matcha trang trí.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết làm Matcha Latte Kem Sữa thơm mát tại nhà chuẩn vị quán: 1. Bắt buộc rây bột matcha qua lưới mịn trước khi đánh để nước matcha mịn mượt không lợn cợn; 2. Chỉ pha matcha bằng nước ấm 70 - 75°C giúp giữ trọn màu xanh ngọc tươi và vị thơm ngọt hậu không đắng chát; 3. Đánh kem sữa vừa sánh dẻo chảy nhẹ với chút muối biển mịn để cân bằng vị béo ngậy và vị trà thanh mát; 4. Rót matcha từ từ lên mặt đá lạnh sẽ tạo hiệu ứng phân tầng trắng xanh đẹp mắt như ngoài tiệm.',
+    recommendedSauce:
+      'Có thể uống trực tiếp qua lớp kem sữa béo mặn trước rồi khuấy đều matcha, sữa tươi và đậu đỏ bùi ngọt bên dưới.',
+  },
+  'tra-vai-lai': {
+    dishId: 'tra-vai-lai',
+    dishName: 'Trà Vải Lài',
+    seoTitle: 'Cách Làm Trà Vải Lài Thơm Mát Giải Nhiệt',
+    description:
+      'Hướng dẫn cách làm trà vải lài thơm mát giải nhiệt chuẩn quán tại nhà: ủ trà hoa lài ở 80 - 85°C trong 6 phút giữ sắc vàng trong không chát, chế biến hoặc dùng vải thiều giòn mọng, phối nước ngâm vải với nước cốt tắc và chút muối tinh cho vị ngọt thanh sảng khoái.',
+    prepTime: '10 phút',
+    cookTime: '10 phút',
+    totalTime: '20 phút',
+    servings: '3 - 4 ly',
+    difficulty: 'Dễ',
+    calories: '145 kcal',
+    ratingValue: '4.9',
+    reviewCount: 432,
+    ingredients: [
+      {
+        category: 'Phần cốt trà hoa lài thanh dịu',
+        items: [
+          '12g lục trà ướp hoa lài (trà lài khô thơm tự nhiên)',
+          '450ml nước nóng 80 - 85°C (không dùng nước sôi 100°C làm bay hương hoa)',
+          '100g đá viên sạch dùng để sốc lạnh cốt trà ngay sau khi ủ',
+        ],
+      },
+      {
+        category: 'Phần vải thiều ngâm & cân vị',
+        items: [
+          '1 lon vải ngâm đường 565g (hoặc 400g vải thiều tươi bóc vỏ tách hạt ngâm nước đường phèn)',
+          '2 quả tắc (quất) tươi hoặc 1/2 quả chanh lọc hạt (tăng hậu chua thanh)',
+          '30 - 45ml siro đường hoặc siro vải (gia giảm theo độ ngọt của nước vải)',
+          '1 nhúm muối tinh cực nhỏ (~0.3g/ly giúp vị ngọt dịu không gắt)',
+        ],
+      },
+      {
+        category: 'Hoàn thiện & trang trí',
+        items: [
+          '350g đá viên sạch',
+          '4 - 5 ngọn lá bạc hà tươi (hoặc húng lủi sạch)',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Ủ cốt trà hoa lài ở 80 - 85°C & sốc lạnh giữ hương',
+        time: '8 phút',
+        heat: 'Nước nóng 80 - 85°C',
+        goal: 'Cốt trà vàng hổ phách nhạt trong veo, ngát hương hoa nhài và không có vị chát gắt',
+        actionPoints: [
+          'Cho 12g trà lài khô vào bình, tráng nhanh 5 giây với ít nước nóng 80°C rồi chắt bỏ nước đầu.',
+          'Châm 450ml nước nóng 80 - 85°C, đậy kín nắp ủ đúng 6 phút rồi lọc bỏ bã ngay qua rây lưới mịn.',
+          'Cho 100g đá viên sạch vào cốt trà vừa lọc (hoặc ngâm bình trong thau đá) để sốc lạnh khóa hương hoa và giữ màu trà tươi sáng.',
+        ],
+        description:
+          'Tráng nhanh 12g trà lài rồi ủ với 450ml nước nóng 80 - 85°C đúng 6 phút, lọc bỏ bã ngay và sốc lạnh giữ màu trà vàng trong thơm dịu.',
+        tip: 'Không ủ trà lài quá 7 phút hay dùng nước sôi 100°C vì nhiệt cao làm đắng lá trà xanh và đánh mất hương hoa nhài thanh tao.',
+      },
+      {
+        step: 2,
+        title: 'Chuẩn bị vải thiều giòn ngọt & tách nước ngâm',
+        time: '5 phút',
+        heat: 'Giữ lạnh',
+        goal: 'Trái vải trắng mọng, giòn sần sật, giữ trọn nước siro vải thơm ngọt',
+        actionPoints: [
+          'Nếu dùng vải ngâm lon: vớt riêng 12 - 15 trái vải bỏ tủ lạnh cho giòn, chắt riêng phần nước siro vải trong hộp để pha trà.',
+          'Nếu dùng vải thiều tươi: bóc vỏ tách hạt khéo léo giữ nguyên quả, trụng nhanh 20 giây rồi ngâm ngay vào thau đá pha 80g đường phèn, 150ml nước và vài giọt nước cốt chanh trong 20 phút cho quả vải trắng giòn không thâm.',
+        ],
+        description:
+          'Vớt vải thiều ướp lạnh cho giòn và chắt riêng phần nước đường ngâm vải (hoặc tự ngâm vải tươi với đường phèn chanh giữ lạnh).',
+        tip: 'Ướp lạnh trái vải trước khi cho vào ly giúp cùi vải giữ độ giòn sần sật ngay cả khi đá trong ly bắt đầu tan.',
+      },
+      {
+        step: 3,
+        title: 'Pha tỷ lệ trà vải & lắc lạnh tạo bọt mịn',
+        time: '4 phút',
+        heat: 'Lắc lạnh (Shake)',
+        goal: 'Cốt trà vải hòa quyện đồng nhất, vị chua ngọt cân bằng tự nhiên và thoảng hương bạc hà dịu nhẹ',
+        actionPoints: [
+          'Cho vào bình lắc (shaker): 110ml cốt trà lài lạnh, 35ml nước ngâm vải, 10ml siro đường (hoặc siro vải tùy khẩu vị), 5ml nước cốt tắc/chanh lọc hạt và 1 nhúm muối tinh cực nhỏ (~0.3g).',
+          'Vỗ nhẹ 2 lá bạc hà tươi thả vào bình cùng 120g đá viên, đậy kín nắp và lắc mạnh 8 - 10 giây cho hỗn hợp lạnh sâu và sủi lớp bọt mịn.',
+        ],
+        description:
+          'Phối 110ml cốt trà lài lạnh với 35ml nước vải ngâm, chút siro đường, 5ml nước cốt tắc, nhúm muối nhỏ và đá viên rồi lắc đều 8 - 10 giây.',
+        tip: 'Luôn thêm 5ml nước cốt tắc hoặc chanh tươi để cân bằng độ ngọt đậm của nước vải, giúp hậu vị thanh mát và không bị ngấy.',
+      },
+      {
+        step: 4,
+        title: 'Rót ly Trà Vải Lài, xếp vải tươi & thưởng thức',
+        time: '3 phút',
+        heat: 'Dùng lạnh',
+        goal: 'Ly trà vàng óng trong mát nổi bật những trái vải căng mọng và ngọn bạc hà xanh tươi',
+        actionPoints: [
+          'Đổ hỗn hợp trà vải và đá vừa lắc ra ly thủy tinh cao.',
+          'Xếp 3 - 4 trái vải thiều giòn mọng lên trên mặt đá, cài thêm nhánh lá bạc hà tươi (có thể thêm lát chanh mỏng) và thưởng thức lạnh ngay.',
+        ],
+        description:
+          'Rót trà vải vừa lắc ra ly cao, xếp 3 - 4 trái vải thiều giòn mọng và nhánh bạc hà tươi lên trên rồi thưởng thức lạnh.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết làm Trà Vải Lài thơm mát giải nhiệt chuẩn quán: 1. Ủ trà hoa lài ở 80 - 85°C đúng 6 phút rồi sốc đá lạnh ngay giúp nước trà trong vàng, thơm dịu không chát; 2. Thêm chút nước cốt tắc hoặc chanh tươi khi lắc để cắt độ ngọt gắt của nước vải, tạo vị chua ngọt thanh thoát; 3. Bổ sung 1 nhúm muối tinh cực nhỏ giúp hậu vị ngọt dịu và sâu hơn; 4. Vỗ nhẹ lá bạc hà trước khi lắc giúp dậy mùi the mát tự nhiên mà không làm nát vụn lá.',
+    recommendedSauce:
+      'Thưởng thức ngay khi trà còn lạnh sâu và nhâm nhi cùng những trái vải thiều giòn ngọt mọng nước.',
+  },
 };
 
 /**

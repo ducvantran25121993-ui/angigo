@@ -5087,6 +5087,236 @@
       "permanent": true
     },
     {
+      "source": "/cacao-dam-tran-chau",
+      "destination": "/cach-lam-cacao-dam-tran-chau",
+      "permanent": true
+    },
+    {
+      "source": "/cacao-dam-tran-chau/",
+      "destination": "/cach-lam-cacao-dam-tran-chau",
+      "permanent": true
+    },
+    {
+      "source": "/cacao-dam",
+      "destination": "/cach-lam-cacao-dam-tran-chau",
+      "permanent": true
+    },
+    {
+      "source": "/cacao-dam/",
+      "destination": "/cach-lam-cacao-dam-tran-chau",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-cacao-dam-tran-chau",
+      "destination": "/cach-lam-cacao-dam-tran-chau",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-cacao-dam-tran-chau/",
+      "destination": "/cach-lam-cacao-dam-tran-chau",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-cacao-dam",
+      "destination": "/cach-lam-cacao-dam-tran-chau",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-cacao-dam/",
+      "destination": "/cach-lam-cacao-dam-tran-chau",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-cacao-dam",
+      "destination": "/cach-lam-cacao-dam-tran-chau",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-cacao-dam/",
+      "destination": "/cach-lam-cacao-dam-tran-chau",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-cacao-dam-tran-chau-thom-mat",
+      "destination": "/cach-lam-cacao-dam-tran-chau",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-cacao-dam-tran-chau-thom-mat/",
+      "destination": "/cach-lam-cacao-dam-tran-chau",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-cacao-dam-tran-chau-thom-mat-giai-nhiet",
+      "destination": "/cach-lam-cacao-dam-tran-chau",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-cacao-dam-tran-chau-thom-mat-giai-nhiet/",
+      "destination": "/cach-lam-cacao-dam-tran-chau",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-cacao-dam-tran-chau-thom-mat-giai-nhiet-don-gian-tai-nha",
+      "destination": "/cach-lam-cacao-dam-tran-chau",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-cacao-dam-tran-chau-thom-mat-giai-nhiet-don-gian-tai-nha/",
+      "destination": "/cach-lam-cacao-dam-tran-chau",
+      "permanent": true
+    },
+    {
+      "source": "/matcha-latte-kem-sua",
+      "destination": "/cach-lam-matcha-latte-kem-sua",
+      "permanent": true
+    },
+    {
+      "source": "/matcha-latte-kem-sua/",
+      "destination": "/cach-lam-matcha-latte-kem-sua",
+      "permanent": true
+    },
+    {
+      "source": "/matcha-latte",
+      "destination": "/cach-lam-matcha-latte-kem-sua",
+      "permanent": true
+    },
+    {
+      "source": "/matcha-latte/",
+      "destination": "/cach-lam-matcha-latte-kem-sua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-matcha-latte-kem-sua",
+      "destination": "/cach-lam-matcha-latte-kem-sua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-matcha-latte-kem-sua/",
+      "destination": "/cach-lam-matcha-latte-kem-sua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-matcha-latte",
+      "destination": "/cach-lam-matcha-latte-kem-sua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-matcha-latte/",
+      "destination": "/cach-lam-matcha-latte-kem-sua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-matcha-latte",
+      "destination": "/cach-lam-matcha-latte-kem-sua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-matcha-latte/",
+      "destination": "/cach-lam-matcha-latte-kem-sua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-matcha-latte-kem-sua-thom-mat-tai-nha",
+      "destination": "/cach-lam-matcha-latte-kem-sua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-matcha-latte-kem-sua-thom-mat-tai-nha/",
+      "destination": "/cach-lam-matcha-latte-kem-sua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-matcha-latte-kem-sua-thom-mat-giai-nhiet",
+      "destination": "/cach-lam-matcha-latte-kem-sua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-matcha-latte-kem-sua-thom-mat-giai-nhiet/",
+      "destination": "/cach-lam-matcha-latte-kem-sua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-matcha-latte-kem-sua-thom-mat-giai-nhiet-don-gian-tai-nha",
+      "destination": "/cach-lam-matcha-latte-kem-sua",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-matcha-latte-kem-sua-thom-mat-giai-nhiet-don-gian-tai-nha/",
+      "destination": "/cach-lam-matcha-latte-kem-sua",
+      "permanent": true
+    },
+    {
+      "source": "/tra-vai-lai",
+      "destination": "/cach-lam-tra-vai-lai",
+      "permanent": true
+    },
+    {
+      "source": "/tra-vai-lai/",
+      "destination": "/cach-lam-tra-vai-lai",
+      "permanent": true
+    },
+    {
+      "source": "/tra-vai",
+      "destination": "/cach-lam-tra-vai-lai",
+      "permanent": true
+    },
+    {
+      "source": "/tra-vai/",
+      "destination": "/cach-lam-tra-vai-lai",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-tra-vai-lai",
+      "destination": "/cach-lam-tra-vai-lai",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-tra-vai-lai/",
+      "destination": "/cach-lam-tra-vai-lai",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-vai",
+      "destination": "/cach-lam-tra-vai-lai",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-vai/",
+      "destination": "/cach-lam-tra-vai-lai",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-tra-vai",
+      "destination": "/cach-lam-tra-vai-lai",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-tra-vai/",
+      "destination": "/cach-lam-tra-vai-lai",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-vai-lai-thom-mat-giai-nhiet",
+      "destination": "/cach-lam-tra-vai-lai",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-vai-lai-thom-mat-giai-nhiet/",
+      "destination": "/cach-lam-tra-vai-lai",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-vai-lai-thom-mat-giai-nhiet-don-gian-tai-nha",
+      "destination": "/cach-lam-tra-vai-lai",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-vai-lai-thom-mat-giai-nhiet-don-gian-tai-nha/",
+      "destination": "/cach-lam-tra-vai-lai",
+      "permanent": true
+    },
+    {
       "source": "/cach-lam-bun-mam-mien-tay",
       "destination": "/cach-nau-bun-mam-mien-tay",
       "permanent": true

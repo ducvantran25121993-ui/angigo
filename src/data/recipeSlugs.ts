@@ -185,7 +185,10 @@ export const CURATED_RECIPE_SEO_TITLES: Record<string, string> = {
   "rau-ma-dau-xanh-sua-dua": "Cách Làm Rau Má Đậu Xanh Sữa Dừa Thơm Mát Giải Nhiệt",
   "nuoc-ep-dua-hau-bac-ha": "Cách Làm Nước Ép Dưa Hấu Bạc Hà Thơm Mát Giải Nhiệt",
   "tra-dau-tam-tuyet": "Cách Làm Trà Dâu Tằm Tuyết Thanh Mát Giải Nhiệt",
-  "tra-chanh-gia-tay": "Cách Làm Trà Chanh Giã Tay Thơm Mát Giải Nhiệt"
+  "tra-chanh-gia-tay": "Cách Làm Trà Chanh Giã Tay Thơm Mát Giải Nhiệt",
+  "cacao-dam-tran-chau": "Cách Làm Cacao Dầm Trân Châu Thơm Mát",
+  "matcha-latte-kem-sua": "Cách Làm Matcha Latte Kem Sữa Thơm Mát Tại Nhà",
+  "tra-vai-lai": "Cách Làm Trà Vải Lài Thơm Mát Giải Nhiệt"
 };
 
 /**
@@ -525,6 +528,12 @@ export const CUSTOM_RECIPE_SLUGS: Record<string, string> = {
   'tra-dau-tam': 'cach-lam-tra-dau-tam-tuyet',
   'tra-chanh-gia-tay': 'cach-lam-tra-chanh-gia-tay',
   'tra-chanh': 'cach-lam-tra-chanh-gia-tay',
+  'cacao-dam-tran-chau': 'cach-lam-cacao-dam-tran-chau',
+  'cacao-dam': 'cach-lam-cacao-dam-tran-chau',
+  'matcha-latte-kem-sua': 'cach-lam-matcha-latte-kem-sua',
+  'matcha-latte': 'cach-lam-matcha-latte-kem-sua',
+  'tra-vai-lai': 'cach-lam-tra-vai-lai',
+  'tra-vai': 'cach-lam-tra-vai-lai',
   'bun-mam-mien-tay': 'cach-nau-bun-mam-mien-tay',
   'bun-nuoc-leo-soc-trang': 'cach-nau-bun-nuoc-leo-soc-trang',
   'canh-chua-ca-loc': 'cach-nau-canh-chua-ca-loc',
@@ -2043,6 +2052,32 @@ export const RECIPE_SLUG_ALIASES: Record<string, string> = {
   'cach-lam-tra-chanh-gia-tay-quang-dong': 'tra-chanh-gia-tay',
   'cach-lam-tra-chanh-gia-tay-thom-mat-giai-nhiet': 'tra-chanh-gia-tay',
   'cach-lam-tra-chanh-gia-tay-thom-mat-giai-nhiet-don-gian-tai-nha': 'tra-chanh-gia-tay',
+  'cacao-dam-tran-chau': 'cacao-dam-tran-chau',
+  'cacao-dam': 'cacao-dam-tran-chau',
+  'cach-lam-cacao-dam-tran-chau': 'cacao-dam-tran-chau',
+  'cach-nau-cacao-dam-tran-chau': 'cacao-dam-tran-chau',
+  'cach-lam-cacao-dam': 'cacao-dam-tran-chau',
+  'cach-nau-cacao-dam': 'cacao-dam-tran-chau',
+  'cach-lam-cacao-dam-tran-chau-thom-mat': 'cacao-dam-tran-chau',
+  'cach-lam-cacao-dam-tran-chau-thom-mat-giai-nhiet': 'cacao-dam-tran-chau',
+  'cach-lam-cacao-dam-tran-chau-thom-mat-giai-nhiet-don-gian-tai-nha': 'cacao-dam-tran-chau',
+  'matcha-latte-kem-sua': 'matcha-latte-kem-sua',
+  'matcha-latte': 'matcha-latte-kem-sua',
+  'cach-lam-matcha-latte-kem-sua': 'matcha-latte-kem-sua',
+  'cach-nau-matcha-latte-kem-sua': 'matcha-latte-kem-sua',
+  'cach-lam-matcha-latte': 'matcha-latte-kem-sua',
+  'cach-nau-matcha-latte': 'matcha-latte-kem-sua',
+  'cach-lam-matcha-latte-kem-sua-thom-mat-tai-nha': 'matcha-latte-kem-sua',
+  'cach-lam-matcha-latte-kem-sua-thom-mat-giai-nhiet': 'matcha-latte-kem-sua',
+  'cach-lam-matcha-latte-kem-sua-thom-mat-giai-nhiet-don-gian-tai-nha': 'matcha-latte-kem-sua',
+  'tra-vai-lai': 'tra-vai-lai',
+  'tra-vai': 'tra-vai-lai',
+  'cach-lam-tra-vai-lai': 'tra-vai-lai',
+  'cach-nau-tra-vai-lai': 'tra-vai-lai',
+  'cach-lam-tra-vai': 'tra-vai-lai',
+  'cach-nau-tra-vai': 'tra-vai-lai',
+  'cach-lam-tra-vai-lai-thom-mat-giai-nhiet': 'tra-vai-lai',
+  'cach-lam-tra-vai-lai-thom-mat-giai-nhiet-don-gian-tai-nha': 'tra-vai-lai',
 };
 
 /**

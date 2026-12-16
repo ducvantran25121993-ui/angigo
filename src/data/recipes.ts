@@ -21725,6 +21725,104 @@ export const CURATED_RECIPES: Record<string, DishRecipe> = {
     recommendedSauce:
       'Khuấy nhẹ lớp đá tuyết tan quyện vào cốt trà trước khi uống và thưởng thức kèm dâu tằm sên dẻo ngọt.',
   },
+  'tra-chanh-gia-tay': {
+    dishId: 'tra-chanh-gia-tay',
+    dishName: 'Trà Chanh Giã Tay',
+    seoTitle: 'Cách Làm Trà Chanh Giã Tay Thơm Mát Giải Nhiệt',
+    description:
+      'Hướng dẫn cách làm trà chanh giã tay thơm mát giải nhiệt chuẩn vị Quảng Đông: rửa muối chanh nước hoa, thái lát bỏ sạch hạt, giã đúng lực với đá viên già trong 10 - 15 giây để tiết tinh dầu không đắng cùi, lắc lạnh cùng cốt trà Ô Long xanh ủ 80 - 85°C.',
+    prepTime: '10 phút',
+    cookTime: '10 phút',
+    totalTime: '20 phút',
+    servings: '3 - 4 ly',
+    difficulty: 'Dễ',
+    calories: '125 kcal',
+    ratingValue: '4.9',
+    reviewCount: 468,
+    ingredients: [
+      {
+        category: 'Phần chanh nước hoa & trà Ô Long',
+        items: [
+          '2 quả chanh nước hoa Quảng Đông (~220g, vỏ xanh đậm căng mọng nhiều tinh dầu)',
+          '15g trà Ô Long xanh hoặc phối 10g Ô Long xanh + 5g trà Lài khô',
+          '450ml nước nóng 80 - 85°C (ủ cốt trà thơm thanh không chát)',
+        ],
+      },
+      {
+        category: 'Đường pha chế, gia vị & phục vụ',
+        items: [
+          '90 - 110ml siro đường cát trắng hoặc nước đường phèn (nấu tan để nguội)',
+          '1 quả tắc (quất) tươi vắt lấy nước cốt (tùy chọn tăng hậu chua thơm)',
+          '1 nhúm muối tinh cực nhỏ (~0.3g/ly giúp bật vị ngọt dịu không gắt)',
+          '450g đá viên già cứng (dùng giã trực tiếp cùng chanh và ướp ly)',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Ủ cốt trà Ô Long xanh ở 80 - 85°C & sốc lạnh',
+        time: '10 phút',
+        heat: 'Nước nóng 80 - 85°C',
+        goal: 'Cốt trà vàng xanh trong veo, hương trà thơm thanh sâu và hoàn toàn không bị đắng chát',
+        actionPoints: [
+          'Cho 15g trà Ô Long xanh vào bình, chế chút nước nóng 80°C tráng nhanh 5 giây rồi chắt bỏ nước đầu để đánh thức lá trà.',
+          'Châm 450ml nước nóng 80 - 85°C, đậy nắp ủ đúng 6 - 7 phút rồi lọc bỏ bã ngay qua rây mịn.',
+          'Thêm 100g đá viên sạch vào cốt trà vừa lọc (hoặc ngâm bình trà trong tô đá) để sốc lạnh giúp trà trong và giữ trọn hương thơm.',
+        ],
+        description:
+          'Tráng nhanh 15g trà Ô Long xanh rồi ủ với 450ml nước nóng 80 - 85°C trong 6 - 7 phút, lọc bỏ bã ngay và sốc lạnh giữ màu vàng xanh trong mát.',
+        tip: 'Tuyệt đối không dùng nước sôi 100°C hay ngâm bã trà quá lâu vì tannin tiết mạnh sẽ làm ly trà bị nồng chát và xỉn màu.',
+      },
+      {
+        step: 2,
+        title: 'Sơ chế chanh nước hoa, thái lát bỏ sạch hạt',
+        time: '4 phút',
+        heat: 'Nhiệt độ phòng',
+        goal: 'Lát chanh sạch lớp sáp bám, không lẫn hạt gây đắng khi giã',
+        actionPoints: [
+          'Chà nhẹ vỏ chanh nước hoa với ít muối tinh dưới vòi nước sạch để loại bỏ bụi bẩn và lớp tinh dầu hăng gắt ngoài cùng, sau đó thấm khô hoàn toàn.',
+          'Cắt bỏ 2 đầu quả chanh rồi thái khoanh tròn dày đều khoảng 3 - 4mm.',
+          'Dùng đầu mũi dao gạt sạch toàn bộ hạt chanh (mỗi ly dùng khoảng 5 - 6 lát chanh dày vừa).',
+        ],
+        description:
+          'Rửa sạch vỏ chanh nước hoa bằng muối tinh, lau khô, thái lát dày 3 - 4mm và lọc bỏ sạch toàn bộ hạt để khi giã không bị đắng.',
+        tip: 'Nếu không mua được chanh nước hoa Quảng Đông, có thể dùng chanh xanh không hạt nhưng cần gọt bớt lớp vỏ xanh bên ngoài khoảng 1/3 số lát để tránh bị đắng cùi.',
+      },
+      {
+        step: 3,
+        title: 'Giã chanh cùng đá viên già để tiết tinh dầu thơm',
+        time: '2 phút',
+        heat: 'Lực giã vừa tay 10 - 15 giây',
+        goal: 'Tinh dầu vỏ chanh thấm đẫm vào đá lạnh mà không giã nát bấy phần cùi trắng',
+        actionPoints: [
+          'Cho 5 - 6 lát chanh (phần 1 ly) cùng 120 - 150g đá viên già cứng vào bình lắc inox dày hoặc cối sạch.',
+          'Dùng chày giã thẳng tay kết hợp xoay nhẹ trong 10 - 15 giây (khoảng 18 - 25 nhát giã đều lực) để đá bào ma sát lên vỏ chanh tiết ra mùi tinh dầu sả chanh thơm nức.',
+        ],
+        description:
+          'Cho 5 - 6 lát chanh nước hoa cùng đá viên già vào bình inox, giã đều lực khoảng 10 - 15 giây cho vỏ chanh tiết trọn tinh dầu quyện vào đá lạnh.',
+        tip: 'Chỉ giã vừa dập vỏ để lấy tinh dầu, không giã nát nhừ phần cùi trắng và tép chanh vì cùi vỡ vụn sẽ tiết vị đắng hăng lấn át hương thơm.',
+      },
+      {
+        step: 4,
+        title: 'Cân vị siro đường, lắc lạnh & rót ly thưởng thức',
+        time: '4 phút',
+        heat: 'Lắc lạnh (Shake)',
+        goal: 'Ly trà vàng xanh óng nhẹ lớp bọt mịn, hương tinh dầu chanh thơm ngát, vị chua ngọt cân bằng',
+        actionPoints: [
+          'Rót tiếp 120ml cốt trà Ô Long lạnh, 25 - 30ml siro đường, vài giọt nước cốt tắc (tùy thích) và 1 nhúm muối tinh cực nhỏ (~0.3g) vào bình chanh vừa giã.',
+          'Đậy kín nắp bình lắc mạnh dứt khoát 15 - 20 cái cho bọt khí hòa quyện tinh dầu chanh và cốt trà sánh thơm.',
+          'Đổ cả hỗn hợp trà chanh và đá ra ly cao (gắp 2 - 3 lát chanh tươi đặt lên mặt ly cho đẹp), thưởng thức lạnh ngay khi bọt tinh dầu còn thơm đậm.',
+        ],
+        description:
+          'Thêm 120ml cốt trà Ô Long lạnh, 25 - 30ml siro đường và xíu muối tinh vào bình chanh vừa giã, lắc mạnh 15 - 20 cái tạo bọt thơm rồi rót ra ly thưởng thức.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết làm Trà Chanh Giã Tay thơm mát giải nhiệt chuẩn quán Quảng Đông: 1. Chọn đúng chanh nước hoa vỏ xanh thuôn dài nhiều tinh dầu mùi sả bưởi, thái lát 3 - 4mm và bỏ sạch hạt; 2. Giã chanh với đá viên già trong 10 - 15 giây vừa đủ tiết tinh dầu, tuyệt đối không giã nát cùi trắng gây đắng; 3. Ủ trà Ô Long xanh ở 80 - 85°C đúng 6 - 7 phút rồi sốc lạnh để cốt trà thơm thanh không chát; 4. Thêm 1 nhúm muối cực nhỏ và dùng siro đường nấu sẵn để trà tan đều, dậy hậu vị thanh mát.',
+    recommendedSauce:
+      'Thưởng thức lạnh ngay sau khi lắc để cảm nhận rõ hương tinh dầu chanh tươi và vị chát dịu thanh mát của trà Ô Long.',
+  },
 };
 
 /**

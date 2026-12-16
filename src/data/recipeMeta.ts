@@ -917,6 +917,11 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
     "cookTime": "15 phút",
     "difficulty": "Dễ",
     "seoTitle": "Cách Làm Trà Dâu Tằm Tuyết Thanh Mát Giải Nhiệt"
+  },
+  "tra-chanh-gia-tay": {
+    "cookTime": "10 phút",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Làm Trà Chanh Giã Tay Thơm Mát Giải Nhiệt"
   }
 };
 

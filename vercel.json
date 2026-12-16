@@ -5007,6 +5007,86 @@
       "permanent": true
     },
     {
+      "source": "/tra-chanh-gia-tay",
+      "destination": "/cach-lam-tra-chanh-gia-tay",
+      "permanent": true
+    },
+    {
+      "source": "/tra-chanh-gia-tay/",
+      "destination": "/cach-lam-tra-chanh-gia-tay",
+      "permanent": true
+    },
+    {
+      "source": "/tra-chanh",
+      "destination": "/cach-lam-tra-chanh-gia-tay",
+      "permanent": true
+    },
+    {
+      "source": "/tra-chanh/",
+      "destination": "/cach-lam-tra-chanh-gia-tay",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-tra-chanh-gia-tay",
+      "destination": "/cach-lam-tra-chanh-gia-tay",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-tra-chanh-gia-tay/",
+      "destination": "/cach-lam-tra-chanh-gia-tay",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-chanh",
+      "destination": "/cach-lam-tra-chanh-gia-tay",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-chanh/",
+      "destination": "/cach-lam-tra-chanh-gia-tay",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-tra-chanh",
+      "destination": "/cach-lam-tra-chanh-gia-tay",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-tra-chanh/",
+      "destination": "/cach-lam-tra-chanh-gia-tay",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-chanh-gia-tay-quang-dong",
+      "destination": "/cach-lam-tra-chanh-gia-tay",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-chanh-gia-tay-quang-dong/",
+      "destination": "/cach-lam-tra-chanh-gia-tay",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-chanh-gia-tay-thom-mat-giai-nhiet",
+      "destination": "/cach-lam-tra-chanh-gia-tay",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-chanh-gia-tay-thom-mat-giai-nhiet/",
+      "destination": "/cach-lam-tra-chanh-gia-tay",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-chanh-gia-tay-thom-mat-giai-nhiet-don-gian-tai-nha",
+      "destination": "/cach-lam-tra-chanh-gia-tay",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-tra-chanh-gia-tay-thom-mat-giai-nhiet-don-gian-tai-nha/",
+      "destination": "/cach-lam-tra-chanh-gia-tay",
+      "permanent": true
+    },
+    {
       "source": "/cach-lam-bun-mam-mien-tay",
       "destination": "/cach-nau-bun-mam-mien-tay",
       "permanent": true

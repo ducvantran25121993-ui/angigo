@@ -192,10 +192,10 @@ export const DO_UONG_DISHES: Dish[] = [
     priceRange: '25.000đ - 40.000đ',
     estimatedPrice: 30000,
     calories: '110 - 160 kcal',
-    description: 'Chanh nước hoa Quảng Đông giã tay trực tiếp với đá để tiết trọn tinh dầu thơm ngát tự nhiên, hòa với trà ô long xanh đậm vị.',
+    description: 'Hướng dẫn cách làm trà chanh giã tay thơm mát giải nhiệt chuẩn vị Quảng Đông: chọn chanh nước hoa thái lát bỏ hạt, giã vừa tay cùng đá viên già tiết trọn tinh dầu thơm ngát mà không đắng cùi, lắc cùng cốt trà Ô Long xanh ủ 80 - 85°C và siro đường thanh ngọt.',
     image: '/images/tra_chanh_gia_tay.jpg',
-    popularTags: ['Chanh nước hoa', 'Thơm nức mũi', 'Giải ngấy cực tốt'],
-    searchKeyword: 'Trà chanh giã tay',
+    popularTags: ['Chanh nước hoa', 'Tinh dầu thơm ngát', 'Giải nhiệt sảng khoái'],
+    searchKeyword: 'Cách làm trà chanh giã tay thơm mát giải nhiệt',
   },
   {
     id: 'cacao-dam-tran-chau',

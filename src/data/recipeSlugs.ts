@@ -184,7 +184,8 @@ export const CURATED_RECIPE_SEO_TITLES: Record<string, string> = {
   "tra-o-long-sua-nuong": "Cách Làm Trà Ô Long Siêu Ngon Tại Nhà",
   "rau-ma-dau-xanh-sua-dua": "Cách Làm Rau Má Đậu Xanh Sữa Dừa Thơm Mát Giải Nhiệt",
   "nuoc-ep-dua-hau-bac-ha": "Cách Làm Nước Ép Dưa Hấu Bạc Hà Thơm Mát Giải Nhiệt",
-  "tra-dau-tam-tuyet": "Cách Làm Trà Dâu Tằm Tuyết Thanh Mát Giải Nhiệt"
+  "tra-dau-tam-tuyet": "Cách Làm Trà Dâu Tằm Tuyết Thanh Mát Giải Nhiệt",
+  "tra-chanh-gia-tay": "Cách Làm Trà Chanh Giã Tay Thơm Mát Giải Nhiệt"
 };
 
 /**
@@ -522,6 +523,8 @@ export const CUSTOM_RECIPE_SLUGS: Record<string, string> = {
   'nuoc-ep-dua-hau': 'cach-lam-nuoc-ep-dua-hau-bac-ha',
   'tra-dau-tam-tuyet': 'cach-lam-tra-dau-tam-tuyet',
   'tra-dau-tam': 'cach-lam-tra-dau-tam-tuyet',
+  'tra-chanh-gia-tay': 'cach-lam-tra-chanh-gia-tay',
+  'tra-chanh': 'cach-lam-tra-chanh-gia-tay',
   'bun-mam-mien-tay': 'cach-nau-bun-mam-mien-tay',
   'bun-nuoc-leo-soc-trang': 'cach-nau-bun-nuoc-leo-soc-trang',
   'canh-chua-ca-loc': 'cach-nau-canh-chua-ca-loc',
@@ -2031,6 +2034,15 @@ export const RECIPE_SLUG_ALIASES: Record<string, string> = {
   'cach-nau-tra-dau-tam': 'tra-dau-tam-tuyet',
   'cach-lam-tra-dau-tam-tuyet-thanh-mat-giai-nhiet': 'tra-dau-tam-tuyet',
   'cach-lam-tra-dau-tam-tuyet-thom-mat-giai-nhiet-don-gian-tai-nha': 'tra-dau-tam-tuyet',
+  'tra-chanh-gia-tay': 'tra-chanh-gia-tay',
+  'tra-chanh': 'tra-chanh-gia-tay',
+  'cach-lam-tra-chanh-gia-tay': 'tra-chanh-gia-tay',
+  'cach-nau-tra-chanh-gia-tay': 'tra-chanh-gia-tay',
+  'cach-lam-tra-chanh': 'tra-chanh-gia-tay',
+  'cach-nau-tra-chanh': 'tra-chanh-gia-tay',
+  'cach-lam-tra-chanh-gia-tay-quang-dong': 'tra-chanh-gia-tay',
+  'cach-lam-tra-chanh-gia-tay-thom-mat-giai-nhiet': 'tra-chanh-gia-tay',
+  'cach-lam-tra-chanh-gia-tay-thom-mat-giai-nhiet-don-gian-tai-nha': 'tra-chanh-gia-tay',
 };
 
 /**

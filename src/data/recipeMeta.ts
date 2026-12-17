@@ -161,7 +161,7 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
   "oc-huong-xao-bo-toi": {
     "cookTime": "15 phút",
     "difficulty": "Dễ",
-    "seoTitle": "Cách Làm Ốc Hương Xào Bơ Tỏi Giòn Ngon, Xanh Mướt Chuẩn Bếp Trưởng"
+    "seoTitle": "Cách Làm Ốc Hương Xào Bơ Tỏi Thơm Ngon"
   },
   "oc-huong-sot-trung-muoi": {
     "cookTime": "18 phút",
@@ -952,6 +952,16 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
     "cookTime": "5 phút",
     "difficulty": "Dễ",
     "seoTitle": "Cách Làm Nước Ép Cam Cà Rốt Thơm Mát Giải Nhiệt"
+  },
+  "chan-ga-sa-tac-rut-xuong": {
+    "cookTime": "15 phút",
+    "difficulty": "Trung bình",
+    "seoTitle": "Cách Làm Chân Gà Sả Tắc Rút Xương Chuẩn Vị"
+  },
+  "sun-ga-rang-muoi-ot": {
+    "cookTime": "15 phút",
+    "difficulty": "Dễ",
+    "seoTitle": "Cách Làm Sụn Gà Rang Muối Ớt Đậm Đà Cay Nồng, Bén Mồi"
   }
 };
 

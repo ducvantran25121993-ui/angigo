@@ -1512,7 +1512,10 @@ export const FoodDiscoveryPage: React.FC<FoodDiscoveryPageProps> = ({
                 ? '2026-12-15T00:00:00+07:00'
                 : selectedRecipeDish.id === 'tra-xoai-macchiato' ||
               selectedRecipeDish.id === 'tra-oi-hong-xi-muoi' ||
-              selectedRecipeDish.id === 'nuoc-ep-cam-ca-rot'
+              selectedRecipeDish.id === 'nuoc-ep-cam-ca-rot' ||
+              selectedRecipeDish.id === 'oc-huong-xao-bo-toi' ||
+              selectedRecipeDish.id === 'chan-ga-sa-tac-rut-xuong' ||
+              selectedRecipeDish.id === 'sun-ga-rang-muoi-ot'
                 ? '2026-12-16T00:00:00+07:00'
                 : selectedRecipeDish.id === 'kem-bo-da-lat' ||
               selectedRecipeDish.id === 'khoai-lang-lac-pho-mai' ||

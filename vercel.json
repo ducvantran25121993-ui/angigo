@@ -2317,12 +2317,72 @@
       "permanent": true
     },
     {
+      "source": "/oc-huong-xao-bo-toi",
+      "destination": "/cach-lam-oc-huong-xao-bo-toi",
+      "permanent": true
+    },
+    {
+      "source": "/oc-huong-xao-bo-toi/",
+      "destination": "/cach-lam-oc-huong-xao-bo-toi",
+      "permanent": true
+    },
+    {
+      "source": "/oc-huong-bo-toi",
+      "destination": "/cach-lam-oc-huong-xao-bo-toi",
+      "permanent": true
+    },
+    {
+      "source": "/oc-huong-bo-toi/",
+      "destination": "/cach-lam-oc-huong-xao-bo-toi",
+      "permanent": true
+    },
+    {
       "source": "/cach-nau-oc-huong-xao-bo-toi",
       "destination": "/cach-lam-oc-huong-xao-bo-toi",
       "permanent": true
     },
     {
       "source": "/cach-nau-oc-huong-xao-bo-toi/",
+      "destination": "/cach-lam-oc-huong-xao-bo-toi",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-oc-huong-bo-toi",
+      "destination": "/cach-lam-oc-huong-xao-bo-toi",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-oc-huong-bo-toi/",
+      "destination": "/cach-lam-oc-huong-xao-bo-toi",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-oc-huong-bo-toi",
+      "destination": "/cach-lam-oc-huong-xao-bo-toi",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-oc-huong-bo-toi/",
+      "destination": "/cach-lam-oc-huong-xao-bo-toi",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-oc-huong-xao-bo-toi-thom-ngon",
+      "destination": "/cach-lam-oc-huong-xao-bo-toi",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-oc-huong-xao-bo-toi-thom-ngon/",
+      "destination": "/cach-lam-oc-huong-xao-bo-toi",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-oc-huong-xao-bo-toi-gion-ngon-xanh-muot-chuan-bep-truong",
+      "destination": "/cach-lam-oc-huong-xao-bo-toi",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-oc-huong-xao-bo-toi-gion-ngon-xanh-muot-chuan-bep-truong/",
       "destination": "/cach-lam-oc-huong-xao-bo-toi",
       "permanent": true
     },
@@ -5554,6 +5614,146 @@
     {
       "source": "/cach-lam-nuoc-ep-cam-ca-rot-thom-mat-giai-nhiet-don-gian-tai-nha/",
       "destination": "/cach-lam-nuoc-ep-cam-ca-rot",
+      "permanent": true
+    },
+    {
+      "source": "/chan-ga-sa-tac-rut-xuong",
+      "destination": "/cach-lam-chan-ga-sa-tac-rut-xuong",
+      "permanent": true
+    },
+    {
+      "source": "/chan-ga-sa-tac-rut-xuong/",
+      "destination": "/cach-lam-chan-ga-sa-tac-rut-xuong",
+      "permanent": true
+    },
+    {
+      "source": "/chan-ga-sa-tac",
+      "destination": "/cach-lam-chan-ga-sa-tac-rut-xuong",
+      "permanent": true
+    },
+    {
+      "source": "/chan-ga-sa-tac/",
+      "destination": "/cach-lam-chan-ga-sa-tac-rut-xuong",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-chan-ga-sa-tac-rut-xuong",
+      "destination": "/cach-lam-chan-ga-sa-tac-rut-xuong",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-chan-ga-sa-tac-rut-xuong/",
+      "destination": "/cach-lam-chan-ga-sa-tac-rut-xuong",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-chan-ga-sa-tac",
+      "destination": "/cach-lam-chan-ga-sa-tac-rut-xuong",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-chan-ga-sa-tac/",
+      "destination": "/cach-lam-chan-ga-sa-tac-rut-xuong",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-chan-ga-sa-tac",
+      "destination": "/cach-lam-chan-ga-sa-tac-rut-xuong",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-chan-ga-sa-tac/",
+      "destination": "/cach-lam-chan-ga-sa-tac-rut-xuong",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-chan-ga-sa-tac-rut-xuong-chuan-vi",
+      "destination": "/cach-lam-chan-ga-sa-tac-rut-xuong",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-chan-ga-sa-tac-rut-xuong-chuan-vi/",
+      "destination": "/cach-lam-chan-ga-sa-tac-rut-xuong",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-chan-ga-sa-tac-dam-da-cay-nong-ben-moi-chuan-quan",
+      "destination": "/cach-lam-chan-ga-sa-tac-rut-xuong",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-chan-ga-sa-tac-dam-da-cay-nong-ben-moi-chuan-quan/",
+      "destination": "/cach-lam-chan-ga-sa-tac-rut-xuong",
+      "permanent": true
+    },
+    {
+      "source": "/sun-ga-rang-muoi-ot",
+      "destination": "/cach-lam-sun-ga-rang-muoi-ot",
+      "permanent": true
+    },
+    {
+      "source": "/sun-ga-rang-muoi-ot/",
+      "destination": "/cach-lam-sun-ga-rang-muoi-ot",
+      "permanent": true
+    },
+    {
+      "source": "/sun-ga-rang-muoi",
+      "destination": "/cach-lam-sun-ga-rang-muoi-ot",
+      "permanent": true
+    },
+    {
+      "source": "/sun-ga-rang-muoi/",
+      "destination": "/cach-lam-sun-ga-rang-muoi-ot",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-sun-ga-rang-muoi-ot",
+      "destination": "/cach-lam-sun-ga-rang-muoi-ot",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-sun-ga-rang-muoi-ot/",
+      "destination": "/cach-lam-sun-ga-rang-muoi-ot",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-sun-ga-rang-muoi",
+      "destination": "/cach-lam-sun-ga-rang-muoi-ot",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-sun-ga-rang-muoi/",
+      "destination": "/cach-lam-sun-ga-rang-muoi-ot",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-sun-ga-rang-muoi",
+      "destination": "/cach-lam-sun-ga-rang-muoi-ot",
+      "permanent": true
+    },
+    {
+      "source": "/cach-nau-sun-ga-rang-muoi/",
+      "destination": "/cach-lam-sun-ga-rang-muoi-ot",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-sun-ga-rang-muoi-ot-dam-da-cay-nong-ben-moi",
+      "destination": "/cach-lam-sun-ga-rang-muoi-ot",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-sun-ga-rang-muoi-ot-dam-da-cay-nong-ben-moi/",
+      "destination": "/cach-lam-sun-ga-rang-muoi-ot",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-sun-ga-rang-muoi-ot-dam-da-cay-nong-ben-moi-chuan-quan",
+      "destination": "/cach-lam-sun-ga-rang-muoi-ot",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-sun-ga-rang-muoi-ot-dam-da-cay-nong-ben-moi-chuan-quan/",
+      "destination": "/cach-lam-sun-ga-rang-muoi-ot",
       "permanent": true
     },
     {

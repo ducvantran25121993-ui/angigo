@@ -1330,6 +1330,9 @@ function normalizePostInternalLinks(post: any): any {
       .replace(/https:\/\/angigio\.com(\/blog)?\/(cach-nau-tra-xoai-macchiato(-kem-cheese)?|cach-(lam|nau)-tra-xoai(-macchiato(-kem-cheese(-thanh-mat-giai-nhiet|-thom-mat-giai-nhiet-don-gian-tai-nha)?)?)?|tra-xoai(-macchiato(-kem-cheese)?)?)(?=[/?#)"'\s<]|$)/gi, "https://angigio.com/cach-lam-tra-xoai-macchiato-kem-cheese")
       .replace(/https:\/\/angigio\.com(\/blog)?\/(cach-nau-tra-oi-hong-xi-muoi|cach-(lam|nau)-tra-oi-hong(-xi-muoi(-(thom-ngon-giai-nhiet|thom-mat-giai-nhiet(-don-gian-tai-nha)?))?)?|tra-oi-hong(-xi-muoi)?)(?=[/?#)"'\s<]|$)/gi, "https://angigio.com/cach-lam-tra-oi-hong-xi-muoi")
       .replace(/https:\/\/angigio\.com(\/blog)?\/(cach-nau-nuoc-ep-cam-ca-rot|cach-(lam|nau)-(nuoc-ep-)?cam-ca-rot(-thom-mat-giai-nhiet(-don-gian-tai-nha)?)?|(nuoc-ep-)?cam-ca-rot)(?=[/?#)"'\s<]|$)/gi, "https://angigio.com/cach-lam-nuoc-ep-cam-ca-rot")
+      .replace(/https:\/\/angigio\.com(\/blog)?\/(cach-nau-oc-huong-xao-bo-toi|cach-(lam|nau)-oc-huong(-xao)?-bo-toi(-(thom-ngon|gion-ngon-xanh-muot-chuan-bep-truong))?|oc-huong(-xao)?-bo-toi)(?=[/?#)"'\s<]|$)/gi, "https://angigio.com/cach-lam-oc-huong-xao-bo-toi")
+      .replace(/https:\/\/angigio\.com(\/blog)?\/(cach-nau-chan-ga-sa-tac-rut-xuong|cach-(lam|nau)-chan-ga-sa-tac(-rut-xuong(-(chuan-vi))?|-dam-da-cay-nong-ben-moi-chuan-quan)?|chan-ga-sa-tac(-rut-xuong)?)(?=[/?#)"'\s<]|$)/gi, "https://angigio.com/cach-lam-chan-ga-sa-tac-rut-xuong")
+      .replace(/https:\/\/angigio\.com(\/blog)?\/(cach-nau-sun-ga-rang-muoi-ot|cach-(lam|nau)-sun-ga-rang-muoi(-ot(-(dam-da-cay-nong-ben-moi(-chuan-quan)?))?)?|sun-ga-rang-muoi(-ot)?)(?=[/?#)"'\s<]|$)/gi, "https://angigio.com/cach-lam-sun-ga-rang-muoi-ot")
       .replace(/\((\/blog)?\/mon-ngon-tu-thit-ba-chi\)/gi, "(/thit-ba-chi-lam-mon-gi-ngon)")
       .replace(/\((\/blog)?\/mon-ngon-tu-thit-bam\)/gi, "(/thit-bam-lam-mon-gi-ngon)")
       .replace(/\((\/blog)?\/cach-nau-com-bo-xao-can-toi\)/gi, "(/cach-lam-com-bo-xao-can-toi)")
@@ -1362,6 +1365,9 @@ function normalizePostInternalLinks(post: any): any {
       .replace(/\((\/blog)?\/(cach-nau-tra-xoai-macchiato(-kem-cheese)?|cach-(lam|nau)-tra-xoai(-macchiato(-kem-cheese(-thanh-mat-giai-nhiet|-thom-mat-giai-nhiet-don-gian-tai-nha)?)?)?|tra-xoai(-macchiato(-kem-cheese)?)?)\)/gi, "(/cach-lam-tra-xoai-macchiato-kem-cheese)")
       .replace(/\((\/blog)?\/(cach-nau-tra-oi-hong-xi-muoi|cach-(lam|nau)-tra-oi-hong(-xi-muoi(-(thom-ngon-giai-nhiet|thom-mat-giai-nhiet(-don-gian-tai-nha)?))?)?|tra-oi-hong(-xi-muoi)?)\)/gi, "(/cach-lam-tra-oi-hong-xi-muoi)")
       .replace(/\((\/blog)?\/(cach-nau-nuoc-ep-cam-ca-rot|cach-(lam|nau)-(nuoc-ep-)?cam-ca-rot(-thom-mat-giai-nhiet(-don-gian-tai-nha)?)?|(nuoc-ep-)?cam-ca-rot)\)/gi, "(/cach-lam-nuoc-ep-cam-ca-rot)")
+      .replace(/\((\/blog)?\/(cach-nau-oc-huong-xao-bo-toi|cach-(lam|nau)-oc-huong(-xao)?-bo-toi(-(thom-ngon|gion-ngon-xanh-muot-chuan-bep-truong))?|oc-huong(-xao)?-bo-toi)\)/gi, "(/cach-lam-oc-huong-xao-bo-toi)")
+      .replace(/\((\/blog)?\/(cach-nau-chan-ga-sa-tac-rut-xuong|cach-(lam|nau)-chan-ga-sa-tac(-rut-xuong(-(chuan-vi))?|-dam-da-cay-nong-ben-moi-chuan-quan)?|chan-ga-sa-tac(-rut-xuong)?)\)/gi, "(/cach-lam-chan-ga-sa-tac-rut-xuong)")
+      .replace(/\((\/blog)?\/(cach-nau-sun-ga-rang-muoi-ot|cach-(lam|nau)-sun-ga-rang-muoi(-ot(-(dam-da-cay-nong-ben-moi(-chuan-quan)?))?)?|sun-ga-rang-muoi(-ot)?)\)/gi, "(/cach-lam-sun-ga-rang-muoi-ot)")
       .replace(/href="(\/blog)?\/mon-ngon-tu-thit-ba-chi"/gi, 'href="/thit-ba-chi-lam-mon-gi-ngon"')
       .replace(/href="(\/blog)?\/mon-ngon-tu-thit-bam"/gi, 'href="/thit-bam-lam-mon-gi-ngon"')
       .replace(/href="(\/blog)?\/cach-nau-com-bo-xao-can-toi"/gi, 'href="/cach-lam-com-bo-xao-can-toi"')
@@ -1393,7 +1399,10 @@ function normalizePostInternalLinks(post: any): any {
       .replace(/href="(\/blog)?\/(cach-nau-tra-vai-lai|cach-(lam|nau)-tra-vai(-lai-thom-mat-giai-nhiet(-don-gian-tai-nha)?)?|tra-vai(-lai)?)"/gi, 'href="/cach-lam-tra-vai-lai"')
       .replace(/href="(\/blog)?\/(cach-nau-tra-xoai-macchiato(-kem-cheese)?|cach-(lam|nau)-tra-xoai(-macchiato(-kem-cheese(-thanh-mat-giai-nhiet|-thom-mat-giai-nhiet-don-gian-tai-nha)?)?)?|tra-xoai(-macchiato(-kem-cheese)?)?)"/gi, 'href="/cach-lam-tra-xoai-macchiato-kem-cheese"')
       .replace(/href="(\/blog)?\/(cach-nau-tra-oi-hong-xi-muoi|cach-(lam|nau)-tra-oi-hong(-xi-muoi(-(thom-ngon-giai-nhiet|thom-mat-giai-nhiet(-don-gian-tai-nha)?))?)?|tra-oi-hong(-xi-muoi)?)"/gi, 'href="/cach-lam-tra-oi-hong-xi-muoi"')
-      .replace(/href="(\/blog)?\/(cach-nau-nuoc-ep-cam-ca-rot|cach-(lam|nau)-(nuoc-ep-)?cam-ca-rot(-thom-mat-giai-nhiet(-don-gian-tai-nha)?)?|(nuoc-ep-)?cam-ca-rot)"/gi, 'href="/cach-lam-nuoc-ep-cam-ca-rot"');
+      .replace(/href="(\/blog)?\/(cach-nau-nuoc-ep-cam-ca-rot|cach-(lam|nau)-(nuoc-ep-)?cam-ca-rot(-thom-mat-giai-nhiet(-don-gian-tai-nha)?)?|(nuoc-ep-)?cam-ca-rot)"/gi, 'href="/cach-lam-nuoc-ep-cam-ca-rot"')
+      .replace(/href="(\/blog)?\/(cach-nau-oc-huong-xao-bo-toi|cach-(lam|nau)-oc-huong(-xao)?-bo-toi(-(thom-ngon|gion-ngon-xanh-muot-chuan-bep-truong))?|oc-huong(-xao)?-bo-toi)"/gi, 'href="/cach-lam-oc-huong-xao-bo-toi"')
+      .replace(/href="(\/blog)?\/(cach-nau-chan-ga-sa-tac-rut-xuong|cach-(lam|nau)-chan-ga-sa-tac(-rut-xuong(-(chuan-vi))?|-dam-da-cay-nong-ben-moi-chuan-quan)?|chan-ga-sa-tac(-rut-xuong)?)"/gi, 'href="/cach-lam-chan-ga-sa-tac-rut-xuong"')
+      .replace(/href="(\/blog)?\/(cach-nau-sun-ga-rang-muoi-ot|cach-(lam|nau)-sun-ga-rang-muoi(-ot(-(dam-da-cay-nong-ben-moi(-chuan-quan)?))?)?|sun-ga-rang-muoi(-ot)?)"/gi, 'href="/cach-lam-sun-ga-rang-muoi-ot"');
 
   const next = { ...post };
   if (typeof next.content === "string") next.content = rewriteText(next.content);
@@ -4408,8 +4417,20 @@ async function startServer() {
 
   // 301 Permanent Redirect for oc huong xao bo toi
   app.get([
+    "/oc-huong-xao-bo-toi",
+    "/oc-huong-xao-bo-toi/",
+    "/oc-huong-bo-toi",
+    "/oc-huong-bo-toi/",
     "/cach-nau-oc-huong-xao-bo-toi",
     "/cach-nau-oc-huong-xao-bo-toi/",
+    "/cach-lam-oc-huong-bo-toi",
+    "/cach-lam-oc-huong-bo-toi/",
+    "/cach-nau-oc-huong-bo-toi",
+    "/cach-nau-oc-huong-bo-toi/",
+    "/cach-lam-oc-huong-xao-bo-toi-thom-ngon",
+    "/cach-lam-oc-huong-xao-bo-toi-thom-ngon/",
+    "/cach-lam-oc-huong-xao-bo-toi-gion-ngon-xanh-muot-chuan-bep-truong",
+    "/cach-lam-oc-huong-xao-bo-toi-gion-ngon-xanh-muot-chuan-bep-truong/",
   ], (_req, res) => {
     return res.redirect(301, "/cach-lam-oc-huong-xao-bo-toi");
   });
@@ -5214,6 +5235,46 @@ async function startServer() {
     "/cach-lam-nuoc-ep-cam-ca-rot-thom-mat-giai-nhiet-don-gian-tai-nha/",
   ], (_req, res) => {
     return res.redirect(301, "/cach-lam-nuoc-ep-cam-ca-rot");
+  });
+
+  // 301 Permanent Redirect for chan ga sa tac rut xuong
+  app.get([
+    "/chan-ga-sa-tac-rut-xuong",
+    "/chan-ga-sa-tac-rut-xuong/",
+    "/chan-ga-sa-tac",
+    "/chan-ga-sa-tac/",
+    "/cach-nau-chan-ga-sa-tac-rut-xuong",
+    "/cach-nau-chan-ga-sa-tac-rut-xuong/",
+    "/cach-lam-chan-ga-sa-tac",
+    "/cach-lam-chan-ga-sa-tac/",
+    "/cach-nau-chan-ga-sa-tac",
+    "/cach-nau-chan-ga-sa-tac/",
+    "/cach-lam-chan-ga-sa-tac-rut-xuong-chuan-vi",
+    "/cach-lam-chan-ga-sa-tac-rut-xuong-chuan-vi/",
+    "/cach-lam-chan-ga-sa-tac-dam-da-cay-nong-ben-moi-chuan-quan",
+    "/cach-lam-chan-ga-sa-tac-dam-da-cay-nong-ben-moi-chuan-quan/",
+  ], (_req, res) => {
+    return res.redirect(301, "/cach-lam-chan-ga-sa-tac-rut-xuong");
+  });
+
+  // 301 Permanent Redirect for sun ga rang muoi ot
+  app.get([
+    "/sun-ga-rang-muoi-ot",
+    "/sun-ga-rang-muoi-ot/",
+    "/sun-ga-rang-muoi",
+    "/sun-ga-rang-muoi/",
+    "/cach-nau-sun-ga-rang-muoi-ot",
+    "/cach-nau-sun-ga-rang-muoi-ot/",
+    "/cach-lam-sun-ga-rang-muoi",
+    "/cach-lam-sun-ga-rang-muoi/",
+    "/cach-nau-sun-ga-rang-muoi",
+    "/cach-nau-sun-ga-rang-muoi/",
+    "/cach-lam-sun-ga-rang-muoi-ot-dam-da-cay-nong-ben-moi",
+    "/cach-lam-sun-ga-rang-muoi-ot-dam-da-cay-nong-ben-moi/",
+    "/cach-lam-sun-ga-rang-muoi-ot-dam-da-cay-nong-ben-moi-chuan-quan",
+    "/cach-lam-sun-ga-rang-muoi-ot-dam-da-cay-nong-ben-moi-chuan-quan/",
+  ], (_req, res) => {
+    return res.redirect(301, "/cach-lam-sun-ga-rang-muoi-ot");
   });
 
   // 301 Permanent Redirect for bun mam mien tay

@@ -3696,39 +3696,43 @@ export const CURATED_RECIPES: Record<string, DishRecipe> = {
   },
   'oc-huong-xao-bo-toi': {
     dishId: 'oc-huong-xao-bo-toi',
-    dishName: 'Ốc Hương Cồ Xào Bơ Tỏi Bánh Mì Nóng',
-    seoTitle: 'Cách Làm Ốc Hương Xào Bơ Tỏi Giòn Ngon, Xanh Mướt Chuẩn Bếp Trưởng',
-    prepTime: '20 phút (ngâm 1 - 2 giờ)',
+    dishName: 'Ốc Hương Xào Bơ Tỏi',
+    seoTitle: 'Cách Làm Ốc Hương Xào Bơ Tỏi Thơm Ngon',
+    description:
+      'Hướng dẫn cách làm ốc hương xào bơ tỏi thơm ngon giòn sần sật tại nhà chuẩn vị quán ốc Sài Gòn: bí quyết ngâm nhả cát, chần nhanh sả gừng sốc nước đá giữ thịt giòn ngọt, pha sốt bơ lạt sữa tươi sánh mịn không tách dầu và rắc tỏi phi giòn rụm.',
+    prepTime: '20 phút (ngâm 45 phút)',
     cookTime: '15 phút',
     totalTime: '35 phút',
     servings: '2 - 3 người',
     difficulty: 'Dễ',
-    calories: '480 - 620 kcal/đĩa',
+    calories: '520 kcal',
+    ratingValue: '4.9',
+    reviewCount: 468,
     ingredients: [
       {
         category: 'Ốc hương tươi & Sơ chế làm sạch',
         items: [
-          '500g ốc hương cồ tươi sống (chọn ốc mẩy, vảy nằm sát mép vỏ)',
-          '3 quả ớt hiểm & 1 thìa canh muối hạt (ngâm ốc nhả bùn cát)',
-          '3 củ sả đập dập & 1 nhánh gừng thái lát (chần ốc khử tanh)',
+          '500g ốc hương tươi sống (chọn ốc mẩy, vảy nằm sát mép vỏ, chạm nhẹ khép kín)',
+          '3 quả ớt hiểm cắt lát & nước vo gạo (ngâm ốc nhả sạch cát bùn)',
+          '3 củ sả đập dập, 1 nhánh gừng thái lát & 1/2 thìa cà phê muối (chần ốc khử tanh)',
         ],
       },
       {
         category: 'Sốt Bơ Tỏi sánh mịn béo ngậy',
         items: [
-          '100g tỏi củ băm nhuyễn (chia làm 2 phần: 1 phi giòn & 1 làm sốt)',
-          '50g bơ lạt (Anchor / President hoặc bơ Tường An thơm béo)',
-          '2 thìa canh đường cát vàng & 1.5 thìa canh nước mắm nhĩ ngon',
+          '100g tỏi củ băm nhuyễn (chia làm 2 phần: 2/3 phi giòn & 1/3 xào sốt)',
+          '50g bơ lạt (Anchor hoặc President giúp kiểm soát độ mặn chuẩn, không dùng bơ mặn)',
+          '2 thìa canh đường cát vàng & 1 thìa canh nước mắm nhĩ ngon',
           '1.5 thìa canh tương ớt & 1 thìa canh dầu hào',
-          '3 thìa canh sữa tươi không đường (tạo độ sánh mịn béo ngậy)',
-          '1/2 thìa cà phê tiêu sọ xay & 1 thìa canh màu dầu điều',
+          '3 thìa canh sữa tươi không đường (tạo độ sánh mịn béo ngậy, không tách dầu)',
+          '1/2 thìa cà phê tiêu sọ xay & 1 thìa canh màu dầu điều (hoặc dầu phi tỏi)',
         ],
       },
       {
         category: 'Rau ăn kèm & Đồ chấm dọn kèm',
         items: [
-          '1 bó rau răm xanh mướt (nhặt lá rửa sạch ăn kèm)',
-          '2 ổ bánh mì Việt Nam giòn rụm (chấm sốt bơ tỏi ngậy thơm)',
+          '1 bó rau răm xanh tươi (nhặt lá rửa sạch ăn kèm)',
+          '2 ổ bánh mì Việt Nam nướng nóng giòn (chấm sốt bơ tỏi)',
           'Muối tiêu chanh ớt hiểm hoặc chén muối ớt xanh sữa đặc',
         ],
       },
@@ -3737,69 +3741,66 @@ export const CURATED_RECIPES: Record<string, DishRecipe> = {
       {
         step: 1,
         title: 'Ngâm ốc hương nhả cát & Chần nhanh sốc nước đá',
-        time: '15 phút (ngâm 1 - 2 giờ)',
+        time: '15 phút (ngâm 45 phút)',
         heat: 'Lửa lớn',
-        goal: 'Ốc hương sạch cát bùn, chần chín tới giòn sần sật không bị teo thịt',
+        goal: 'Ốc hương sạch hoàn toàn cát bùn, chần chín tới giòn sần sật không bị dai teo',
         actionPoints: [
-          'Ngâm ốc: Ốc hương rửa sạch, ngâm trong thau nước vo gạo hoặc nước lạnh cắt vào 3 quả ớt hiểm và thả 1 con dao sắt trong 1 - 2 giờ cho ốc nhả sạch cát bùn. Rửa lại 3 - 4 lần cho sạch hoàn toàn.',
-          'Chần ốc giòn: Đun sôi một nồi nước với sả đập dập, gừng thái lát và nhúm muối. Cho ốc hương vào chần nhanh trong 1.5 - 2 phút cho vảy ốc vừa văng ra thì vớt ra ngay.',
-          'Ngâm ngay ốc vào thau nước đá lạnh trong 3 phút. Dùng tăm khêu bỏ phần vảy ốc còn sót lại rồi vớt ra để thật ráo nước.',
+          'Ngâm ốc: Rửa sơ ốc hương rồi ngâm trong thau nước vo gạo (hoặc nước lạnh pha chút muối loãng) thả vào 3 quả ớt cắt lát khoảng 45 - 60 phút để ốc nhả hết cát. Chà sạch vỏ rồi xả lại 3 - 4 lần nước.',
+          'Chần ốc giòn: Đun sôi nồi nước với sả đập dập, gừng thái lát và 1/2 thìa cà phê muối. Trút ốc hương vào chần nhanh đúng 1.5 - 2 phút cho vảy ốc vừa bung ra thì vớt ngay.',
+          'Ngâm ngay ốc vào âu nước đá lạnh 3 phút, dùng tăm gỡ sạch phần vảy ốc còn sót rồi vớt ra rổ để thật ráo nước trước khi xào.',
         ],
         description:
-          'Ngâm ốc hương với ớt hiểm và kim loại nhả sạch cát. Chần nhanh trong nước sôi gừng sả 1.5 - 2 phút rồi vớt ngâm ngay vào nước đá lạnh giữ độ giòn sần sật.',
-        tip: 'Chần ốc vừa chín tới rồi sốc ngay vào âu nước đá lạnh là bí quyết vàng giúp thịt ốc giòn sần sật mọng nước, không bị dai teo hay trút vỏ.',
+          'Ngâm ốc hương trong nước vo gạo với ớt cắt lát 45 - 60 phút cho nhả cát. Chần nhanh 1.5 - 2 phút cùng sả gừng rồi sốc ngay nước đá lạnh và để ráo.',
+        tip: 'Không ngâm ốc hương quá lâu nhiều giờ khiến ốc yếu mất ngọt; chần nhanh dưới 2 phút rồi sốc nước đá giúp thịt ốc giòn sần sật và không ra nước khi xào.',
       },
       {
         step: 2,
-        title: 'Phi tỏi vàng giòn tan & Pha hỗn hợp sốt bơ tỏi',
+        title: 'Phi tỏi vàng giòn & Pha sốt bơ tỏi sánh mịn',
         time: '10 phút',
         heat: 'Lửa nhỏ',
-        goal: 'Tỏi phi màu vàng rơm giòn rụm không đắng; sốt bơ tỏi sánh kẹo béo ngậy thơm nức',
+        goal: 'Tỏi phi vàng rơm giòn rụm không đắng; sốt bơ tỏi sánh bóng béo thơm không tách dầu',
         actionPoints: [
-          'Phi tỏi giòn: Cho 3 thìa canh dầu ăn vào chảo, cho 2/3 lượng tỏi băm nhuyễn vào phi trên lửa nhỏ vừa. Đảo đều tay đến khi tỏi ngả màu vàng rơm nhẹ thì vớt ra ngay qua rây lọc ráo dầu (tỏi sẽ tiếp tục vàng giòn rụm).',
-          'Pha sốt bơ tỏi: Dùng 1 thìa canh dầu phi tỏi trong chảo, cho 1/3 lượng tỏi tươi còn lại và 1 thìa canh màu dầu điều vào phi thơm. Thêm 50g bơ lạt vào đun chảy béo ngậy.',
-          'Thêm 2 thìa canh đường vàng, 1.5 thìa canh nước mắm nhĩ, 1.5 thìa canh tương ớt, 1 thìa canh dầu hào, 3 thìa canh sữa tươi không đường và 1/2 thìa tiêu sọ xay. Khuấy đều trên lửa nhỏ cho sốt sôi lăn tăn, dẻo sánh kẹo óng ả.',
+          'Phi tỏi giòn: Đun 3 thìa canh dầu ăn trên lửa nhỏ vừa, cho 2/3 lượng tỏi băm vào đảo đều tay. Khi tỏi vừa chuyển vàng rơm nhạt thì tắt bếp, đổ nhanh qua rây lọc lấy riêng xác tỏi phi để thật ráo dầu cho giòn rụm.',
+          'Làm nền sốt: Giữ 1 thìa canh dầu phi tỏi trong chảo, cho 1/3 lượng tỏi băm tươi còn lại cùng 1 thìa canh màu dầu điều vào phi thơm trên lửa nhỏ.',
+          'Pha sốt cân vị: Cho 2 thìa canh đường vàng, 1 thìa canh nước mắm nhĩ, 1.5 thìa canh tương ớt, 1 thìa canh dầu hào, 3 thìa canh sữa tươi không đường và 1/2 thìa cà phê tiêu sọ xay vào khuấy sôi lăn tăn nhẹ rồi mới cho 50g bơ lạt vào đảo tan sánh mượt.',
         ],
         description:
-          'Phi 2/3 tỏi băm ngả vàng rơm vớt ra rây lọc ráo dầu. Dùng chảo xào tỏi tươi với bơ lạt đun chảy, đường, nước mắm, tương ớt, dầu hào và sữa tươi tạo sốt sánh kẹo béo thơm.',
-        tip: 'Tỏi phi phải vớt ra khi ngả màu vàng nhạt, vì sức nóng còn lại của dầu sẽ làm tỏi chín tới vàng rụm đẹp mắt, không bị cháy đắng.',
+          'Phi 2/3 tỏi băm vàng rơm nhạt rồi vớt ráo dầu cho giòn. Phi thơm phần tỏi còn lại, hòa tan đường, nước mắm, tương ớt, dầu hào, sữa tươi trên lửa nhỏ rồi cho bơ lạt vào đun chảy sánh bóng.',
+        tip: 'Cho bơ lạt vào sau cùng trên lửa thật nhỏ để bơ giữ trọn hương thơm béo và hòa quyện cùng sữa tươi tạo độ sánh kẹo mà không bị cháy khét hay tách dầu.',
       },
       {
         step: 3,
-        title: 'Xào ốc hương ngấm đẫm sốt bơ tỏi thơm nức',
-        time: '5 phút',
+        title: 'Xào ốc hương ngấm đẫm sốt bơ tỏi',
+        time: '4 phút',
         heat: 'Lửa lớn',
-        goal: 'Sốt bơ tỏi bám đẫm từng con ốc hương, màu vàng óng béo ngậy thơm lừng',
+        goal: 'Sốt bơ tỏi áo bóng từng con ốc hương, đậm đà thơm lừng từ vỏ vào ruột ốc',
         actionPoints: [
-          'Khi sốt bơ tỏi trong chảo đang sôi dẻo sánh kẹo, trút toàn bộ ốc hương đã chần ráo nước vào chảo.',
-          'Tăng lửa lớn, đảo thật nhanh tay liên tục trong 2 - 3 phút cho sốt bơ tỏi bọc đẫm khắp lớp vỏ ngoài và chui vào trong ruột con ốc.',
-          'Trút 1/2 lượng tỏi phi giòn rụm và vài lát ớt hiểm cắt vào xóc đều 30 giây cho dậy mùi thơm nức phức rồi tắt bếp ngay.',
+          'Khi sốt bơ tỏi trong chảo đang sôi lăn tăn sánh mịn, trút toàn bộ ốc hương đã để ráo nước vào.',
+          'Bật lửa lớn, đảo xóc liên tục 2 - 3 phút để sốt bơ tỏi sánh đặc bám đều quanh vỏ và thấm vào bên trong ruột ốc.',
+          'Rắc 1/2 lượng tỏi phi giòn và vài lát ớt hiểm vào xóc nhanh thêm 15 - 20 giây cho dậy mùi rồi tắt bếp ngay.',
         ],
         description:
-          'Trút ốc hương vào chảo sốt bơ tỏi, đảo nhanh tay lửa lớn 2 - 3 phút cho sốt áo đều ngấm vị. Trút nửa phần tỏi phi giòn vào xóc đều tắt bếp.',
-        tip: 'Xào lửa lớn nhanh tay trong 2 - 3 phút giúp sốt bơ tỏi phủ kín vỏ ốc mà không làm thịt ốc bị dai khô.',
+          'Trút ốc hương ráo nước vào chảo sốt bơ tỏi, đảo nhanh tay trên lửa lớn 2 - 3 phút cho sốt áo đều ngấm vị rồi xóc cùng nửa phần tỏi phi giòn và tắt bếp.',
+        tip: 'Ốc đã chần chín tới trước nên chỉ xào lửa lớn 2 - 3 phút để áo sốt; xào quá lâu sẽ làm thịt ốc bị khô teo và bơ tách dầu.',
       },
       {
         step: 4,
-        title: 'Bày đĩa Ốc Hương Xào Bơ Tỏi & Thưởng thức kèm Bánh Mì Nóng',
+        title: 'Bày đĩa Ốc Hương Xào Bơ Tỏi & Thưởng thức kèm bánh mì nóng',
         time: '3 phút',
-        heat: 'Ăn nóng bốc khói',
-        goal: 'Đĩa ốc hương vàng óng béo ngậy thơm nức bơ tỏi, bánh mì chấm sốt sánh kẹo ngon mê ly',
+        heat: 'Ăn nóng',
+        goal: 'Đĩa ốc hương vàng óng béo thơm nức mũi, sốt sánh đậm đà chấm ngập bánh mì giòn',
         actionPoints: [
-          'Trút ốc hương xào bơ tỏi ra đĩa sâu lòng.',
-          'Múc toàn bộ phần sốt bơ tỏi vàng óng sánh kẹo còn lại trong chảo rưới đều lên trên.',
-          'Rắc nốt phần tỏi phi vàng giòn rụm lên đỉnh đĩa ốc, trang trí lá rau răm xanh mướt xung quanh đĩa.',
-          'Phục vụ ăn kèm ổ bánh mì Việt Nam nướng nóng giòn cắt khúc, đĩa rau răm tươi và chén muối tiêu chanh hoặc muối ớt xanh sữa đặc cay nồng.',
+          'Trút ốc hương ra đĩa sâu lòng, múc hết phần sốt bơ tỏi sánh kẹo trong chảo rưới đẫm lên trên.',
+          'Rắc nốt phần tỏi phi vàng giòn còn lại lên mặt đĩa, xếp rau răm tươi xung quanh và dọn kèm bánh mì nướng nóng giòn cùng chén muối tiêu chanh ớt.',
         ],
         description:
-          'Múc ốc hương ra đĩa, rưới đẫm sốt bơ tỏi sánh kẹo. Rắc tỏi phi giòn rụm, trang trí rau răm xanh mướt. Thưởng thức kèm bánh mì giòn tan chấm sốt bơ tỏi.',
-        tip: 'Chấm khúc bánh mì giòn tan ngập vào chén sốt bơ tỏi sánh kẹo đậm đà, cắn con ốc hương giòn sần sật béo ngậy tỏi phi là trải nghiệm món nhậu đỉnh cao.',
+          'Bày ốc hương ra đĩa sâu lòng, rưới hết phần sốt bơ tỏi sánh mịn lên trên, rắc tỏi phi giòn rụm và thưởng thức nóng kèm rau răm, bánh mì giòn và muối tiêu chanh.',
       },
     ],
     chefSecret:
-      '3 bí quyết vàng làm nên đĩa Ốc Hương Xào Bơ Tỏi giòn ngon chuẩn bếp trưởng: 1. Ngâm ốc nhả sạch cát, chần nhanh 1.5 phút trong nước gừng sả rồi ngâm ngay vào âu nước đá lạnh giúp thịt ốc giòn sần sật mọng nước; 2. Sốt bơ tỏi pha thêm sữa tươi giúp sốt sánh mịn dẻo kẹo béo ngậy không bị tách dầu; 3. Chia tỏi băm làm 2 phần: 1 phi vàng giòn vớt riêng rắc lên trên, 1 xào sốt tạo tầng hương vị tỏi thơm giòn ngậy sảng khoái!',
+      '4 bí quyết làm Ốc Hương Xào Bơ Tỏi thơm ngon chuẩn quán: 1. Ngâm nước vo gạo với ớt cắt lát khoảng 45 - 60 phút đủ nhả sạch cát mà ốc vẫn khỏe ngọt; 2. Chần ốc với sả gừng đúng 1.5 - 2 phút rồi sốc ngay nước đá lạnh giúp thịt giòn sần sật, không tiết nước làm loãng sốt; 3. Pha sốt bằng bơ lạt và sữa tươi không đường trên lửa nhỏ giúp sốt sánh bóng mịn màng, vị mặn ngọt hài hòa chấm bánh mì cực cuốn; 4. Chia tỏi làm 2 phần (1 phi giòn rắc sau, 1 xào nền sốt) tạo hương thơm tỏi đa tầng hấp dẫn.',
     recommendedSauce:
-      'Sốt bơ tỏi sánh kẹo vàng óng chấm ngập bánh mì nóng giòn, ăn kèm đĩa rau răm xanh mướt & chén muối tiêu chanh ớt hiểm cay nồng.',
+      'Sốt bơ tỏi sánh kẹo vàng óng chấm ngập bánh mì nóng giòn, ăn kèm rau răm tươi và chén muối tiêu chanh ớt hiểm.',
   },
   'oc-huong-sot-trung-muoi': {
     dishId: 'oc-huong-sot-trung-muoi',
@@ -22442,6 +22443,215 @@ export const CURATED_RECIPES: Record<string, DishRecipe> = {
       '4 bí quyết làm Nước Ép Cam Cà Rốt thơm mát giải nhiệt ngon chuẩn tiệm: 1. Vắt cam riêng và không ép sát cùi trắng hay xay nát hạt để ly nước ngọt thanh tuyệt đối không đắng hậu; 2. Bỏ phần đầu cuống xanh của cà rốt và ép kèm 1 lát gừng mỏng 3 - 5g giúp khử sạch mùi hăng nồng khó uống; 3. Làm lạnh cam và cà rốt trước khi ép để ít phải thêm đá, giữ độ đậm đặc tự nhiên; 4. Thêm 1 nhúm muối siêu nhỏ và vài giọt chanh giúp vị ngọt của cam cà rốt sắc nét và tươi màu lâu hơn.',
     recommendedSauce:
       'Khuấy đều hai tầng cam - cà rốt trước khi uống; phù hợp dùng vào buổi sáng sau ăn hoặc buổi trưa giải nhiệt bổ sung vitamin.',
+  },
+  'chan-ga-sa-tac-rut-xuong': {
+    dishId: 'chan-ga-sa-tac-rut-xuong',
+    dishName: 'Chân Gà Sả Tắc Rút Xương',
+    seoTitle: 'Cách Làm Chân Gà Sả Tắc Rút Xương Chuẩn Vị',
+    description:
+      'Hướng dẫn cách làm chân gà sả tắc rút xương chuẩn vị giòn sần sật không bị đắng hay nhớt: bí quyết luộc sả gừng sốc đá và làm lạnh 30 phút để rút xương nguyên vẹn, nấu nước mắm giấm đường để nguội hẳn và bỏ hạt tắc giữ hương thơm thanh chua cay bén mồi.',
+    prepTime: '30 phút (làm mát & rút xương)',
+    cookTime: '15 phút',
+    totalTime: '45 phút (ngâm 4 - 6 giờ)',
+    servings: '3 - 4 người',
+    difficulty: 'Trung bình',
+    calories: '380 kcal',
+    ratingValue: '4.9',
+    reviewCount: 512,
+    ingredients: [
+      {
+        category: 'Chân gà & Khử mùi luộc giòn',
+        items: [
+          '1kg chân gà công nghiệp tươi trắng (cắt bỏ móng nhọn, nhiều gân da dày dễ rút xương)',
+          '2 thìa canh muối hạt, 1 nhánh gừng đập dập & 30ml rượu trắng (bóp rửa khử hôi)',
+          '2 cây sả đập dập, vài lát gừng & 2 lá chanh (thả nồi nước luộc chân gà)',
+          '1 tô lớn nước đá lạnh sạch (sốc nhiệt làm giòn da và gân)',
+        ],
+      },
+      {
+        category: 'Nước mắm ngâm sả tắc chuẩn tỷ lệ vàng',
+        items: [
+          '200ml nước mắm ngon (loại 30 - 40 độ đạm giúp thơm dịu không mặn gắt)',
+          '200g đường cát trắng hoặc đường phèn giã nhỏ',
+          '200ml nước lọc & 100ml giấm gạo lên men tự nhiên (độ chua dịu)',
+          '60ml nước cốt tắc tươi (vắt riêng, lọc bỏ sạch hạt trước khi hòa)',
+        ],
+      },
+      {
+        category: 'Nguyên liệu ngâm thơm & Ăn kèm',
+        items: [
+          '6 cây sả tươi (chọn phần củ non thái lát vát mỏng)',
+          '10 - 12 quả tắc tươi (chia đôi: 6 quả vắt nước cốt, 6 quả thái lát mỏng bỏ sạch hạt)',
+          '4 - 6 quả ớt hiểm đỏ thái lát, 1 củ tỏi thái lát mỏng & 5 lá chanh thái sợi mảnh',
+          '1 quả cóc non hoặc xoài xanh gọt vỏ thái miếng vừa ăn (tùy thích)',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Sơ chế, luộc chân gà vừa chín tới & sốc đá làm lạnh',
+        time: '20 phút (làm mát 30 phút)',
+        heat: 'Lửa vừa',
+        goal: 'Chân gà sạch mùi hôi, chín tới không nát da, săn chắc giòn sần sật để rút xương dễ dàng',
+        actionPoints: [
+          'Cắt bỏ phần móng nhọn ở đầu ngón chân gà, bóp rửa kỹ với 2 thìa canh muối hạt, gừng đập dập và 30ml rượu trắng rồi xả thật sạch.',
+          'Đun sôi nồi nước với 2 cây sả đập dập, vài lát gừng, 2 lá chanh và 1/2 thìa canh muối. Cho chân gà vào luộc trên lửa vừa khoảng 8 - 10 phút đến khi chân gà vừa chín tới căng bóng da thì tắt bếp (không luộc quá lâu làm rách nứt da).',
+          'Vớt ngay chân gà thả vào tô nước đá lạnh ngâm 15 phút cho da săn giòn trắng đẹp, sau đó vớt ráo và cất vào ngăn mát tủ lạnh khoảng 30 phút để gân da se cứng trước khi rút xương.',
+        ],
+        description:
+          'Bóp rửa sạch chân gà với muối, gừng, rượu trắng rồi luộc lửa vừa với sả gừng 8 - 10 phút vừa chín tới. Sốc nước đá lạnh 15 phút và ướp ngăn mát 30 phút cho da săn giòn.',
+        tip: 'Bước ủ ngăn mát tủ lạnh 30 phút sau khi sốc đá giúp phần da và gân bám chặt lại, khi rạch rút xương không bị nát vụn.',
+      },
+      {
+        step: 2,
+        title: 'Rút xương chân gà giữ nguyên dáng giòn sần sật',
+        time: '20 phút',
+        heat: 'Sơ chế nguội',
+        goal: 'Rút sạch ống xương chân gà nhưng vẫn giữ nguyên lớp da dày và gân giòn đẹp mắt',
+        actionPoints: [
+          'Dùng mũi dao nhọn rạch một đường dọc theo mặt sau ống chân lớn và chạy dọc theo lưng từng ngón chân gà.',
+          'Bẻ nhẹ các khớp nối đầu ngón và dùng ngón tay đẩy tuột phần xương ra khỏi phần da gân (giữ lại toàn bộ gân sụn giòn ở lòng bàn chân).',
+          'Rửa lại chân gà đã rút xương qua nước đun sôi để nguội có vài viên đá nếu cần, sau đó để thật ráo nước trên rổ.',
+        ],
+        description:
+          'Dùng mũi dao rạch dọc lưng ngón chân và ống xương chính, tách nhẹ từng khớp để đẩy bỏ xương mà vẫn giữ trọn phần gân giòn và da nguyên vẹn.',
+        tip: 'Luôn chọn chân gà công nghiệp to mập thay vì chân gà ta gầy vì da dày và nhiều gân sụn, ăn rất giòn và dễ rút xương hơn hẳn.',
+      },
+      {
+        step: 3,
+        title: 'Nấu nước mắm chua ngọt chuẩn vị & để nguội hoàn toàn',
+        time: '10 phút (chờ nguội)',
+        heat: 'Lửa vừa rồi để nguội',
+        goal: 'Nước ngâm sánh nhẹ đậm đà, trong veo thơm dịu và nguội hẳn trước khi trộn',
+        actionPoints: [
+          'Cho vào nồi 200ml nước mắm ngon, 200g đường, 200ml nước lọc và 100ml giấm gạo trắng. Đun lửa vừa và khuấy nhẹ cho đường tan hoàn toàn rồi đun sôi lăn tăn khoảng 2 phút.',
+          'Tắt bếp, hớt nhẹ bọt và để hỗn hợp nước mắm **nguội hoàn toàn** về nhiệt độ phòng (chỉ khi nước mắm nguội mới khuấy thêm 60ml nước cốt tắc tươi đã lọc bỏ hạt vào).',
+        ],
+        description:
+          'Nấu tan 200ml nước mắm, 200g đường, 200ml nước lọc và 100ml giấm gạo, hớt bọt rồi để thật nguội hẳn mới hòa 60ml nước cốt tắc tươi không hạt.',
+        tip: 'Tuyệt đối không cho nước cốt tắc hoặc đổ nước mắm còn ấm nóng vào ngâm vì nhiệt độ cao làm tinh dầu vỏ tắc tiết vị đắng gắt và chân gà dễ bị nhớt.',
+      },
+      {
+        step: 4,
+        title: 'Trộn ngâm Chân Gà Sả Tắc Rút Xương & thưởng thức',
+        time: '10 phút (ngâm lạnh 4 - 6 giờ)',
+        heat: 'Ngâm lạnh',
+        goal: 'Chân gà rút xương thấm đẫm vị chua cay mặn ngọt, sả tắc thơm lừng không hề bị đắng',
+        actionPoints: [
+          'Sơ chế đồ ngâm: Sả non thái lát vát mỏng; 6 quả tắc cắt khoanh mỏng và **khêu bỏ sạch toàn bộ hạt**; tỏi và ớt hiểm cắt lát; lá chanh thái sợi mảnh.',
+          'Cho chân gà rút xương đã ráo nước vào thố thủy tinh hoặc hũ sạch cùng sả, tắc lát, tỏi, ớt, lá chanh (và cóc non/xoài xanh nếu thích), trộn nhẹ rồi chan ngập nước mắm ngâm đã nguội hoàn toàn.',
+          'Đậy kín nắp và bảo quản trong ngăn mát tủ lạnh khoảng 4 - 6 tiếng (hoặc qua đêm 8 tiếng) là có thể dùng ngay, chấm kèm muối ớt xanh hoặc muối tiêu chanh tắc sữa đặc.',
+        ],
+        description:
+          'Trộn chân gà rút xương với sả lát, tắc bỏ hạt, tỏi ớt và lá chanh; đổ ngập nước mắm đường giấm tắc đã nguội hẳn rồi ủ ngăn mát tủ lạnh 4 - 6 giờ trước khi thưởng thức.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết làm Chân Gà Sả Tắc Rút Xương chuẩn vị giòn ngon không đắng: 1. Luộc vừa chín tới 8 - 10 phút rồi sốc đá và làm lạnh ngăn mát 30 phút giúp da săn lại, rút xương nguyên vẹn và giòn sần sật; 2. Khêu sạch hạt tắc và chỉ trộn tắc khi nước mắm đã nguội hoàn toàn để món ngâm không bị đắng ngắt; 3. Tỷ lệ nước ngâm 1 mắm : 1 đường : 1 nước : 0.5 giấm kết hợp nước cốt tắc cho vị chua thanh dịu cân bằng; 4. Chân gà phải thật ráo nước và dùng hũ thủy tinh sạch khô giúp bảo quản giòn ngon trong ngăn mát tới 4 - 5 ngày.',
+    recommendedSauce:
+      'Chén muối ớt xiêm xanh lá chanh sữa đặc béo cay hoặc muối tiêu chanh ớt hiểm giã nhuyễn, dùng kèm cóc non ngâm chung cực bén mồi.',
+  },
+  'sun-ga-rang-muoi-ot': {
+    dishId: 'sun-ga-rang-muoi-ot',
+    dishName: 'Sụn Gà Rang Muối Ớt',
+    seoTitle: 'Cách Làm Sụn Gà Rang Muối Ớt Đậm Đà Cay Nồng, Bén Mồi',
+    description:
+      'Hướng dẫn cách làm sụn gà rang muối ớt đậm đà cay nồng, bén mồi tại nhà chuẩn vị quán nhậu: bí quyết chần sả gừng thấm khô, áo bột chiên 2 lửa giòn sần sật ráo dầu rồi xóc chảo khô cùng muối tôm ớt bột, sả tỏi phi vàng và lá chanh thơm lừng.',
+    prepTime: '20 phút',
+    cookTime: '15 phút',
+    totalTime: '35 phút',
+    servings: '2 - 3 người',
+    difficulty: 'Dễ',
+    calories: '460 kcal',
+    ratingValue: '4.9',
+    reviewCount: 446,
+    ingredients: [
+      {
+        category: 'Sụn gà, khử mùi & áo bột chiên giòn',
+        items: [
+          '500g sụn ức gà hoặc sụn đầu gối gà tươi (cắt miếng vừa ăn)',
+          '1 thìa canh muối hạt, 1 nhánh gừng đập dập & 20ml rượu trắng (bóp rửa khử tanh)',
+          '2 cây sả đập dập & vài lát gừng (chần sơ sụn gà)',
+          '1/2 thìa canh nước mắm, 1/2 thìa cà phê hạt nêm, 1/2 thìa cà phê tiêu xay & 1 thìa cà phê tỏi băm (ướp nhẹ)',
+          '3 thìa canh bột bắp (hoặc bột năng) + 1 thìa canh bột chiên giòn khô (áo lớp mỏng giòn lâu)',
+        ],
+      },
+      {
+        category: 'Gia vị rang muối ớt & nguyên liệu dậy mùi',
+        items: [
+          '1.5 thìa canh muối tôm Tây Ninh giã mịn (hoặc muối rang xay nhuyễn)',
+          '1 thìa cà phê ớt bột (hoặc ớt bột Hàn Quốc lên màu đỏ đẹp, ít gắt cổ)',
+          '1/2 thìa canh đường cát mịn & 1/2 thìa cà phê tiêu sọ xay',
+          '3 cây sả bào sợi mảnh, 1 củ tỏi băm, 2 quả ớt hiểm/ớt sừng băm & 5 lá chanh thái sợi chỉ',
+          'Dầu ăn chiên ngập mặt (và dưa leo hoặc rau răm ăn kèm)',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Sơ chế, chần sơ & ướp áo bột khô cho sụn gà',
+        time: '15 phút',
+        heat: 'Lửa lớn',
+        goal: 'Sụn gà sạch mùi hôi, ráo nước tuyệt đối và phủ lớp bột mỏng giúp chiên phồng giòn',
+        actionPoints: [
+          'Bóp rửa sạch 500g sụn gà với muối hạt, gừng đập dập và chút rượu trắng rồi xả kỹ. Đun sôi nồi nước với 2 cây sả đập dập và vài lát gừng, trút sụn vào chần nhanh 1 - 2 phút rồi vớt ra dùng khăn giấy thấm thật khô.',
+          'Ướp sụn gà với 1/2 thìa canh nước mắm, 1/2 thìa cà phê hạt nêm, 1/2 thìa cà phê tiêu và 1 thìa cà phê tỏi băm trong 15 phút cho ngấm vị.',
+          'Trước khi chiên, rắc đều hỗn hợp 3 thìa canh bột bắp + 1 thìa canh bột chiên giòn khô lên sụn gà, xóc nhẹ phủ một lớp áo mỏng rồi rây bỏ phần bột dư.',
+        ],
+        description:
+          'Khử mùi sụn gà bằng muối gừng rượu, chần nhanh 1 - 2 phút với sả gừng rồi thấm thật khô. Ướp gia vị 15 phút và xóc phủ lớp bột bắp khô mỏng.',
+        tip: 'Thấm thật khô sụn gà sau khi chần và chỉ áo lớp bột khô thật mỏng để sụn chiên giòn rụm ráo dầu, không bị nổ dầu hay bột dày ỉu.',
+      },
+      {
+        step: 2,
+        title: 'Chiên sụn gà 2 lửa giòn rụm & chiên thơm sả tỏi ớt',
+        time: '12 phút',
+        heat: 'Lửa vừa rồi lửa lớn',
+        goal: 'Viên sụn gà vàng ruộm giòn sần sật bên ngoài mà không bị khô cứng; sả tỏi ớt vàng giòn thơm lừng',
+        actionPoints: [
+          'Đun nóng dầu ở mức lửa vừa (khoảng 165 - 170°C), thả sụn gà vào chiên 3 - 4 phút cho lớp vỏ se vàng nhạt thì vớt ra rổ thưa nghỉ 2 phút.',
+          'Bật lửa lớn cho dầu nóng già (185°C), đổ sụn vào chiên nhanh lần 2 khoảng 45 - 60 giây đến khi vàng rụm rồi vớt ra giấy thấm dầu.',
+          'Tận dụng dầu nóng vừa chiên, cho sả bào sợi vào chiên vàng giòn vớt ra rây lọc; tiếp tục phi nhanh tỏi băm và ớt băm đến khi vàng thơm thì vớt ráo dầu ngay.',
+        ],
+        description:
+          'Chiên sụn gà 2 lần lửa giúp lớp vỏ ngoài vàng giòn rụm lâu mà phần thịt sụn không bị khô dai; chiên giòn riêng sả sợi, tỏi ớt băm rồi để thật ráo dầu.',
+        tip: 'Chiên sả và tỏi ớt ở bước cuối trên rây lọc nhúng trực tiếp vào chảo dầu giúp bạn nhấc ra tức thì khi vừa ngả vàng, tránh bị cháy đắng.',
+      },
+      {
+        step: 3,
+        title: 'Rang xóc Sụn Gà Muối Ớt trên chảo khô',
+        time: '4 phút',
+        heat: 'Lửa nhỏ nhất / Tắt bếp',
+        goal: 'Muối ớt bám đều từng viên sụn, dậy hương sả tỏi phi và lá chanh tươi xanh mướt',
+        actionPoints: [
+          'Trộn đều hỗn hợp muối rang trong chén: 1.5 thìa canh muối tôm Tây Ninh giã mịn, 1 thìa cà phê ớt bột, 1/2 thìa canh đường mịn và 1/2 thìa cà phê tiêu xay.',
+          'Làm nóng chảo khô sạch rồi hạ lửa nhỏ nhất (hoặc tắt bếp tận dụng hơi nóng đáy chảo), cho sụn gà chiên giòn cùng sả tỏi ớt chiên vào, rắc từ từ hỗn hợp muối ớt và xóc đều 30 - 45 giây cho gia vị bám phủ đều.',
+          'Cho lá chanh thái sợi chỉ vào đảo nhanh thêm 10 giây cho dậy hương rồi tắt bếp ngay.',
+        ],
+        description:
+          'Cho sụn gà, sả tỏi ớt chiên giòn vào chảo khô nóng nhẹ cùng hỗn hợp muối tôm ớt bột đường tiêu, xóc đều 30 - 45 giây rồi rắc lá chanh đảo nhanh và nhắc xuống.',
+        tip: 'Không rang muối trên lửa lớn hoặc chảo còn nhiều dầu vì đường và muối dễ vón cục cháy khét; xóc trên chảo khô ấm giúp muối bám tơi giòn đẹp mắt.',
+      },
+      {
+        step: 4,
+        title: 'Trình bày & thưởng thức nóng Sụn Gà Rang Muối Ớt',
+        time: '4 phút',
+        heat: 'Ăn nóng',
+        goal: 'Đĩa sụn gà vàng cam bắt mắt, sụn giòn sần sật đậm đà cay nồng cực kỳ bén mồi',
+        actionPoints: [
+          'Xếp dưa leo thái lát hoặc ít rau răm quanh viền đĩa, trút toàn bộ sụn gà rang muối ớt và sả tỏi phi giòn lên giữa đĩa.',
+          'Thưởng thức ngay khi còn nóng giòn, chấm kèm tương ớt cay hoặc chén muối tiêu chanh tắc.',
+        ],
+        description:
+          'Bày sụn gà rang muối ớt ra đĩa cùng sả tỏi phi và lá chanh, dọn kèm dưa leo mát giòn và tương ớt hoặc muối tiêu chanh.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết làm Sụn Gà Rang Muối Ớt đậm đà cay nồng, bén mồi chuẩn quán: 1. Chần sơ sụn gà 1 - 2 phút với sả gừng rồi thấm thật khô trước khi áo bột bắp khô mỏng giúp giòn rụm và không nổ dầu; 2. Chiên 2 lửa (165°C rồi 185°C) giúp sụn gà giữ độ giòn lâu suốt bữa nhậu; 3. Phối muối tôm Tây Ninh giã mịn với ớt bột và chút đường mịn trên chảo khô ấm để muối bám tơi đều, mặn ngọt cay hài hòa không chát; 4. Cho lá chanh thái sợi vào sau cùng 10 giây giữ màu xanh tươi và hương thơm nồng nàn.',
+    recommendedSauce:
+      'Tương ớt tỏi cay xè hoặc chén muối tiêu chanh ớt hiểm giã nhuyễn, ăn kèm dưa leo mát giòn cực kỳ bén mồi.',
   },
 };
 

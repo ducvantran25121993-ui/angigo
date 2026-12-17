@@ -193,7 +193,8 @@ export const CURATED_RECIPE_SEO_TITLES: Record<string, string> = {
   "tra-oi-hong-xi-muoi": "Cách Làm Trà Ổi Hồng Xí Muội Thơm Ngon Giải Nhiệt",
   "nuoc-ep-cam-ca-rot": "Cách Làm Nước Ép Cam Cà Rốt Thơm Mát Giải Nhiệt",
   "chan-ga-sa-tac-rut-xuong": "Cách Làm Chân Gà Sả Tắc Rút Xương Chuẩn Vị",
-  "sun-ga-rang-muoi-ot": "Cách Làm Sụn Gà Rang Muối Ớt Đậm Đà Cay Nồng, Bén Mồi"
+  "sun-ga-rang-muoi-ot": "Cách Làm Sụn Gà Rang Muối Ớt Đậm Đà Cay Nồng, Bén Mồi",
+  "bo-to-nuong-ngoi-bo-toi": "Cách Làm Bò Tơ Nướng Ngói Thơm Ngon Bén Mồi"
 };
 
 /**
@@ -550,6 +551,8 @@ export const CUSTOM_RECIPE_SLUGS: Record<string, string> = {
   'chan-ga-sa-tac': 'cach-lam-chan-ga-sa-tac-rut-xuong',
   'sun-ga-rang-muoi-ot': 'cach-lam-sun-ga-rang-muoi-ot',
   'sun-ga-rang-muoi': 'cach-lam-sun-ga-rang-muoi-ot',
+  'bo-to-nuong-ngoi-bo-toi': 'cach-nau-bo-to-nuong-ngoi',
+  'bo-to-nuong-ngoi': 'cach-nau-bo-to-nuong-ngoi',
   'bun-mam-mien-tay': 'cach-nau-bun-mam-mien-tay',
   'bun-nuoc-leo-soc-trang': 'cach-nau-bun-nuoc-leo-soc-trang',
   'canh-chua-ca-loc': 'cach-nau-canh-chua-ca-loc',
@@ -2142,6 +2145,14 @@ export const RECIPE_SLUG_ALIASES: Record<string, string> = {
   'cach-nau-sun-ga-rang-muoi': 'sun-ga-rang-muoi-ot',
   'cach-lam-sun-ga-rang-muoi-ot-dam-da-cay-nong-ben-moi': 'sun-ga-rang-muoi-ot',
   'cach-lam-sun-ga-rang-muoi-ot-dam-da-cay-nong-ben-moi-chuan-quan': 'sun-ga-rang-muoi-ot',
+  'bo-to-nuong-ngoi-bo-toi': 'bo-to-nuong-ngoi-bo-toi',
+  'bo-to-nuong-ngoi': 'bo-to-nuong-ngoi-bo-toi',
+  'cach-nau-bo-to-nuong-ngoi': 'bo-to-nuong-ngoi-bo-toi',
+  'cach-lam-bo-to-nuong-ngoi': 'bo-to-nuong-ngoi-bo-toi',
+  'cach-nau-bo-to-nuong-ngoi-bo-toi': 'bo-to-nuong-ngoi-bo-toi',
+  'cach-lam-bo-to-nuong-ngoi-bo-toi': 'bo-to-nuong-ngoi-bo-toi',
+  'cach-lam-bo-to-nuong-ngoi-thom-ngon-ben-moi': 'bo-to-nuong-ngoi-bo-toi',
+  'cach-lam-bo-to-nuong-ngoi-da-gion-thit-mem-thom-lung-khoi-than': 'bo-to-nuong-ngoi-bo-toi',
 };
 
 /**

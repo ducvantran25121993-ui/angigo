@@ -66,10 +66,10 @@ export const MON_NHAU_DISHES: Dish[] = [
     priceRange: '140.000đ - 240.000đ',
     estimatedPrice: 180000,
     calories: '650 - 820 kcal',
-    description: 'Thịt bò tơ tươi non ướp gia vị đậm đà nướng trực tiếp trên viên ngói đất nung đượm bơ thơm phức, cuốn rau rừng chấm chao béo ngậy cay the.',
+    description: 'Hướng dẫn cách làm bò tơ nướng ngói thơm ngon bén mồi chuẩn vị Củ Chi: ướp bò tơ non thái lát với nước cốt hành tỏi sả, sa tế và dầu ăn chống cháy khét, nướng xì xèo trên ngói đất nung phết bơ thơm phức, cuốn bánh tráng rau rừng chấm chao béo cay.',
     image: '/images/bo_to_nuong_ngoi.jpg',
-    popularTags: ['Bò tơ non mềm', 'Nướng ngói xì xèo', 'Bia mồi tụ tập'],
-    searchKeyword: 'Bò tơ nướng ngói',
+    popularTags: ['Bò tơ mềm ngọt', 'Nướng ngói xì xèo', 'Thơm ngon bén mồi'],
+    searchKeyword: 'Cách làm bò tơ nướng ngói thơm ngon bén mồi',
   },
   {
     id: 'nem-chua-ran-ha-noi',

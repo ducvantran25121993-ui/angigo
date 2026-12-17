@@ -962,6 +962,11 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
     "cookTime": "15 phút",
     "difficulty": "Dễ",
     "seoTitle": "Cách Làm Sụn Gà Rang Muối Ớt Đậm Đà Cay Nồng, Bén Mồi"
+  },
+  "bo-to-nuong-ngoi-bo-toi": {
+    "cookTime": "20 phút",
+    "difficulty": "Trung bình",
+    "seoTitle": "Cách Làm Bò Tơ Nướng Ngói Thơm Ngon Bén Mồi"
   }
 };
 

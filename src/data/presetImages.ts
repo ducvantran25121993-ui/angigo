@@ -93,8 +93,8 @@ export const PRESET_FOOD_IMAGES: PresetFoodImage[] = [
     "category": "Bánh Mì & Cuốn"
   },
   {
-    "name": "Nem chua rán Hà Nội giòn rụm",
-    "url": "/images/nem_chua_ran.jpg",
+    "name": "Nem chua rán Hà Nội chuẩn vị phố cổ",
+    "url": "/images/nem_chua_ran.jpg?v=2",
     "category": "Món Nhậu & Lai Rai"
   },
   {
@@ -1059,7 +1059,7 @@ export const PRESET_FOOD_IMAGES: PresetFoodImage[] = [
   },
   {
     "name": "Lòng bò xào dưa cải chua",
-    "url": "/images/long_bo_xao_dua.jpg",
+    "url": "/images/long_bo_xao_dua.jpg?v=3",
     "category": "Thịt Bò"
   },
   {

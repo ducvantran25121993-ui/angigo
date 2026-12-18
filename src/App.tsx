@@ -918,6 +918,29 @@ export default function App() {
         pathname === '/cach-lam-bo-to-nuong-ngoi-da-gion-thit-mem-thom-lung-khoi-than'
       ) {
         window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-nau-bo-to-nuong-ngoi');
+      } else if (
+        pathname === '/nem-chua-ran' ||
+        pathname === '/nem-chua-ran-ha-noi' ||
+        pathname === '/cach-nau-nem-chua-ran' ||
+        pathname === '/cach-nau-nem-chua-ran-ha-noi' ||
+        pathname === '/cach-lam-nem-chua-ran' ||
+        pathname === '/cach-lam-nem-chua-ran-ha-noi-chuan-vi-pho-co' ||
+        pathname === '/cach-lam-nem-chua-ran-pho-co' ||
+        pathname === '/cach-lam-nem-chua-ran-pho-co-vang-ruom' ||
+        pathname === '/cach-lam-nem-chua-ran-pho-co-vang-ruom-gion-rum' ||
+        pathname === '/cach-lam-nem-chua-ran-pho-co-vang-ruom-gion-rum-bat-bai-tai-nha'
+      ) {
+        window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-lam-nem-chua-ran-ha-noi');
+      } else if (
+        pathname === '/long-bo-xao-dua-chua' ||
+        pathname === '/long-bo-xao-dua' ||
+        pathname === '/cach-nau-long-bo-xao-dua-chua' ||
+        pathname === '/cach-nau-long-bo-xao-dua' ||
+        pathname === '/cach-lam-long-bo-xao-dua' ||
+        pathname === '/cach-lam-long-bo-xao-dua-chua-gion-ngon' ||
+        pathname === '/cach-lam-long-bo-xao-dua-chua-gion-ngon-xanh-muot-chuan-bep-truong'
+      ) {
+        window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-lam-long-bo-xao-dua-chua');
       } else if (pathname === '/cach-lam-bun-mam-mien-tay' || pathname === '/cach-lam-bun-mam' || pathname === '/cach-nau-bun-mam') {
         window.history.replaceState({ tab: 'discover', sub: 'recipe' }, '', '/cach-nau-bun-mam-mien-tay');
       } else if (pathname === '/cach-nau-bun-nuoc-leo' || pathname === '/cach-lam-bun-nuoc-leo' || pathname === '/cach-lam-bun-nuoc-leo-soc-trang') {

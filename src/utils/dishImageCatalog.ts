@@ -513,8 +513,8 @@ export const ALL_AUTHENTIC_DISH_IMAGES: DishImageItem[] = [
     "category": "mon_ngon"
   },
   {
-    "image": "/images/cha_gio.jpg",
-    "name": "Nem Chua Rán Giòn Rụm Phố Cổ Hà Nội",
+    "image": "/images/nem_chua_ran.jpg?v=2",
+    "name": "Nem Chua Rán Hà Nội",
     "category": "mon_nhau"
   },
   {
@@ -883,8 +883,8 @@ export const ALL_AUTHENTIC_DISH_IMAGES: DishImageItem[] = [
     "category": "lau_chao"
   },
   {
-    "image": "/images/long_bo_xao_dua.jpg",
-    "name": "Lòng Bò Giòn Xào Dưa Chua Cà Chua Tỏi Phi",
+    "image": "/images/long_bo_xao_dua.jpg?v=3",
+    "name": "Lòng Bò Xào Dưa Chua",
     "category": "mon_nhau"
   },
   {
@@ -1008,8 +1008,8 @@ export const ALL_AUTHENTIC_DISH_IMAGES: DishImageItem[] = [
     "category": "banhmi_cuon"
   },
   {
-    "image": "/images/nem_chua_ran.jpg",
-    "name": "Nem Chua Rán Giòn Rụm Phố Cổ Hà Nội",
+    "image": "/images/nem_chua_ran.jpg?v=2",
+    "name": "Nem Chua Rán Hà Nội",
     "category": "mon_nhau"
   },
   {
@@ -1463,7 +1463,7 @@ export function getDishImageByName(name: string = "", category: string = ""): st
   if (norm.includes("muc nuong")) return "/images/muc_nuong.jpg";
   if (norm.includes("hau nuong")) return "/images/hau_nuong.jpg";
   if (norm.includes("chan ga")) return "/images/chan_ga_sa_tac.jpg";
-  if (norm.includes("nem chua ran") || norm.includes("nem chua")) return "/images/nem_chua_ran.jpg";
+  if (norm.includes("nem chua ran") || norm.includes("nem chua")) return "/images/nem_chua_ran.jpg?v=2";
   if (norm.includes("nem nuong nha trang") || norm.includes("nem nuong")) return "/images/nem_nuong_nha_trang.jpg";
   if (norm.includes("nem lui")) return "/images/nem_lui.jpg";
   if (norm.includes("cut lon xao me") || norm.includes("trung cut lon")) return "/images/trung_cut_lon_xao_me.jpg";

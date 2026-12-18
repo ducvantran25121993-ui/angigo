@@ -77,7 +77,7 @@ export const CURATED_RECIPE_SEO_TITLES: Record<string, string> = {
   "lau-rieu-cua-bap-bo": "Cách Nấu Lẩu Riêu Cua Bắp Bò Siêu Ngon Tại Nhà",
   "mien-luon-gion-xao-lan": "Cách Nấu Miến Lươn Giòn Nước Dùng Thanh Ngọt Chuẩn Vị Gia Đình",
   "nom-bo-kho-ha-noi": "Cách Làm Nộm Bò Khô Đu Đủ Chua Ngọt Giòn",
-  "nem-chua-ran-ha-noi": "Cách Làm Nem Chua Rán Phố Cổ Vàng Ruộm, Giòn Rụm Bất Bại Tại Nhà",
+  "nem-chua-ran-ha-noi": "Cách Làm Nem Chua Rán Hà Nội Chuẩn Vị Phố Cổ",
   "doi-sun-nuong-than-hoa": "Cách Làm Dồi Sụn Nướng Da Giòn Thịt Mềm",
   "de-tai-chanh-tuong-ban": "Cách Làm Dê Tái Chanh Đậm Đà Cay Nồng, Bén Mồi Chuẩn Quán",
   "ga-nuong-com-lam": "Cách Làm Gà Nướng Cơm Lam Thơm Ngon Đậm Đà Chuẩn Quán",
@@ -194,7 +194,8 @@ export const CURATED_RECIPE_SEO_TITLES: Record<string, string> = {
   "nuoc-ep-cam-ca-rot": "Cách Làm Nước Ép Cam Cà Rốt Thơm Mát Giải Nhiệt",
   "chan-ga-sa-tac-rut-xuong": "Cách Làm Chân Gà Sả Tắc Rút Xương Chuẩn Vị",
   "sun-ga-rang-muoi-ot": "Cách Làm Sụn Gà Rang Muối Ớt Đậm Đà Cay Nồng, Bén Mồi",
-  "bo-to-nuong-ngoi-bo-toi": "Cách Làm Bò Tơ Nướng Ngói Thơm Ngon Bén Mồi"
+  "bo-to-nuong-ngoi-bo-toi": "Cách Làm Bò Tơ Nướng Ngói Thơm Ngon Bén Mồi",
+  "long-bo-xao-dua-chua": "Cách Làm Lòng Bò Xào Dưa Chua Giòn Ngon"
 };
 
 /**
@@ -553,6 +554,10 @@ export const CUSTOM_RECIPE_SLUGS: Record<string, string> = {
   'sun-ga-rang-muoi': 'cach-lam-sun-ga-rang-muoi-ot',
   'bo-to-nuong-ngoi-bo-toi': 'cach-nau-bo-to-nuong-ngoi',
   'bo-to-nuong-ngoi': 'cach-nau-bo-to-nuong-ngoi',
+  'nem-chua-ran-ha-noi': 'cach-lam-nem-chua-ran-ha-noi',
+  'nem-chua-ran': 'cach-lam-nem-chua-ran-ha-noi',
+  'long-bo-xao-dua-chua': 'cach-lam-long-bo-xao-dua-chua',
+  'long-bo-xao-dua': 'cach-lam-long-bo-xao-dua-chua',
   'bun-mam-mien-tay': 'cach-nau-bun-mam-mien-tay',
   'bun-nuoc-leo-soc-trang': 'cach-nau-bun-nuoc-leo-soc-trang',
   'canh-chua-ca-loc': 'cach-nau-canh-chua-ca-loc',
@@ -1461,6 +1466,7 @@ export const RECIPE_SLUG_ALIASES: Record<string, string> = {
   'cach-nau-nem-chua-ran-ha-noi': 'nem-chua-ran-ha-noi',
   'cach-lam-nem-chua-ran': 'nem-chua-ran-ha-noi',
   'cach-lam-nem-chua-ran-ha-noi': 'nem-chua-ran-ha-noi',
+  'cach-lam-nem-chua-ran-ha-noi-chuan-vi-pho-co': 'nem-chua-ran-ha-noi',
   'cach-lam-nem-chua-ran-pho-co': 'nem-chua-ran-ha-noi',
   'cach-lam-nem-chua-ran-pho-co-vang-ruom': 'nem-chua-ran-ha-noi',
   'cach-lam-nem-chua-ran-pho-co-vang-ruom-gion-rum': 'nem-chua-ran-ha-noi',
@@ -2153,6 +2159,14 @@ export const RECIPE_SLUG_ALIASES: Record<string, string> = {
   'cach-lam-bo-to-nuong-ngoi-bo-toi': 'bo-to-nuong-ngoi-bo-toi',
   'cach-lam-bo-to-nuong-ngoi-thom-ngon-ben-moi': 'bo-to-nuong-ngoi-bo-toi',
   'cach-lam-bo-to-nuong-ngoi-da-gion-thit-mem-thom-lung-khoi-than': 'bo-to-nuong-ngoi-bo-toi',
+  'long-bo-xao-dua-chua': 'long-bo-xao-dua-chua',
+  'long-bo-xao-dua': 'long-bo-xao-dua-chua',
+  'cach-nau-long-bo-xao-dua-chua': 'long-bo-xao-dua-chua',
+  'cach-lam-long-bo-xao-dua-chua': 'long-bo-xao-dua-chua',
+  'cach-nau-long-bo-xao-dua': 'long-bo-xao-dua-chua',
+  'cach-lam-long-bo-xao-dua': 'long-bo-xao-dua-chua',
+  'cach-lam-long-bo-xao-dua-chua-gion-ngon': 'long-bo-xao-dua-chua',
+  'cach-lam-long-bo-xao-dua-chua-gion-ngon-xanh-muot-chuan-bep-truong': 'long-bo-xao-dua-chua',
 };
 
 /**

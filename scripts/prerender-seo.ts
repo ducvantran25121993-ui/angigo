@@ -1401,6 +1401,23 @@ async function generateStaticHtmlPages() {
     '/cach-nau-bo-to-nuong-ngoi-bo-toi': '/cach-nau-bo-to-nuong-ngoi',
     '/cach-lam-bo-to-nuong-ngoi-thom-ngon-ben-moi': '/cach-nau-bo-to-nuong-ngoi',
     '/cach-lam-bo-to-nuong-ngoi-da-gion-thit-mem-thom-lung-khoi-than': '/cach-nau-bo-to-nuong-ngoi',
+    '/nem-chua-ran': '/cach-lam-nem-chua-ran-ha-noi',
+    '/nem-chua-ran-ha-noi': '/cach-lam-nem-chua-ran-ha-noi',
+    '/cach-nau-nem-chua-ran': '/cach-lam-nem-chua-ran-ha-noi',
+    '/cach-nau-nem-chua-ran-ha-noi': '/cach-lam-nem-chua-ran-ha-noi',
+    '/cach-lam-nem-chua-ran': '/cach-lam-nem-chua-ran-ha-noi',
+    '/cach-lam-nem-chua-ran-ha-noi-chuan-vi-pho-co': '/cach-lam-nem-chua-ran-ha-noi',
+    '/cach-lam-nem-chua-ran-pho-co': '/cach-lam-nem-chua-ran-ha-noi',
+    '/cach-lam-nem-chua-ran-pho-co-vang-ruom': '/cach-lam-nem-chua-ran-ha-noi',
+    '/cach-lam-nem-chua-ran-pho-co-vang-ruom-gion-rum': '/cach-lam-nem-chua-ran-ha-noi',
+    '/cach-lam-nem-chua-ran-pho-co-vang-ruom-gion-rum-bat-bai-tai-nha': '/cach-lam-nem-chua-ran-ha-noi',
+    '/long-bo-xao-dua-chua': '/cach-lam-long-bo-xao-dua-chua',
+    '/long-bo-xao-dua': '/cach-lam-long-bo-xao-dua-chua',
+    '/cach-nau-long-bo-xao-dua-chua': '/cach-lam-long-bo-xao-dua-chua',
+    '/cach-nau-long-bo-xao-dua': '/cach-lam-long-bo-xao-dua-chua',
+    '/cach-lam-long-bo-xao-dua': '/cach-lam-long-bo-xao-dua-chua',
+    '/cach-lam-long-bo-xao-dua-chua-gion-ngon': '/cach-lam-long-bo-xao-dua-chua',
+    '/cach-lam-long-bo-xao-dua-chua-gion-ngon-xanh-muot-chuan-bep-truong': '/cach-lam-long-bo-xao-dua-chua',
   };
   for (const [fromPath, toPath] of Object.entries(EXPLICIT_CONSOLIDATION_REDIRECTS)) {
     addAliasRedirect(fromPath, toPath);

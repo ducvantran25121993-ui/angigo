@@ -384,9 +384,9 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
     "seoTitle": "Cách Làm Nộm Bò Khô Đu Đủ Chua Ngọt Giòn"
   },
   "nem-chua-ran-ha-noi": {
-    "cookTime": "15 - 20 phút (lăn bột chiên xù & rán ngập dầu giòn rụm)",
+    "cookTime": "15 phút",
     "difficulty": "Trung bình",
-    "seoTitle": "Cách Làm Nem Chua Rán Phố Cổ Vàng Ruộm, Giòn Rụm Bất Bại Tại Nhà"
+    "seoTitle": "Cách Làm Nem Chua Rán Hà Nội Chuẩn Vị Phố Cổ"
   },
   "doi-sun-nuong-than-hoa": {
     "cookTime": "25 phút",
@@ -967,6 +967,11 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
     "cookTime": "20 phút",
     "difficulty": "Trung bình",
     "seoTitle": "Cách Làm Bò Tơ Nướng Ngói Thơm Ngon Bén Mồi"
+  },
+  "long-bo-xao-dua-chua": {
+    "cookTime": "15 phút",
+    "difficulty": "Trung bình",
+    "seoTitle": "Cách Làm Lòng Bò Xào Dưa Chua Giòn Ngon"
   }
 };
 

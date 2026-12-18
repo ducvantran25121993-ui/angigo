@@ -324,9 +324,9 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
     "seoTitle": "Cách Nấu Bao Tử Hầm Tiêu Xanh Giòn Sần Sật"
   },
   "long-nuong": {
-    "cookTime": "15 - 20 phút nướng than hoa",
+    "cookTime": "15 - 20 phút",
     "difficulty": "Dễ",
-    "seoTitle": "Cách Làm Lòng Nướng Sa Tế Cay Giòn Rụm Than Hoa Thơm Lừng Mồi Nhậu"
+    "seoTitle": "Cách Làm Lòng Nướng Sa Tế Cay Giòn Bén Mồi"
   },
   "buffet": {
     "cookTime": "Nướng & nhúng lẩu ăn lai rai không giới hạn",
@@ -972,6 +972,16 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
     "cookTime": "15 phút",
     "difficulty": "Trung bình",
     "seoTitle": "Cách Làm Lòng Bò Xào Dưa Chua Giòn Ngon"
+  },
+  "tai-heo-sot-thai-chua-cay": {
+    "cookTime": "20 phút",
+    "difficulty": "Trung bình",
+    "seoTitle": "Cách Làm Tai Heo Sốt Thái Đậm Đà Bén Mồi Chuẩn Quán"
+  },
+  "bap-bo-ngam-mam-tieu-so": {
+    "cookTime": "45 phút (ngâm lạnh 3 - 5 ngày)",
+    "difficulty": "Trung bình",
+    "seoTitle": "Cách Làm Bắp Bò Ngâm Mắm Đậm Đà Bén Mồi"
   }
 };
 

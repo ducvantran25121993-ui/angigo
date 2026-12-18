@@ -168,8 +168,8 @@ export const ALL_AUTHENTIC_DISH_IMAGES: DishImageItem[] = [
     "category": "lau_chao"
   },
   {
-    "image": "/images/bap_bo_ngam_mam.jpg",
-    "name": "Bắp Bò Hoa Ngâm Mắm Chua Ngọt Tiêu Sọ Hoa Hồi",
+    "image": "/images/bap_bo_ngam_mam.jpg?v=2",
+    "name": "Bắp Bò Ngâm Mắm",
     "category": "mon_nhau"
   },
   {
@@ -889,7 +889,7 @@ export const ALL_AUTHENTIC_DISH_IMAGES: DishImageItem[] = [
   },
   {
     "image": "/images/long_nuong.jpg",
-    "name": "Lòng Nướng Sa Tế Cay Giòn Rụm Thơm Nức Mũi",
+    "name": "Lòng Nướng Sa Tế",
     "category": "mon_nhau"
   },
   {
@@ -1183,8 +1183,8 @@ export const ALL_AUTHENTIC_DISH_IMAGES: DishImageItem[] = [
     "category": "mon_ngon"
   },
   {
-    "image": "/images/tai_heo_sot_thai.jpg",
-    "name": "Tai Heo Sốt Thái Cóc Non Xoài Xanh Chua Cay",
+    "image": "/images/tai_heo_sot_thai.jpg?v=2",
+    "name": "Tai Heo Sốt Thái",
     "category": "mon_nhau"
   },
   {

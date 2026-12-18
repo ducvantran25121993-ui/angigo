@@ -944,7 +944,7 @@ export const PRESET_FOOD_IMAGES: PresetFoodImage[] = [
   },
   {
     "name": "Bắp bò ngâm mắm chua ngọt",
-    "url": "/images/bap_bo_ngam_mam.jpg",
+    "url": "/images/bap_bo_ngam_mam.jpg?v=2",
     "category": "Thịt Bò"
   },
   {
@@ -1324,7 +1324,7 @@ export const PRESET_FOOD_IMAGES: PresetFoodImage[] = [
   },
   {
     "name": "Tai heo sốt Thái giòn sần sật cay",
-    "url": "/images/tai_heo_sot_thai.jpg",
+    "url": "/images/tai_heo_sot_thai.jpg?v=2",
     "category": "Thịt Heo"
   },
   {

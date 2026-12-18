@@ -95,10 +95,9 @@ async function loadImageMetadataCache(): Promise<Map<string, CachedImageMeta>> {
       }
     }
   }
-  for (const rootImg of ['og-home.jpg', 'logo.png']) {
-    const p = path.join(publicDir, rootImg);
-    if (fs.existsSync(p)) {
-      tasks.push(scanFile(p, `/${rootImg}`));
+  for (const rootImg of fs.readdirSync(publicDir)) {
+    if (/^(?:og-.*\.(?:jpe?g|png|webp)|logo\.png)$/i.test(rootImg) && !rootImg.startsWith('.')) {
+      tasks.push(scanFile(path.join(publicDir, rootImg), `/${rootImg}`));
     }
   }
   await Promise.all(tasks);
@@ -573,6 +572,7 @@ function injectMeta(
       `    <script id="contact-page-jsonld" type="application/ld+json">\n${JSON.stringify(contactSchema, null, 2)}\n    </script>\n  </head>`
     );
   } else if (cleanPath !== '/' && !meta.isArticle && !meta.noIndex) {
+    const matchedRegionForSchema = REGIONAL_CUISINES.find((r) => r.path === cleanPath);
     const breadcrumbLabel =
       cleanPath === '/gioi-thieu'
         ? 'Giới Thiệu'
@@ -596,14 +596,37 @@ function injectMeta(
                           ? 'Cách Nấu Món Ngon'
                           : cleanPath === '/quan-ngon'
                             ? 'Top Quán Ngon Gần Bạn'
-                            : meta.h1 || effectiveTitle;
+                            : matchedRegionForSchema
+                              ? matchedRegionForSchema.name
+                              : meta.h1 || effectiveTitle;
+    const isCollectionRoute =
+      cleanPath === '/mon-ngon' ||
+      cleanPath === '/cach-nau-mon-ngon' ||
+      cleanPath === '/do-uong-an-vat' ||
+      cleanPath === '/am-thuc-vung-mien' ||
+      cleanPath === '/thuc-don-moi-ngay' ||
+      cleanPath === '/quan-ngon' ||
+      cleanPath === '/lich-an-theo-tuan' ||
+      Boolean(matchedRegionForSchema);
     const pageType =
       cleanPath === '/gioi-thieu'
         ? 'AboutPage'
-        : cleanPath === '/mon-ngon' || cleanPath === '/cach-nau-mon-ngon' || cleanPath === '/do-uong-an-vat'
+        : isCollectionRoute
           ? 'CollectionPage'
           : 'WebPage';
-    const webPageSchema = buildWebPageBreadcrumbJsonLd(fullCanonicalUrl, effectiveTitle, effectiveDesc, breadcrumbLabel, pageType);
+    const webPageSchema = buildWebPageBreadcrumbJsonLd(
+      fullCanonicalUrl,
+      effectiveTitle,
+      effectiveDesc,
+      breadcrumbLabel,
+      pageType,
+      {
+        imageUrl: absMetaImage,
+        ...(matchedRegionForSchema
+          ? { parentBreadcrumb: { name: 'Ẩm Thực Vùng Miền', item: 'https://angigio.com/am-thuc-vung-mien' } }
+          : {}),
+      }
+    );
     updatedHtml = updatedHtml.replace(
       '</head>',
       `    <script id="webpage-jsonld" type="application/ld+json">\n${JSON.stringify(webPageSchema, null, 2)}\n    </script>\n  </head>`
@@ -705,6 +728,8 @@ function injectMeta(
       breadcrumbName: 'Cách Nấu Món Ngon',
       h1: pageH1,
       description: effectiveDesc,
+      imageUrl: absMetaImage,
+      imageAlt: safeImageAlt,
       highlights: [
         'Hơn 210+ công thức nấu món ngon gia đình 3 miền Bắc – Trung – Nam với định lượng nguyên liệu chi tiết.',
         'Hướng dẫn từng bước kèm mức lửa, thời gian nấu, mục tiêu đạt chuẩn và mẹo vặt từ bếp trưởng.',
@@ -800,6 +825,8 @@ function injectMeta(
       breadcrumbName: labelMap[cleanPath] || pageH1,
       h1: pageH1,
       description: effectiveDesc,
+      imageUrl: absMetaImage,
+      imageAlt: safeImageAlt,
       highlights: highlightsMap[cleanPath] || [],
       links: [
         ...regionalLinks,
@@ -820,6 +847,9 @@ function injectMeta(
         breadcrumbName: matchedRegion.name,
         h1: pageH1,
         description: matchedRegion.description,
+        imageUrl: absMetaImage,
+        imageAlt: safeImageAlt,
+        parentBreadcrumb: { name: 'Ẩm Thực Vùng Miền', href: '/am-thuc-vung-mien' },
         highlights: [
           `Đặc trưng vị giác: ${matchedRegion.tasteProfile.join(' • ')}`,
           `Nguyên liệu biểu tượng: ${matchedRegion.iconicKeyIngredients.join(', ')}`,

@@ -2064,7 +2064,7 @@ function injectSeoMeta(html: string, requestedPath: string, overrideCustomPost?:
         title: `Cách Nấu ${normalizedName} Thơm Ngon Chuẩn Vị | Ăn Gì Giờ`,
         description: `Hướng dẫn chi tiết từng bước nấu món ${normalizedName} thơm ngon, chuẩn vị gia đình Việt Nam: Định lượng nguyên liệu, mẹo sơ chế và bí quyết nêm nếm.`,
         keywords: `cách nấu ${normalizedName.toLowerCase()}, công thức nấu ${normalizedName.toLowerCase()}, hướng dẫn làm ${normalizedName.toLowerCase()}, món ngon mỗi ngày, ẩm thực việt nam`,
-        image: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1200&auto=format&fit=crop&q=80",
+        image: "https://angigio.com/og-cach-nau-mon-ngon.jpg",
         imageAlt: `Cách Nấu ${normalizedName} Thơm Ngon Chuẩn Vị`,
       };
     }
@@ -2108,6 +2108,7 @@ function injectSeoMeta(html: string, requestedPath: string, overrideCustomPost?:
     .replace(/<meta\s+name="description"\s+content=".*?"\s*\/?>/i, `<meta name="description" content="${safeDesc}" />`)
     .replace(/<meta\s+name="keywords"\s+content=".*?"\s*\/?>/i, `<meta name="keywords" content="${safeKeywords}" />`)
     .replace(/<link\s+rel="canonical"\s+href=".*?"\s*\/?>/i, `<link rel="canonical" href="${canonicalUrl}" />`)
+    .replace(/<link\s+rel="image_src"\s+href=".*?"\s*\/?>/i, `<link rel="image_src" href="${safeImageUrl}" />`)
     .replace(/<meta\s+property="og:title"\s+content=".*?"\s*\/?>/i, `<meta property="og:title" content="${safeTitle}" />`)
     .replace(/<meta\s+property="og:description"\s+content=".*?"\s*\/?>/i, `<meta property="og:description" content="${safeDesc}" />`)
     .replace(/<meta\s+property="og:url"\s+content=".*?"\s*\/?>/i, `<meta property="og:url" content="${fullUrl}" />`)
@@ -2116,7 +2117,8 @@ function injectSeoMeta(html: string, requestedPath: string, overrideCustomPost?:
     .replace(/<meta\s+name="twitter:title"\s+content=".*?"\s*\/?>/i, `<meta name="twitter:title" content="${safeTitle}" />`)
     .replace(/<meta\s+name="twitter:description"\s+content=".*?"\s*\/?>/i, `<meta name="twitter:description" content="${safeDesc}" />`)
     .replace(/<meta\s+name="twitter:url"\s+content=".*?"\s*\/?>/i, `<meta name="twitter:url" content="${fullUrl}" />`)
-    .replace(/<meta\s+name="twitter:image"\s+content=".*?"\s*\/?>/i, `<meta name="twitter:image" content="${safeImageUrl}" />`);
+    .replace(/<meta\s+name="twitter:image"\s+content=".*?"\s*\/?>/i, `<meta name="twitter:image" content="${safeImageUrl}" />`)
+    .replace(/<meta\s+name="twitter:image:alt"\s+content=".*?"\s*\/?>/i, `<meta name="twitter:image:alt" content="${safeImageAlt}" />`);
 
   if (cleanPath === "/blog" && blogTotalPages > 1) {
     const prevLinkTag =
@@ -2457,12 +2459,28 @@ function injectSeoMeta(html: string, requestedPath: string, overrideCustomPost?:
     );
   } else if (cleanPath !== "/" && !meta.isArticle && !('noIndex' in meta && meta.noIndex)) {
     const routeCanonical = `https://angigio.com${('canonicalPath' in meta && meta.canonicalPath) ? meta.canonicalPath : cleanPath}`;
+    const matchedRegionForSchema = REGIONAL_CUISINES.find((r) => r.path === cleanPath);
+    const isCollectionRoute =
+      cleanPath === "/mon-ngon" ||
+      cleanPath === "/cach-nau-mon-ngon" ||
+      cleanPath === "/do-uong-an-vat" ||
+      cleanPath === "/am-thuc-vung-mien" ||
+      cleanPath === "/thuc-don-moi-ngay" ||
+      cleanPath === "/quan-ngon" ||
+      cleanPath === "/lich-an-theo-tuan" ||
+      Boolean(matchedRegionForSchema);
     const webPageSchema = buildWebPageBreadcrumbJsonLd(
       routeCanonical,
       meta.title,
       meta.description,
-      ('h1' in meta && meta.h1) ? meta.h1 : meta.title.replace(/\s*\|\s*(?:Hôm Nay Ăn Gì|Ăn Gì Giờ|Blog.*)$/i, ''),
-      cleanPath === "/gioi-thieu" ? "AboutPage" : (cleanPath === "/mon-ngon" || cleanPath === "/cach-nau-mon-ngon" || cleanPath === "/do-uong-an-vat") ? "CollectionPage" : "WebPage"
+      matchedRegionForSchema ? matchedRegionForSchema.name : (('h1' in meta && meta.h1) ? meta.h1 : meta.title.replace(/\s*\|\s*(?:Hôm Nay Ăn Gì|Ăn Gì Giờ|Blog.*)$/i, '')),
+      cleanPath === "/gioi-thieu" ? "AboutPage" : isCollectionRoute ? "CollectionPage" : "WebPage",
+      {
+        imageUrl: absMetaImage,
+        ...(matchedRegionForSchema
+          ? { parentBreadcrumb: { name: "Ẩm Thực Vùng Miền", item: "https://angigio.com/am-thuc-vung-mien" } }
+          : {}),
+      }
     );
     updatedHtml = updatedHtml.replace(
       "</head>",
@@ -2577,6 +2595,8 @@ function injectSeoMeta(html: string, requestedPath: string, overrideCustomPost?:
       breadcrumbName: pageH1,
       h1: pageH1,
       description: meta.description,
+      imageUrl: absMetaImage,
+      imageAlt: safeImageAlt,
       links: [
         ...cafeGuideLinks,
         ...matchedDishes.map((d) => ({ href: getRecipePath(d), label: `Cách làm ${d.vietnameseName}`, desc: d.description })),
@@ -2591,6 +2611,9 @@ function injectSeoMeta(html: string, requestedPath: string, overrideCustomPost?:
         breadcrumbName: matchedRegion.name,
         h1: pageH1,
         description: matchedRegion.description,
+        imageUrl: absMetaImage,
+        imageAlt: safeImageAlt,
+        parentBreadcrumb: { name: 'Ẩm Thực Vùng Miền', href: '/am-thuc-vung-mien' },
         highlights: [
           `Đặc trưng vị giác: ${matchedRegion.tasteProfile.join(' • ')}`,
           `Nguyên liệu biểu tượng: ${matchedRegion.iconicKeyIngredients.join(', ')}`,

@@ -24,7 +24,7 @@ const SEO_ROUTES_CONFIG = {
     title: "Ẩm Thực Miền Bắc - Tinh Hoa Món Ngon Kinh Kỳ | Ăn Gì Giờ",
     description: "Khám phá tinh hoa ẩm thực miền Bắc với hương vị thanh tao hài hòa của phở bò tái lăn, bún chả than hoa, chả cá Lã Vọng, bún thang, xôi xéo và phở cuốn.",
     keywords: "ẩm thực miền bắc, món ngon miền bắc, đặc sản miền bắc, ẩm thực hà nội, phở bò tái lăn, bún chả hà nội, chả cá lã vọng, bún thang, xôi xéo, phở cuốn",
-    image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&auto=format&fit=crop&q=80",
+    image: "https://angigio.com/og-am-thuc-mien-bac.jpg",
     imageAlt: "Ẩm Thực Miền Bắc - Tinh Hoa Hương Vị Thanh Tao Đất Kinh Kỳ",
   },
   "/am-thuc-mien-trung": {
@@ -32,7 +32,7 @@ const SEO_ROUTES_CONFIG = {
     title: "Ẩm Thực Miền Trung - Đậm Đà Cay Nồng Cố Đô | Ăn Gì Giờ",
     description: "Khám phá ẩm thực miền Trung đặc sắc với vị cay nồng đậm đà mắm ruốc của bún bò Huế, mì Quảng, nem nướng Nha Trang, bánh canh chả cá và cơm gà Hội An.",
     keywords: "ẩm thực miền trung, món ngon miền trung, đặc sản miền trung, ẩm thực huế, ẩm thực đà nẵng, bún bò huế, mì quảng, nem nướng nha trang, cơm gà hội an, bánh bèo chén",
-    image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1200&auto=format&fit=crop&q=80",
+    image: "https://angigio.com/og-am-thuc-mien-trung.jpg",
     imageAlt: "Ẩm Thực Miền Trung - Đậm Đà Cay Nồng Nàn Xứ Cố Đô",
   },
   "/am-thuc-mien-nam": {
@@ -40,7 +40,7 @@ const SEO_ROUTES_CONFIG = {
     title: "Ẩm Thực Miền Nam & Sài Gòn - Đậm Vị Phố Thị | Ăn Gì Giờ",
     description: "Thưởng thức ẩm thực miền Nam & Sài Gòn vị béo ngọt hào sảng với cơm tấm sườn bì chả, hủ tiếu Nam Vang, bánh mì chảo, bò kho, phá lấu và gỏi cuốn ngon.",
     keywords: "ẩm thực miền nam, ẩm thực sài gòn, món ngon miền nam, món ngon sài gòn, cơm tấm sườn bì chả, hủ tiếu nam vang, bánh mì thịt nướng, phá lấu bò, gỏi cuốn tôm thịt",
-    image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200&auto=format&fit=crop&q=80",
+    image: "https://angigio.com/og-am-thuc-mien-nam.jpg",
     imageAlt: "Ẩm Thực Miền Nam & Sài Gòn - Hào Sảng Phóng Khoáng",
   },
   "/am-thuc-mien-tay": {
@@ -48,7 +48,7 @@ const SEO_ROUTES_CONFIG = {
     title: "Ẩm Thực Miền Tây Sông Nước - Đặc Sản Phù Sa | Ăn Gì Giờ",
     description: "Khám phá ẩm thực miền Tây sông nước mộc mạc, đậm tình phù sa với lẩu mắm miền Tây, cá kho tộ, canh chua cá lóc, lẩu cá kèo lá giang và bánh xèo giòn.",
     keywords: "ẩm thực miền tây, ẩm thực miền tây sông nước, đặc sản miền tây, món ngon miền tây, lẩu mắm miền tây, canh chua cá lóc, cá kho tộ, lẩu cá kèo, bánh xèo miền tây",
-    image: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=1200&auto=format&fit=crop&q=80",
+    image: "https://angigio.com/og-am-thuc-mien-tay.jpg",
     imageAlt: "Ẩm Thực Miền Tây Sông Nước - Hương Đồng Gió Nội",
   },
   "/thuc-don-moi-ngay": {
@@ -56,7 +56,7 @@ const SEO_ROUTES_CONFIG = {
     title: "Thực Đơn Mỗi Ngày - Gợi Ý Cơm Nhà Chuẩn Vị | Ăn Gì Giờ",
     description: "Gợi ý thực đơn mỗi ngày từ Thứ 2 đến Chủ Nhật: mâm cơm nhà mẹ nấu, bữa trưa văn phòng, thực đơn eat clean giảm cân và tiệc lẩu nướng cuối tuần chuẩn vị.",
     keywords: "thực đơn mỗi ngày, thực đơn hôm nay, gợi ý thực đơn, cơm nhà mẹ nấu, thực đơn trưa văn phòng, eat clean giảm cân, thực đơn gia đình, món ngon mỗi ngày",
-    image: "https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1200&auto=format&fit=crop&q=80",
+    image: "https://angigio.com/og-thuc-don-moi-ngay.jpg",
     imageAlt: "Thực Đơn Mỗi Ngày - Bữa Cơm Gia Đình Đủ Dinh Dưỡng",
   },
   "/cach-nau-mon-ngon": {
@@ -64,7 +64,7 @@ const SEO_ROUTES_CONFIG = {
     title: "Cách Nấu Món Ngon - 210+ Công Thức Chuẩn Vị | Ăn Gì Giờ",
     description: "Tổng hợp cách nấu hơn 210+ món ngon chuẩn vị gia đình Việt: định lượng nguyên liệu chi tiết, từng bước dễ làm cùng bí quyết bếp trưởng cho bữa ăn đậm đà.",
     keywords: "cách nấu món ngon, công thức nấu ăn, hướng dẫn nấu ăn, bí quyết nấu ăn ngon, cách nấu phở bò tái lăn, cách nấu cơm tấm sườn bì chả, cách làm cơm gà xối mỡ, món ngon mỗi ngày",
-    image: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1200&auto=format&fit=crop&q=80",
+    image: "https://angigio.com/og-cach-nau-mon-ngon.jpg",
     imageAlt: "Cách Nấu Món Ngon - 210+ Công Thức Nấu Ăn Chuẩn Vị Gia Đình",
   },
   // 1. Phở Bò Tái Lăn Hà Nội (Crucial fix for Google Search Console 404)
@@ -189,7 +189,7 @@ const SEO_ROUTES_CONFIG = {
     title: "Lịch Ăn Theo Tuần - Thực Đơn 7 Ngày Tiết Kiệm | Ăn Gì Giờ",
     description: "Lên lịch ăn theo tuần từ Thứ 2 đến Chủ Nhật: tự động chống trùng món, tính calo & chi phí, đổi món linh hoạt cho đủ bữa sáng trưa tối chuẩn ngon.",
     keywords: "lịch ăn theo tuần, lịch ăn tuần, thực đơn theo tuần, thực đơn 7 ngày, lên lịch ăn, thực đơn gia đình theo tuần, thực đơn giảm cân theo tuần, ăn gì hôm nay",
-    image: "https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1200&auto=format&fit=crop&q=80",
+    image: "https://angigio.com/og-lich-an-theo-tuan.jpg",
     imageAlt: "Lịch Ăn Theo Tuần - Thực Đơn 7 Ngày Chuẩn Vị",
   },
   "/mon-ngon": {
@@ -205,7 +205,7 @@ const SEO_ROUTES_CONFIG = {
     title: "Đồ Uống & Ăn Vặt - Trà Sữa, Cà Phê Xế Chiều | Ăn Gì Giờ",
     description: "Khám phá 35+ đồ uống & món ăn vặt xế chiều hot trend: trà sữa trân châu, cà phê muối, trà trái cây, bánh tráng trộn, nem chua rán kèm đặt ship nhanh.",
     keywords: "đồ uống ăn vặt, trà sữa ăn vặt, trà sữa trân châu, đồ ăn vặt, ăn vặt đường phố, trà đào cam sả, cà phê muối, bánh tráng trộn, bánh tráng nướng, ăn xế chiều",
-    image: "https://images.unsplash.com/photo-1558857563-b37cf5429e5a?w=1200&auto=format&fit=crop&q=80",
+    image: "https://angigio.com/og-do-uong-an-vat.jpg",
     imageAlt: "Đồ Uống & Ăn Vặt - Trà Sữa & Đồ Ăn Xế Chiều Hot Trend",
   },
   "/tra-sua-an-vat": {
@@ -213,7 +213,7 @@ const SEO_ROUTES_CONFIG = {
     title: "Đồ Uống & Ăn Vặt - Trà Sữa, Cà Phê Xế Chiều | Ăn Gì Giờ",
     description: "Khám phá 35+ đồ uống & món ăn vặt xế chiều hot trend: trà sữa trân châu, cà phê muối, trà trái cây, bánh tráng trộn, nem chua rán kèm đặt ship nhanh.",
     keywords: "đồ uống ăn vặt, trà sữa ăn vặt, trà sữa trân châu, đồ ăn vặt, ăn vặt đường phố, trà đào cam sả, cà phê muối, bánh tráng trộn, bánh tráng nướng, ăn xế chiều",
-    image: "https://images.unsplash.com/photo-1558857563-b37cf5429e5a?w=1200&auto=format&fit=crop&q=80",
+    image: "https://angigio.com/og-do-uong-an-vat.jpg",
     imageAlt: "Đồ Uống & Ăn Vặt - Trà Sữa & Đồ Ăn Xế Chiều Hot Trend",
   },
   "/vong-quay": {
@@ -221,7 +221,7 @@ const SEO_ROUTES_CONFIG = {
     title: "Vòng Quay Ăn Gì - Chọn Món Ngẫu Nhiên 3 Giây | Ăn Gì Giờ",
     description: "Quay vòng quay ăn gì ngẫu nhiên giúp bạn chốt món chỉ trong 3 giây. Tùy chỉnh thực đơn món ngon theo chủ đề cơm trưa, bún phở, lẩu nướng và đặt ship ngay!",
     keywords: "vòng quay ăn gì, vòng quay món ăn, bánh xe món ăn, hôm nay ăn gì, trưa nay ăn gì, vòng quay may mắn, chọn món ngẫu nhiên, quyết định món ăn, đặt món shopeefood, grabfood, befood",
-    image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1200&auto=format&fit=crop&q=80",
+    image: "https://angigio.com/og-vong-quay.jpg",
     imageAlt: "Vòng Quay Ăn Gì - Quyết Định Bữa Ăn Nhanh 3 Giây",
   },
   "/ai-goi-y-mon-an": {
@@ -229,7 +229,7 @@ const SEO_ROUTES_CONFIG = {
     title: "Trợ Lý AI Gợi Ý Món Ăn Theo Gu & Thời Tiết | Ăn Gì Giờ",
     description: "Trợ lý AI gợi ý món ăn thông minh theo tâm trạng, thời tiết, ngân sách và khẩu vị của bạn. Chốt món ngon mỗi ngày trong vài giây và đặt ship gần bạn.",
     keywords: "trợ lý ai món ăn, ai gợi ý món ăn, hôm nay ăn gì ai, gợi ý món ăn thông minh, tìm món theo thời tiết, tìm món theo tâm trạng, đặt món giao tận nơi",
-    image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&auto=format&fit=crop&q=80",
+    image: "https://angigio.com/og-ai-goi-y-mon-an.jpg",
     imageAlt: "Trợ Lý AI Gợi Ý Món Ăn Chuẩn Vị - Hôm Nay Ăn Gì",
   },
   "/gioi-thieu": {
@@ -412,7 +412,7 @@ function generateStaticHtmlPages() {
         title: `Cách Nấu ${normalizedName} Thơm Ngon Chuẩn Vị | Hôm Nay Ăn Gì`,
         description: `Hướng dẫn chi tiết từng bước nấu món ${normalizedName} thơm ngon, chuẩn vị gia đình Việt Nam: Định lượng nguyên liệu, mẹo sơ chế và bí quyết nêm nếm.`,
         keywords: `cách nấu ${normalizedName.toLowerCase()}, công thức nấu ${normalizedName.toLowerCase()}, hướng dẫn làm ${normalizedName.toLowerCase()}, món ngon mỗi ngày, ẩm thực việt nam`,
-        image: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1200&auto=format&fit=crop&q=80",
+        image: "https://angigio.com/og-cach-nau-mon-ngon.jpg",
         imageAlt: `Cách Nấu ${normalizedName} Thơm Ngon Chuẩn Vị`,
       });
     }

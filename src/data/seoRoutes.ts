@@ -41,11 +41,11 @@ export const BASE_SEO_ROUTES: Record<string, RouteSeoMeta> = {
     h1: 'Vòng Quay Ăn Gì - Chọn Món Ngẫu Nhiên Trong 3 Giây',
     description: 'Quay vòng quay ăn gì ngẫu nhiên giúp bạn chốt món chỉ trong 3 giây. Tùy chỉnh thực đơn cơm trưa, bún phở, lẩu nướng chuẩn vị và đặt ship giao ngay!',
     keywords: 'vòng quay ăn gì, vòng quay món ăn, bánh xe món ăn, hôm nay ăn gì, trưa nay ăn gì, vòng quay may mắn, chọn món ngẫu nhiên, quyết định món ăn, đặt món shopeefood, grabfood, befood',
-    image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1200&auto=format&fit=crop&q=80',
+    image: 'https://angigio.com/og-vong-quay.jpg',
     imageAlt: 'Vòng Quay Ăn Gì - Quyết Định Bữa Ăn Nhanh 3 Giây',
     priority: 0.9,
     changefreq: 'daily',
-    lastmod: '2026-11-26',
+    lastmod: '2026-12-17',
   },
   '/lich-an-theo-tuan': {
     path: '/lich-an-theo-tuan',
@@ -53,11 +53,11 @@ export const BASE_SEO_ROUTES: Record<string, RouteSeoMeta> = {
     h1: 'Lịch Ăn Theo Tuần - Thực Đơn 7 Ngày Chuẩn Ngon & Tiết Kiệm',
     description: 'Lên lịch ăn theo tuần từ Thứ 2 đến Chủ Nhật: tự động chống trùng món, tính calo & chi phí, đổi món linh hoạt cho đủ bữa sáng trưa tối chuẩn ngon.',
     keywords: 'lịch ăn theo tuần, lịch ăn tuần, thực đơn theo tuần, thực đơn 7 ngày, lên lịch ăn, thực đơn gia đình theo tuần, thực đơn giảm cân theo tuần, ăn gì hôm nay',
-    image: 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1200&auto=format&fit=crop&q=80',
+    image: 'https://angigio.com/og-lich-an-theo-tuan.jpg',
     imageAlt: 'Lịch Ăn Theo Tuần - Thực Đơn 7 Ngày Chuẩn Vị',
     priority: 0.95,
     changefreq: 'daily',
-    lastmod: '2026-11-26',
+    lastmod: '2026-12-17',
   },
   '/ai-goi-y-mon-an': {
     path: '/ai-goi-y-mon-an',
@@ -65,11 +65,11 @@ export const BASE_SEO_ROUTES: Record<string, RouteSeoMeta> = {
     h1: 'Trợ Lý AI Gợi Ý Món Ăn - Chọn Món Ngon Theo Gu & Đặt Ship Gần Bạn',
     description: 'Trợ lý AI gợi ý món ăn thông minh theo tâm trạng, thời tiết, ngân sách và khẩu vị của bạn. Chốt món ngon mỗi ngày trong vài giây và đặt ship gần bạn.',
     keywords: 'trợ lý ai món ăn, ai gợi ý món ăn, hôm nay ăn gì ai, gợi ý món ăn thông minh, tìm món theo thời tiết, tìm món theo tâm trạng, đặt món giao tận nơi',
-    image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&auto=format&fit=crop&q=80',
+    image: 'https://angigio.com/og-ai-goi-y-mon-an.jpg',
     imageAlt: 'Trợ Lý AI Gợi Ý Món Ăn Chuẩn Vị - Hôm Nay Ăn Gì',
     priority: 0.9,
     changefreq: 'daily',
-    lastmod: '2026-11-26',
+    lastmod: '2026-12-17',
   },
   '/mon-ngon': {
     path: '/mon-ngon',
@@ -89,11 +89,11 @@ export const BASE_SEO_ROUTES: Record<string, RouteSeoMeta> = {
     h1: 'Đồ Uống & Ăn Vặt - Trà Sữa, Cà Phê & Món Ăn Vặt Xế Chiều',
     description: 'Khám phá 35+ đồ uống & món ăn vặt xế chiều hot trend: trà sữa trân châu, cà phê muối, trà trái cây, bánh tráng trộn, nem chua rán kèm đặt ship nhanh.',
     keywords: 'đồ uống ăn vặt, trà sữa ăn vặt, trà sữa trân châu, đồ ăn vặt, ăn vặt đường phố, trà đào cam sả, cà phê muối, bánh tráng trộn, bánh tráng nướng, ăn xế chiều',
-    image: 'https://images.unsplash.com/photo-1558857563-b37cf5429e5a?w=1200&auto=format&fit=crop&q=80',
+    image: 'https://angigio.com/og-do-uong-an-vat.jpg',
     imageAlt: 'Đồ Uống & Ăn Vặt - Trà Sữa & Đồ Ăn Xế Chiều Hot Trend',
     priority: 0.9,
     changefreq: 'weekly',
-    lastmod: '2026-11-26',
+    lastmod: '2026-12-17',
   },
   '/am-thuc-vung-mien': {
     path: '/am-thuc-vung-mien',
@@ -113,11 +113,11 @@ export const BASE_SEO_ROUTES: Record<string, RouteSeoMeta> = {
     h1: 'Thực Đơn Mỗi Ngày - Gợi Ý Bữa Cơm Gia Đình Chuẩn Vị & Đủ Chất',
     description: 'Gợi ý thực đơn mỗi ngày từ Thứ 2 đến Chủ Nhật: mâm cơm nhà mẹ nấu, bữa trưa văn phòng, thực đơn eat clean giảm cân và tiệc lẩu nướng cuối tuần chuẩn vị.',
     keywords: 'thực đơn mỗi ngày, thực đơn hôm nay, gợi ý thực đơn, cơm nhà mẹ nấu, thực đơn trưa văn phòng, eat clean giảm cân, thực đơn gia đình, món ngon mỗi ngày',
-    image: 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1200&auto=format&fit=crop&q=80',
+    image: 'https://angigio.com/og-thuc-don-moi-ngay.jpg',
     imageAlt: 'Thực Đơn Mỗi Ngày - Bữa Cơm Gia Đình Đủ Dinh Dưỡng',
     priority: 0.9,
     changefreq: 'daily',
-    lastmod: '2026-11-26',
+    lastmod: '2026-12-17',
   },
   '/cach-nau-mon-ngon': {
     path: '/cach-nau-mon-ngon',
@@ -125,11 +125,11 @@ export const BASE_SEO_ROUTES: Record<string, RouteSeoMeta> = {
     h1: 'Cách Nấu Món Ngon - Công Thức Chuẩn Xác & Bí Quyết Bếp Trưởng',
     description: 'Tổng hợp cách nấu hơn 210+ món ngon chuẩn vị gia đình Việt: định lượng nguyên liệu chi tiết, từng bước dễ làm cùng bí quyết bếp trưởng cho bữa ăn đậm đà.',
     keywords: 'cách nấu món ngon, công thức nấu ăn, hướng dẫn nấu ăn, bí quyết nấu ăn ngon, cách nấu phở, cách nấu bún bò huế, món ngon mỗi ngày, công thức chuẩn vị',
-    image: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1200&auto=format&fit=crop&q=80',
+    image: 'https://angigio.com/og-cach-nau-mon-ngon.jpg',
     imageAlt: 'Cách Nấu Món Ngon - 210+ Công Thức Nấu Ăn Chuẩn Vị Gia Đình',
     priority: 0.9,
     changefreq: 'daily',
-    lastmod: '2026-11-26',
+    lastmod: '2026-12-17',
   },
   '/gioi-thieu': {
     path: '/gioi-thieu',
@@ -185,11 +185,11 @@ export const BASE_SEO_ROUTES: Record<string, RouteSeoMeta> = {
     h1: 'Blog Ẩm Thực - Cẩm Nang Món Ngon & Bí Quyết Nấu Nướng',
     description: 'Khám phá Blog Ẩm Thực chia sẻ cẩm nang nấu ăn chuẩn vị, mẹo vặt nhà bếp, gợi ý thực đơn gia đình, kiến thức dinh dưỡng và văn hóa ẩm thực Việt Nam.',
     keywords: 'blog ẩm thực, cẩm nang nấu ăn, mẹo nấu ăn ngon, văn hóa ẩm thực việt nam, kiến thức dinh dưỡng, công thức món ngon, hôm nay ăn gì',
-    image: 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1200&auto=format&fit=crop&q=80',
+    image: 'https://angigio.com/og-blog.jpg',
     imageAlt: 'Blog Ẩm Thực - Cẩm Nang Món Ngon & Bí Quyết Nấu Nướng',
     priority: 0.9,
     changefreq: 'daily',
-    lastmod: '2026-11-26',
+    lastmod: '2026-12-17',
   },
   '/quan-ngon': {
     path: '/quan-ngon',
@@ -197,11 +197,11 @@ export const BASE_SEO_ROUTES: Record<string, RouteSeoMeta> = {
     h1: 'Top Quán Ngon Gần Bạn - Địa Chỉ Ẩm Thực Chuẩn Vị 3 Miền',
     description: 'Khám phá top quán ngon gần bạn, quán ăn lâu đời và địa chỉ ẩm thực uy tín 3 miền. Đặt món nhanh qua ShopeeFood, GrabFood, BeFood kèm chỉ đường Maps.',
     keywords: 'quán ngon, quán ăn ngon, top quán ngon gần đây, địa chỉ ẩm thực, quán ngon hà nội, quán ngon sài gòn, quán ngon đà nẵng, quán ngon việt nam, đặt món shopeefood, grabfood, befood',
-    image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&auto=format&fit=crop&q=80',
+    image: 'https://angigio.com/og-quan-ngon.jpg',
     imageAlt: 'Top Quán Ngon Gần Bạn - Địa Chỉ Ẩm Thực Chuẩn Vị 3 Miền',
     priority: 0.95,
     changefreq: 'daily',
-    lastmod: '2026-11-26',
+    lastmod: '2026-12-17',
   },
   '/admin': {
     path: '/admin',
@@ -245,12 +245,12 @@ export function getAllSeoRoutes(): Record<string, RouteSeoMeta> {
   for (const region of REGIONAL_CUISINES) {
     const image =
       region.id === 'bac'
-        ? 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&auto=format&fit=crop&q=80'
+        ? 'https://angigio.com/og-am-thuc-mien-bac.jpg'
         : region.id === 'trung'
-        ? 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1200&auto=format&fit=crop&q=80'
+        ? 'https://angigio.com/og-am-thuc-mien-trung.jpg'
         : region.id === 'nam'
-        ? 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&auto=format&fit=crop&q=80'
-        : 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=1200&auto=format&fit=crop&q=80';
+        ? 'https://angigio.com/og-am-thuc-mien-nam.jpg'
+        : 'https://angigio.com/og-am-thuc-mien-tay.jpg';
 
     routes[region.path] = {
       path: region.path,
@@ -262,7 +262,7 @@ export function getAllSeoRoutes(): Record<string, RouteSeoMeta> {
       imageAlt: `${region.name} - ${region.title}`,
       priority: 0.9,
       changefreq: 'weekly',
-      lastmod: '2026-11-26',
+      lastmod: '2026-12-17',
     };
   }
 

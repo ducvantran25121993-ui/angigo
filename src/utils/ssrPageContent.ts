@@ -53,6 +53,13 @@ export function buildAiAdvisorSchemaJsonLd(): Record<string, any> {
         description:
           'Trợ lý AI gợi ý món ăn thông minh theo tâm trạng, thời tiết, ngân sách và khẩu vị của bạn. Chốt món ngon mỗi ngày trong vài giây và đặt ship gần bạn.',
         inLanguage: 'vi-VN',
+        image: 'https://angigio.com/og-ai-goi-y-mon-an.jpg',
+        primaryImageOfPage: {
+          '@type': 'ImageObject',
+          url: 'https://angigio.com/og-ai-goi-y-mon-an.jpg',
+          width: 1200,
+          height: 630,
+        },
         isPartOf: {
           '@type': 'WebSite',
           '@id': 'https://angigio.com/#website',
@@ -363,6 +370,13 @@ export function buildBlogIndexSchemaJsonLd(posts: BlogSsrCardItem[], pageNum = 1
         name: pageName,
         description: pageDesc,
         inLanguage: 'vi-VN',
+        image: 'https://angigio.com/og-blog.jpg',
+        primaryImageOfPage: {
+          '@type': 'ImageObject',
+          url: 'https://angigio.com/og-blog.jpg',
+          width: 1200,
+          height: 630,
+        },
         isPartOf: {
           '@type': 'WebSite',
           '@id': 'https://angigio.com/#website',
@@ -617,45 +631,71 @@ export function buildWebPageBreadcrumbJsonLd(
   title: string,
   description: string,
   breadcrumbName: string,
-  pageType: 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage' = 'WebPage'
+  pageType: 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage' = 'WebPage',
+  options?: {
+    imageUrl?: string;
+    parentBreadcrumb?: { name: string; item: string };
+  }
 ): Record<string, any> {
+  const breadcrumbElements: Array<Record<string, any>> = [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Trang Chủ',
+      item: 'https://angigio.com/',
+    },
+  ];
+  if (options?.parentBreadcrumb) {
+    breadcrumbElements.push({
+      '@type': 'ListItem',
+      position: 2,
+      name: options.parentBreadcrumb.name,
+      item: options.parentBreadcrumb.item,
+    });
+  }
+  breadcrumbElements.push({
+    '@type': 'ListItem',
+    position: breadcrumbElements.length + 1,
+    name: breadcrumbName,
+    item: canonicalUrl,
+  });
+
+  const pageNode: Record<string, any> = {
+    '@type': pageType,
+    '@id': `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: title,
+    description,
+    inLanguage: 'vi-VN',
+    isPartOf: {
+      '@type': 'WebSite',
+      '@id': 'https://angigio.com/#website',
+      name: 'Hôm Nay Ăn Gì',
+      url: 'https://angigio.com/',
+    },
+    publisher: {
+      '@id': 'https://angigio.com/#organization',
+    },
+  };
+
+  if (options?.imageUrl) {
+    pageNode.image = options.imageUrl;
+    pageNode.primaryImageOfPage = {
+      '@type': 'ImageObject',
+      url: options.imageUrl,
+      width: 1200,
+      height: 630,
+    };
+  }
+
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      {
-        '@type': pageType,
-        '@id': `${canonicalUrl}#webpage`,
-        url: canonicalUrl,
-        name: title,
-        description,
-        inLanguage: 'vi-VN',
-        isPartOf: {
-          '@type': 'WebSite',
-          '@id': 'https://angigio.com/#website',
-          name: 'Hôm Nay Ăn Gì',
-          url: 'https://angigio.com/',
-        },
-        publisher: {
-          '@id': 'https://angigio.com/#organization',
-        },
-      },
+      pageNode,
       {
         '@type': 'BreadcrumbList',
         '@id': `${canonicalUrl}#breadcrumb`,
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Trang Chủ',
-            item: 'https://angigio.com/',
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: breadcrumbName,
-            item: canonicalUrl,
-          },
-        ],
+        itemListElement: breadcrumbElements,
       },
     ],
   };
@@ -875,6 +915,9 @@ export interface AppHubSsrInput {
   breadcrumbName: string;
   h1: string;
   description: string;
+  imageUrl?: string;
+  imageAlt?: string;
+  parentBreadcrumb?: { name: string; href: string };
   highlights?: string[];
   links?: Array<{ href: string; label: string; desc?: string }>;
   extraHtml?: string;
@@ -908,13 +951,24 @@ export function buildAppHubSsrHtml(input: AppHubSsrInput): string {
         </section>`
       : '';
 
+  const parentCrumbHtml = input.parentBreadcrumb
+    ? `<a href="${escapeHtml(input.parentBreadcrumb.href)}" style="color: #ea580c; text-decoration: none;">${escapeHtml(input.parentBreadcrumb.name)}</a> &rsaquo;\n          `
+    : '';
+
+  const heroImageHtml = input.imageUrl
+    ? `<figure style="margin: 0 0 1.25rem 0;">
+            <img src="${escapeHtml(input.imageUrl)}" alt="${escapeHtml(input.imageAlt || input.h1)}" width="1200" height="630" fetchpriority="high" decoding="async" style="width: 100%; height: auto; border-radius: 1rem; object-fit: cover;" />
+          </figure>`
+    : '';
+
   return `<main id="prerender-content" style="max-width: 60rem; margin: 2rem auto; padding: 0 1rem; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #1c1917; line-height: 1.7;">
         <nav aria-label="Breadcrumb" style="font-size: 0.85rem; color: #78716c; margin-bottom: 1rem;">
           <a href="/" style="color: #ea580c; text-decoration: none;">Trang chủ</a> &rsaquo;
-          <span>${escapeHtml(input.breadcrumbName)}</span>
+          ${parentCrumbHtml}<span>${escapeHtml(input.breadcrumbName)}</span>
         </nav>
 
         <header style="margin-bottom: 1.75rem; padding-bottom: 1.25rem; border-bottom: 1px solid #e7e5e4;">
+          ${heroImageHtml}
           <h1 style="font-size: 1.9rem; font-weight: 800; line-height: 1.3; margin: 0 0 0.75rem 0; color: #0c0a09;">${escapeHtml(input.h1)}</h1>
           <p style="color: #44403c; font-size: 1rem; margin: 0;">${escapeHtml(input.description)}</p>
         </header>

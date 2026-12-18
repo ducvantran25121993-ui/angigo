@@ -84,7 +84,7 @@ export const DISCOVER_SUB_CONFIG: Record<DiscoverSubSection, TabMeta> = {
     label: 'Thực Đơn Mỗi Ngày',
     shortLabel: 'Thực Đơn',
     keywords: 'thực đơn mỗi ngày, thực đơn hôm nay, gợi ý thực đơn, cơm nhà mẹ nấu, thực đơn trưa văn phòng, eat clean giảm cân, thực đơn gia đình, món ngon mỗi ngày',
-    ogImage: 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1200&auto=format&fit=crop&q=80',
+    ogImage: 'https://angigio.com/og-thuc-don-moi-ngay.jpg',
     ogImageAlt: 'Thực Đơn Mỗi Ngày - Bữa Cơm Gia Đình Đủ Dinh Dưỡng',
   },
   recipe: {
@@ -94,7 +94,7 @@ export const DISCOVER_SUB_CONFIG: Record<DiscoverSubSection, TabMeta> = {
     label: 'Cách Nấu Món Ngon',
     shortLabel: 'Cách Nấu',
     keywords: 'cách nấu món ngon, công thức nấu ăn, hướng dẫn nấu ăn, bí quyết nấu ăn ngon, cách nấu phở, cách nấu bún bò huế, món ngon mỗi ngày, công thức chuẩn vị',
-    ogImage: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=1200&auto=format&fit=crop&q=80',
+    ogImage: 'https://angigio.com/og-cach-nau-mon-ngon.jpg',
     ogImageAlt: 'Cách Nấu Món Ngon - 210+ Công Thức Nấu Ăn Chuẩn Vị Gia Đình',
   },
 };
@@ -117,7 +117,7 @@ export const TAB_CONFIG: Record<TabType, TabMeta> = {
     label: 'Vòng Quay',
     shortLabel: 'Vòng Quay',
     keywords: 'vòng quay ăn gì, vòng quay món ăn, bánh xe món ăn, hôm nay ăn gì, trưa nay ăn gì, vòng quay may mắn, chọn món ngẫu nhiên, quyết định món ăn, đặt món shopeefood, grabfood, befood',
-    ogImage: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1200&auto=format&fit=crop&q=80',
+    ogImage: 'https://angigio.com/og-vong-quay.jpg',
     ogImageAlt: 'Vòng Quay Ăn Gì - Quyết Định Bữa Ăn Nhanh 3 Giây',
   },
   planner: {
@@ -127,7 +127,7 @@ export const TAB_CONFIG: Record<TabType, TabMeta> = {
     label: 'Lịch Ăn Tuần',
     shortLabel: 'Lịch Ăn Tuần',
     keywords: 'lịch ăn theo tuần, lịch ăn tuần, thực đơn theo tuần, thực đơn 7 ngày, lên lịch ăn, thực đơn gia đình theo tuần, thực đơn giảm cân theo tuần, ăn gì hôm nay',
-    ogImage: 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1200&auto=format&fit=crop&q=80',
+    ogImage: 'https://angigio.com/og-lich-an-theo-tuan.jpg',
     ogImageAlt: 'Lịch Ăn Theo Tuần - Thực Đơn 7 Ngày Chuẩn Vị',
   },
   ai: {
@@ -137,7 +137,7 @@ export const TAB_CONFIG: Record<TabType, TabMeta> = {
     label: 'Trợ Lý AI',
     shortLabel: 'Trợ Lý AI',
     keywords: 'trợ lý ai món ăn, ai gợi ý món ăn, hôm nay ăn gì ai, gợi ý món ăn thông minh, tìm món theo thời tiết, tìm món theo tâm trạng, đặt món giao tận nơi',
-    ogImage: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&auto=format&fit=crop&q=80',
+    ogImage: 'https://angigio.com/og-ai-goi-y-mon-an.jpg',
     ogImageAlt: 'Trợ Lý AI Gợi Ý Món Ăn Chuẩn Vị - Hôm Nay Ăn Gì',
   },
   catalog: {
@@ -157,7 +157,7 @@ export const TAB_CONFIG: Record<TabType, TabMeta> = {
     label: 'Đồ Uống & Ăn Vặt',
     shortLabel: 'Đồ Uống & Ăn Vặt',
     keywords: 'đồ uống ăn vặt, trà sữa ăn vặt, trà sữa trân châu, đồ ăn vặt, ăn vặt đường phố, trà đào cam sả, cà phê muối, bánh tráng trộn, bánh tráng nướng, ăn xế chiều',
-    ogImage: 'https://images.unsplash.com/photo-1558857563-b37cf5429e5a?w=1200&auto=format&fit=crop&q=80',
+    ogImage: 'https://angigio.com/og-do-uong-an-vat.jpg',
     ogImageAlt: 'Đồ Uống & Ăn Vặt - Trà Sữa & Đồ Ăn Xế Chiều Hot Trend',
   },
   discover: {
@@ -217,7 +217,7 @@ export const TAB_CONFIG: Record<TabType, TabMeta> = {
     label: 'Blog Ẩm Thực',
     shortLabel: 'Blog',
     keywords: 'blog ẩm thực, cẩm nang nấu ăn, mẹo nấu ăn ngon, văn hóa ẩm thực việt nam, kiến thức dinh dưỡng, công thức món ngon, hôm nay ăn gì',
-    ogImage: 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1200&auto=format&fit=crop&q=80',
+    ogImage: 'https://angigio.com/og-blog.jpg',
     ogImageAlt: 'Blog Ẩm Thực - Cẩm Nang Món Ngon & Bí Quyết Nấu Nướng',
   },
   restaurants: {
@@ -227,7 +227,7 @@ export const TAB_CONFIG: Record<TabType, TabMeta> = {
     label: 'Quán Ngon',
     shortLabel: 'Quán Ngon',
     keywords: 'quán ngon, quán ăn ngon, top quán ngon gần đây, địa chỉ ẩm thực, quán ngon hà nội, quán ngon sài gòn, quán ngon đà nẵng, quán ngon việt nam, đặt món shopeefood, grabfood, befood',
-    ogImage: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&auto=format&fit=crop&q=80',
+    ogImage: 'https://angigio.com/og-quan-ngon.jpg',
     ogImageAlt: 'Top Quán Ngon Gần Bạn - Địa Chỉ Ẩm Thực Chuẩn Vị 3 Miền',
   },
   admin: {
@@ -491,12 +491,12 @@ export function updateRegionSEO(regionId: RegionId): void {
 
   const image =
     regionId === 'bac'
-      ? 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&auto=format&fit=crop&q=80'
+      ? 'https://angigio.com/og-am-thuc-mien-bac.jpg'
       : regionId === 'trung'
-      ? 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1200&auto=format&fit=crop&q=80'
+      ? 'https://angigio.com/og-am-thuc-mien-trung.jpg'
       : regionId === 'nam'
-      ? 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&auto=format&fit=crop&q=80'
-      : 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=1200&auto=format&fit=crop&q=80';
+      ? 'https://angigio.com/og-am-thuc-mien-nam.jpg'
+      : 'https://angigio.com/og-am-thuc-mien-tay.jpg';
 
   applyMetaToDOM({
     path: region.path,

@@ -143,12 +143,12 @@ export const TAB_CONFIG: Record<TabType, TabMeta> = {
   catalog: {
     path: '/mon-ngon',
     title: 'Thực Đơn 160+ Món Ngon Việt Nam Đủ 3 Miền | Ăn Gì Giờ',
-    description: 'Khám phá thực đơn hơn 160 món ngon Việt Nam 3 miền Bắc - Trung - Nam: cơm, bún, phở, lẩu nướng, đồ chay kèm ước tính calo, mức giá và đặt ship nhanh.',
+    description: 'Khám phá thực đơn 160+ món ngon Việt Nam 3 miền Bắc, Trung, Nam: cơm, bún, phở, lẩu nướng, đồ chay kèm ước tính calo, giá bán và đặt ship nhanh!',
     label: 'Món Ngon',
     shortLabel: 'Món Ngon',
     keywords: 'món ngon việt nam, thực đơn món ngon, 160 món ngon, món ngon 3 miền, món ăn bắc trung nam, danh sách món ngon, đặt món online, tra cứu món ăn',
-    ogImage: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=1200&auto=format&fit=crop&q=80',
-    ogImageAlt: 'Thực Đơn Hơn 160 Món Ngon Việt Nam Chuẩn Vị 3 Miền',
+    ogImage: 'https://angigio.com/og-mon-ngon.jpg',
+    ogImageAlt: 'Thực Đơn 160+ Món Ngon Việt Nam 3 Miền Bắc Trung Nam - Hôm Nay Ăn Gì',
   },
   snacks: {
     path: '/do-uong-an-vat',

@@ -745,7 +745,9 @@ function injectMeta(
     const matchedDishes =
       cleanPath === '/do-uong-an-vat'
         ? INITIAL_DISHES.filter((d) => d.category === 'an_vat' || d.category === 'do_uong').slice(0, 24)
-        : INITIAL_DISHES.slice(0, 24);
+        : cleanPath === '/mon-ngon'
+          ? INITIAL_DISHES.filter((d) => d.category !== 'do_uong' && d.category !== 'an_vat').slice(0, 24)
+          : INITIAL_DISHES.slice(0, 24);
     const regionalLinks =
       cleanPath === '/am-thuc-vung-mien'
         ? REGIONAL_CUISINES.map((r) => ({

@@ -2824,17 +2824,27 @@ export const SeoContentFaq: React.FC<{
                 "@context": "https://schema.org",
                 "@graph": [
                   {
-                    "@type": "WebPage",
+                    "@type": "CollectionPage",
                     "@id": "https://angigio.com/mon-ngon#webpage",
                     "url": "https://angigio.com/mon-ngon",
                     "name": "Thực Đơn 160+ Món Ngon Việt Nam Đủ 3 Miền | Ăn Gì Giờ",
-                    "description": "Khám phá thực đơn hơn 160 món ngon Việt Nam 3 miền Bắc - Trung - Nam: cơm, bún, phở, lẩu nướng, đồ chay kèm ước tính calo, mức giá và đặt ship nhanh.",
+                    "description": "Khám phá thực đơn 160+ món ngon Việt Nam 3 miền Bắc, Trung, Nam: cơm, bún, phở, lẩu nướng, đồ chay kèm ước tính calo, giá bán và đặt ship nhanh!",
                     "inLanguage": "vi-VN",
+                    "image": "https://angigio.com/og-mon-ngon.jpg",
+                    "primaryImageOfPage": {
+                      "@type": "ImageObject",
+                      "url": "https://angigio.com/og-mon-ngon.jpg",
+                      "width": 1200,
+                      "height": 630
+                    },
                     "isPartOf": {
                       "@type": "WebSite",
                       "@id": "https://angigio.com/#website",
                       "name": "Hôm Nay Ăn Gì",
                       "url": "https://angigio.com/"
+                    },
+                    "publisher": {
+                      "@id": "https://angigio.com/#organization"
                     }
                   },
                   {

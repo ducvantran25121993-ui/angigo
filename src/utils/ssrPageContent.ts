@@ -678,6 +678,12 @@ export function buildWebPageBreadcrumbJsonLd(
     },
   };
 
+  if (pageType === 'AboutPage') {
+    pageNode.mainEntity = {
+      '@id': 'https://angigio.com/#organization',
+    };
+  }
+
   if (options?.imageUrl) {
     pageNode.image = options.imageUrl;
     pageNode.primaryImageOfPage = {
@@ -702,13 +708,48 @@ export function buildWebPageBreadcrumbJsonLd(
 }
 
 export function buildContactSchemaJsonLd(): Record<string, any> {
-  return buildWebPageBreadcrumbJsonLd(
+  const baseSchema = buildWebPageBreadcrumbJsonLd(
     'https://angigio.com/lien-he',
-    'Liên Hệ Đội Ngũ Hôm Nay Ăn Gì - Góp Ý & Hợp Tác | Angigio.com',
-    'Kết nối trực tiếp cùng đội ngũ Hôm Nay Ăn Gì (Angigio.com): Góp ý món ngon mới, đặt suất quán ngon đề xuất, hợp tác truyền thông và đối tác nhà hàng toàn quốc.',
+    'Liên Hệ Hôm Nay Ăn Gì - Góp Ý, Hợp Tác | Ăn Gì Giờ',
+    'Kết nối đội ngũ Hôm Nay Ăn Gì qua Email, Zalo, Hotline: góp ý món ngon mới, đăng ký Quán Ngon Đề Xuất và hợp tác truyền thông toàn quốc. Liên hệ ngay!',
     'Liên Hệ',
-    'ContactPage'
+    'ContactPage',
+    { imageUrl: 'https://angigio.com/og-lien-he.jpg' }
   );
+
+  const contactGraphNode = baseSchema['@graph'][0];
+  contactGraphNode.mainEntity = {
+    '@type': 'Organization',
+    '@id': 'https://angigio.com/#organization',
+    name: 'Hôm Nay Ăn Gì',
+    url: 'https://angigio.com/',
+    email: 'tranduc474@gmail.com',
+    telephone: '+84-385-522-474',
+    sameAs: [
+      'https://www.facebook.com/homnayanmongigio/',
+      'https://www.tiktok.com/@gocnhacuaduc',
+      'https://www.pinterest.com/homnayangigio/',
+      'https://www.instagram.com/homnayangigio/',
+    ],
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        contactType: 'customer support',
+        telephone: '+84-385-522-474',
+        email: 'tranduc474@gmail.com',
+        areaServed: 'VN',
+        availableLanguage: ['Vietnamese'],
+        hoursAvailable: {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+          opens: '08:00',
+          closes: '18:00',
+        },
+      },
+    ],
+  };
+
+  return baseSchema;
 }
 
 export function buildContactSsrHtml(): string {
@@ -720,9 +761,12 @@ export function buildContactSsrHtml(): string {
 
         <header style="margin-bottom: 1.75rem; padding-bottom: 1.25rem; border-bottom: 1px solid #e7e5e4;">
           <h1 style="font-size: 1.9rem; font-weight: 800; line-height: 1.3; margin: 0 0 0.75rem 0; color: #0c0a09;">Liên Hệ Đội Ngũ Hôm Nay Ăn Gì (Angigio.com)</h1>
-          <p style="color: #44403c; font-size: 1rem; margin: 0;">
+          <p style="color: #44403c; font-size: 1rem; margin: 0 0 1rem 0;">
             Bạn có đề xuất món ăn mới, muốn hợp tác truyền thông quán ăn, đăng ký vị trí <strong>Quán Ngon Đề Xuất (Theo Món)</strong> hoặc cần hỗ trợ kỹ thuật? Đội ngũ <strong>Hôm Nay Ăn Gì</strong> luôn sẵn sàng lắng nghe và phản hồi nhanh chóng trong vòng 2 – 4 giờ làm việc.
           </p>
+          <figure style="margin: 0;">
+            <img src="https://angigio.com/og-lien-he.jpg" alt="Liên Hệ Đội Ngũ Hôm Nay Ăn Gì - Góp Ý Món Ngon &amp; Hợp Tác Nhà Hàng Toàn Quốc" width="1200" height="630" style="width: 100%; max-width: 760px; height: auto; border-radius: 1rem; object-fit: cover; border: 1px solid #e7e5e4;" />
+          </figure>
         </header>
 
         <section style="margin-bottom: 1.75rem;">
@@ -790,9 +834,12 @@ export function buildAboutSsrHtml(): string {
 
         <header style="margin-bottom: 1.75rem; padding-bottom: 1.25rem; border-bottom: 1px solid #e7e5e4;">
           <h1 style="font-size: 1.9rem; font-weight: 800; line-height: 1.3; margin: 0 0 0.75rem 0; color: #0c0a09;">Giới Thiệu Hôm Nay Ăn Gì - Nền Tảng Gợi Ý Ẩm Thực Hàng Đầu</h1>
-          <p style="color: #44403c; font-size: 1rem; margin: 0;">
+          <p style="color: #44403c; font-size: 1rem; margin: 0 0 1rem 0;">
             <strong>Hôm Nay Ăn Gì (Angigio.com)</strong> ra đời nhằm giải quyết dứt điểm câu hỏi quen thuộc mỗi ngày: <em>&ldquo;Hôm nay ăn gì?&rdquo;</em>, biến việc chọn bữa sáng, bữa trưa văn phòng hay cơm tối gia đình thành trải nghiệm nhanh chóng, thú vị và đậm bản sắc ẩm thực Việt Nam.
           </p>
+          <figure style="margin: 0;">
+            <img src="https://angigio.com/og-gioi-thieu.jpg" alt="Giới Thiệu Hôm Nay Ăn Gì - Câu Chuyện Ẩm Thực Việt &amp; Hành Trình Chọn Món Nhanh" width="1200" height="630" style="width: 100%; max-width: 760px; height: auto; border-radius: 1rem; object-fit: cover; border: 1px solid #e7e5e4;" />
+          </figure>
         </header>
 
         <section style="margin-bottom: 1.75rem;">

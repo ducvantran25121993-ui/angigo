@@ -94,22 +94,22 @@
   </url>
   <url>
     <loc>https://angigio.com/gioi-thieu</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&amp;auto=format&amp;fit=crop&amp;q=80</image:loc>
-      <image:title>Giới Thiệu Hôm Nay Ăn Gì - Nền Tảng Gợi Ý Ẩm Thực Hàng Đầu</image:title>
+      <image:loc>https://angigio.com/og-gioi-thieu.jpg</image:loc>
+      <image:title>Giới Thiệu Hôm Nay Ăn Gì - Câu Chuyện Ẩm Thực Việt &amp; Hành Trình Chọn Món Nhanh</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://angigio.com/lien-he</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
     <image:image>
-      <image:loc>https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200&amp;auto=format&amp;fit=crop&amp;q=80</image:loc>
-      <image:title>Liên Hệ Đội Ngũ Hôm Nay Ăn Gì - Góp Ý Món Ngon &amp; Hợp Tác Nhà Hàng</image:title>
+      <image:loc>https://angigio.com/og-lien-he.jpg</image:loc>
+      <image:title>Liên Hệ Đội Ngũ Hôm Nay Ăn Gì - Góp Ý Món Ngon &amp; Hợp Tác Nhà Hàng Toàn Quốc</image:title>
     </image:image>
   </url>
   <url>

@@ -151,7 +151,7 @@ export const LAU_CHAO_DISHES: Dish[] = [
     estimatedPrice: 190000,
     calories: '550 - 720 kcal',
     description: 'Hướng dẫn cách nấu bao tử hầm tiêu xanh giòn sần sật không hôi: bí quyết áp chảo cạo sạch nhầy, xào săn tiêu xanh đập dập và hầm nước dừa tươi ngọt thanh.',
-    image: '/images/bao_tu_ham_tieu.jpg',
+    image: '/images/bao_tu_ham_tieu.jpg?v=2',
     popularTags: ['Bao tử hầm tiêu xanh', 'Giòn sần sật', 'Nước dừa ngọt thanh'],
     searchKeyword: 'Cách nấu bao tử hầm tiêu xanh giòn sần sật',
   },

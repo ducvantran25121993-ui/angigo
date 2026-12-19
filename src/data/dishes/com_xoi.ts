@@ -246,7 +246,7 @@ export const COM_XOI_DISHES: Dish[] = [
     estimatedPrice: 40000,
     calories: '550 - 680 kcal',
     description: 'Bí quyết nấu xôi gà xé dẻo thơm óng ả chuẩn vị truyền thống: Hạt gạo nếp nương ngâm nghệ tươi đồ cùng nước hầm gà béo ngậy, đẫm thịt gà ta xé phay thấm ngập nước mắm tiêu sọ, mỡ hành xanh mướt và hành phi rộn rã giòn tan.',
-    image: '/images/xoi_ga.jpg',
+    image: '/images/xoi_ga.jpg?v=2',
     popularTags: ['Xôi gà xé', 'Xôi gà truyền thống', 'Nếp nương dẻo quánh', 'Mỡ hành thơm', 'Món ăn sáng ngon'],
     searchKeyword: 'Cách nấu xôi gà xé dẻo thơm óng ả chuẩn vị truyền thống',
     bestPairedWith: 'Xôi gà xé phay đẫm mỡ hành, hành phi giòn rụm, dưa góp củ cải chua ngọt & chà bông',

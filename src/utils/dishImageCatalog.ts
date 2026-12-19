@@ -163,7 +163,7 @@ export const ALL_AUTHENTIC_DISH_IMAGES: DishImageItem[] = [
     "category": "do_chay"
   },
   {
-    "image": "/images/bao_tu_ham_tieu.jpg",
+    "image": "/images/bao_tu_ham_tieu.jpg?v=2",
     "name": "Bao Tử Hầm Tiêu Xanh Giòn Ngọt Cay Nồng",
     "category": "lau_chao"
   },
@@ -1358,7 +1358,7 @@ export const ALL_AUTHENTIC_DISH_IMAGES: DishImageItem[] = [
     "category": "com_xoi"
   },
   {
-    "image": "/images/xoi_ga.jpg",
+    "image": "/images/xoi_ga.jpg?v=2",
     "name": "Xôi Gà Xé Mỡ Hành Nước Cốt Gà",
     "category": "com_xoi"
   },
@@ -1393,7 +1393,7 @@ export function getDishImageByName(name: string = "", category: string = ""): st
   if (norm.includes("banh mi que")) return "/images/banh_mi_que.jpg";
   if (norm.includes("banh mi pate") || norm.includes("banh mi")) return "/images/banh_mi_pate.jpg";
   if (norm.includes("xoi xeo")) return "/images/xoi_xeo_ha_noi.jpg";
-  if (norm.includes("xoi ga")) return "/images/xoi_ga.jpg";
+  if (norm.includes("xoi ga")) return "/images/xoi_ga.jpg?v=2";
   if (norm.includes("xoi man")) return "/images/xoi_man_thap_cam.jpg";
   if (norm.includes("xoi")) return "/images/xoi_pate_lap_xuong.jpg";
   if (norm.includes("chao suon")) return "/images/chao_suon_sun.jpg";

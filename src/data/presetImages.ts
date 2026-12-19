@@ -734,7 +734,7 @@ export const PRESET_FOOD_IMAGES: PresetFoodImage[] = [
   },
   {
     "name": "Bao tử hầm tiêu xanh ấm bụng",
-    "url": "/images/bao_tu_ham_tieu.jpg",
+    "url": "/images/bao_tu_ham_tieu.jpg?v=2",
     "category": "Món Ăn Vặt & Đổi Vị"
   },
   {
@@ -1229,7 +1229,7 @@ export const PRESET_FOOD_IMAGES: PresetFoodImage[] = [
   },
   {
     "name": "Xôi gà xé mỡ hành dẻo thơm",
-    "url": "/images/xoi_ga.jpg",
+    "url": "/images/xoi_ga.jpg?v=2",
     "category": "Thịt Gà"
   },
   {

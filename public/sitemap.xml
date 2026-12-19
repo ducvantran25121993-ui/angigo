@@ -358,7 +358,7 @@
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://angigio.com/images/xoi_ga.jpg</image:loc>
+      <image:loc>https://angigio.com/images/xoi_ga.jpg?v=2</image:loc>
       <image:title>Cách Nấu Xôi Gà Xé Dẻo Thơm Óng Ả Chuẩn Vị Truyền Thống</image:title>
     </image:image>
   </url>
@@ -424,7 +424,7 @@
   </url>
   <url>
     <loc>https://angigio.com/cach-nau-xoi-man-thap-cam</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-09-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -1414,11 +1414,11 @@
   </url>
   <url>
     <loc>https://angigio.com/cach-nau-bao-tu-ham-tieu</loc>
-    <lastmod>2026-09-24</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
-      <image:loc>https://angigio.com/images/bao_tu_ham_tieu.jpg</image:loc>
+      <image:loc>https://angigio.com/images/bao_tu_ham_tieu.jpg?v=2</image:loc>
       <image:title>Cách Nấu Bao Tử Hầm Tiêu Xanh Giòn Sần Sật</image:title>
     </image:image>
   </url>
@@ -1954,7 +1954,7 @@
   </url>
   <url>
     <loc>https://angigio.com/cach-lam-tra-chanh-gia-tay</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-09-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -1964,7 +1964,7 @@
   </url>
   <url>
     <loc>https://angigio.com/cach-lam-cacao-dam-tran-chau</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-09-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -1974,7 +1974,7 @@
   </url>
   <url>
     <loc>https://angigio.com/cach-lam-matcha-latte-kem-sua</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-09-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -1984,7 +1984,7 @@
   </url>
   <url>
     <loc>https://angigio.com/cach-lam-tra-vai-lai</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-09-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -1994,7 +1994,7 @@
   </url>
   <url>
     <loc>https://angigio.com/cach-lam-tra-xoai-macchiato-kem-cheese</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-09-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -2004,7 +2004,7 @@
   </url>
   <url>
     <loc>https://angigio.com/cach-lam-tra-oi-hong-xi-muoi</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-09-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -2014,7 +2014,7 @@
   </url>
   <url>
     <loc>https://angigio.com/cach-lam-nuoc-ep-cam-ca-rot</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-09-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -2024,7 +2024,7 @@
   </url>
   <url>
     <loc>https://angigio.com/cach-lam-oc-huong-xao-bo-toi</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-09-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -2034,7 +2034,7 @@
   </url>
   <url>
     <loc>https://angigio.com/cach-lam-chan-ga-sa-tac-rut-xuong</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-09-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -2044,7 +2044,7 @@
   </url>
   <url>
     <loc>https://angigio.com/cach-lam-sun-ga-rang-muoi-ot</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-09-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -2064,7 +2064,7 @@
   </url>
   <url>
     <loc>https://angigio.com/cach-nau-bo-to-nuong-ngoi</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-09-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -2074,7 +2074,7 @@
   </url>
   <url>
     <loc>https://angigio.com/cach-lam-nem-chua-ran-ha-noi</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-09-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -2084,7 +2084,7 @@
   </url>
   <url>
     <loc>https://angigio.com/cach-lam-long-bo-xao-dua-chua</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-09-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -2104,7 +2104,7 @@
   </url>
   <url>
     <loc>https://angigio.com/cach-lam-tai-heo-sot-thai-chua-cay</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-09-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -2114,7 +2114,7 @@
   </url>
   <url>
     <loc>https://angigio.com/cach-lam-bap-bo-ngam-mam-tieu-so</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-09-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -2124,7 +2124,7 @@
   </url>
   <url>
     <loc>https://angigio.com/cach-lam-long-nuong-sa-te</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-09-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>

@@ -598,6 +598,11 @@ export const PRESET_FOOD_IMAGES: PresetFoodImage[] = [
     "category": "Cơm & Xôi"
   },
   {
+    "name": "Xôi mặn thập cẩm Sài Gòn",
+    "url": "/images/xoi_man_thap_cam.jpg",
+    "category": "Cơm & Xôi"
+  },
+  {
     "name": "Cacao dầm trân chú béo ngậy",
     "url": "/images/cacao_dam_tran_chau.jpg",
     "category": "Đồ Uống"

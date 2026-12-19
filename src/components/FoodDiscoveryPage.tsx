@@ -1373,13 +1373,33 @@ export const FoodDiscoveryPage: React.FC<FoodDiscoveryPageProps> = ({
   useEffect(() => {
     if (typeof document === 'undefined') return;
     const scriptId = 'recipe-jsonld';
-    let script = document.getElementById(scriptId) as HTMLScriptElement | null;
+    const existingById = Array.from(
+      document.querySelectorAll<HTMLScriptElement>(`script[id="${scriptId}"]`)
+    );
+    let script: HTMLScriptElement | null = existingById[0] || null;
 
     if (viewingRecipeArticle && selectedRecipeDish) {
+      // Remove any duplicate #recipe-jsonld or stray JSON-LD scripts carrying Recipe/aggregateRating
+      existingById.slice(1).forEach((el) => el.remove());
+      document
+        .querySelectorAll<HTMLScriptElement>('script[type="application/ld+json"]')
+        .forEach((el) => {
+          if (el === script) return;
+          const raw = el.textContent || '';
+          if (
+            /"@type"\s*:\s*"Recipe"/i.test(raw) ||
+            /"aggregateRating"\s*:/i.test(raw)
+          ) {
+            el.remove();
+          }
+        });
+
       if (!script) {
         script = document.createElement('script');
         script.id = scriptId;
         script.type = 'application/ld+json';
+        document.head.appendChild(script);
+      } else if (script.parentNode !== document.head) {
         document.head.appendChild(script);
       }
       const canonicalPath = getRecipePath(selectedRecipeDish);

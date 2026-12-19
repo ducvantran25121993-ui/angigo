@@ -32,15 +32,61 @@ import {
 } from "./src/utils/ssrPageContent";
 import indexNowHandler from "./api/indexnow";
 
-function parseMinutesToIso(str?: string): string {
-  if (!str) return 'PT30M';
-  const match = str.match(/(\d+)/);
-  if (!match) return 'PT30M';
-  const mins = parseInt(match[1], 10);
-  if (str.includes('giờ') || /\b\d+\s*h\b/i.test(str)) {
-    return `PT${mins}H`;
+function parseMinutesToIso(str?: string, defaultMinutes = 30): string {
+  if (!str) return `PT${defaultMinutes}M`;
+  const clean = str.toLowerCase();
+  let hours = 0;
+  let minutes = 0;
+
+  const hourMatch = clean.match(/(\d+(?:\.\d+)?)\s*(?:-\s*(\d+(?:\.\d+)?))?\s*(?:giờ|tiếng|h(?![a-zà-ỹ]))/);
+  if (hourMatch) {
+    const h1 = parseFloat(hourMatch[1]);
+    const h2 = hourMatch[2] ? parseFloat(hourMatch[2]) : h1;
+    hours = Math.round((h1 + h2) / 2);
   }
-  return `PT${mins}M`;
+
+  const minMatch = clean.match(/(\d+)\s*(?:-\s*(\d+))?\s*(?:phút|p(?![a-zà-ỹ])|m(?![a-zà-ỹ]))/);
+  if (minMatch) {
+    const m1 = parseInt(minMatch[1], 10);
+    const m2 = minMatch[2] ? parseInt(minMatch[2], 10) : m1;
+    minutes = Math.round((m1 + m2) / 2);
+  }
+
+  if (hours === 0 && minutes === 0) {
+    const anyDigit = clean.match(/\d+/);
+    if (anyDigit) {
+      const val = parseInt(anyDigit[0], 10);
+      if (clean.includes('giờ') || clean.includes('tiếng')) {
+        hours = val;
+      } else {
+        minutes = val;
+      }
+    } else {
+      minutes = defaultMinutes;
+    }
+  }
+
+  if (hours > 0 && minutes > 0) return `PT${hours}H${minutes}M`;
+  if (hours > 0) return `PT${hours}H`;
+  return `PT${minutes || defaultMinutes}M`;
+}
+
+function calculateTotalIsoDuration(prepIso: string, cookIso: string): string {
+  const toMinutes = (iso: string): number => {
+    let total = 0;
+    const h = iso.match(/(\d+)H/);
+    if (h) total += parseInt(h[1], 10) * 60;
+    const m = iso.match(/(\d+)M/);
+    if (m) total += parseInt(m[1], 10);
+    return total;
+  };
+  const totalMin = toMinutes(prepIso) + toMinutes(cookIso);
+  if (totalMin <= 0) return 'PT40M';
+  const h = Math.floor(totalMin / 60);
+  const m = totalMin % 60;
+  if (h > 0 && m > 0) return `PT${h}H${m}M`;
+  if (h > 0) return `PT${h}H`;
+  return `PT${m}M`;
 }
 
 function formatIngredients(groups?: Array<{ category: string; items: string[] }>): string[] {
@@ -2270,6 +2316,33 @@ function injectSeoMeta(html: string, requestedPath: string, overrideCustomPost?:
         ? meta.keywords
         : `cách nấu ${dishTitle.toLowerCase()}, công thức ${dishTitle.toLowerCase()}, cách làm ${dishTitle.toLowerCase()}, món ngon mỗi ngày, ẩm thực việt nam`;
 
+      const CATEGORY_LABELS: Record<string, string> = {
+        com: 'Món Cơm',
+        com_xoi: 'Cơm & Xôi',
+        bun_pho: 'Bún, Phở & Mì',
+        bun_pho_mi: 'Bún, Phở & Mì',
+        banhmi_cuon: 'Bánh Mì & Món Cuốn',
+        lau_chao: 'Lẩu & Cháo',
+        lau_nuong: 'Lẩu & Nướng',
+        nuong_chien: 'Nướng & Chiên',
+        salad_monnhe: 'Salad & Món Nhẹ',
+        an_vat: 'Ăn Vặt',
+        do_uong: 'Đồ Uống',
+        healthy: 'Healthy & Salad',
+        fastfood: 'Fast Food',
+        mon_nhau: 'Món Nhậu',
+        pizza_pasta: 'Pizza & Mì Ý',
+        do_chay: 'Món Chay',
+        mon_khac: 'Món Ngon',
+      };
+      const recipeCategoryLabel = CATEGORY_LABELS[targetDish.category] || targetDish.category;
+      const recipeCuisineLabel = targetDish.category === 'pizza_pasta' ? 'Italian' : 'Vietnamese';
+      const prepIso = parseMinutesToIso(recipe?.prepTime, 15);
+      const cookIso = parseMinutesToIso(recipe?.cookTime, 25);
+      const totalIso = recipe?.totalTime
+        ? parseMinutesToIso(recipe.totalTime, 40)
+        : calculateTotalIsoDuration(prepIso, cookIso);
+
       const recipeSchema = {
         "@context": "https://schema.org",
         "@graph": [
@@ -2283,12 +2356,12 @@ function injectSeoMeta(html: string, requestedPath: string, overrideCustomPost?:
             "image": [imageUrl],
             "description": meta.description,
             "keywords": recipeKeywords,
-            "recipeCategory": targetDish.category,
-            "recipeCuisine": "Vietnamese",
+            "recipeCategory": recipeCategoryLabel,
+            "recipeCuisine": recipeCuisineLabel,
             "recipeYield": recipe?.servings || "4 - 6 người",
-            "prepTime": parseMinutesToIso(recipe?.prepTime),
-            "cookTime": parseMinutesToIso(recipe?.cookTime),
-            "totalTime": parseMinutesToIso(recipe?.totalTime),
+            "prepTime": prepIso,
+            "cookTime": cookIso,
+            "totalTime": totalIso,
             "datePublished": publishedTime,
             "dateModified": modifiedTime,
             "nutrition": {
@@ -2351,6 +2424,11 @@ function injectSeoMeta(html: string, requestedPath: string, overrideCustomPost?:
         ]
       };
 
+      // Guarantee only one #recipe-jsonld exists in the rendered HTML
+      updatedHtml = updatedHtml.replace(
+        /<script\s+id="recipe-jsonld"\s+type="application\/ld\+json">[\s\S]*?<\/script>\s*/gi,
+        ''
+      );
       updatedHtml = updatedHtml.replace(
         '</head>',
         `    <script id="recipe-jsonld" type="application/ld+json">\n${JSON.stringify(recipeSchema, null, 2)}\n    </script>\n  </head>`

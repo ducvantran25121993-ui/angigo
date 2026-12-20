@@ -13,6 +13,9 @@
     },
     "api/indexnow.ts": {
       "includeFiles": "{dist/sitemap-base.xml,public/sitemap.xml,public/ce0d7a94729144969b522dacce411a38.txt,firebase-applet-config.json}"
+    },
+    "api/visitor-count.ts": {
+      "includeFiles": "firebase-applet-config.json"
     }
   },
   "redirects": [

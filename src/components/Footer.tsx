@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { TabType } from '../utils/navigation';
 import { ShareModal } from './ShareModal';
+import firebaseConfig from '../../firebase-applet-config.json';
 
 export interface SocialMediaItem {
   id: string;
@@ -97,20 +98,78 @@ export const SOCIAL_MEDIA_LINKS: SocialMediaItem[] = [
   },
 ];
 
-let visitorCountPromise: Promise<number | null> | null = null;
+const VISITOR_COUNT_CACHE_KEY = 'angigio_visitor_count_cache_v1';
+let visitorCountInFlight: Promise<number | null> | null = null;
+let visitorCountResolved: number | null = null;
+
+function readCachedVisitorCount(): number | null {
+  if (visitorCountResolved !== null) return visitorCountResolved;
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = localStorage.getItem(VISITOR_COUNT_CACHE_KEY);
+    if (!raw) return null;
+    const n = Number(raw);
+    return Number.isFinite(n) && n >= 0 ? Math.floor(n) : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveCachedVisitorCount(count: number): void {
+  visitorCountResolved = count;
+  try {
+    localStorage.setItem(VISITOR_COUNT_CACHE_KEY, String(count));
+  } catch {}
+}
+
+async function readVisitorCountViaFirestoreRest(): Promise<number | null> {
+  try {
+    const url = `https://firestore.googleapis.com/v1/projects/${firebaseConfig.projectId}/databases/${firebaseConfig.firestoreDatabaseId}/documents/site_stats/visitors?key=${encodeURIComponent(firebaseConfig.apiKey)}`;
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) return null;
+    const doc = await res.json();
+    const raw = doc?.fields?.count;
+    if (!raw) return null;
+    const val = 'integerValue' in raw ? Number(raw.integerValue) : 'doubleValue' in raw ? Number(raw.doubleValue) : NaN;
+    return Number.isFinite(val) && val >= 0 ? Math.floor(val) : null;
+  } catch {
+    return null;
+  }
+}
 
 function fetchUniqueVisitorCount(): Promise<number | null> {
-  if (!visitorCountPromise) {
-    visitorCountPromise = fetch('/api/visitor-count', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      cache: 'no-store',
-    })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => (typeof data?.total === 'number' && data.total >= 0 ? data.total : null))
-      .catch(() => null);
-  }
-  return visitorCountPromise;
+  if (visitorCountResolved !== null) return Promise.resolve(visitorCountResolved);
+  if (visitorCountInFlight) return visitorCountInFlight;
+
+  visitorCountInFlight = (async () => {
+    try {
+      const res = await fetch('/api/visitor-count', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        cache: 'no-store',
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (typeof data?.total === 'number' && Number.isFinite(data.total) && data.total >= 0) {
+          const total = Math.floor(data.total);
+          saveCachedVisitorCount(total);
+          return total;
+        }
+      }
+    } catch {
+      // fall through to read-only Firestore REST fallback
+    }
+    const fallback = await readVisitorCountViaFirestoreRest();
+    if (fallback !== null) {
+      saveCachedVisitorCount(fallback);
+      return fallback;
+    }
+    return null;
+  })().finally(() => {
+    visitorCountInFlight = null;
+  });
+
+  return visitorCountInFlight;
 }
 
 export const Footer: React.FC<{
@@ -118,7 +177,7 @@ export const Footer: React.FC<{
   onNavigate?: (tab: TabType) => void;
 }> = ({ onNavigate }) => {
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
-  const [visitorCount, setVisitorCount] = useState<number | null>(null);
+  const [visitorCount, setVisitorCount] = useState<number | null>(() => readCachedVisitorCount());
 
   useEffect(() => {
     let mounted = true;
@@ -340,19 +399,17 @@ export const Footer: React.FC<{
             <span>Copyright by {new Date().getFullYear()} © Hôm Nay Ăn Gì (angigio.com). Nền tảng gợi ý món ngon</span>
           </p>
           <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-4 gap-y-2 shrink-0">
-            {visitorCount !== null && (
-              <div
-                className="inline-flex items-center gap-1.5 text-[11px] text-orange-50/95 bg-white/10 border border-white/15 px-2.5 py-1 rounded-full whitespace-nowrap"
-                title="Tổng số khách truy cập duy nhất theo địa chỉ IP"
-                aria-label={`Tổng lượt khách truy cập: ${visitorCount.toLocaleString('vi-VN')}`}
-              >
-                <Users className="w-3.5 h-3.5 text-amber-200 shrink-0" aria-hidden="true" />
-                <span>Lượt truy cập:</span>
-                <strong className="font-bold text-white tabular-nums">
-                  {visitorCount.toLocaleString('vi-VN')}
-                </strong>
-              </div>
-            )}
+            <div
+              className="inline-flex items-center gap-1.5 text-[11px] text-orange-50/95 bg-white/10 border border-white/15 px-2.5 py-1 rounded-full whitespace-nowrap"
+              title="Tổng số khách truy cập duy nhất theo địa chỉ IP"
+              aria-label={`Tổng lượt khách truy cập: ${visitorCount !== null ? visitorCount.toLocaleString('vi-VN') : 'đang tải'}`}
+            >
+              <Users className="w-3.5 h-3.5 text-amber-200 shrink-0" aria-hidden="true" />
+              <span>Lượt truy cập:</span>
+              <strong className="font-bold text-white tabular-nums">
+                {visitorCount !== null ? visitorCount.toLocaleString('vi-VN') : '—'}
+              </strong>
+            </div>
             <div className="flex items-center gap-1 whitespace-nowrap">
               <span>Thiết kế vì người yêu ẩm thực Việt Nam</span>
               <Heart className="w-3.5 h-3.5 text-rose-300 fill-rose-300/90 inline" />

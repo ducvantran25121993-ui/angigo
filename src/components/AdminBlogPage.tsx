@@ -280,6 +280,7 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
         try {
           localStorage.setItem(ADMIN_SESSION_STORAGE_KEY, JSON.stringify(session));
         } catch {}
+        window.dispatchEvent(new Event('angigio_admin_session_changed'));
       } else {
         if (user) {
           await logoutUser().catch(() => {});
@@ -289,6 +290,7 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
           localStorage.removeItem(ADMIN_SESSION_STORAGE_KEY);
           sessionStorage.removeItem(ADMIN_SESSION_STORAGE_KEY);
         } catch {}
+        window.dispatchEvent(new Event('angigio_admin_session_changed'));
       }
       setAuthChecking(false);
     });
@@ -307,6 +309,7 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
       localStorage.removeItem(ADMIN_SESSION_STORAGE_KEY);
       sessionStorage.removeItem(ADMIN_SESSION_STORAGE_KEY);
     } catch {}
+    window.dispatchEvent(new Event('angigio_admin_session_changed'));
     setAdminSession(null);
     if (toastMessage) setToastMessage(null);
   };
@@ -1754,6 +1757,67 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
         .catch(() => {});
     }
   };
+
+  // Handle quick-edit deep links from the WordPress-style AdminTopBar (?action=new, ?edit=<slug>, ?tab=inbox)
+  const handledAdminQueryRef = useRef<string>('');
+  useEffect(() => {
+    if (!adminSession) return;
+
+    const applyAdminQuery = () => {
+      if (typeof window === 'undefined') return;
+      const search = window.location.search || '';
+      if (!search) {
+        handledAdminQueryRef.current = '';
+        return;
+      }
+      const params = new URLSearchParams(search);
+      const action = params.get('action');
+      const editSlug = params.get('edit');
+      const tab = params.get('tab');
+
+      if (handledAdminQueryRef.current === search) return;
+
+      if (tab === 'inbox') {
+        handledAdminQueryRef.current = search;
+        setViewMode('inbox');
+        return;
+      }
+      if (action === 'new') {
+        handledAdminQueryRef.current = search;
+        handleOpenNewPost();
+        return;
+      }
+      if (editSlug) {
+        const cleanEdit = editSlug.replace(/^\/+|\/+$/g, '').toLowerCase();
+        const found = posts.find(
+          (p) =>
+            (p.slug && p.slug.toLowerCase() === cleanEdit) ||
+            (p.id && String(p.id).toLowerCase() === cleanEdit)
+        );
+        if (found) {
+          handledAdminQueryRef.current = search;
+          handleEditPost(found);
+          return;
+        }
+        // Wait until posts list has finished loading before giving up
+        if (posts.length > 0 && !loading) {
+          handledAdminQueryRef.current = search;
+          setToastMessage({
+            text: `Không tìm thấy bài viết "${editSlug}" để sửa nhanh.`,
+            type: 'warning',
+          });
+        }
+      }
+    };
+
+    applyAdminQuery();
+    window.addEventListener('locationchange', applyAdminQuery);
+    window.addEventListener('popstate', applyAdminQuery);
+    return () => {
+      window.removeEventListener('locationchange', applyAdminQuery);
+      window.removeEventListener('popstate', applyAdminQuery);
+    };
+  }, [adminSession, posts, loading]);
 
   // Update live word & character counts
   const updateCounts = useCallback(() => {

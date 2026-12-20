@@ -4,6 +4,13 @@ import { FoodTarot } from './components/FoodTarot';
 import { CrossLinkEcosystemSection } from './components/CrossLinkEcosystemSection';
 import { OrderToast } from './components/OrderToast';
 import { Footer } from './components/Footer';
+import {
+  AdminTopBar,
+  readStoredAdminSession,
+  StoredAdminSession,
+  ADMIN_SESSION_CHANGED_EVENT,
+  ADMIN_SESSION_STORAGE_KEY,
+} from './components/AdminTopBar';
 import { Dish, AffiliateConfig, ClickRecord, UserLocation } from './types';
 import { INITIAL_DISHES } from './data/dishes';
 import { DEFAULT_AFFILIATE_CONFIG } from './utils/affiliate';
@@ -1419,8 +1426,41 @@ export default function App() {
     setIsLocationModalOpen(true);
   };
 
+  const [adminBarSession, setAdminBarSession] = useState<StoredAdminSession | null>(() =>
+    readStoredAdminSession()
+  );
+
+  useEffect(() => {
+    const syncAdminSession = () => {
+      setAdminBarSession(readStoredAdminSession());
+    };
+    const handleStorage = (e: StorageEvent) => {
+      if (!e.key || e.key === ADMIN_SESSION_STORAGE_KEY) {
+        syncAdminSession();
+      }
+    };
+    window.addEventListener(ADMIN_SESSION_CHANGED_EVENT, syncAdminSession);
+    window.addEventListener('storage', handleStorage);
+    return () => {
+      window.removeEventListener(ADMIN_SESSION_CHANGED_EVENT, syncAdminSession);
+      window.removeEventListener('storage', handleStorage);
+    };
+  }, []);
+
+  const showAdminTopBar = Boolean(adminBarSession) && activeTab !== 'admin';
+
   return (
     <div className="min-h-screen flex flex-col bg-[#FAFAF9] text-stone-900 font-sans overflow-x-clip">
+      {/* WordPress-style Quick Edit Bar (Only visible when admin is logged in) */}
+      {showAdminTopBar && adminBarSession && (
+        <AdminTopBar
+          activeTab={activeTab}
+          session={adminBarSession}
+          onNavigateTab={handleNavigateTab}
+          onLoggedOut={() => setAdminBarSession(null)}
+        />
+      )}
+
       {/* Top Navigation */}
       <Navbar
         activeTab={activeTab}
@@ -1428,6 +1468,7 @@ export default function App() {
         onOpenAffiliateModal={() => setIsAffiliateModalOpen(true)}
         userLocation={userLocation}
         onOpenLocationModal={() => openLocationPicker()}
+        hasAdminBar={showAdminTopBar}
       />
 
       {/* Breadcrumbs navigation for subpages (omitted on tarot homepage) */}
@@ -1672,11 +1713,6 @@ export default function App() {
       <Footer
         onOpenAffiliateModal={() => setIsAffiliateModalOpen(true)}
         onNavigate={handleNavigateTab}
-        onOpenAdminInbox={() => {
-          handleNavigateTab('admin');
-          window.history.pushState({ tab: 'admin' }, '', '/admin?tab=inbox');
-          window.dispatchEvent(new Event('locationchange'));
-        }}
       />
     </div>
   );

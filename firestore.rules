@@ -127,6 +127,51 @@ service cloud.firestore {
       allow delete: if isAdmin() && isValidId(imageId);
     }
 
+    function isValidHash(id) {
+      return id is string && id.size() == 64 && id.matches('^[a-f0-9]{64}$');
+    }
+
+    function isValidVisitorCounter(data) {
+      return data.keys().hasAll(['count', 'lastHash', 'updatedAt']) &&
+             data.keys().hasOnly(['count', 'lastHash', 'updatedAt']) &&
+             data.count is int && data.count >= 1 &&
+             data.lastHash is string && data.lastHash.size() == 64 && data.lastHash.matches('^[a-f0-9]{64}$') &&
+             data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    function isValidVisitorIp(data, hashId) {
+      return data.keys().hasAll(['ipHash', 'firstSeenAt']) &&
+             data.keys().hasOnly(['ipHash', 'firstSeenAt']) &&
+             data.ipHash is string && data.ipHash == hashId &&
+             data.ipHash.size() == 64 && data.ipHash.matches('^[a-f0-9]{64}$') &&
+             data.firstSeenAt is timestamp && data.firstSeenAt == request.time;
+    }
+
+    match /site_stats/{statId} {
+      allow get: if isValidId(statId) && statId == 'visitors';
+      allow list: if false;
+      allow create: if isValidId(statId) && statId == 'visitors' &&
+                       isValidVisitorCounter(incoming()) &&
+                       incoming().count == 1 &&
+                       !exists(/databases/$(database)/documents/visitor_ips/$(incoming().lastHash)) &&
+                       existsAfter(/databases/$(database)/documents/visitor_ips/$(incoming().lastHash));
+      allow update: if isValidId(statId) && statId == 'visitors' &&
+                       isValidVisitorCounter(incoming()) &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['count', 'lastHash', 'updatedAt']) &&
+                       incoming().count == existing().count + 1 &&
+                       incoming().lastHash != existing().lastHash &&
+                       !exists(/databases/$(database)/documents/visitor_ips/$(incoming().lastHash)) &&
+                       existsAfter(/databases/$(database)/documents/visitor_ips/$(incoming().lastHash));
+      allow delete: if false;
+    }
+
+    match /visitor_ips/{ipHash} {
+      allow read: if false;
+      allow create: if isValidHash(ipHash) && isValidVisitorIp(incoming(), ipHash);
+      allow update: if false;
+      allow delete: if false;
+    }
+
     match /test/{testId} {
       allow read: if true;
     }

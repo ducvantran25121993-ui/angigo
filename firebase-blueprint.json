@@ -208,6 +208,48 @@
           "description": "Trạng thái kết nối"
         }
       }
+    },
+    "VisitorCounter": {
+      "title": "VisitorCounter",
+      "description": "Bộ đếm tổng số khách truy cập duy nhất theo địa chỉ IP đã băm SHA-256",
+      "type": "object",
+      "properties": {
+        "count": {
+          "type": "integer",
+          "description": "Tổng số IP duy nhất đã từng truy cập website"
+        },
+        "lastHash": {
+          "type": "string",
+          "description": "Mã băm SHA-256 của IP mới nhất được ghi nhận đồng bộ nguyên tử",
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Thời gian cập nhật máy chủ (request.time)"
+        }
+      },
+      "required": ["count", "lastHash", "updatedAt"]
+    },
+    "VisitorIpRecord": {
+      "title": "VisitorIpRecord",
+      "description": "Bản ghi ẩn danh lưu mã băm SHA-256 của IP đã ghé thăm để chống đếm trùng",
+      "type": "object",
+      "properties": {
+        "ipHash": {
+          "type": "string",
+          "description": "Mã băm SHA-256 của địa chỉ IP khách truy cập",
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "firstSeenAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Thời gian ghi nhận lần đầu (request.time)"
+        }
+      },
+      "required": ["ipHash", "firstSeenAt"]
     }
   },
   "firestore": {
@@ -230,6 +272,14 @@
     "/test/{testId}": {
       "schema": "TestConnection",
       "description": "Đường dẫn kiểm tra kết nối Firestore lúc khởi động"
+    },
+    "/site_stats/{statId}": {
+      "schema": "VisitorCounter",
+      "description": "Bộ đếm công khai tổng số khách truy cập duy nhất theo IP (docId: visitors)"
+    },
+    "/visitor_ips/{ipHash}": {
+      "schema": "VisitorIpRecord",
+      "description": "Kho mã băm SHA-256 IP ẩn danh, không cho phép đọc/sửa/xóa để bảo vệ quyền riêng tư và chống đếm trùng"
     }
   }
 }

@@ -1,13 +1,13 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Heart,
   Info,
   Mail,
-  Lock,
   ShieldCheck,
   FileText,
   BookOpen,
   Share2,
+  Users,
 } from 'lucide-react';
 import { TabType } from '../utils/navigation';
 import { ShareModal } from './ShareModal';
@@ -97,12 +97,40 @@ export const SOCIAL_MEDIA_LINKS: SocialMediaItem[] = [
   },
 ];
 
+let visitorCountPromise: Promise<number | null> | null = null;
+
+function fetchUniqueVisitorCount(): Promise<number | null> {
+  if (!visitorCountPromise) {
+    visitorCountPromise = fetch('/api/visitor-count', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      cache: 'no-store',
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => (typeof data?.total === 'number' && data.total >= 0 ? data.total : null))
+      .catch(() => null);
+  }
+  return visitorCountPromise;
+}
+
 export const Footer: React.FC<{
   onOpenAffiliateModal: () => void;
   onNavigate?: (tab: TabType) => void;
-  onOpenAdminInbox?: () => void;
-}> = ({ onNavigate, onOpenAdminInbox }) => {
+}> = ({ onNavigate }) => {
   const [isShareModalOpen, setIsShareModalOpen] = useState(false);
+  const [visitorCount, setVisitorCount] = useState<number | null>(null);
+
+  useEffect(() => {
+    let mounted = true;
+    fetchUniqueVisitorCount().then((total) => {
+      if (mounted && total !== null) {
+        setVisitorCount(total);
+      }
+    });
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   const handleBlogClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (e.ctrlKey || e.metaKey || e.button === 1) return;
@@ -188,25 +216,6 @@ export const Footer: React.FC<{
                 </div>
                 <div className="flex items-center gap-1.5 text-xs text-orange-100 mt-0.5">
                   <span>Gợi ý ẩm thực 3 miền & đặt món nhanh</span>
-                  <a
-                    href="/admin"
-                    onClick={(e) => {
-                      if (e.ctrlKey || e.metaKey || e.button === 1) return;
-                      e.preventDefault();
-                      if (onNavigate) {
-                        onNavigate('admin');
-                      } else {
-                        window.history.pushState({ tab: 'admin' }, '', '/admin');
-                        window.dispatchEvent(new Event('locationchange'));
-                      }
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    title="Quản trị bài viết & nội dung (Admin)"
-                    aria-label="Quản trị bài viết"
-                    className="inline-flex items-center justify-center p-0.5 rounded opacity-30 hover:opacity-100 transition-opacity text-orange-200 hover:text-white"
-                  >
-                    <Lock className="w-3 h-3" />
-                  </a>
                 </div>
               </div>
             </div>
@@ -325,25 +334,29 @@ export const Footer: React.FC<{
 
         </div>
 
-        {/* Bottom Bar: Copyright & Tagline */}
+        {/* Bottom Bar: Copyright, Unique Visitor Counter & Tagline */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-orange-200/90">
-          <p className="flex items-center gap-1.5">
+          <p className="flex items-center gap-1.5 text-center sm:text-left">
             <span>Copyright by {new Date().getFullYear()} © Hôm Nay Ăn Gì (angigio.com). Nền tảng gợi ý món ngon</span>
-            {onOpenAdminInbox && (
-              <button
-                type="button"
-                onClick={onOpenAdminInbox}
-                aria-label="Đăng nhập trang quản trị nội dung"
-                title="Quản trị"
-                className="opacity-30 hover:opacity-100 transition-opacity p-0.5 cursor-pointer text-orange-200 hover:text-white"
-              >
-                <Lock className="w-2.5 h-2.5" aria-hidden="true" />
-              </button>
-            )}
           </p>
-          <div className="flex items-center gap-1">
-            <span>Thiết kế vì người yêu ẩm thực Việt Nam</span>
-            <Heart className="w-3.5 h-3.5 text-rose-300 fill-rose-300/90 inline" />
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-4 gap-y-2 shrink-0">
+            {visitorCount !== null && (
+              <div
+                className="inline-flex items-center gap-1.5 text-[11px] text-orange-50/95 bg-white/10 border border-white/15 px-2.5 py-1 rounded-full whitespace-nowrap"
+                title="Tổng số khách truy cập duy nhất theo địa chỉ IP"
+                aria-label={`Tổng lượt khách truy cập: ${visitorCount.toLocaleString('vi-VN')}`}
+              >
+                <Users className="w-3.5 h-3.5 text-amber-200 shrink-0" aria-hidden="true" />
+                <span>Lượt truy cập:</span>
+                <strong className="font-bold text-white tabular-nums">
+                  {visitorCount.toLocaleString('vi-VN')}
+                </strong>
+              </div>
+            )}
+            <div className="flex items-center gap-1 whitespace-nowrap">
+              <span>Thiết kế vì người yêu ẩm thực Việt Nam</span>
+              <Heart className="w-3.5 h-3.5 text-rose-300 fill-rose-300/90 inline" />
+            </div>
           </div>
         </div>
       </div>

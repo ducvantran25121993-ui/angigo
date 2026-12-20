@@ -43,6 +43,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ onLoginSuccess, onBackTo
       try {
         localStorage.setItem(ADMIN_SESSION_STORAGE_KEY, JSON.stringify(session));
       } catch {}
+      window.dispatchEvent(new Event('angigio_admin_session_changed'));
       onLoginSuccess(session);
     } catch (err: any) {
       const code = String(err?.code || '');

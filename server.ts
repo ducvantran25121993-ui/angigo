@@ -177,6 +177,7 @@ async function getServerFirestore() {
 declare const __IS_PRODUCTION_BUILD__: boolean | undefined;
 
 const app = express();
+app.set("trust proxy", 1);
 const isBundled =
   typeof __IS_PRODUCTION_BUILD__ !== "undefined" && __IS_PRODUCTION_BUILD__ === true;
 const isProduction =
@@ -822,6 +823,183 @@ function getContextualDishes(params: {
 // Health check
 app.get("/api/health", (_req, res) => {
   res.json({ status: "ok", service: "HomNayAnGi-Affiliate-Engine" });
+});
+
+// Unique IP Visitor Counter (salted SHA-256, zero raw IPs stored, atomic Firestore writeBatch)
+const visitorSeenCache = new Set<string>();
+const MAX_VISITOR_CACHE_SIZE = 50000;
+const visitorInFlight = new Map<string, Promise<{ total: number; isNew: boolean }>>();
+let visitorCachedTotal: number | null = null;
+let visitorTotalFetchedAt = 0;
+let cachedVisitorSalt: string | null = null;
+
+function getVisitorSalt(): string {
+  if (cachedVisitorSalt) return cachedVisitorSalt;
+  if (process.env.VISITOR_HASH_SALT && process.env.VISITOR_HASH_SALT.trim().length > 0) {
+    cachedVisitorSalt = process.env.VISITOR_HASH_SALT.trim();
+    return cachedVisitorSalt;
+  }
+  try {
+    const configPath = path.join(process.cwd(), "firebase-applet-config.json");
+    if (fs.existsSync(configPath)) {
+      const cfg = JSON.parse(fs.readFileSync(configPath, "utf-8"));
+      if (cfg?.projectId) {
+        cachedVisitorSalt = crypto
+          .createHash("sha256")
+          .update(`${cfg.projectId}:angigio-visitor-salt-v1`)
+          .digest("hex");
+        return cachedVisitorSalt;
+      }
+    }
+  } catch {}
+  cachedVisitorSalt = "angigio-visitor-salt-v1";
+  return cachedVisitorSalt;
+}
+
+function normalizeClientIp(req: express.Request): string {
+  const raw = String(req.ip || req.socket?.remoteAddress || "").trim();
+  if (!raw) return "unknown";
+  // Strip IPv4-mapped IPv6 prefix and normalize loopback
+  let clean = raw.toLowerCase().replace(/^::ffff:/, "");
+  if (clean === "::1" || clean === "0:0:0:0:0:0:0:1") {
+    clean = "127.0.0.1";
+  }
+  // Remove port suffix if present on IPv4 (e.g. 1.2.3.4:12345)
+  if (/^\d{1,3}(?:\.\d{1,3}){3}:\d+$/.test(clean)) {
+    clean = clean.split(":")[0];
+  }
+  return clean;
+}
+
+function isLikelyBot(ua: string): boolean {
+  if (!ua) return false;
+  return /bot|crawl|spider|slurp|mediapartners|facebookexternalhit|pinterest|telegrambot|whatsapp|lighthouse|headlesschrome|curl\/|wget\//i.test(
+    ua
+  );
+}
+
+function rememberVisitorHash(hash: string): void {
+  if (visitorSeenCache.has(hash)) return;
+  if (visitorSeenCache.size >= MAX_VISITOR_CACHE_SIZE) {
+    const first = visitorSeenCache.values().next().value;
+    if (first) visitorSeenCache.delete(first);
+  }
+  visitorSeenCache.add(hash);
+}
+
+async function readVisitorTotalFromFirestore(forceFresh = false): Promise<number> {
+  const now = Date.now();
+  if (!forceFresh && visitorCachedTotal !== null && now - visitorTotalFetchedAt < 60_000) {
+    return visitorCachedTotal;
+  }
+  const db = await getServerFirestore();
+  if (!db) return visitorCachedTotal ?? 0;
+  try {
+    const { doc, getDoc } = await import("firebase/firestore");
+    const snap = await getDoc(doc(db, "site_stats", "visitors"));
+    const count = snap.exists() && typeof snap.data()?.count === "number" ? Math.max(0, Math.floor(snap.data().count)) : 0;
+    visitorCachedTotal = count;
+    visitorTotalFetchedAt = now;
+    return count;
+  } catch {
+    return visitorCachedTotal ?? 0;
+  }
+}
+
+async function registerUniqueVisitor(ipHash: string): Promise<{ total: number; isNew: boolean }> {
+  if (visitorSeenCache.has(ipHash)) {
+    const total = await readVisitorTotalFromFirestore(false);
+    return { total, isNew: false };
+  }
+  const existingFlight = visitorInFlight.get(ipHash);
+  if (existingFlight) return existingFlight;
+
+  const task = (async (): Promise<{ total: number; isNew: boolean }> => {
+    const db = await getServerFirestore();
+    if (!db) {
+      return { total: visitorCachedTotal ?? 0, isNew: false };
+    }
+    try {
+      const { doc, getDoc, writeBatch, increment, serverTimestamp } = await import("firebase/firestore");
+      const statsRef = doc(db, "site_stats", "visitors");
+      const ipRef = doc(db, "visitor_ips", ipHash);
+
+      const statsSnap = await getDoc(statsRef);
+      const currentCount =
+        statsSnap.exists() && typeof statsSnap.data()?.count === "number"
+          ? Math.max(0, Math.floor(statsSnap.data().count))
+          : 0;
+
+      visitorCachedTotal = currentCount;
+      visitorTotalFetchedAt = Date.now();
+
+      const batch = writeBatch(db);
+      batch.set(ipRef, {
+        ipHash,
+        firstSeenAt: serverTimestamp(),
+      });
+
+      if (statsSnap.exists()) {
+        batch.update(statsRef, {
+          count: increment(1),
+          lastHash: ipHash,
+          updatedAt: serverTimestamp(),
+        });
+      } else {
+        batch.set(statsRef, {
+          count: 1,
+          lastHash: ipHash,
+          updatedAt: serverTimestamp(),
+        });
+      }
+
+      await batch.commit();
+      const nextCount = currentCount + 1;
+      visitorCachedTotal = nextCount;
+      visitorTotalFetchedAt = Date.now();
+      rememberVisitorHash(ipHash);
+      return { total: nextCount, isNew: true };
+    } catch (err: any) {
+      const code = String(err?.code || "");
+      // permission-denied or already-exists means this IP hash is already recorded in /visitor_ips
+      if (code.includes("permission-denied") || code.includes("already-exists")) {
+        rememberVisitorHash(ipHash);
+      }
+      const total = await readVisitorTotalFromFirestore(true);
+      return { total, isNew: false };
+    } finally {
+      visitorInFlight.delete(ipHash);
+    }
+  })();
+
+  visitorInFlight.set(ipHash, task);
+  return task;
+}
+
+app.get("/api/visitor-count", async (_req, res) => {
+  res.setHeader("Cache-Control", "no-store");
+  const total = await readVisitorTotalFromFirestore(false);
+  return res.json({ total });
+});
+
+app.post("/api/visitor-count", async (req, res) => {
+  res.setHeader("Cache-Control", "no-store");
+  const ua = String(req.headers["user-agent"] || "");
+  if (isLikelyBot(ua)) {
+    const total = await readVisitorTotalFromFirestore(false);
+    return res.json({ total, isNew: false });
+  }
+  const clientIp = normalizeClientIp(req);
+  if (clientIp === "unknown") {
+    const total = await readVisitorTotalFromFirestore(false);
+    return res.json({ total, isNew: false });
+  }
+  const ipHash = crypto
+    .createHmac("sha256", getVisitorSalt())
+    .update(clientIp)
+    .digest("hex");
+  const result = await registerUniqueVisitor(ipHash);
+  return res.json({ total: result.total, isNew: result.isNew });
 });
 
 // Direct Logo Upload API to support original image placement without alterations

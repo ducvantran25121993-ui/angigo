@@ -26,6 +26,7 @@ interface NavbarProps {
   totalEstimatedCommission?: number;
   userLocation?: UserLocation;
   onOpenLocationModal?: () => void;
+  hasAdminBar?: boolean;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -33,6 +34,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   setActiveTab,
   userLocation,
   onOpenLocationModal,
+  hasAdminBar = false,
 }) => {
   const [isWheelDropdownOpen, setIsWheelDropdownOpen] = useState(false);
   const [isFoodDropdownOpen, setIsFoodDropdownOpen] = useState(false);
@@ -261,7 +263,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-white/80 backdrop-blur-xl border-b border-stone-200/70 transition-all">
+    <header className={`sticky ${hasAdminBar ? 'top-9' : 'top-0'} z-40 bg-white/80 backdrop-blur-xl border-b border-stone-200/70 transition-all`}>
       <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-2 h-16 sm:h-18 min-w-0">
           

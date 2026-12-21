@@ -1821,12 +1821,12 @@
     },
     {
       "source": "/cach-nau-nem-lui-nuong-cuon",
-      "destination": "/cach-lam-nem-lui-nuong-cuon",
+      "destination": "/cach-lam-nem-lui-hue",
       "permanent": true
     },
     {
       "source": "/cach-nau-nem-lui-nuong-cuon/",
-      "destination": "/cach-lam-nem-lui-nuong-cuon",
+      "destination": "/cach-lam-nem-lui-hue",
       "permanent": true
     },
     {

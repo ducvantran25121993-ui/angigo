@@ -4096,12 +4096,12 @@ async function startServer() {
     return res.redirect(301, "/cach-lam-banh-beo");
   });
 
-  // 301 Permanent Redirect for nem lui nuong cuon
+  // 301 Permanent Redirect for nem lui nuong cuon (single-hop to canonical)
   app.get([
     "/cach-nau-nem-lui-nuong-cuon",
     "/cach-nau-nem-lui-nuong-cuon/",
   ], (_req, res) => {
-    return res.redirect(301, "/cach-lam-nem-lui-nuong-cuon");
+    return res.redirect(301, "/cach-lam-nem-lui-hue");
   });
 
   // 301 Permanent Redirect for nem nuong nha trang cuon banh trang

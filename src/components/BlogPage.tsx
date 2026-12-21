@@ -38,6 +38,7 @@ import {
 import { INITIAL_DISHES } from '../data/dishes';
 import { findDishByRecipeSlug, getRecipePath } from '../data/recipeSlugs';
 import { Dish } from '../types';
+import { NotFoundPage } from './NotFoundPage';
 import { TabType, setBlogPaginationHeadLinks } from '../utils/navigation';
 import {
   getCurrentNavKey,
@@ -2433,84 +2434,22 @@ ${newContent}
         </article>
       ) : typeof window !== 'undefined' && window.location.pathname.replace(/\/$/, '') !== '' && window.location.pathname.replace(/\/$/, '') !== '/blog' ? (
         /* 1.5 POST NOT FOUND OR LOADING VIEW */
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12">
-          {isSyncingPost ? (
-            <div className="bg-white rounded-3xl p-8 sm:p-12 text-center border border-stone-200/80 shadow-sm space-y-4">
+        isSyncingPost ? (
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12">
+            <div className="bg-white rounded-3xl p-8 sm:p-12 text-center border border-stone-200/80 shadow-xs space-y-4">
               <div className="w-12 h-12 mx-auto border-4 border-orange-500 border-t-transparent rounded-full animate-spin" />
               <h2 className="text-xl font-black text-stone-900">Đang tải bài viết...</h2>
               <p className="text-sm text-stone-500">Hệ thống đang đồng bộ dữ liệu bài viết mới nhất từ máy chủ.</p>
             </div>
-          ) : (
-            <div className="bg-white rounded-3xl p-6 sm:p-10 text-center border border-stone-200/80 shadow-sm space-y-6">
-              <div className="w-16 h-16 mx-auto rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-200">
-                <AlertCircle className="w-8 h-8" />
-              </div>
-              <div className="space-y-2 max-w-lg mx-auto">
-                <h2 className="text-xl sm:text-2xl font-black text-stone-900">
-                  Không tìm thấy bài viết này
-                </h2>
-                <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-                  Đường dẫn bài viết có thể chưa được lưu, chưa được nhập từ file dữ liệu sao lưu hoặc đã đổi đường dẫn (slug).
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    window.history.pushState({}, '', '/blog');
-                    window.dispatchEvent(new Event('popstate'));
-                  }}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-orange-600 hover:bg-orange-500 text-white font-bold text-xs sm:text-sm rounded-xl shadow-xs transition-colors cursor-pointer"
-                >
-                  <BookOpen className="w-4 h-4" />
-                  <span>Về trang Blog tổng hợp</span>
-                </button>
-
-                {onNavigate && (
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('admin')}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-xs sm:text-sm rounded-xl border border-stone-300 transition-colors cursor-pointer"
-                  >
-                    <Edit3 className="w-4 h-4 text-orange-600" />
-                    <span>Vào Quản Trị / Nhập Data</span>
-                  </button>
-                )}
-              </div>
-
-              {/* Suggested popular articles */}
-              <div className="pt-8 border-t border-stone-100 text-left">
-                <h3 className="text-sm font-black text-stone-900 mb-4 flex items-center gap-2">
-                  <ChefHat className="w-4 h-4 text-orange-600" />
-                  <span>Bài viết gợi ý dành cho bạn:</span>
-                </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  {allPosts.slice(0, 3).map((post) => (
-                    <a
-                      key={post.id}
-                      href={`/${post.slug}`}
-                      onClick={(e) => {
-                        if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && (e.button === 0 || e.button === undefined)) {
-                          e.preventDefault();
-                          handleOpenPost(post);
-                        }
-                      }}
-                      className="p-3 bg-stone-50 hover:bg-orange-50/50 rounded-xl border border-stone-200/80 hover:border-orange-200 transition-colors cursor-pointer group flex flex-col justify-between no-underline"
-                    >
-                      <h4 className="text-xs font-bold text-stone-900 group-hover:text-orange-600 line-clamp-2 mb-2">
-                        {post.title}
-                      </h4>
-                      <span className="text-[10px] text-stone-400 font-medium">
-                        {post.publishDate}
-                      </span>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
+          </div>
+        ) : (
+          <NotFoundPage
+            onNavigate={onNavigate}
+            suggestedPosts={allPosts.slice(0, 3)}
+            onSelectPost={handleOpenPost}
+            requestedPath={typeof window !== 'undefined' ? window.location.pathname : undefined}
+          />
+        )
       ) : (
         /* 2. BLOG LIST & DISCOVERY VIEW */
         <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 pt-4 sm:pt-6">

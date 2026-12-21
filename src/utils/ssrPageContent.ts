@@ -969,7 +969,7 @@ export function buildEditorialPolicySsrHtml(): string {
         <header style="margin-bottom: 1.75rem; padding-bottom: 1.25rem; border-bottom: 1px solid #e7e5e4;">
           <h1 style="font-size: 1.9rem; font-weight: 800; line-height: 1.3; margin: 0 0 0.75rem 0; color: #0c0a09;">Chính Sách Biên Tập &amp; Nội Dung Hỗ Trợ AI</h1>
           <p style="color: #44403c; font-size: 1rem; margin: 0;">
-            Tại Hôm Nay Ăn Gì (angigio.com), công cụ AI chỉ hỗ trợ phác thảo và sắp xếp thông tin. Mọi bài viết công thức, cẩm nang ẩm thực và review quán ăn đều được biên tập viên kiểm duyệt, đối chiếu và chỉnh sửa trước khi đăng tải. Cập nhật lần cuối: 20/12/2026.
+            Tại Hôm Nay Ăn Gì (angigio.com), công cụ AI chỉ hỗ trợ phác thảo và sắp xếp thông tin. Mọi bài viết công thức, cẩm nang ẩm thực và review quán ăn đều được biên tập viên kiểm duyệt, đối chiếu và chỉnh sửa trước khi đăng tải.
           </p>
         </header>
 

@@ -1,323 +1,377 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
+  Home,
+  BookOpen,
+  Compass,
+  RotateCw,
   UtensilsCrossed,
-  Sparkles,
-  Disc,
-  Search,
-  ArrowRight,
-  Flame,
   ChefHat,
+  ArrowRight,
 } from 'lucide-react';
+import { BlogPost } from '../data/blogPosts';
 import { TabType } from '../utils/navigation';
-import { Dish } from '../types';
-import { INITIAL_DISHES } from '../data/dishes';
 
 interface NotFoundPageProps {
-  onNavigate: (tab: TabType) => void;
-  onSelectDish?: (dish: Dish) => void;
+  onNavigate?: (tab: TabType) => void;
+  suggestedPosts?: BlogPost[];
+  onSelectPost?: (post: BlogPost) => void;
+  requestedPath?: string;
 }
 
-export const NotFoundPage: React.FC<NotFoundPageProps> = ({ onNavigate, onSelectDish }) => {
-  const [searchQuery, setSearchQuery] = useState('');
+const DEFAULT_ROBOTS_CONTENT =
+  'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
-  // Top trending dishes to suggest when a user hits a 404
-  const featuredDishes: Dish[] = [
-    INITIAL_DISHES.find((d) => d.id === 'pho-bo-tai-lan') || INITIAL_DISHES[0],
-    INITIAL_DISHES.find((d) => d.id === 'com-tam-suon-bi-cha') || INITIAL_DISHES[1],
-    INITIAL_DISHES.find((d) => d.id === 'bun-bo-hue-dac-biet') || INITIAL_DISHES[2],
-    INITIAL_DISHES.find((d) => d.id === 'xoi-xeo-ha-noi') || INITIAL_DISHES[3],
-    INITIAL_DISHES.find((d) => d.id === 'nem-nuong-nha-trang-cuon') || INITIAL_DISHES[4],
-    INITIAL_DISHES.find((d) => d.id === 'com-ga-xoi-mo') || INITIAL_DISHES[5],
-  ].filter(Boolean) as Dish[];
+function setMetaTag(
+  selector: string,
+  attrName: 'name' | 'property',
+  attrValue: string,
+  content: string
+): void {
+  let el = document.querySelector(selector);
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attrName, attrValue);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', content);
+}
 
-  const handleSearchSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!searchQuery.trim()) {
-      onNavigate('catalog');
-      return;
-    }
-    const cleanQuery = encodeURIComponent(searchQuery.trim());
-    window.history.pushState(null, '', `/mon-ngon?q=${cleanQuery}`);
-    onNavigate('catalog');
-  };
+const SuggestedPostThumb: React.FC<{ post: BlogPost }> = ({ post }) => {
+  const [imgError, setImgError] = useState(false);
+  const src = post.coverImage ? String(post.coverImage).trim() : '';
 
-  const jsonLdData = {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: '404 - Không Tìm Thấy Trang | Hôm Nay Ăn Gì',
-    description: 'Trang bạn đang tìm kiếm không tồn tại hoặc đã được dọn sang địa chỉ mới.',
-    url: typeof window !== 'undefined' ? window.location.href : 'https://angigio.com/404',
-    breadcrumb: {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: 'Trang chủ',
-          item: 'https://angigio.com/',
-        },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: '404 Không Tìm Thấy Trang',
-          item: 'https://angigio.com/404',
-        },
-      ],
-    },
-  };
+  if (!src || imgError) {
+    return (
+      <div className="aspect-[16/10] w-full rounded-xl bg-gradient-to-br from-orange-50 via-amber-50 to-stone-100 flex items-center justify-center text-orange-400">
+        <UtensilsCrossed className="w-7 h-7" aria-hidden="true" />
+      </div>
+    );
+  }
 
   return (
-    <div className="min-h-[85vh] bg-[#0a0512] text-white pt-6 pb-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
-      {/* Schema JSON-LD */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdData) }}
+    <div className="aspect-[16/10] w-full overflow-hidden rounded-xl bg-stone-100">
+      <img
+        src={src}
+        alt={post.title}
+        loading="lazy"
+        decoding="async"
+        referrerPolicy="no-referrer"
+        onError={() => setImgError(true)}
+        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
       />
+    </div>
+  );
+};
 
-      {/* Ambient background glows */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 sm:w-[540px] sm:h-[540px] bg-amber-500/10 rounded-full blur-3xl pointer-events-none -z-10" />
-      <div className="absolute top-1/2 right-10 w-72 h-72 bg-rose-500/10 rounded-full blur-3xl pointer-events-none -z-10" />
+export const NotFoundPage: React.FC<NotFoundPageProps> = ({
+  onNavigate,
+  suggestedPosts = [],
+  onSelectPost,
+  requestedPath,
+}) => {
+  const currentPath =
+    requestedPath || (typeof window !== 'undefined' ? window.location.pathname : '');
 
-      <div className="max-w-4xl mx-auto text-center">
-        {/* Visual 404 Culinary Graphic */}
-        <div className="inline-flex items-center justify-center relative mb-6">
-          <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-gradient-to-tr from-amber-500/20 via-orange-500/10 to-rose-500/20 border border-amber-500/30 flex items-center justify-center shadow-2xl shadow-amber-500/10 relative group">
-            <UtensilsCrossed className="w-12 h-12 text-amber-400 animate-pulse" />
-            <span className="absolute -top-2 -right-2 text-2xl select-none animate-bounce">
-              🥢
-            </span>
-            <span className="absolute -bottom-2 -left-2 text-2xl select-none">
-              🍲
-            </span>
-          </div>
-        </div>
+  // Keep client-side 404 strictly non-indexable and free of stale canonical/schema
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
 
-        {/* 404 Headline */}
-        <div className="space-y-3">
-          <div className="inline-block text-xs uppercase tracking-widest font-semibold text-amber-400 bg-amber-500/10 border border-amber-500/20 px-3 py-1 rounded-full">
-            Mã Lỗi: 404 · Không Tìm Thấy Trang
-          </div>
-          <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-white">
-            Ôi! Bàn Ăn Này{' '}
-            <span className="bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 bg-clip-text text-transparent">
-              Chưa Lên Món
-            </span>
-          </h1>
-          <p className="max-w-2xl mx-auto text-base sm:text-lg text-slate-300 leading-relaxed">
-            Đường dẫn bạn vừa truy cập không tồn tại hoặc đã được chuyển dọn sang mâm cỗ khác.
-            Đừng để chiếc bụng đói phải chờ đợi lâu, hãy cùng khám phá các món ngon tuyệt vời bên dưới nhé!
-          </p>
-        </div>
+    const title = 'Không tìm thấy trang (404) | Hôm Nay Ăn Gì';
+    const description =
+      'Trang bạn tìm kiếm không tồn tại, đã được di chuyển hoặc gỡ bỏ. Khám phá thực đơn 160+ món ngon, vòng quay ăn gì và công thức chuẩn vị tại Hôm Nay Ăn Gì.';
 
-        {/* Search Bar on 404 Page */}
-        <form
-          onSubmit={handleSearchSubmit}
-          className="mt-8 max-w-lg mx-auto flex items-center gap-2 bg-slate-900/90 border border-white/10 rounded-2xl p-1.5 shadow-xl shadow-black/40 focus-within:border-amber-400/50 transition-colors"
-        >
-          <div className="pl-3.5 text-slate-400">
-            <Search className="w-5 h-5" />
-          </div>
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Bạn đang thèm món gì? (Phở, bún bò, cơm tấm...)"
-            className="flex-1 bg-transparent border-0 text-white placeholder-slate-400 text-sm sm:text-base focus:ring-0 focus:outline-none px-2 py-2"
-          />
-          <button
-            type="submit"
-            className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-slate-950 font-bold text-sm transition-all shadow-md active:scale-95 flex items-center gap-1.5 cursor-pointer"
-          >
-            <span>Tìm món</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
-        </form>
+    document.title = title;
+    setMetaTag('meta[name="title"]', 'name', 'title', title);
+    setMetaTag('meta[name="description"]', 'name', 'description', description);
+    setMetaTag('meta[property="og:title"]', 'property', 'og:title', title);
+    setMetaTag('meta[property="og:description"]', 'property', 'og:description', description);
+    setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', title);
+    setMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', description);
 
-        {/* Primary Action Hub (Anti-slop clean interactive cards) */}
-        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left">
-          {/* Card 1: Home / Tarot */}
-          <button
-            onClick={() => {
-              window.history.pushState(null, '', '/');
-              onNavigate('tarot');
-            }}
-            className="group p-5 rounded-2xl bg-slate-900/70 border border-white/10 hover:border-amber-500/40 hover:bg-slate-900/90 transition-all flex flex-col justify-between cursor-pointer"
-          >
-            <div>
-              <div className="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-                <Sparkles className="w-5 h-5" />
-              </div>
-              <h3 className="font-bold text-white group-hover:text-amber-300 transition-colors">
-                Bàn Tiệc Tarot
-              </h3>
-              <p className="text-xs text-slate-400 mt-1 line-clamp-2">
-                Trải bài Tarot ẩm thực 12 cung hoàng đạo tìm món ăn định mệnh.
-              </p>
-            </div>
-            <div className="mt-4 flex items-center gap-1 text-xs font-semibold text-amber-400 group-hover:translate-x-1 transition-transform">
-              <span>Trải bài ngay</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </div>
-          </button>
+    setMetaTag('meta[name="robots"]', 'name', 'robots', 'noindex, nofollow');
+    setMetaTag('meta[name="googlebot"]', 'name', 'googlebot', 'noindex, nofollow');
+    setMetaTag('meta[name="bingbot"]', 'name', 'bingbot', 'noindex, nofollow');
 
-          {/* Card 2: Wheel */}
-          <button
-            onClick={() => {
-              window.history.pushState(null, '', '/vong-quay');
-              onNavigate('wheel');
-            }}
-            className="group p-5 rounded-2xl bg-slate-900/70 border border-white/10 hover:border-orange-500/40 hover:bg-slate-900/90 transition-all flex flex-col justify-between cursor-pointer"
-          >
-            <div>
-              <div className="w-10 h-10 rounded-xl bg-orange-500/20 text-orange-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-                <Disc className="w-5 h-5" />
-              </div>
-              <h3 className="font-bold text-white group-hover:text-orange-300 transition-colors">
-                Vòng Quay Ăn Gì
-              </h3>
-              <p className="text-xs text-slate-400 mt-1 line-clamp-2">
-                Không biết ăn gì? Bấm quay ngẫu nhiên chốt món thần tốc trong 3 giây.
-              </p>
-            </div>
-            <div className="mt-4 flex items-center gap-1 text-xs font-semibold text-orange-400 group-hover:translate-x-1 transition-transform">
-              <span>Quay món ngay</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </div>
-          </button>
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.remove();
 
-          {/* Card 3: Catalog */}
-          <button
-            onClick={() => {
-              window.history.pushState(null, '', '/mon-ngon');
-              onNavigate('catalog');
-            }}
-            className="group p-5 rounded-2xl bg-slate-900/70 border border-white/10 hover:border-emerald-500/40 hover:bg-slate-900/90 transition-all flex flex-col justify-between cursor-pointer"
-          >
-            <div>
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-                <UtensilsCrossed className="w-5 h-5" />
-              </div>
-              <h3 className="font-bold text-white group-hover:text-emerald-300 transition-colors">
-                160+ Món Ngon 3 Miền
-              </h3>
-              <p className="text-xs text-slate-400 mt-1 line-clamp-2">
-                Bách khoa toàn thư món ngon Việt Nam kèm calo, giá và gợi ý quán ngon.
-              </p>
-            </div>
-            <div className="mt-4 flex items-center gap-1 text-xs font-semibold text-emerald-400 group-hover:translate-x-1 transition-transform">
-              <span>Khám phá menu</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </div>
-          </button>
+    ['article-jsonld', 'webpage-jsonld', 'recipe-jsonld', 'breadcrumb-jsonld'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.remove();
+    });
 
-          {/* Card 4: Recipes */}
-          <button
-            onClick={() => {
-              window.history.pushState(null, '', '/cach-nau-mon-ngon');
-              onNavigate('discover');
-            }}
-            className="group p-5 rounded-2xl bg-slate-900/70 border border-white/10 hover:border-rose-500/40 hover:bg-slate-900/90 transition-all flex flex-col justify-between cursor-pointer"
-          >
-            <div>
-              <div className="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
-                <ChefHat className="w-5 h-5" />
-              </div>
-              <h3 className="font-bold text-white group-hover:text-rose-300 transition-colors">
-                Bí Quyết Nấu Ăn
-              </h3>
-              <p className="text-xs text-slate-400 mt-1 line-clamp-2">
-                Công thức chi tiết chuẩn vị quán từ phở bò tái lăn đến cơm tấm đặc biệt.
-              </p>
-            </div>
-            <div className="mt-4 flex items-center gap-1 text-xs font-semibold text-rose-400 group-hover:translate-x-1 transition-transform">
-              <span>Xem công thức</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </div>
-          </button>
-        </div>
+    return () => {
+      setMetaTag('meta[name="robots"]', 'name', 'robots', DEFAULT_ROBOTS_CONTENT);
+      setMetaTag('meta[name="googlebot"]', 'name', 'googlebot', DEFAULT_ROBOTS_CONTENT);
+      setMetaTag('meta[name="bingbot"]', 'name', 'bingbot', DEFAULT_ROBOTS_CONTENT);
+    };
+  }, []);
 
-        {/* Featured Dish Recommendations on 404 */}
-        <div className="mt-14 pt-10 border-t border-white/10 text-left">
-          <div className="flex items-center justify-between mb-6">
-            <div>
-              <h2 className="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
-                <Flame className="w-5 h-5 text-amber-400" />
-                <span>Gợi Ý Món Đang Được Yêu Thích Hôm Nay</span>
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-400 mt-1">
-                Các món đặc sắc vừa ra lò được nhiều người chọn nhất
-              </p>
-            </div>
-            <button
-              onClick={() => {
-                window.history.pushState(null, '', '/mon-ngon');
-                onNavigate('catalog');
-              }}
-              className="text-xs sm:text-sm font-semibold text-amber-400 hover:text-amber-300 flex items-center gap-1 cursor-pointer transition-colors"
+  const handleLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    tab: TabType,
+    fallbackHref: string
+  ) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button === 1) return;
+    if (onNavigate) {
+      e.preventDefault();
+      onNavigate(tab);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (typeof window !== 'undefined') {
+      e.preventDefault();
+      window.history.pushState({}, '', fallbackHref);
+      window.dispatchEvent(new Event('popstate'));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const quickLinks: Array<{
+    title: string;
+    subtitle: string;
+    href: string;
+    tab: TabType;
+    icon: React.ReactNode;
+  }> = [
+    {
+      title: 'Tarot Ẩm Thực',
+      subtitle: 'Bốc quẻ món ăn hợp tâm trạng',
+      href: '/',
+      tab: 'tarot',
+      icon: <Compass className="w-4 h-4 text-orange-600" aria-hidden="true" />,
+    },
+    {
+      title: 'Vòng Quay Ăn Gì',
+      subtitle: 'Chốt món ngẫu nhiên trong 3 giây',
+      href: '/vong-quay',
+      tab: 'wheel',
+      icon: <RotateCw className="w-4 h-4 text-orange-600" aria-hidden="true" />,
+    },
+    {
+      title: '160+ Món Ngon',
+      subtitle: 'Thực đơn Bắc, Trung, Nam đủ vị',
+      href: '/mon-ngon',
+      tab: 'catalog',
+      icon: <UtensilsCrossed className="w-4 h-4 text-orange-600" aria-hidden="true" />,
+    },
+    {
+      title: '210+ Công Thức',
+      subtitle: 'Hướng dẫn nấu ăn từng bước dễ làm',
+      href: '/cach-nau-mon-ngon',
+      tab: 'discover',
+      icon: <ChefHat className="w-4 h-4 text-orange-600" aria-hidden="true" />,
+    },
+  ];
+
+  const topPosts = suggestedPosts.slice(0, 3);
+
+  return (
+    <section
+      aria-labelledby="not-found-title"
+      className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14"
+    >
+      <div className="bg-white rounded-3xl border border-stone-200/80 shadow-xs px-6 py-10 sm:px-12 sm:py-14">
+        {/* Hero: Culinary SVG + Clear 404 Message */}
+        <div className="max-w-xl mx-auto text-center">
+          <div className="w-32 h-28 mx-auto mb-5" aria-hidden="true">
+            <svg
+              viewBox="0 0 160 140"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              className="w-full h-full"
             >
-              <span>Xem tất cả</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
+              {/* Soft warm halo */}
+              <ellipse cx="80" cy="116" rx="54" ry="8" fill="#fed7aa" fillOpacity="0.45" />
+              {/* Steam curls forming subtle question mark vibe */}
+              <path
+                d="M64 46C64 38 72 36 72 28C72 22 66 20 66 14"
+                stroke="#f97316"
+                strokeWidth="3.5"
+                strokeLinecap="round"
+              />
+              <path
+                d="M84 44C84 36 93 34 93 25C93 17 85 13 78 16"
+                stroke="#fb923c"
+                strokeWidth="3.5"
+                strokeLinecap="round"
+              />
+              <circle cx="84" cy="52" r="2.6" fill="#ea580c" />
+              {/* Chopsticks resting across rim */}
+              <line
+                x1="98"
+                y1="66"
+                x2="138"
+                y2="34"
+                stroke="#78350f"
+                strokeWidth="4.5"
+                strokeLinecap="round"
+              />
+              <line
+                x1="106"
+                y1="71"
+                x2="144"
+                y2="46"
+                stroke="#b45309"
+                strokeWidth="4"
+                strokeLinecap="round"
+              />
+              {/* Bowl rim & body */}
+              <ellipse cx="80" cy="70" rx="52" ry="12" fill="#fff7ed" stroke="#ea580c" strokeWidth="3.5" />
+              <ellipse cx="80" cy="71" rx="44" ry="7" fill="#ffedd5" />
+              <path
+                d="M28 70C28 97 50 112 80 112C110 112 132 97 132 70C120 79 101 82 80 82C59 82 40 79 28 70Z"
+                fill="#ea580c"
+              />
+              {/* Ceramic stripe */}
+              <path
+                d="M36 86C49 94 64 97 80 97C96 97 111 94 124 86"
+                stroke="#fed7aa"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeOpacity="0.85"
+              />
+              {/* Bowl foot */}
+              <path d="M62 111H98L94 118H66L62 111Z" fill="#c2410c" />
+            </svg>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
-            {featuredDishes.map((dish) => (
-              <div
-                key={dish.id}
-                onClick={() => {
-                  if (onSelectDish) {
-                    onSelectDish(dish);
-                  } else {
-                    onNavigate('catalog');
+          <p className="text-5xl sm:text-6xl font-black tracking-tight text-orange-600 tabular-nums leading-none mb-3">
+            404
+          </p>
+
+          <h1
+            id="not-found-title"
+            className="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight text-balance mb-3"
+          >
+            Món này đã hết hoặc không có trong thực đơn
+          </h1>
+
+          <p className="text-sm sm:text-base text-stone-600 leading-relaxed mb-4">
+            Đường dẫn bạn vừa mở có thể bị gõ nhầm, đã được đổi địa chỉ hoặc bài viết đã ngừng hiển thị.
+          </p>
+
+          {currentPath && currentPath !== '/' && (
+            <p className="text-xs text-stone-400 mb-7 break-all">
+              Đường dẫn: <span className="font-medium text-stone-500">{currentPath}</span>
+            </p>
+          )}
+
+          {/* Primary & Secondary Actions */}
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="/"
+              onClick={(e) => handleLinkClick(e, 'tarot', '/')}
+              className="inline-flex items-center justify-center gap-2 py-2.5 px-6 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 whitespace-nowrap"
+            >
+              <Home className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>Về trang chủ</span>
+            </a>
+
+            <a
+              href="/blog"
+              onClick={(e) => handleLinkClick(e, 'blog', '/blog')}
+              className="inline-flex items-center justify-center gap-2 py-2.5 px-6 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-stone-800 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 whitespace-nowrap"
+            >
+              <BookOpen className="w-4 h-4 text-orange-600 shrink-0" aria-hidden="true" />
+              <span>Khám phá Blog Ẩm Thực</span>
+            </a>
+          </div>
+        </div>
+
+        {/* Quick Destinations */}
+        <div className="mt-10 pt-8 border-t border-stone-100">
+          <h2 className="text-sm font-bold text-stone-900 text-center mb-5">
+            Chọn nhanh bữa ngon hôm nay
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {quickLinks.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={(e) => {
+                  if (item.href === '/cach-nau-mon-ngon') {
+                    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button === 1) return;
+                    e.preventDefault();
+                    window.history.pushState({}, '', '/cach-nau-mon-ngon');
+                    window.dispatchEvent(new Event('popstate'));
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    return;
                   }
+                  handleLinkClick(e, item.tab, item.href);
                 }}
-                className="group bg-slate-900/80 border border-white/10 rounded-2xl overflow-hidden hover:border-amber-400/50 hover:shadow-lg hover:shadow-amber-500/10 transition-all cursor-pointer flex flex-col"
+                className="group flex flex-col gap-1 p-4 rounded-2xl bg-stone-50/70 hover:bg-orange-50/60 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600"
               >
-                <div className="aspect-square relative overflow-hidden bg-slate-800">
-                  <img
-                    src={dish.image}
-                    alt={dish.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80" />
-                  <span className="absolute bottom-2 left-2 text-[11px] font-bold text-amber-300 bg-slate-950/80 px-2 py-0.5 rounded-md backdrop-blur-sm">
-                    {dish.priceRange}
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-2 text-sm font-bold text-stone-900 group-hover:text-orange-700 transition-colors whitespace-nowrap">
+                    {item.icon}
+                    <span>{item.title}</span>
                   </span>
+                  <ArrowRight
+                    className="w-3.5 h-3.5 text-stone-400 group-hover:text-orange-600 group-hover:translate-x-0.5 transition-all shrink-0"
+                    aria-hidden="true"
+                  />
                 </div>
-                <div className="p-3 flex-1 flex flex-col justify-between">
-                  <h4 className="text-xs sm:text-sm font-bold text-white group-hover:text-amber-400 transition-colors line-clamp-1">
-                    {dish.name}
-                  </h4>
-                  <div className="mt-2 pt-2 border-t border-white/5 flex items-center justify-between text-[11px] text-slate-400">
-                    <span>{dish.calories} kcal</span>
-                    <span className="text-amber-400 group-hover:translate-x-0.5 transition-transform">
-                      →
-                    </span>
-                  </div>
-                </div>
-              </div>
+                <p className="text-xs text-stone-500 leading-snug">{item.subtitle}</p>
+              </a>
             ))}
           </div>
         </div>
 
-        {/* Footer Support Info */}
-        <div className="mt-12 text-center text-xs text-slate-500">
-          <p>
-            Bạn phát hiện đường dẫn này bị hỏng? Hãy gửi góp ý cho chúng mình qua trang{' '}
-            <button
-              onClick={() => {
-                window.history.pushState(null, '', '/lien-he');
-                onNavigate('contact');
-              }}
-              className="text-amber-400 hover:underline font-medium cursor-pointer"
-            >
-              Liên hệ & Báo lỗi
-            </button>{' '}
-            để ban quản trị sửa ngay nhé!
-          </p>
-        </div>
+        {/* Suggested Articles */}
+        {topPosts.length > 0 && (
+          <div className="mt-10 pt-8 border-t border-stone-100">
+            <div className="flex items-center justify-between gap-4 mb-5">
+              <h2 className="text-sm font-bold text-stone-900">
+                Bài viết nổi bật gợi ý cho bạn
+              </h2>
+              <a
+                href="/blog"
+                onClick={(e) => handleLinkClick(e, 'blog', '/blog')}
+                className="text-xs font-semibold text-orange-600 hover:text-orange-700 hover:underline whitespace-nowrap"
+              >
+                Xem tất cả
+              </a>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+              {topPosts.map((post) => (
+                <a
+                  key={post.id}
+                  href={`/${post.slug}`}
+                  onClick={(e) => {
+                    if (
+                      onSelectPost &&
+                      !e.ctrlKey &&
+                      !e.metaKey &&
+                      !e.shiftKey &&
+                      !e.altKey &&
+                      (e.button === 0 || e.button === undefined)
+                    ) {
+                      e.preventDefault();
+                      onSelectPost(post);
+                    }
+                  }}
+                  className="group flex flex-col gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 rounded-xl"
+                >
+                  <SuggestedPostThumb post={post} />
+                  <div className="space-y-1">
+                    <div className="text-[11px] text-stone-500 flex items-center gap-1.5">
+                      <span>{post.category || 'Blog Ẩm Thực'}</span>
+                      {post.publishDate && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <span>{post.publishDate}</span>
+                        </>
+                      )}
+                    </div>
+                    <h3 className="text-sm font-bold text-stone-900 group-hover:text-orange-600 transition-colors line-clamp-2 leading-snug">
+                      {post.title}
+                    </h3>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
-    </div>
+    </section>
   );
 };

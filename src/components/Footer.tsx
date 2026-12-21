@@ -293,78 +293,80 @@ export const Footer: React.FC<{
             </p>
           </div>
 
-          {/* Section 2: Quick Links (Divided into 2 rows, 4 cols) */}
-          <div className="md:col-span-4 flex flex-col items-center md:items-start text-center md:text-left">
-            <span className="text-[11px] font-bold text-orange-200 uppercase tracking-wider mb-2.5">
-              Liên kết hữu ích
-            </span>
-            <nav aria-label="Liên kết chân trang" className="flex flex-col items-center md:items-start gap-2 text-xs font-semibold">
-              {/* Hàng 1: Khám phá nội dung & Liên hệ */}
-              <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-2 gap-y-1">
-                <a
-                  href="/blog"
-                  onClick={handleBlogClick}
-                  className="inline-flex items-center gap-1.5 text-white hover:text-amber-200 transition-colors py-1 px-2 rounded-lg bg-white/15 hover:bg-white/25 border border-white/20 font-bold backdrop-blur-xs"
-                >
-                  <BookOpen className="w-3.5 h-3.5 text-amber-200" />
-                  <span>Blog Ẩm Thực</span>
-                </a>
+          {/* Section 2: Quick Links (2 Balanced Vertical Columns, 4 cols) */}
+          <div className="md:col-span-4 w-full flex justify-center">
+            <nav
+              aria-label="Liên kết chân trang"
+              className="grid grid-cols-2 gap-x-4 sm:gap-x-6 lg:gap-x-8 gap-y-4 w-full max-w-xs sm:max-w-sm md:max-w-none"
+            >
+              {/* Cột 1: Blog, Giới Thiệu, Liên Hệ */}
+              <div className="flex flex-col items-start text-left min-w-0">
+                <span className="text-[11px] font-bold text-orange-200 uppercase tracking-wider mb-2.5">
+                  Khám phá
+                </span>
+                <div className="flex flex-col items-start gap-1.5 text-[11px] lg:text-xs font-semibold">
+                  <a
+                    href="/blog"
+                    onClick={handleBlogClick}
+                    className="inline-flex items-center gap-1.5 text-white hover:text-amber-200 transition-colors py-1 px-2 -ml-2 rounded-lg bg-white/15 hover:bg-white/25 border border-white/20 font-bold backdrop-blur-xs whitespace-nowrap"
+                  >
+                    <BookOpen className="w-3.5 h-3.5 text-amber-200 shrink-0" />
+                    <span>Blog Ẩm Thực</span>
+                  </a>
 
-                <span className="text-orange-300/60 select-none" aria-hidden="true">•</span>
+                  <a
+                    href="/gioi-thieu"
+                    onClick={handleAboutClick}
+                    className="inline-flex items-center gap-1.5 text-orange-100 hover:text-white transition-colors py-1 px-2 -ml-2 rounded-lg hover:bg-white/10 whitespace-nowrap"
+                  >
+                    <Info className="w-3.5 h-3.5 text-orange-200 shrink-0" />
+                    <span>Giới Thiệu</span>
+                  </a>
 
-                <a
-                  href="/gioi-thieu"
-                  onClick={handleAboutClick}
-                  className="inline-flex items-center gap-1.5 text-orange-100 hover:text-white transition-colors py-1 px-2 rounded-lg hover:bg-white/10"
-                >
-                  <Info className="w-3.5 h-3.5 text-orange-200" />
-                  <span>Giới Thiệu</span>
-                </a>
-
-                <span className="text-orange-300/60 select-none" aria-hidden="true">•</span>
-
-                <a
-                  href="/lien-he"
-                  onClick={handleContactClick}
-                  className="inline-flex items-center gap-1.5 text-orange-100 hover:text-white transition-colors py-1 px-2 rounded-lg hover:bg-white/10"
-                >
-                  <Mail className="w-3.5 h-3.5 text-orange-200" />
-                  <span>Liên Hệ</span>
-                </a>
+                  <a
+                    href="/lien-he"
+                    onClick={handleContactClick}
+                    className="inline-flex items-center gap-1.5 text-orange-100 hover:text-white transition-colors py-1 px-2 -ml-2 rounded-lg hover:bg-white/10 whitespace-nowrap"
+                  >
+                    <Mail className="w-3.5 h-3.5 text-orange-200 shrink-0" />
+                    <span>Liên Hệ</span>
+                  </a>
+                </div>
               </div>
 
-              {/* Hàng 2: Chính sách & Pháp lý */}
-              <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-2.5 gap-y-1 text-orange-200">
-                <a
-                  href="/chinh-sach-bao-mat"
-                  onClick={handlePrivacyClick}
-                  className="inline-flex items-center gap-1.5 text-orange-100/90 hover:text-white transition-colors py-1 px-1.5 rounded-md hover:bg-white/10 text-[11px]"
-                >
-                  <ShieldCheck className="w-3.5 h-3.5 text-orange-200" />
-                  <span>Chính Sách Bảo Mật</span>
-                </a>
+              {/* Cột 2: Chính Sách */}
+              <div className="flex flex-col items-start text-left min-w-0">
+                <span className="text-[11px] font-bold text-orange-200 uppercase tracking-wider mb-2.5">
+                  Chính sách
+                </span>
+                <div className="flex flex-col items-start gap-1.5 text-[11px] lg:text-xs font-semibold">
+                  <a
+                    href="/chinh-sach-bao-mat"
+                    onClick={handlePrivacyClick}
+                    className="inline-flex items-center gap-1.5 text-orange-100/95 hover:text-white transition-colors py-1 px-2 -ml-2 rounded-lg hover:bg-white/10 whitespace-nowrap"
+                  >
+                    <ShieldCheck className="w-3.5 h-3.5 text-orange-200 shrink-0" />
+                    <span>Chính Sách Bảo Mật</span>
+                  </a>
 
-                <span className="text-orange-300/60 select-none" aria-hidden="true">•</span>
+                  <a
+                    href="/dieu-khoan-su-dung"
+                    onClick={handleTermsClick}
+                    className="inline-flex items-center gap-1.5 text-orange-100/95 hover:text-white transition-colors py-1 px-2 -ml-2 rounded-lg hover:bg-white/10 whitespace-nowrap"
+                  >
+                    <FileText className="w-3.5 h-3.5 text-orange-200 shrink-0" />
+                    <span>Điều Khoản Sử Dụng</span>
+                  </a>
 
-                <a
-                  href="/dieu-khoan-su-dung"
-                  onClick={handleTermsClick}
-                  className="inline-flex items-center gap-1.5 text-orange-100/90 hover:text-white transition-colors py-1 px-1.5 rounded-md hover:bg-white/10 text-[11px]"
-                >
-                  <FileText className="w-3.5 h-3.5 text-orange-200" />
-                  <span>Điều Khoản Sử Dụng</span>
-                </a>
-
-                <span className="text-orange-300/60 select-none" aria-hidden="true">•</span>
-
-                <a
-                  href="/chinh-sach-bien-tap"
-                  onClick={handleEditorialClick}
-                  className="inline-flex items-center gap-1.5 text-orange-100/90 hover:text-white transition-colors py-1 px-1.5 rounded-md hover:bg-white/10 text-[11px]"
-                >
-                  <FileCheck2 className="w-3.5 h-3.5 text-orange-200" />
-                  <span>Chính Sách Biên Tập</span>
-                </a>
+                  <a
+                    href="/chinh-sach-bien-tap"
+                    onClick={handleEditorialClick}
+                    className="inline-flex items-center gap-1.5 text-orange-100/95 hover:text-white transition-colors py-1 px-2 -ml-2 rounded-lg hover:bg-white/10 whitespace-nowrap"
+                  >
+                    <FileCheck2 className="w-3.5 h-3.5 text-orange-200 shrink-0" />
+                    <span>Chính Sách Biên Tập</span>
+                  </a>
+                </div>
               </div>
             </nav>
           </div>

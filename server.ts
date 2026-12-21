@@ -3901,6 +3901,16 @@ async function startServer() {
     next();
   });
 
+  // 410 Gone for permanently removed legacy URLs from a prior domain owner
+  app.use(["/huong-dan-cach-lam", "/huong-dan-cach-lam/*"], (_req, res) => {
+    res.setHeader("Content-Type", "text/html; charset=utf-8");
+    res.setHeader("X-Robots-Tag", "noindex, nofollow");
+    res.setHeader("Cache-Control", "public, s-maxage=86400, stale-while-revalidate=604800");
+    return res.status(410).send(
+      `<!doctype html><html lang="vi"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="robots" content="noindex, nofollow" /><title>410 Gone — Nội dung đã bị gỡ vĩnh viễn | Hôm Nay Ăn Gì</title></head><body style="margin:0;background:#fffbf5;color:#1c1917;font-family:system-ui,-apple-system,sans-serif;"><main style="max-width:42rem;margin:5rem auto;padding:0 1.25rem;text-align:center;"><h1 style="font-size:1.875rem;font-weight:800;margin-bottom:0.75rem;">410 — Nội dung không còn tồn tại</h1><p style="color:#57534e;line-height:1.6;margin-bottom:1.5rem;">Đường dẫn này thuộc hệ thống cũ và đã bị gỡ bỏ vĩnh viễn.</p><p><a href="/" style="color:#ea580c;font-weight:600;text-decoration:none;">Về trang chủ Hôm Nay Ăn Gì</a> &bull; <a href="/blog" style="color:#ea580c;font-weight:600;text-decoration:none;">Xem Blog Ẩm Thực</a></p></main></body></html>`
+    );
+  });
+
   // 301 Permanent Redirect for legacy nested recipe URLs to international clean root URLs (/cach-nau-mon-ngon/:slug -> /:slug)
   app.get("/cach-nau-mon-ngon/:slug", (req, res) => {
     const slug = req.params.slug;

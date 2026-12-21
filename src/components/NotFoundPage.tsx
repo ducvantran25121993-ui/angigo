@@ -205,37 +205,66 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
   const quickLinks: Array<{
     title: string;
     subtitle: string;
+    cta: string;
     href: string;
     tab: TabType;
     icon: React.ReactNode;
+    cardClass: string;
+    iconWrapClass: string;
+    titleHoverClass: string;
+    ctaClass: string;
   }> = [
     {
       title: 'Tarot Ẩm Thực',
       subtitle: 'Bốc quẻ món ăn hợp tâm trạng',
+      cta: 'Bốc quẻ ngay',
       href: '/',
       tab: 'tarot',
-      icon: <Compass className="w-4 h-4 text-orange-600" aria-hidden="true" />,
+      icon: <Compass className="w-5 h-5 text-white" aria-hidden="true" />,
+      cardClass:
+        'bg-gradient-to-br from-purple-50 via-white to-fuchsia-50/70 border-purple-200/80 hover:border-purple-400 hover:shadow-purple-100',
+      iconWrapClass: 'bg-purple-600 shadow-sm shadow-purple-200',
+      titleHoverClass: 'group-hover:text-purple-700',
+      ctaClass: 'text-purple-700 group-hover:text-purple-800',
     },
     {
       title: 'Vòng Quay Ăn Gì',
       subtitle: 'Chốt món ngẫu nhiên trong 3 giây',
+      cta: 'Quay chọn món',
       href: '/vong-quay',
       tab: 'wheel',
-      icon: <RotateCw className="w-4 h-4 text-orange-600" aria-hidden="true" />,
+      icon: <RotateCw className="w-5 h-5 text-white" aria-hidden="true" />,
+      cardClass:
+        'bg-gradient-to-br from-orange-50 via-white to-amber-50/80 border-orange-200/90 hover:border-orange-400 hover:shadow-orange-100',
+      iconWrapClass: 'bg-orange-600 shadow-sm shadow-orange-200',
+      titleHoverClass: 'group-hover:text-orange-700',
+      ctaClass: 'text-orange-700 group-hover:text-orange-800',
     },
     {
       title: '160+ Món Ngon',
       subtitle: 'Thực đơn Bắc, Trung, Nam đủ vị',
+      cta: 'Xem thực đơn',
       href: '/mon-ngon',
       tab: 'catalog',
-      icon: <UtensilsCrossed className="w-4 h-4 text-orange-600" aria-hidden="true" />,
+      icon: <UtensilsCrossed className="w-5 h-5 text-white" aria-hidden="true" />,
+      cardClass:
+        'bg-gradient-to-br from-rose-50 via-white to-orange-50/60 border-rose-200/80 hover:border-rose-400 hover:shadow-rose-100',
+      iconWrapClass: 'bg-rose-600 shadow-sm shadow-rose-200',
+      titleHoverClass: 'group-hover:text-rose-700',
+      ctaClass: 'text-rose-700 group-hover:text-rose-800',
     },
     {
       title: '210+ Công Thức',
       subtitle: 'Hướng dẫn nấu ăn từng bước dễ làm',
+      cta: 'Vào bếp ngay',
       href: '/cach-nau-mon-ngon',
       tab: 'discover',
-      icon: <ChefHat className="w-4 h-4 text-orange-600" aria-hidden="true" />,
+      icon: <ChefHat className="w-5 h-5 text-white" aria-hidden="true" />,
+      cardClass:
+        'bg-gradient-to-br from-emerald-50 via-white to-teal-50/70 border-emerald-200/80 hover:border-emerald-400 hover:shadow-emerald-100',
+      iconWrapClass: 'bg-emerald-600 shadow-sm shadow-emerald-200',
+      titleHoverClass: 'group-hover:text-emerald-700',
+      ctaClass: 'text-emerald-700 group-hover:text-emerald-800',
     },
   ];
 
@@ -432,10 +461,15 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
 
         {/* Quick Destinations Strip */}
         <div className="mt-10 pt-8 border-t border-stone-100">
-          <h2 className="text-base font-bold text-stone-900 mb-5">
-            Chọn nhanh bữa ngon hôm nay
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div className="mb-5">
+            <h2 className="text-lg sm:text-xl font-extrabold text-stone-900">
+              Chọn nhanh bữa ngon hôm nay
+            </h2>
+            <p className="text-sm text-stone-500 mt-1">
+              Chọn một cách gợi ý bên dưới để chốt món ngon ngay trong tích tắc
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {quickLinks.map((item) => (
               <a
                 key={item.href}
@@ -451,19 +485,32 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
                   }
                   handleLinkClick(e, item.tab, item.href);
                 }}
-                className="group flex flex-col gap-1.5 p-4 rounded-2xl bg-stone-50/80 hover:bg-orange-50/70 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600"
+                className={`group flex flex-col justify-between gap-4 p-5 rounded-2xl border shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 ${item.cardClass}`}
               >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-2 text-sm sm:text-base font-bold text-stone-900 group-hover:text-orange-700 transition-colors whitespace-nowrap">
+                <div className="space-y-3">
+                  <div
+                    className={`w-10 h-10 rounded-xl flex items-center justify-center transition-transform duration-200 group-hover:scale-105 ${item.iconWrapClass}`}
+                  >
                     {item.icon}
-                    <span>{item.title}</span>
-                  </span>
+                  </div>
+                  <div className="space-y-1">
+                    <h3
+                      className={`text-base font-extrabold text-stone-900 transition-colors whitespace-nowrap ${item.titleHoverClass}`}
+                    >
+                      {item.title}
+                    </h3>
+                    <p className="text-sm text-stone-600 leading-snug">{item.subtitle}</p>
+                  </div>
+                </div>
+                <span
+                  className={`inline-flex items-center gap-1.5 text-sm font-bold whitespace-nowrap ${item.ctaClass}`}
+                >
+                  <span>{item.cta}</span>
                   <ArrowRight
-                    className="w-4 h-4 text-stone-400 group-hover:text-orange-600 group-hover:translate-x-0.5 transition-all shrink-0"
+                    className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1 shrink-0"
                     aria-hidden="true"
                   />
-                </div>
-                <p className="text-xs sm:text-sm text-stone-500 leading-snug">{item.subtitle}</p>
+                </span>
               </a>
             ))}
           </div>

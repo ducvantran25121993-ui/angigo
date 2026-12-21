@@ -478,6 +478,7 @@ export function buildFullArticleSsrHtml(
             <a href="/lien-he" style="color: #57534e;">Liên Hệ</a>
             <a href="/chinh-sach-bao-mat" style="color: #57534e;">Chính Sách Bảo Mật</a>
             <a href="/dieu-khoan-su-dung" style="color: #57534e;">Điều Khoản Sử Dụng</a>
+            <a href="/chinh-sach-bien-tap" style="color: #57534e;">Chính Sách Biên Tập</a>
           </nav>
         </footer>
       </article>`;

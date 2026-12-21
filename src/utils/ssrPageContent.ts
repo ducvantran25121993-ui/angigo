@@ -912,6 +912,7 @@ export function buildPrivacySsrHtml(): string {
             <a href="/gioi-thieu" style="color: #57534e;">Giới Thiệu</a>
             <a href="/lien-he" style="color: #57534e;">Liên Hệ</a>
             <a href="/dieu-khoan-su-dung" style="color: #57534e;">Điều Khoản Sử Dụng</a>
+            <a href="/chinh-sach-bien-tap" style="color: #57534e;">Chính Sách Biên Tập</a>
           </nav>
         </footer>
       </main>`;
@@ -952,6 +953,58 @@ export function buildTermsSsrHtml(): string {
             <a href="/gioi-thieu" style="color: #57534e;">Giới Thiệu</a>
             <a href="/lien-he" style="color: #57534e;">Liên Hệ</a>
             <a href="/chinh-sach-bao-mat" style="color: #57534e;">Chính Sách Bảo Mật</a>
+            <a href="/chinh-sach-bien-tap" style="color: #57534e;">Chính Sách Biên Tập</a>
+          </nav>
+        </footer>
+      </main>`;
+}
+
+export function buildEditorialPolicySsrHtml(): string {
+  return `<main id="prerender-content" style="max-width: 58rem; margin: 2rem auto; padding: 0 1rem; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #1c1917; line-height: 1.7;">
+        <nav aria-label="Breadcrumb" style="font-size: 0.85rem; color: #78716c; margin-bottom: 1rem;">
+          <a href="/" style="color: #ea580c; text-decoration: none;">Trang chủ</a> &rsaquo;
+          <span>Chính Sách Biên Tập</span>
+        </nav>
+
+        <header style="margin-bottom: 1.75rem; padding-bottom: 1.25rem; border-bottom: 1px solid #e7e5e4;">
+          <h1 style="font-size: 1.9rem; font-weight: 800; line-height: 1.3; margin: 0 0 0.75rem 0; color: #0c0a09;">Chính Sách Biên Tập &amp; Nội Dung Hỗ Trợ AI</h1>
+          <p style="color: #44403c; font-size: 1rem; margin: 0;">
+            Tại Hôm Nay Ăn Gì (angigio.com), công cụ AI chỉ hỗ trợ phác thảo và sắp xếp thông tin. Mọi bài viết công thức, cẩm nang ẩm thực và review quán ăn đều được biên tập viên kiểm duyệt, đối chiếu và chỉnh sửa trước khi đăng tải. Cập nhật lần cuối: 20/12/2026.
+          </p>
+        </header>
+
+        <section style="margin-bottom: 1.5rem;">
+          <h2 style="font-size: 1.3rem; font-weight: 800; color: #0c0a09; margin: 0 0 0.6rem 0;">1. Cam Kết Minh Bạch Cốt Lõi</h2>
+          <p style="color: #44403c; margin: 0;">Chúng tôi không xuất bản tự động nội dung AI thiếu kiểm soát. 100% bài viết đều được con người rà soát lại tính hợp lý, câu chữ và độ chính xác trước khi phát hành.</p>
+        </section>
+
+        <section style="margin-bottom: 1.5rem;">
+          <h2 style="font-size: 1.3rem; font-weight: 800; color: #0c0a09; margin: 0 0 0.6rem 0;">2. Vai Trò Của AI Và Con Người</h2>
+          <p style="color: #44403c; margin: 0;">AI hỗ trợ lên dàn ý, tổng hợp bản nháp, rà lỗi chính tả và ước tính thông tin tham khảo. Con người trực tiếp kiểm tra công thức, đối chiếu địa chỉ/giờ mở cửa/giá tham khảo quán ăn, chọn lọc hình ảnh đúng món không watermark và phê duyệt xuất bản.</p>
+        </section>
+
+        <section style="margin-bottom: 1.5rem;">
+          <h2 style="font-size: 1.3rem; font-weight: 800; color: #0c0a09; margin: 0 0 0.6rem 0;">3. Quy Trình Kiểm Duyệt 4 Bước</h2>
+          <ol style="color: #44403c; margin: 0; padding-left: 1.25rem;">
+            <li>Chọn chủ đề &amp; nghiên cứu thông tin liên quan.</li>
+            <li>Phác thảo bản nháp có hỗ trợ AI.</li>
+            <li>Kiểm duyệt thực tế &amp; chỉnh sửa bởi con người.</li>
+            <li>Cập nhật, gộp bài trùng lặp và bảo trì định kỳ.</li>
+          </ol>
+        </section>
+
+        <section style="margin-bottom: 1.5rem;">
+          <h2 style="font-size: 1.3rem; font-weight: 800; color: #0c0a09; margin: 0 0 0.6rem 0;">4. Tính Tham Khảo, Bản Quyền &amp; Liên Hệ Báo Lỗi</h2>
+          <p style="color: #44403c; margin: 0;">Các chỉ số calo, giá cả, thực đơn và giờ mở cửa chỉ mang tính tham khảo và có thể thay đổi theo thực tế. Để báo lỗi nội dung, góp ý chỉnh sửa hoặc yêu cầu xử lý bản quyền hình ảnh, vui lòng gửi email về <a href="mailto:tranduc474@gmail.com" style="color: #ea580c;">tranduc474@gmail.com</a> hoặc truy cập trang <a href="/lien-he" style="color: #ea580c;">Liên Hệ</a>.</p>
+        </section>
+
+        <footer style="padding-top: 1.25rem; border-top: 1px solid #e7e5e4; font-size: 0.88rem; color: #57534e;">
+          <nav aria-label="Liên kết chân trang" style="display: flex; flex-wrap: wrap; gap: 0.65rem 1.25rem;">
+            <a href="/" style="color: #ea580c;">Trang Chủ</a>
+            <a href="/gioi-thieu" style="color: #57534e;">Giới Thiệu</a>
+            <a href="/lien-he" style="color: #57534e;">Liên Hệ</a>
+            <a href="/chinh-sach-bao-mat" style="color: #57534e;">Chính Sách Bảo Mật</a>
+            <a href="/dieu-khoan-su-dung" style="color: #57534e;">Điều Khoản Sử Dụng</a>
           </nav>
         </footer>
       </main>`;
@@ -1037,6 +1090,7 @@ export function buildAppHubSsrHtml(input: AppHubSsrInput): string {
             <a href="/lien-he" style="color: #57534e;">Liên Hệ</a>
             <a href="/chinh-sach-bao-mat" style="color: #57534e;">Chính Sách Bảo Mật</a>
             <a href="/dieu-khoan-su-dung" style="color: #57534e;">Điều Khoản Sử Dụng</a>
+            <a href="/chinh-sach-bien-tap" style="color: #57534e;">Chính Sách Biên Tập</a>
           </nav>
         </footer>
       </main>`;

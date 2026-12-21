@@ -26,6 +26,7 @@ import {
   buildAboutSsrHtml,
   buildPrivacySsrHtml,
   buildTermsSsrHtml,
+  buildEditorialPolicySsrHtml,
   buildAppHubSsrHtml,
   buildWebPageBreadcrumbJsonLd,
   BlogSsrCardItem,
@@ -132,21 +133,25 @@ async function loadImageMetadataCache(): Promise<Map<string, CachedImageMeta>> {
     } catch {}
   };
 
-  const tasks: Promise<void>[] = [];
+  const filesToScan: Array<{ filePath: string; keyPath: string }> = [];
   const imagesDir = path.join(publicDir, 'images');
   if (fs.existsSync(imagesDir)) {
     for (const file of fs.readdirSync(imagesDir)) {
       if (/\.(jpe?g|png|webp)$/i.test(file) && !file.startsWith('.')) {
-        tasks.push(scanFile(path.join(imagesDir, file), `/images/${file}`));
+        filesToScan.push({ filePath: path.join(imagesDir, file), keyPath: `/images/${file}` });
       }
     }
   }
   for (const rootImg of fs.readdirSync(publicDir)) {
     if (/^(?:og-.*\.(?:jpe?g|png|webp)|logo\.png)$/i.test(rootImg) && !rootImg.startsWith('.')) {
-      tasks.push(scanFile(path.join(publicDir, rootImg), `/${rootImg}`));
+      filesToScan.push({ filePath: path.join(publicDir, rootImg), keyPath: `/${rootImg}` });
     }
   }
-  await Promise.all(tasks);
+  const BATCH_SIZE = 16;
+  for (let i = 0; i < filesToScan.length; i += BATCH_SIZE) {
+    const batch = filesToScan.slice(i, i + BATCH_SIZE);
+    await Promise.all(batch.map((item) => scanFile(item.filePath, item.keyPath)));
+  }
   return cache;
 }
 
@@ -639,7 +644,9 @@ function injectMeta(
           ? 'Chính Sách Bảo Mật'
           : cleanPath === '/dieu-khoan-su-dung'
             ? 'Điều Khoản Sử Dụng'
-            : cleanPath === '/vong-quay'
+            : cleanPath === '/chinh-sach-bien-tap'
+              ? 'Chính Sách Biên Tập'
+              : cleanPath === '/vong-quay'
               ? 'Vòng Quay Ăn Gì'
               : cleanPath === '/lich-an-theo-tuan'
                 ? 'Lịch Ăn Theo Tuần'
@@ -711,6 +718,8 @@ function injectMeta(
     fullArticleHtmlWrapper = buildPrivacySsrHtml();
   } else if (cleanPath === '/dieu-khoan-su-dung') {
     fullArticleHtmlWrapper = buildTermsSsrHtml();
+  } else if (cleanPath === '/chinh-sach-bien-tap') {
+    fullArticleHtmlWrapper = buildEditorialPolicySsrHtml();
   } else if ((meta.path.startsWith('/cach-nau-') || meta.path.startsWith('/cach-lam-')) && meta.path !== '/cach-nau-mon-ngon') {
     const td = INITIAL_DISHES.find(d => `/${getRecipeSlug(d)}` === meta.path || meta.path === `/${d.id}`) || findDishByRecipeSlug(meta.path, INITIAL_DISHES);
     if (td) {
@@ -952,8 +961,8 @@ function injectMeta(
     }
   }
 
-  const staticTrustFooterSrOnly = `<footer class="sr-only"><nav aria-label="Liên kết chân trang"><a href="/blog">Blog Ẩm Thực</a> <a href="/gioi-thieu">Giới Thiệu</a> <a href="/lien-he">Liên Hệ</a> <a href="/chinh-sach-bao-mat">Chính Sách Bảo Mật</a> <a href="/dieu-khoan-su-dung">Điều Khoản Sử Dụng</a> <a href="https://www.facebook.com/homnayanmongigio/" rel="noopener noreferrer">Facebook</a> <a href="https://www.tiktok.com/@gocnhacuaduc" rel="noopener noreferrer">TikTok</a> <a href="https://www.pinterest.com/homnayangigio/" rel="noopener noreferrer">Pinterest</a> <a href="https://www.instagram.com/homnayangigio/" rel="noopener noreferrer">Instagram</a> <a href="https://zalo.me/0385522474" rel="noopener noreferrer">Zalo</a></nav><p>Liên hệ: <a href="mailto:tranduc474@gmail.com">tranduc474@gmail.com</a></p></footer>`;
-  const staticTrustFooterVisible = `<footer style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #e7e5e4; font-size: 0.85rem; color: #57534e;"><nav aria-label="Liên kết chân trang" style="display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem;"><a href="/" style="color: #ea580c;">Trang Chủ</a><a href="/blog" style="color: #ea580c;">Blog Ẩm Thực</a><a href="/gioi-thieu" style="color: #ea580c;">Giới Thiệu</a><a href="/lien-he" style="color: #ea580c;">Liên Hệ</a><a href="/chinh-sach-bao-mat" style="color: #ea580c;">Chính Sách Bảo Mật</a><a href="/dieu-khoan-su-dung" style="color: #ea580c;">Điều Khoản Sử Dụng</a></nav></footer>`;
+  const staticTrustFooterSrOnly = `<footer class="sr-only"><nav aria-label="Liên kết chân trang"><a href="/blog">Blog Ẩm Thực</a> <a href="/gioi-thieu">Giới Thiệu</a> <a href="/lien-he">Liên Hệ</a> <a href="/chinh-sach-bao-mat">Chính Sách Bảo Mật</a> <a href="/dieu-khoan-su-dung">Điều Khoản Sử Dụng</a> <a href="/chinh-sach-bien-tap">Chính Sách Biên Tập</a> <a href="https://www.facebook.com/homnayanmongigio/" rel="noopener noreferrer">Facebook</a> <a href="https://www.tiktok.com/@gocnhacuaduc" rel="noopener noreferrer">TikTok</a> <a href="https://www.pinterest.com/homnayangigio/" rel="noopener noreferrer">Pinterest</a> <a href="https://www.instagram.com/homnayangigio/" rel="noopener noreferrer">Instagram</a> <a href="https://zalo.me/0385522474" rel="noopener noreferrer">Zalo</a></nav><p>Liên hệ: <a href="mailto:tranduc474@gmail.com">tranduc474@gmail.com</a></p></footer>`;
+  const staticTrustFooterVisible = `<footer style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #e7e5e4; font-size: 0.85rem; color: #57534e;"><nav aria-label="Liên kết chân trang" style="display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem;"><a href="/" style="color: #ea580c;">Trang Chủ</a><a href="/blog" style="color: #ea580c;">Blog Ẩm Thực</a><a href="/gioi-thieu" style="color: #ea580c;">Giới Thiệu</a><a href="/lien-he" style="color: #ea580c;">Liên Hệ</a><a href="/chinh-sach-bao-mat" style="color: #ea580c;">Chính Sách Bảo Mật</a><a href="/dieu-khoan-su-dung" style="color: #ea580c;">Điều Khoản Sử Dụng</a><a href="/chinh-sach-bien-tap" style="color: #ea580c;">Chính Sách Biên Tập</a></nav></footer>`;
 
   const pageDesc = effectiveDesc || '';
   const crawlerHeader = fullArticleHtmlWrapper

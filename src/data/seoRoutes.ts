@@ -179,6 +179,18 @@ export const BASE_SEO_ROUTES: Record<string, RouteSeoMeta> = {
     changefreq: 'monthly',
     lastmod: '2026-12-06',
   },
+  '/chinh-sach-bien-tap': {
+    path: '/chinh-sach-bien-tap',
+    title: 'Chính Sách Biên Tập & Nội Dung Hỗ Trợ AI | Hôm Nay Ăn Gì',
+    h1: 'Chính Sách Biên Tập & Nội Dung Hỗ Trợ AI',
+    description: 'Minh bạch quy trình biên tập tại Hôm Nay Ăn Gì (angigio.com): AI chỉ hỗ trợ phác thảo, mọi bài viết đều được con người kiểm duyệt và chỉnh sửa trước khi đăng.',
+    keywords: 'chính sách biên tập, quy trình kiểm duyệt nội dung, nội dung hỗ trợ ai, hôm nay ăn gì, angigio',
+    image: 'https://angigio.com/og-home.jpg',
+    imageAlt: 'Chính Sách Biên Tập & Nội Dung Hỗ Trợ AI - Hôm Nay Ăn Gì',
+    priority: 0.6,
+    changefreq: 'monthly',
+    lastmod: '2026-12-20',
+  },
   '/blog': {
     path: '/blog',
     title: 'Blog Ẩm Thực - Cẩm Nang Món Ngon & Mẹo Bếp | Ăn Gì Giờ',

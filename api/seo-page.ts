@@ -577,6 +577,7 @@ function buildFullArticleSsrHtml(post: Record<string, any>, fullImageUrl: string
             <a href="/lien-he" style="color: #57534e;">Liên Hệ</a>
             <a href="/chinh-sach-bao-mat" style="color: #57534e;">Chính Sách Bảo Mật</a>
             <a href="/dieu-khoan-su-dung" style="color: #57534e;">Điều Khoản Sử Dụng</a>
+            <a href="/chinh-sach-bien-tap" style="color: #57534e;">Chính Sách Biên Tập</a>
           </nav>
         </footer>
       </article>`;
@@ -680,6 +681,7 @@ const KNOWN_APP_ROUTES = new Set([
   '/lien-he',
   '/chinh-sach-bao-mat',
   '/dieu-khoan-su-dung',
+  '/chinh-sach-bien-tap',
   '/blog',
   '/quan-ngon',
 ]);
@@ -707,6 +709,12 @@ const APP_ROUTE_FALLBACK_META: Record<string, { title: string; h1: string; descr
     title: 'Điều Khoản Sử Dụng - Thỏa Thuận Người Dùng & Quy Định Dịch Vụ | Ăn Gì Giờ',
     h1: 'Điều Khoản Sử Dụng',
     description: 'Điều khoản sử dụng dịch vụ Hôm Nay Ăn Gì: quy định trải nghiệm gợi ý món ăn, công thức và liên kết đối tác.',
+    pageType: 'WebPage',
+  },
+  '/chinh-sach-bien-tap': {
+    title: 'Chính Sách Biên Tập & Nội Dung Hỗ Trợ AI | Hôm Nay Ăn Gì',
+    h1: 'Chính Sách Biên Tập & Nội Dung Hỗ Trợ AI',
+    description: 'Minh bạch quy trình biên tập tại Hôm Nay Ăn Gì (angigio.com): AI chỉ hỗ trợ phác thảo, mọi bài viết đều được con người kiểm duyệt và chỉnh sửa trước khi đăng.',
     pageType: 'WebPage',
   },
   '/vong-quay': {
@@ -834,6 +842,7 @@ function renderFallbackAppRouteHtml(baseHtml: string, normalizedRoute: string): 
             <a href="/lien-he" style="color: #57534e;">Liên Hệ</a>
             <a href="/chinh-sach-bao-mat" style="color: #57534e;">Chính Sách Bảo Mật</a>
             <a href="/dieu-khoan-su-dung" style="color: #57534e;">Điều Khoản Sử Dụng</a>
+            <a href="/chinh-sach-bien-tap" style="color: #57534e;">Chính Sách Biên Tập</a>
           </nav>
         </footer>
       </main>`;
@@ -1982,6 +1991,7 @@ async function renderDynamicBlogPageHtml(baseHtml: string, rawPageNum = 1): Prom
             <a href="/lien-he" style="color: #57534e;">Liên Hệ</a>
             <a href="/chinh-sach-bao-mat" style="color: #57534e;">Chính Sách Bảo Mật</a>
             <a href="/dieu-khoan-su-dung" style="color: #57534e;">Điều Khoản Sử Dụng</a>
+            <a href="/chinh-sach-bien-tap" style="color: #57534e;">Chính Sách Biên Tập</a>
           </nav>
         </footer>
       </main>`;

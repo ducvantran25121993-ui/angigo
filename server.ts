@@ -25,6 +25,7 @@ import {
   buildAboutSsrHtml,
   buildPrivacySsrHtml,
   buildTermsSsrHtml,
+  buildEditorialPolicySsrHtml,
   buildAppHubSsrHtml,
   buildWebPageBreadcrumbJsonLd,
   BlogSsrCardItem,
@@ -2774,6 +2775,8 @@ function injectSeoMeta(html: string, requestedPath: string, overrideCustomPost?:
     fullArticleHtmlWrapper = buildPrivacySsrHtml();
   } else if (cleanPath === "/dieu-khoan-su-dung") {
     fullArticleHtmlWrapper = buildTermsSsrHtml();
+  } else if (cleanPath === "/chinh-sach-bien-tap") {
+    fullArticleHtmlWrapper = buildEditorialPolicySsrHtml();
   } else if (isRecipeRoute) {
     const td = INITIAL_DISHES.find(d => `/${getRecipeSlug(d)}` === meta.path || meta.path === `/${d.id}`) || findDishByRecipeSlug(meta.path, INITIAL_DISHES);
     if (td) {

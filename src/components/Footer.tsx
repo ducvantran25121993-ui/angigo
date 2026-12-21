@@ -5,6 +5,7 @@ import {
   Mail,
   ShieldCheck,
   FileText,
+  FileCheck2,
   BookOpen,
   Share2,
   Users,
@@ -236,6 +237,15 @@ export const Footer: React.FC<{
     }
   };
 
+  const handleEditorialClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.ctrlKey || e.metaKey || e.button === 1) return;
+    if (onNavigate) {
+      e.preventDefault();
+      onNavigate('editorial');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
   return (
     <footer className="relative overflow-hidden bg-gradient-to-br from-orange-600 via-amber-600 to-orange-700 text-white border-t border-orange-500/40 shadow-inner mt-2 sm:mt-4 py-8 sm:py-10">
       {/* Soft ambient lighting overlays for depth & premium feel */}
@@ -343,6 +353,17 @@ export const Footer: React.FC<{
                 >
                   <FileText className="w-3.5 h-3.5 text-orange-200" />
                   <span>Điều Khoản Sử Dụng</span>
+                </a>
+
+                <span className="text-orange-300/60 select-none" aria-hidden="true">•</span>
+
+                <a
+                  href="/chinh-sach-bien-tap"
+                  onClick={handleEditorialClick}
+                  className="inline-flex items-center gap-1.5 text-orange-100/90 hover:text-white transition-colors py-1 px-1.5 rounded-md hover:bg-white/10 text-[11px]"
+                >
+                  <FileCheck2 className="w-3.5 h-3.5 text-orange-200" />
+                  <span>Chính Sách Biên Tập</span>
                 </a>
               </div>
             </nav>

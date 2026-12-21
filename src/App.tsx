@@ -33,6 +33,7 @@ import { AboutPage } from './components/AboutPage';
 import { ContactPage } from './components/ContactPage';
 import { PrivacyPolicyPage } from './components/PrivacyPolicyPage';
 import { TermsOfServicePage } from './components/TermsOfServicePage';
+import { EditorialPolicyPage } from './components/EditorialPolicyPage';
 import { Breadcrumbs } from './components/Breadcrumbs';
 import { BlogPage } from './components/BlogPage';
 
@@ -1146,6 +1147,7 @@ export default function App() {
             '/lien-he',
             '/chinh-sach-bao-mat',
             '/dieu-khoan-su-dung',
+            '/chinh-sach-bien-tap',
           ].includes(pathname)));
 
     if (isBlogRoute) {
@@ -1584,6 +1586,10 @@ export default function App() {
 
         {activeTab === 'terms' && (
           <TermsOfServicePage onNavigate={handleNavigateTab} />
+        )}
+
+        {activeTab === 'editorial' && (
+          <EditorialPolicyPage onNavigate={handleNavigateTab} />
         )}
 
         {activeTab === 'blog' && (

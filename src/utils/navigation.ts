@@ -49,7 +49,7 @@ export function isBlogPostSlug(slug: string): boolean {
   return false;
 }
 
-export type TabType = 'tarot' | 'wheel' | 'planner' | 'ai' | 'catalog' | 'snacks' | 'discover' | 'about' | 'contact' | 'privacy' | 'terms' | 'blog' | 'restaurants' | 'admin';
+export type TabType = 'tarot' | 'wheel' | 'planner' | 'ai' | 'catalog' | 'snacks' | 'discover' | 'about' | 'contact' | 'privacy' | 'terms' | 'editorial' | 'blog' | 'restaurants' | 'admin';
 
 export type DiscoverSubSection = 'region' | 'daily' | 'recipe';
 
@@ -210,6 +210,16 @@ export const TAB_CONFIG: Record<TabType, TabMeta> = {
     ogImage: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&auto=format&fit=crop&q=80',
     ogImageAlt: 'Điều Khoản Sử Dụng - Hôm Nay Ăn Gì',
   },
+  editorial: {
+    path: '/chinh-sach-bien-tap',
+    title: 'Chính Sách Biên Tập & Nội Dung Hỗ Trợ AI | Hôm Nay Ăn Gì',
+    description: 'Minh bạch quy trình biên tập tại Hôm Nay Ăn Gì (angigio.com): AI chỉ hỗ trợ phác thảo, mọi bài viết đều được con người kiểm duyệt và chỉnh sửa trước khi đăng.',
+    label: 'Chính Sách Biên Tập',
+    shortLabel: 'Biên Tập',
+    keywords: 'chính sách biên tập, quy trình kiểm duyệt nội dung, nội dung hỗ trợ ai, hôm nay ăn gì, angigio',
+    ogImage: 'https://angigio.com/og-home.jpg',
+    ogImageAlt: 'Chính Sách Biên Tập & Nội Dung Hỗ Trợ AI - Hôm Nay Ăn Gì',
+  },
   blog: {
     path: '/blog',
     title: 'Blog Ẩm Thực - Cẩm Nang Món Ngon & Mẹo Bếp | Ăn Gì Giờ',
@@ -284,6 +294,7 @@ export function getTabFromUrl(): TabType {
     if (tabParam === 'lien-he' || tabParam === 'contact') return 'contact';
     if (tabParam === 'chinh-sach-bao-mat' || tabParam === 'privacy' || tabParam === 'bao-mat') return 'privacy';
     if (tabParam === 'dieu-khoan-su-dung' || tabParam === 'terms' || tabParam === 'dieu-khoan') return 'terms';
+    if (tabParam === 'chinh-sach-bien-tap' || tabParam === 'editorial' || tabParam === 'bien-tap') return 'editorial';
     if (tabParam === 'blog') return 'blog';
     return 'tarot';
   }
@@ -315,6 +326,7 @@ export function getTabFromUrl(): TabType {
   if (pathname === '/lien-he' || pathname === '/contact') return 'contact';
   if (pathname === '/chinh-sach-bao-mat' || pathname === '/privacy' || pathname === '/bao-mat') return 'privacy';
   if (pathname === '/dieu-khoan-su-dung' || pathname === '/terms' || pathname === '/dieu-khoan') return 'terms';
+  if (pathname === '/chinh-sach-bien-tap' || pathname === '/editorial' || pathname === '/bien-tap') return 'editorial';
   if (pathname === '/admin' || pathname === '/quan-tri' || pathname.startsWith('/admin/')) return 'admin';
   if (pathname === '/quan-ngon' || pathname === '/quan-ngon-gan-ban' || pathname === '/dia-diem-an-uong' || pathname === '/nha-hang-quan-an') return 'restaurants';
 

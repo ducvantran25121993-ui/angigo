@@ -104,22 +104,31 @@ let visitorCountInFlight: Promise<number | null> | null = null;
 let visitorCountResolved: number | null = null;
 
 function readCachedVisitorCount(): number | null {
-  if (visitorCountResolved !== null) return visitorCountResolved;
+  if (visitorCountResolved !== null && visitorCountResolved > 0) return visitorCountResolved;
   if (typeof window === 'undefined') return null;
   try {
     const raw = localStorage.getItem(VISITOR_COUNT_CACHE_KEY);
     if (!raw) return null;
     const n = Number(raw);
-    return Number.isFinite(n) && n >= 0 ? Math.floor(n) : null;
+    return Number.isFinite(n) && n > 0 ? Math.floor(n) : null;
   } catch {
     return null;
   }
 }
 
 function saveCachedVisitorCount(count: number): void {
-  visitorCountResolved = count;
+  if (!Number.isFinite(count)) return;
+  const normalized = Math.floor(count);
+  // Never overwrite a positive displayed/cached count with 0 or a lower value
+  if (normalized <= 0) return;
+  const existing = readCachedVisitorCount();
+  if (existing !== null && normalized < existing) {
+    visitorCountResolved = existing;
+    return;
+  }
+  visitorCountResolved = normalized;
   try {
-    localStorage.setItem(VISITOR_COUNT_CACHE_KEY, String(count));
+    localStorage.setItem(VISITOR_COUNT_CACHE_KEY, String(normalized));
   } catch {}
 }
 
@@ -132,17 +141,18 @@ async function readVisitorCountViaFirestoreRest(): Promise<number | null> {
     const raw = doc?.fields?.count;
     if (!raw) return null;
     const val = 'integerValue' in raw ? Number(raw.integerValue) : 'doubleValue' in raw ? Number(raw.doubleValue) : NaN;
-    return Number.isFinite(val) && val >= 0 ? Math.floor(val) : null;
+    return Number.isFinite(val) && val > 0 ? Math.floor(val) : null;
   } catch {
     return null;
   }
 }
 
 function fetchUniqueVisitorCount(): Promise<number | null> {
-  if (visitorCountResolved !== null) return Promise.resolve(visitorCountResolved);
+  if (visitorCountResolved !== null && visitorCountResolved > 0) return Promise.resolve(visitorCountResolved);
   if (visitorCountInFlight) return visitorCountInFlight;
 
   visitorCountInFlight = (async () => {
+    const cached = readCachedVisitorCount();
     try {
       const res = await fetch('/api/visitor-count', {
         method: 'POST',
@@ -151,21 +161,27 @@ function fetchUniqueVisitorCount(): Promise<number | null> {
       });
       if (res.ok) {
         const data = await res.json();
-        if (typeof data?.total === 'number' && Number.isFinite(data.total) && data.total >= 0) {
+        if (typeof data?.total === 'number' && Number.isFinite(data.total) && data.total > 0) {
           const total = Math.floor(data.total);
-          saveCachedVisitorCount(total);
-          return total;
+          if (!data?.unavailable) {
+            saveCachedVisitorCount(total);
+          }
+          return cached !== null && total < cached ? cached : total;
+        }
+        // API already hit Firestore quota / error — skip redundant Firestore REST fallback
+        if (data?.unavailable === true || data?.total === null || data?.total === 0) {
+          return cached;
         }
       }
     } catch {
       // fall through to read-only Firestore REST fallback
     }
     const fallback = await readVisitorCountViaFirestoreRest();
-    if (fallback !== null) {
+    if (fallback !== null && fallback > 0) {
       saveCachedVisitorCount(fallback);
-      return fallback;
+      return cached !== null && fallback < cached ? cached : fallback;
     }
-    return null;
+    return cached;
   })().finally(() => {
     visitorCountInFlight = null;
   });
@@ -183,8 +199,8 @@ export const Footer: React.FC<{
   useEffect(() => {
     let mounted = true;
     fetchUniqueVisitorCount().then((total) => {
-      if (mounted && total !== null) {
-        setVisitorCount(total);
+      if (mounted && total !== null && total > 0) {
+        setVisitorCount((prev) => (prev !== null && prev > total ? prev : total));
       }
     });
     return () => {

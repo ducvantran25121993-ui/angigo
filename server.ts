@@ -829,7 +829,13 @@ app.get("/api/health", (_req, res) => {
 // Unique IP Visitor Counter (salted SHA-256, zero raw IPs stored, atomic Firestore writeBatch)
 const visitorSeenCache = new Set<string>();
 const MAX_VISITOR_CACHE_SIZE = 50000;
-const visitorInFlight = new Map<string, Promise<{ total: number; isNew: boolean }>>();
+type VisitorCountResult = {
+  total: number | null;
+  isNew: boolean;
+  unavailable?: boolean;
+  stale?: boolean;
+};
+const visitorInFlight = new Map<string, Promise<VisitorCountResult>>();
 let visitorCachedTotal: number | null = null;
 let visitorTotalFetchedAt = 0;
 let cachedVisitorSalt: string | null = null;
@@ -888,51 +894,88 @@ function rememberVisitorHash(hash: string): void {
   visitorSeenCache.add(hash);
 }
 
-async function readVisitorTotalFromFirestore(forceFresh = false): Promise<number> {
+function getSafeCachedVisitorTotal(): number | null {
+  return visitorCachedTotal !== null && visitorCachedTotal > 0 ? visitorCachedTotal : null;
+}
+
+function buildUnavailableVisitorResult(isNew = false): VisitorCountResult {
+  const safe = getSafeCachedVisitorTotal();
+  if (safe !== null) {
+    return { total: safe, isNew, stale: true, unavailable: true };
+  }
+  return { total: null, isNew, unavailable: true };
+}
+
+async function readVisitorTotalFromFirestore(forceFresh = false): Promise<{
+  ok: boolean;
+  total: number | null;
+  unavailable?: boolean;
+  stale?: boolean;
+}> {
   const now = Date.now();
-  if (!forceFresh && visitorCachedTotal !== null && now - visitorTotalFetchedAt < 60_000) {
-    return visitorCachedTotal;
+  if (!forceFresh && visitorCachedTotal !== null && visitorCachedTotal > 0 && now - visitorTotalFetchedAt < 60_000) {
+    return { ok: true, total: visitorCachedTotal };
   }
   const db = await getServerFirestore();
-  if (!db) return visitorCachedTotal ?? 0;
+  if (!db) {
+    const safe = getSafeCachedVisitorTotal();
+    return { ok: false, total: safe, unavailable: true, ...(safe !== null ? { stale: true } : {}) };
+  }
   try {
     const { doc, getDoc } = await import("firebase/firestore");
     const snap = await getDoc(doc(db, "site_stats", "visitors"));
-    const count = snap.exists() && typeof snap.data()?.count === "number" ? Math.max(0, Math.floor(snap.data().count)) : 0;
-    visitorCachedTotal = count;
-    visitorTotalFetchedAt = now;
-    return count;
+    const count =
+      snap.exists() && typeof snap.data()?.count === "number"
+        ? Math.max(0, Math.floor(snap.data().count))
+        : 0;
+    if (count > 0 || visitorCachedTotal === null || visitorCachedTotal <= 0) {
+      visitorCachedTotal = count;
+      visitorTotalFetchedAt = now;
+    }
+    return { ok: true, total: visitorCachedTotal ?? count };
   } catch {
-    return visitorCachedTotal ?? 0;
+    const safe = getSafeCachedVisitorTotal();
+    return { ok: false, total: safe, unavailable: true, ...(safe !== null ? { stale: true } : {}) };
   }
 }
 
-async function registerUniqueVisitor(ipHash: string): Promise<{ total: number; isNew: boolean }> {
+async function registerUniqueVisitor(ipHash: string): Promise<VisitorCountResult> {
   if (visitorSeenCache.has(ipHash)) {
-    const total = await readVisitorTotalFromFirestore(false);
-    return { total, isNew: false };
+    const current = await readVisitorTotalFromFirestore(false);
+    if (!current.ok || current.total === null) {
+      return buildUnavailableVisitorResult(false);
+    }
+    return { total: current.total, isNew: false };
   }
   const existingFlight = visitorInFlight.get(ipHash);
   if (existingFlight) return existingFlight;
 
-  const task = (async (): Promise<{ total: number; isNew: boolean }> => {
+  const task = (async (): Promise<VisitorCountResult> => {
     const db = await getServerFirestore();
     if (!db) {
-      return { total: visitorCachedTotal ?? 0, isNew: false };
+      return buildUnavailableVisitorResult(false);
     }
     try {
       const { doc, getDoc, writeBatch, increment, serverTimestamp } = await import("firebase/firestore");
       const statsRef = doc(db, "site_stats", "visitors");
       const ipRef = doc(db, "visitor_ips", ipHash);
 
-      const statsSnap = await getDoc(statsRef);
+      let statsSnap;
+      try {
+        statsSnap = await getDoc(statsRef);
+      } catch {
+        return buildUnavailableVisitorResult(false);
+      }
+
       const currentCount =
         statsSnap.exists() && typeof statsSnap.data()?.count === "number"
           ? Math.max(0, Math.floor(statsSnap.data().count))
           : 0;
 
-      visitorCachedTotal = currentCount;
-      visitorTotalFetchedAt = Date.now();
+      if (currentCount > 0 || visitorCachedTotal === null || visitorCachedTotal <= 0) {
+        visitorCachedTotal = currentCount;
+        visitorTotalFetchedAt = Date.now();
+      }
 
       const batch = writeBatch(db);
       batch.set(ipRef, {
@@ -965,9 +1008,13 @@ async function registerUniqueVisitor(ipHash: string): Promise<{ total: number; i
       // permission-denied or already-exists means this IP hash is already recorded in /visitor_ips
       if (code.includes("permission-denied") || code.includes("already-exists")) {
         rememberVisitorHash(ipHash);
+        const refreshed = await readVisitorTotalFromFirestore(true);
+        if (!refreshed.ok || refreshed.total === null) {
+          return buildUnavailableVisitorResult(false);
+        }
+        return { total: refreshed.total, isNew: false };
       }
-      const total = await readVisitorTotalFromFirestore(true);
-      return { total, isNew: false };
+      return buildUnavailableVisitorResult(false);
     } finally {
       visitorInFlight.delete(ipHash);
     }
@@ -979,28 +1026,42 @@ async function registerUniqueVisitor(ipHash: string): Promise<{ total: number; i
 
 app.get("/api/visitor-count", async (_req, res) => {
   res.setHeader("Cache-Control", "no-store");
-  const total = await readVisitorTotalFromFirestore(false);
-  return res.json({ total });
+  const current = await readVisitorTotalFromFirestore(false);
+  if (!current.ok || current.total === null) {
+    const safe = getSafeCachedVisitorTotal();
+    return res.json(
+      safe !== null
+        ? { total: safe, stale: true, unavailable: true }
+        : { total: null, unavailable: true }
+    );
+  }
+  return res.json({ total: current.total });
 });
 
 app.post("/api/visitor-count", async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
   const ua = String(req.headers["user-agent"] || "");
   if (isLikelyBot(ua)) {
-    const total = await readVisitorTotalFromFirestore(false);
-    return res.json({ total, isNew: false });
+    const current = await readVisitorTotalFromFirestore(false);
+    if (!current.ok || current.total === null) {
+      return res.json(buildUnavailableVisitorResult(false));
+    }
+    return res.json({ total: current.total, isNew: false });
   }
   const clientIp = normalizeClientIp(req);
   if (clientIp === "unknown") {
-    const total = await readVisitorTotalFromFirestore(false);
-    return res.json({ total, isNew: false });
+    const current = await readVisitorTotalFromFirestore(false);
+    if (!current.ok || current.total === null) {
+      return res.json(buildUnavailableVisitorResult(false));
+    }
+    return res.json({ total: current.total, isNew: false });
   }
   const ipHash = crypto
     .createHmac("sha256", getVisitorSalt())
     .update(clientIp)
     .digest("hex");
   const result = await registerUniqueVisitor(ipHash);
-  return res.json({ total: result.total, isNew: result.isNew });
+  return res.json(result);
 });
 
 // Direct Logo Upload API to support original image placement without alterations

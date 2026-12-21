@@ -98,26 +98,56 @@ function parseCountField(doc: any): number {
   return 0;
 }
 
-async function readCounter(cfg: FirebaseAppletConfig, forceFresh = false): Promise<{ exists: boolean; count: number }> {
+function getSafeCachedTotal(): number | null {
+  return cachedTotal !== null && cachedTotal > 0 ? cachedTotal : null;
+}
+
+function buildUnavailablePayload(isNew = false): {
+  total: number | null;
+  isNew: boolean;
+  unavailable: true;
+  stale?: true;
+} {
+  const safe = getSafeCachedTotal();
+  if (safe !== null) {
+    return { total: safe, isNew, stale: true, unavailable: true };
+  }
+  return { total: null, isNew, unavailable: true };
+}
+
+async function readCounter(
+  cfg: FirebaseAppletConfig,
+  forceFresh = false
+): Promise<{ ok: boolean; exists: boolean; count: number | null }> {
   const now = Date.now();
-  if (!forceFresh && cachedTotal !== null && now - cachedTotalAt < 60_000) {
-    return { exists: cachedTotal > 0, count: cachedTotal };
+  if (!forceFresh && cachedTotal !== null && cachedTotal > 0 && now - cachedTotalAt < 60_000) {
+    return { ok: true, exists: true, count: cachedTotal };
   }
   const url = `https://firestore.googleapis.com/v1/projects/${cfg.projectId}/databases/${cfg.firestoreDatabaseId}/documents/site_stats/visitors?key=${encodeURIComponent(cfg.apiKey)}`;
-  const res = await fetch(url);
-  if (res.status === 404) {
-    cachedTotal = 0;
-    cachedTotalAt = now;
-    return { exists: false, count: 0 };
+  try {
+    const res = await fetch(url);
+    if (res.status === 404) {
+      if (cachedTotal === null || cachedTotal <= 0) {
+        cachedTotal = 0;
+        cachedTotalAt = now;
+      }
+      return { ok: true, exists: false, count: 0 };
+    }
+    if (!res.ok) {
+      const safe = getSafeCachedTotal();
+      return { ok: false, exists: safe !== null, count: safe };
+    }
+    const doc = await res.json();
+    const count = parseCountField(doc);
+    if (count > 0 || cachedTotal === null || cachedTotal <= 0) {
+      cachedTotal = count;
+      cachedTotalAt = now;
+    }
+    return { ok: true, exists: true, count: cachedTotal ?? count };
+  } catch {
+    const safe = getSafeCachedTotal();
+    return { ok: false, exists: safe !== null, count: safe };
   }
-  if (!res.ok) {
-    return { exists: (cachedTotal ?? 0) > 0, count: cachedTotal ?? 0 };
-  }
-  const doc = await res.json();
-  const count = parseCountField(doc);
-  cachedTotal = count;
-  cachedTotalAt = now;
-  return { exists: true, count };
 }
 
 export default async function handler(req: any, res: any) {
@@ -129,25 +159,34 @@ export default async function handler(req: any, res: any) {
 
   const cfg = getFirebaseConfig();
   if (!cfg) {
-    return res.status(200).json({ total: cachedTotal ?? 0, isNew: false });
+    return res.status(200).json(buildUnavailablePayload(false));
   }
 
   try {
     if (req.method !== 'POST') {
-      const { count } = await readCounter(cfg, false);
-      return res.status(200).json({ total: count });
+      const current = await readCounter(cfg, false);
+      if (!current.ok || current.count === null) {
+        return res.status(200).json(buildUnavailablePayload(false));
+      }
+      return res.status(200).json({ total: current.count });
     }
 
     const ua = String(req?.headers?.['user-agent'] || '');
     if (isLikelyBot(ua)) {
-      const { count } = await readCounter(cfg, false);
-      return res.status(200).json({ total: count, isNew: false });
+      const current = await readCounter(cfg, false);
+      if (!current.ok || current.count === null) {
+        return res.status(200).json(buildUnavailablePayload(false));
+      }
+      return res.status(200).json({ total: current.count, isNew: false });
     }
 
     const clientIp = extractClientIp(req);
     if (clientIp === 'unknown') {
-      const { count } = await readCounter(cfg, false);
-      return res.status(200).json({ total: count, isNew: false });
+      const current = await readCounter(cfg, false);
+      if (!current.ok || current.count === null) {
+        return res.status(200).json(buildUnavailablePayload(false));
+      }
+      return res.status(200).json({ total: current.count, isNew: false });
     }
 
     const ipHash = crypto
@@ -156,11 +195,18 @@ export default async function handler(req: any, res: any) {
       .digest('hex');
 
     if (seenHashes.has(ipHash)) {
-      const { count } = await readCounter(cfg, false);
-      return res.status(200).json({ total: count, isNew: false });
+      const current = await readCounter(cfg, false);
+      if (!current.ok || current.count === null) {
+        return res.status(200).json(buildUnavailablePayload(false));
+      }
+      return res.status(200).json({ total: current.count, isNew: false });
     }
 
     const current = await readCounter(cfg, true);
+    if (!current.ok || current.count === null) {
+      return res.status(200).json(buildUnavailablePayload(false));
+    }
+
     const dbBase = `projects/${cfg.projectId}/databases/${cfg.firestoreDatabaseId}/documents`;
     const commitUrl = `https://firestore.googleapis.com/v1/${dbBase}:commit?key=${encodeURIComponent(cfg.apiKey)}`;
 
@@ -227,10 +273,16 @@ export default async function handler(req: any, res: any) {
     // 403/409/PERMISSION_DENIED/ALREADY_EXISTS means this IP hash already exists
     if (commitRes.status === 403 || commitRes.status === 409) {
       rememberHash(ipHash);
+      const refreshed = await readCounter(cfg, true);
+      if (!refreshed.ok || refreshed.count === null) {
+        return res.status(200).json(buildUnavailablePayload(false));
+      }
+      return res.status(200).json({ total: refreshed.count, isNew: false });
     }
-    const refreshed = await readCounter(cfg, true);
-    return res.status(200).json({ total: refreshed.count, isNew: false });
+
+    // 429/5xx or other transient failure: avoid wasting an extra read and never return 0
+    return res.status(200).json(buildUnavailablePayload(false));
   } catch {
-    return res.status(200).json({ total: cachedTotal ?? 0, isNew: false });
+    return res.status(200).json(buildUnavailablePayload(false));
   }
 }

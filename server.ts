@@ -6088,6 +6088,16 @@ async function startServer() {
     return res.redirect(301, "/cach-lam-com-nieu-bo-sot-tieu-den");
   });
 
+  // 301 Permanent Redirect for consolidated Tan Binh cafe article (15 -> 23)
+  app.get([
+    "/kham-pha-15-quan-cafe-tan-binh-dep-chill-hien-nay",
+    "/kham-pha-15-quan-cafe-tan-binh-dep-chill-hien-nay/",
+    "/blog/kham-pha-15-quan-cafe-tan-binh-dep-chill-hien-nay",
+    "/blog/kham-pha-15-quan-cafe-tan-binh-dep-chill-hien-nay/",
+  ], (_req, res) => {
+    return res.redirect(301, "/kham-pha-23-quan-cafe-tan-binh-dep-chill-hien-nay");
+  });
+
   // 301 Permanent Redirect for consolidated pork soup articles
   app.get([
     "/cac-mon-canh-thit-heo-thanh-mat",

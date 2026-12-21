@@ -1163,6 +1163,8 @@ function buildNotFoundHtml(baseHtml: string): string {
 }
 
 const EXPLICIT_301_REDIRECTS: Record<string, string> = {
+  '/kham-pha-15-quan-cafe-tan-binh-dep-chill-hien-nay': '/kham-pha-23-quan-cafe-tan-binh-dep-chill-hien-nay',
+  '/blog/kham-pha-15-quan-cafe-tan-binh-dep-chill-hien-nay': '/kham-pha-23-quan-cafe-tan-binh-dep-chill-hien-nay',
   '/cac-mon-canh-thit-heo-thanh-mat': '/thit-heo-nau-canh-gi-ngon-goi-y-12-mon-canh-de-nau',
   '/thit-heo-nau-canh-gi-ngon': '/thit-heo-nau-canh-gi-ngon-goi-y-12-mon-canh-de-nau',
   '/canh-thit-heo-ngon': '/thit-heo-nau-canh-gi-ngon-goi-y-12-mon-canh-de-nau',

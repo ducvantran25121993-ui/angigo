@@ -1660,6 +1660,26 @@
       "permanent": true
     },
     {
+      "source": "/kham-pha-15-quan-cafe-tan-binh-dep-chill-hien-nay",
+      "destination": "/kham-pha-23-quan-cafe-tan-binh-dep-chill-hien-nay",
+      "permanent": true
+    },
+    {
+      "source": "/kham-pha-15-quan-cafe-tan-binh-dep-chill-hien-nay/",
+      "destination": "/kham-pha-23-quan-cafe-tan-binh-dep-chill-hien-nay",
+      "permanent": true
+    },
+    {
+      "source": "/blog/kham-pha-15-quan-cafe-tan-binh-dep-chill-hien-nay",
+      "destination": "/kham-pha-23-quan-cafe-tan-binh-dep-chill-hien-nay",
+      "permanent": true
+    },
+    {
+      "source": "/blog/kham-pha-15-quan-cafe-tan-binh-dep-chill-hien-nay/",
+      "destination": "/kham-pha-23-quan-cafe-tan-binh-dep-chill-hien-nay",
+      "permanent": true
+    },
+    {
       "source": "/cac-mon-canh-thit-heo-thanh-mat",
       "destination": "/thit-heo-nau-canh-gi-ngon-goi-y-12-mon-canh-de-nau",
       "permanent": true

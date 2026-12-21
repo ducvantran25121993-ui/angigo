@@ -162,6 +162,7 @@ export const BLOG_CATEGORIES = [
 ] as const;
 
 export const BLOG_SLUG_ALIASES: Record<string, string> = {
+  "kham-pha-15-quan-cafe-tan-binh-dep-chill-hien-nay": "kham-pha-23-quan-cafe-tan-binh-dep-chill-hien-nay",
   "hom-nay-an-gi-nhanh": "hom-nay-an-gi-khi-ban-ron",
   "hom-nay-an-gi-de-lam": "hom-nay-an-gi-khi-ban-ron",
   "hom-nay-an-gi-voi-thit-heo": "thit-heo-lam-mon-gi-ngon",

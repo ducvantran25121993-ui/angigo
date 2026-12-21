@@ -2445,8 +2445,10 @@ ${newContent}
         ) : (
           <NotFoundPage
             onNavigate={onNavigate}
+            allPosts={allPosts}
             suggestedPosts={allPosts.slice(0, 3)}
             onSelectPost={handleOpenPost}
+            onSelectDish={onSelectDish}
             requestedPath={typeof window !== 'undefined' ? window.location.pathname : undefined}
           />
         )

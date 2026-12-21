@@ -76,20 +76,20 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 <div className="w-10 h-10 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center mb-3">
                   <Compass className="w-5 h-5" />
                 </div>
-                <h3 className="font-bold text-stone-900 text-base sm:text-lg mb-2 group-hover:text-purple-700 transition-colors">
+                <h3 className="font-bold text-stone-900 text-lg sm:text-xl mb-2 group-hover:text-purple-700 transition-colors">
                   Tarot Ẩm Thực Chiêm Tinh
                 </h3>
-                <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                <p className="text-sm sm:text-base text-stone-600 leading-relaxed">
                   Lần đầu tiên tại Việt Nam, trải bài Tarot được ứng dụng vào ẩm thực theo 12 cung hoàng đạo và 4 cõi: Thực Cảnh, Đồ Miên, Thủy Dược, Túy Vị. Mỗi lá bài là một thông điệp vị giác định mệnh kèm lá bùa hộ mệnh độc bản.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => onNavigate('tarot')}
-                className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-purple-700 hover:text-purple-800 cursor-pointer"
+                className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-purple-700 hover:text-purple-800 cursor-pointer"
               >
                 <span>Trải bài Tarot ngay</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-4 h-4" />
               </button>
             </div>
 
@@ -99,20 +99,20 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 <div className="w-10 h-10 rounded-2xl bg-orange-100 text-orange-700 flex items-center justify-center mb-3">
                   <Disc className="w-5 h-5" />
                 </div>
-                <h3 className="font-bold text-stone-900 text-base sm:text-lg mb-2 group-hover:text-orange-700 transition-colors">
+                <h3 className="font-bold text-stone-900 text-lg sm:text-xl mb-2 group-hover:text-orange-700 transition-colors">
                   Vòng Quay May Mắn Ngẫu Nhiên
                 </h3>
-                <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                <p className="text-sm sm:text-base text-stone-600 leading-relaxed">
                   Vòng quay vật lý chuẩn xác, công bằng 100%. Phù hợp cho hội nhóm văn phòng chọn món ăn trưa trong 3 giây. Hỗ trợ tùy biến thêm bớt món ăn hoặc lọc theo chủ đề Ăn Vặt, Cơm Trưa, Healthy.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => onNavigate('wheel')}
-                className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-orange-700 hover:text-orange-800 cursor-pointer"
+                className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-orange-700 hover:text-orange-800 cursor-pointer"
               >
                 <span>Quay vòng quay ăn gì</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-4 h-4" />
               </button>
             </div>
 
@@ -122,20 +122,20 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 <div className="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-3">
                   <Sparkles className="w-5 h-5" />
                 </div>
-                <h3 className="font-bold text-stone-900 text-base sm:text-lg mb-2 group-hover:text-emerald-700 transition-colors">
+                <h3 className="font-bold text-stone-900 text-lg sm:text-xl mb-2 group-hover:text-emerald-700 transition-colors">
                   Trợ Lý AI Gợi Ý Món Ăn
                 </h3>
-                <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                <p className="text-sm sm:text-base text-stone-600 leading-relaxed">
                   Đầu bếp ảo thấu hiểu tâm lý: Lắng nghe tâm trạng, thời tiết, ngân sách và nhu cầu ăn kiêng (eat clean, chay, keto) để gợi ý bữa ăn hoàn mỹ và cân bằng dinh dưỡng.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => onNavigate('ai')}
-                className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-800 cursor-pointer"
+                className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-emerald-700 hover:text-emerald-800 cursor-pointer"
               >
                 <span>Nhờ AI gợi ý món</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-4 h-4" />
               </button>
             </div>
 
@@ -145,20 +145,20 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 <div className="w-10 h-10 rounded-2xl bg-red-100 text-red-700 flex items-center justify-center mb-3">
                   <UtensilsCrossed className="w-5 h-5" />
                 </div>
-                <h3 className="font-bold text-stone-900 text-base sm:text-lg mb-2 group-hover:text-red-700 transition-colors">
+                <h3 className="font-bold text-stone-900 text-lg sm:text-xl mb-2 group-hover:text-red-700 transition-colors">
                   Từ Điển 160+ Món Ngon 3 Miền
                 </h3>
-                <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                <p className="text-sm sm:text-base text-stone-600 leading-relaxed">
                   Bộ sưu tập tinh hoa ẩm thực Bắc - Trung - Nam được phân loại bài bản theo nguyên liệu, mùi vị, mức giá kèm liên kết đặt món trực tiếp qua ShopeeFood, GrabFood, BeFood.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => onNavigate('catalog')}
-                className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-red-700 hover:text-red-800 cursor-pointer"
+                className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-red-700 hover:text-red-800 cursor-pointer"
               >
                 <span>Khám phá thực đơn</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-4 h-4" />
               </button>
             </div>
           </div>

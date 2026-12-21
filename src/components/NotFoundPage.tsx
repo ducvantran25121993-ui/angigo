@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Home,
   BookOpen,
@@ -7,14 +7,21 @@ import {
   UtensilsCrossed,
   ChefHat,
   ArrowRight,
+  Search,
+  X,
 } from 'lucide-react';
 import { BlogPost } from '../data/blogPosts';
+import { INITIAL_DISHES } from '../data/dishes';
+import { getRecipePath } from '../data/recipeSlugs';
+import { Dish } from '../types';
 import { TabType } from '../utils/navigation';
 
 interface NotFoundPageProps {
   onNavigate?: (tab: TabType) => void;
+  allPosts?: BlogPost[];
   suggestedPosts?: BlogPost[];
   onSelectPost?: (post: BlogPost) => void;
+  onSelectDish?: (dish: Dish) => void;
   requestedPath?: string;
 }
 
@@ -34,6 +41,15 @@ function setMetaTag(
     document.head.appendChild(el);
   }
   el.setAttribute('content', content);
+}
+
+function normalizeVietnamese(str: string): string {
+  return String(str || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .trim();
 }
 
 const SuggestedPostThumb: React.FC<{ post: BlogPost }> = ({ post }) => {
@@ -65,10 +81,15 @@ const SuggestedPostThumb: React.FC<{ post: BlogPost }> = ({ post }) => {
 
 export const NotFoundPage: React.FC<NotFoundPageProps> = ({
   onNavigate,
+  allPosts = [],
   suggestedPosts = [],
   onSelectPost,
+  onSelectDish,
   requestedPath,
 }) => {
+  const [heroImgError, setHeroImgError] = useState(false);
+  const [query, setQuery] = useState('');
+
   const currentPath =
     requestedPath || (typeof window !== 'undefined' ? window.location.pathname : '');
 
@@ -78,7 +99,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
 
     const title = 'Không tìm thấy trang (404) | Hôm Nay Ăn Gì';
     const description =
-      'Trang bạn tìm kiếm không tồn tại, đã được di chuyển hoặc gỡ bỏ. Khám phá thực đơn 160+ món ngon, vòng quay ăn gì và công thức chuẩn vị tại Hôm Nay Ăn Gì.';
+      'Món này hôm nay tạm hết rồi! Đường dẫn bạn mở không tồn tại hoặc đã thay đổi. Tìm kiếm món ngon, công thức chuẩn vị hoặc quay về trang chủ Hôm Nay Ăn Gì.';
 
     document.title = title;
     setMetaTag('meta[name="title"]', 'name', 'title', title);
@@ -106,6 +127,62 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
       setMetaTag('meta[name="bingbot"]', 'name', 'bingbot', DEFAULT_ROBOTS_CONTENT);
     };
   }, []);
+
+  const searchPool = useMemo(
+    () => (allPosts.length > 0 ? allPosts : suggestedPosts),
+    [allPosts, suggestedPosts]
+  );
+
+  const normalizedQuery = useMemo(() => normalizeVietnamese(query), [query]);
+
+  const matchingPosts = useMemo(() => {
+    if (!normalizedQuery) return [];
+    return searchPool
+      .filter((post) => {
+        const hay = normalizeVietnamese(
+          `${post.title || ''} ${post.category || ''} ${(post.tags || []).join(' ')}`
+        );
+        return hay.includes(normalizedQuery);
+      })
+      .slice(0, 3);
+  }, [normalizedQuery, searchPool]);
+
+  const matchingDishes = useMemo(() => {
+    if (!normalizedQuery) return [];
+    return INITIAL_DISHES.filter((dish) => {
+      const hay = normalizeVietnamese(`${dish.vietnameseName || ''} ${dish.name || ''}`);
+      return hay.includes(normalizedQuery);
+    }).slice(0, 3);
+  }, [normalizedQuery]);
+
+  const hasResults = matchingPosts.length > 0 || matchingDishes.length > 0;
+
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (matchingPosts.length > 0 && onSelectPost) {
+      onSelectPost(matchingPosts[0]);
+      return;
+    }
+    if (matchingDishes.length > 0) {
+      const dish = matchingDishes[0];
+      if (onSelectDish) {
+        onSelectDish(dish);
+        return;
+      }
+      const recipePath = getRecipePath(dish);
+      window.history.pushState({}, '', recipePath);
+      window.dispatchEvent(new Event('popstate'));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    if (onNavigate) {
+      onNavigate('blog');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (typeof window !== 'undefined') {
+      window.history.pushState({}, '', '/blog');
+      window.dispatchEvent(new Event('popstate'));
+    }
+  };
 
   const handleLinkClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -162,127 +239,203 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
     },
   ];
 
-  const topPosts = suggestedPosts.slice(0, 3);
+  const topPosts = (suggestedPosts.length > 0 ? suggestedPosts : allPosts).slice(0, 3);
 
   return (
     <section
       aria-labelledby="not-found-title"
-      className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14"
+      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12"
     >
-      <div className="bg-white rounded-3xl border border-stone-200/80 shadow-xs px-6 py-10 sm:px-12 sm:py-14">
-        {/* Hero: Culinary SVG + Clear 404 Message */}
-        <div className="max-w-xl mx-auto text-center">
-          <div className="w-32 h-28 mx-auto mb-5" aria-hidden="true">
-            <svg
-              viewBox="0 0 160 140"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              className="w-full h-full"
-            >
-              {/* Soft warm halo */}
-              <ellipse cx="80" cy="116" rx="54" ry="8" fill="#fed7aa" fillOpacity="0.45" />
-              {/* Steam curls forming subtle question mark vibe */}
-              <path
-                d="M64 46C64 38 72 36 72 28C72 22 66 20 66 14"
-                stroke="#f97316"
-                strokeWidth="3.5"
-                strokeLinecap="round"
-              />
-              <path
-                d="M84 44C84 36 93 34 93 25C93 17 85 13 78 16"
-                stroke="#fb923c"
-                strokeWidth="3.5"
-                strokeLinecap="round"
-              />
-              <circle cx="84" cy="52" r="2.6" fill="#ea580c" />
-              {/* Chopsticks resting across rim */}
-              <line
-                x1="98"
-                y1="66"
-                x2="138"
-                y2="34"
-                stroke="#78350f"
-                strokeWidth="4.5"
-                strokeLinecap="round"
-              />
-              <line
-                x1="106"
-                y1="71"
-                x2="144"
-                y2="46"
-                stroke="#b45309"
-                strokeWidth="4"
-                strokeLinecap="round"
-              />
-              {/* Bowl rim & body */}
-              <ellipse cx="80" cy="70" rx="52" ry="12" fill="#fff7ed" stroke="#ea580c" strokeWidth="3.5" />
-              <ellipse cx="80" cy="71" rx="44" ry="7" fill="#ffedd5" />
-              <path
-                d="M28 70C28 97 50 112 80 112C110 112 132 97 132 70C120 79 101 82 80 82C59 82 40 79 28 70Z"
-                fill="#ea580c"
-              />
-              {/* Ceramic stripe */}
-              <path
-                d="M36 86C49 94 64 97 80 97C96 97 111 94 124 86"
-                stroke="#fed7aa"
-                strokeWidth="3"
-                strokeLinecap="round"
-                strokeOpacity="0.85"
-              />
-              {/* Bowl foot */}
-              <path d="M62 111H98L94 118H66L62 111Z" fill="#c2410c" />
-            </svg>
+      <div className="bg-white rounded-3xl border border-stone-200/80 shadow-xs p-5 sm:p-8 lg:p-10">
+        {/* 2-Column Editorial Hero Split */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-stretch">
+          {/* Left: Sunlit Empty Vietnamese Bowl Photo */}
+          <div className="lg:col-span-6 flex">
+            {heroImgError ? (
+              <div className="w-full aspect-[4/3] lg:aspect-auto lg:h-full min-h-[260px] rounded-2xl bg-gradient-to-br from-orange-50 via-amber-50 to-stone-100 flex flex-col items-center justify-center gap-3 text-orange-500 p-8 text-center">
+                <UtensilsCrossed className="w-12 h-12" aria-hidden="true" />
+                <span className="text-sm font-semibold text-stone-600">
+                  Hôm Nay Ăn Gì · Góc Bếp Trống
+                </span>
+              </div>
+            ) : (
+              <div className="w-full aspect-[4/3] lg:aspect-auto lg:h-full min-h-[260px] overflow-hidden rounded-2xl bg-stone-100">
+                <img
+                  src="/images/not-found-404.jpg"
+                  alt="Tô gốm trống cùng đôi đũa gỗ trên bàn ăn nắng ấm tại quán Việt"
+                  fetchPriority="high"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  onError={() => setHeroImgError(true)}
+                  className="w-full h-full object-cover object-center"
+                />
+              </div>
+            )}
           </div>
 
-          <p className="text-5xl sm:text-6xl font-black tracking-tight text-orange-600 tabular-nums leading-none mb-3">
-            404
-          </p>
-
-          <h1
-            id="not-found-title"
-            className="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight text-balance mb-3"
-          >
-            Món này đã hết hoặc không có trong thực đơn
-          </h1>
-
-          <p className="text-sm sm:text-base text-stone-600 leading-relaxed mb-4">
-            Đường dẫn bạn vừa mở có thể bị gõ nhầm, đã được đổi địa chỉ hoặc bài viết đã ngừng hiển thị.
-          </p>
-
-          {currentPath && currentPath !== '/' && (
-            <p className="text-xs text-stone-400 mb-7 break-all">
-              Đường dẫn: <span className="font-medium text-stone-500">{currentPath}</span>
+          {/* Right: Warm Editorial Copy + Inline Search + Actions */}
+          <div className="lg:col-span-6 flex flex-col justify-center">
+            <p className="text-xs font-semibold text-stone-500 mb-2">
+              Lỗi 404 <span aria-hidden="true">·</span> Không tìm thấy trang
             </p>
-          )}
 
-          {/* Primary & Secondary Actions */}
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <a
-              href="/"
-              onClick={(e) => handleLinkClick(e, 'tarot', '/')}
-              className="inline-flex items-center justify-center gap-2 py-2.5 px-6 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 whitespace-nowrap"
-            >
-              <Home className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>Về trang chủ</span>
-            </a>
+            <p className="text-5xl sm:text-6xl font-black tracking-tight text-orange-600 tabular-nums leading-none mb-3">
+              404
+            </p>
 
-            <a
-              href="/blog"
-              onClick={(e) => handleLinkClick(e, 'blog', '/blog')}
-              className="inline-flex items-center justify-center gap-2 py-2.5 px-6 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-stone-800 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 whitespace-nowrap"
+            <h1
+              id="not-found-title"
+              className="text-2xl sm:text-3xl lg:text-[34px] font-black text-stone-900 tracking-tight leading-tight text-balance mb-3"
             >
-              <BookOpen className="w-4 h-4 text-orange-600 shrink-0" aria-hidden="true" />
-              <span>Khám phá Blog Ẩm Thực</span>
-            </a>
+              Món này hôm nay tạm hết rồi!
+            </h1>
+
+            <p className="text-sm sm:text-base text-stone-600 leading-relaxed mb-2 max-w-xl">
+              Có vẻ đường dẫn bạn vừa mở đã được chuyển sang địa chỉ khác, gõ nhầm chính tả hoặc bài viết đã ngừng phục vụ.
+            </p>
+
+            {currentPath && currentPath !== '/' && (
+              <p className="text-xs text-stone-400 mb-6 break-all">
+                Đường dẫn: <span className="font-medium text-stone-500">{currentPath}</span>
+              </p>
+            )}
+
+            {/* Inline Live Search */}
+            <div className="relative mb-6 max-w-xl">
+              <form onSubmit={handleSearchSubmit} className="flex items-center gap-2">
+                <div className="relative flex-1">
+                  <Search
+                    className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                    aria-hidden="true"
+                  />
+                  <input
+                    type="text"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder="Tìm nhanh món ngon, công thức hoặc bài viết..."
+                    aria-label="Tìm nhanh món ngon, công thức hoặc bài viết"
+                    className="w-full h-11 pl-10 pr-9 rounded-xl bg-stone-50 border border-stone-200 text-sm text-stone-900 placeholder:text-stone-400 focus:outline-none focus:border-orange-500 focus:bg-white transition-colors"
+                  />
+                  {query && (
+                    <button
+                      type="button"
+                      onClick={() => setQuery('')}
+                      aria-label="Xóa từ khóa tìm kiếm"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-stone-400 hover:text-stone-600 cursor-pointer"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  )}
+                </div>
+                <button
+                  type="submit"
+                  className="h-11 px-5 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  Tìm
+                </button>
+              </form>
+
+              {normalizedQuery && (
+                <div
+                  role="region"
+                  aria-label="Kết quả gợi ý tìm kiếm"
+                  className="mt-2 rounded-2xl bg-stone-50 border border-stone-200/80 p-3 space-y-2"
+                >
+                  {hasResults ? (
+                    <>
+                      {matchingDishes.map((dish) => {
+                        const dishTitle = dish.vietnameseName || dish.name;
+                        const recipePath = getRecipePath(dish);
+                        return (
+                          <a
+                            key={`dish-${dish.id}`}
+                            href={recipePath}
+                            onClick={(e) => {
+                              if (
+                                onSelectDish &&
+                                !e.ctrlKey &&
+                                !e.metaKey &&
+                                !e.shiftKey &&
+                                !e.altKey &&
+                                e.button === 0
+                              ) {
+                                e.preventDefault();
+                                onSelectDish(dish);
+                              }
+                            }}
+                            className="flex items-center justify-between gap-3 px-3 py-2 rounded-xl hover:bg-white transition-colors text-sm text-stone-800"
+                          >
+                            <span className="truncate font-semibold">{dishTitle}</span>
+                            <span className="text-xs text-stone-400 whitespace-nowrap shrink-0">
+                              Món ngon
+                            </span>
+                          </a>
+                        );
+                      })}
+                      {matchingPosts.map((post) => (
+                        <a
+                          key={`post-${post.id}`}
+                          href={`/${post.slug}`}
+                          onClick={(e) => {
+                            if (
+                              onSelectPost &&
+                              !e.ctrlKey &&
+                              !e.metaKey &&
+                              !e.shiftKey &&
+                              !e.altKey &&
+                              e.button === 0
+                            ) {
+                              e.preventDefault();
+                              onSelectPost(post);
+                            }
+                          }}
+                          className="flex items-center justify-between gap-3 px-3 py-2 rounded-xl hover:bg-white transition-colors text-sm text-stone-800"
+                        >
+                          <span className="truncate font-semibold">{post.title}</span>
+                          <span className="text-xs text-stone-400 whitespace-nowrap shrink-0">
+                            Bài viết
+                          </span>
+                        </a>
+                      ))}
+                    </>
+                  ) : (
+                    <p className="text-xs text-stone-500 px-2 py-1">
+                      Không tìm thấy kết quả khớp với “{query}”. Hãy thử từ khóa ngắn hơn như “phở”, “bún”, “cà phê” hoặc “cơm”.
+                    </p>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* Primary & Secondary Actions */}
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href="/"
+                onClick={(e) => handleLinkClick(e, 'tarot', '/')}
+                className="inline-flex items-center justify-center gap-2 py-2.5 px-6 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 whitespace-nowrap"
+              >
+                <Home className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Về trang chủ</span>
+              </a>
+
+              <a
+                href="/blog"
+                onClick={(e) => handleLinkClick(e, 'blog', '/blog')}
+                className="inline-flex items-center justify-center gap-2 py-2.5 px-6 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-stone-800 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 whitespace-nowrap"
+              >
+                <BookOpen className="w-4 h-4 text-orange-600 shrink-0" aria-hidden="true" />
+                <span>Khám phá Blog Ẩm Thực</span>
+              </a>
+            </div>
           </div>
         </div>
 
-        {/* Quick Destinations */}
+        {/* Quick Destinations Strip */}
         <div className="mt-10 pt-8 border-t border-stone-100">
-          <h2 className="text-sm font-bold text-stone-900 text-center mb-5">
+          <h2 className="text-base font-bold text-stone-900 mb-5">
             Chọn nhanh bữa ngon hôm nay
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             {quickLinks.map((item) => (
               <a
                 key={item.href}
@@ -298,40 +451,40 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
                   }
                   handleLinkClick(e, item.tab, item.href);
                 }}
-                className="group flex flex-col gap-1 p-4 rounded-2xl bg-stone-50/70 hover:bg-orange-50/60 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600"
+                className="group flex flex-col gap-1.5 p-4 rounded-2xl bg-stone-50/80 hover:bg-orange-50/70 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-2 text-sm font-bold text-stone-900 group-hover:text-orange-700 transition-colors whitespace-nowrap">
+                  <span className="inline-flex items-center gap-2 text-sm sm:text-base font-bold text-stone-900 group-hover:text-orange-700 transition-colors whitespace-nowrap">
                     {item.icon}
                     <span>{item.title}</span>
                   </span>
                   <ArrowRight
-                    className="w-3.5 h-3.5 text-stone-400 group-hover:text-orange-600 group-hover:translate-x-0.5 transition-all shrink-0"
+                    className="w-4 h-4 text-stone-400 group-hover:text-orange-600 group-hover:translate-x-0.5 transition-all shrink-0"
                     aria-hidden="true"
                   />
                 </div>
-                <p className="text-xs text-stone-500 leading-snug">{item.subtitle}</p>
+                <p className="text-xs sm:text-sm text-stone-500 leading-snug">{item.subtitle}</p>
               </a>
             ))}
           </div>
         </div>
 
-        {/* Suggested Articles */}
+        {/* Suggested Popular Articles */}
         {topPosts.length > 0 && (
           <div className="mt-10 pt-8 border-t border-stone-100">
             <div className="flex items-center justify-between gap-4 mb-5">
-              <h2 className="text-sm font-bold text-stone-900">
+              <h2 className="text-base font-bold text-stone-900">
                 Bài viết nổi bật gợi ý cho bạn
               </h2>
               <a
                 href="/blog"
                 onClick={(e) => handleLinkClick(e, 'blog', '/blog')}
-                className="text-xs font-semibold text-orange-600 hover:text-orange-700 hover:underline whitespace-nowrap"
+                className="text-xs sm:text-sm font-semibold text-orange-600 hover:text-orange-700 hover:underline whitespace-nowrap"
               >
                 Xem tất cả
               </a>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 lg:gap-6">
               {topPosts.map((post) => (
                 <a
                   key={post.id}
@@ -353,7 +506,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
                 >
                   <SuggestedPostThumb post={post} />
                   <div className="space-y-1">
-                    <div className="text-[11px] text-stone-500 flex items-center gap-1.5">
+                    <div className="text-xs text-stone-500 flex items-center gap-1.5">
                       <span>{post.category || 'Blog Ẩm Thực'}</span>
                       {post.publishDate && (
                         <>
@@ -362,7 +515,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
                         </>
                       )}
                     </div>
-                    <h3 className="text-sm font-bold text-stone-900 group-hover:text-orange-600 transition-colors line-clamp-2 leading-snug">
+                    <h3 className="text-sm sm:text-base font-bold text-stone-900 group-hover:text-orange-600 transition-colors line-clamp-2 leading-snug">
                       {post.title}
                     </h3>
                   </div>

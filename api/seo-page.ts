@@ -1148,7 +1148,7 @@ function injectPostSeo(baseHtml: string, post: Record<string, any>): string {
 
 function buildNotFoundHtml(baseHtml: string): string {
   const title = 'Không tìm thấy trang (404) | Hôm Nay Ăn Gì';
-  const desc = 'Đường dẫn bạn vừa mở có thể bị gõ nhầm, đã được đổi địa chỉ hoặc bài viết đã ngừng hiển thị. Khám phá thực đơn 160+ món ngon, vòng quay ăn gì và công thức chuẩn vị tại Hôm Nay Ăn Gì.';
+  const desc = 'Món này hôm nay tạm hết rồi! Có vẻ đường dẫn bạn vừa mở đã được chuyển sang địa chỉ khác, gõ nhầm chính tả hoặc bài viết đã ngừng phục vụ.';
   let html = replaceHomepageGraphWithSiteIdentity(baseHtml)
     .replace(/<title>.*?<\/title>/i, `<title>${escapeXml(title)}</title>`)
     .replace(/<meta\s+name="title"\s+content=".*?"\s*\/?>/i, `<meta name="title" content="${escapeXml(title)}" />`)
@@ -1158,29 +1158,24 @@ function buildNotFoundHtml(baseHtml: string): string {
     .replace(/<meta\s+name="bingbot"\s+content=".*?"\s*\/?>/i, `<meta name="bingbot" content="noindex, nofollow" />`)
     .replace(/\s*<link\s+rel="canonical"\s+href=".*?"\s*\/?>/i, '');
 
-  const notFoundBody = `<main id="prerender-content" style="max-width:60rem;margin:3rem auto;padding:0 1rem;font-family:'Be Vietnam Pro',system-ui,-apple-system,sans-serif;color:#1c1917;">
-        <div style="background:#ffffff;border:1px solid #e7e5e4;border-radius:1.5rem;padding:2.5rem 1.5rem;text-align:center;">
-          <svg viewBox="0 0 160 140" width="120" height="105" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="margin:0 auto 1rem auto;display:block;">
-            <ellipse cx="80" cy="116" rx="54" ry="8" fill="#fed7aa" fill-opacity="0.45" />
-            <path d="M64 46C64 38 72 36 72 28C72 22 66 20 66 14" stroke="#f97316" stroke-width="3.5" stroke-linecap="round" />
-            <path d="M84 44C84 36 93 34 93 25C93 17 85 13 78 16" stroke="#fb923c" stroke-width="3.5" stroke-linecap="round" />
-            <circle cx="84" cy="52" r="2.6" fill="#ea580c" />
-            <line x1="98" y1="66" x2="138" y2="34" stroke="#78350f" stroke-width="4.5" stroke-linecap="round" />
-            <line x1="106" y1="71" x2="144" y2="46" stroke="#b45309" stroke-width="4" stroke-linecap="round" />
-            <ellipse cx="80" cy="70" rx="52" ry="12" fill="#fff7ed" stroke="#ea580c" stroke-width="3.5" />
-            <ellipse cx="80" cy="71" rx="44" ry="7" fill="#ffedd5" />
-            <path d="M28 70C28 97 50 112 80 112C110 112 132 97 132 70C120 79 101 82 80 82C59 82 40 79 28 70Z" fill="#ea580c" />
-            <path d="M36 86C49 94 64 97 80 97C96 97 111 94 124 86" stroke="#fed7aa" stroke-width="3" stroke-linecap="round" stroke-opacity="0.85" />
-            <path d="M62 111H98L94 118H66L62 111Z" fill="#c2410c" />
-          </svg>
-          <p style="font-size:3.25rem;font-weight:900;color:#ea580c;line-height:1;margin:0 0 0.75rem 0;">404</p>
-          <h1 style="font-size:1.65rem;font-weight:800;margin:0 0 0.75rem 0;color:#1c1917;">Món này đã hết hoặc không có trong thực đơn</h1>
-          <p style="color:#57534e;line-height:1.6;max-width:34rem;margin:0 auto 1.5rem auto;">${escapeHtml(desc)}</p>
-          <p style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;margin:0 0 2rem 0;">
-            <a href="/" style="display:inline-block;padding:0.65rem 1.5rem;border-radius:0.75rem;background:#ea580c;color:#ffffff;font-weight:700;text-decoration:none;">Về trang chủ</a>
-            <a href="/blog" style="display:inline-block;padding:0.65rem 1.5rem;border-radius:0.75rem;border:1px solid #e7e5e4;color:#292524;font-weight:600;text-decoration:none;">Khám phá Blog Ẩm Thực</a>
-          </p>
-          <nav aria-label="Điều hướng nhanh" style="padding-top:1.5rem;border-top:1px solid #f5f5f4;display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem 1.5rem;font-size:0.9rem;">
+  const notFoundBody = `<main id="prerender-content" style="max-width:76rem;margin:2.5rem auto;padding:0 1rem;font-family:'Be Vietnam Pro',system-ui,-apple-system,sans-serif;color:#1c1917;">
+        <div style="background:#ffffff;border:1px solid #e7e5e4;border-radius:1.5rem;padding:2rem;">
+          <div style="display:flex;flex-wrap:wrap;gap:2rem;align-items:center;">
+            <div style="flex:1 1 320px;min-width:260px;">
+              <img src="/images/not-found-404.jpg" alt="Tô gốm trống cùng đôi đũa gỗ trên bàn ăn nắng ấm tại quán Việt" width="640" height="480" style="width:100%;height:auto;display:block;border-radius:1rem;object-fit:cover;" />
+            </div>
+            <div style="flex:1 1 320px;min-width:260px;">
+              <p style="font-size:0.75rem;font-weight:600;color:#78716c;margin:0 0 0.5rem 0;">Lỗi 404 · Không tìm thấy trang</p>
+              <p style="font-size:3.25rem;font-weight:900;color:#ea580c;line-height:1;margin:0 0 0.75rem 0;">404</p>
+              <h1 style="font-size:1.75rem;font-weight:800;margin:0 0 0.75rem 0;color:#1c1917;line-height:1.25;">Món này hôm nay tạm hết rồi!</h1>
+              <p style="color:#57534e;line-height:1.6;margin:0 0 1.25rem 0;">${escapeHtml(desc)}</p>
+              <p style="display:flex;flex-wrap:wrap;gap:0.75rem;margin:0;">
+                <a href="/" style="display:inline-block;padding:0.65rem 1.5rem;border-radius:0.75rem;background:#ea580c;color:#ffffff;font-weight:700;text-decoration:none;">Về trang chủ</a>
+                <a href="/blog" style="display:inline-block;padding:0.65rem 1.5rem;border-radius:0.75rem;border:1px solid #e7e5e4;color:#292524;font-weight:600;text-decoration:none;">Khám phá Blog Ẩm Thực</a>
+              </p>
+            </div>
+          </div>
+          <nav aria-label="Điều hướng nhanh" style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid #f5f5f4;display:flex;flex-wrap:wrap;gap:0.75rem 1.75rem;font-size:0.9rem;">
             <a href="/" style="color:#57534e;text-decoration:none;font-weight:600;">Tarot Ẩm Thực</a>
             <a href="/vong-quay" style="color:#57534e;text-decoration:none;font-weight:600;">Vòng Quay Ăn Gì</a>
             <a href="/mon-ngon" style="color:#57534e;text-decoration:none;font-weight:600;">160+ Món Ngon</a>

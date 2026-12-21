@@ -139,7 +139,7 @@ function parseToIsoDuration(timeStr: string | undefined, defaultMinutes: number)
   let minutes = 0;
 
   // Match hours, e.g. "3 - 4 giờ", "1 giờ", "2 tiếng", "1.5 giờ"
-  const hourMatch = clean.match(/(\d+(?:\.\d+)?)\s*(?:-\s*(\d+(?:\.\d+)?))?\s*(?:giờ|tiếng|h)/);
+  const hourMatch = clean.match(/(\d+(?:\.\d+)?)\s*(?:-\s*(\d+(?:\.\d+)?))?\s*(?:giờ|tiếng|h(?![a-zà-ỹ]))/);
   if (hourMatch) {
     const h1 = parseFloat(hourMatch[1]);
     const h2 = hourMatch[2] ? parseFloat(hourMatch[2]) : h1;
@@ -147,7 +147,7 @@ function parseToIsoDuration(timeStr: string | undefined, defaultMinutes: number)
   }
 
   // Match minutes, e.g. "25 phút", "15 - 20 phút", "30p", "45 phút"
-  const minMatch = clean.match(/(\d+)\s*(?:-\s*(\d+))?\s*(?:phút|p|m)/);
+  const minMatch = clean.match(/(\d+)\s*(?:-\s*(\d+))?\s*(?:phút|p(?![a-zà-ỹ])|m(?![a-zà-ỹ]))/);
   if (minMatch) {
     const m1 = parseInt(minMatch[1], 10);
     const m2 = minMatch[2] ? parseInt(minMatch[2], 10) : m1;
@@ -158,7 +158,12 @@ function parseToIsoDuration(timeStr: string | undefined, defaultMinutes: number)
   if (hours === 0 && minutes === 0) {
     const anyDigit = clean.match(/\d+/);
     if (anyDigit) {
-      minutes = parseInt(anyDigit[0], 10);
+      const val = parseInt(anyDigit[0], 10);
+      if (clean.includes('giờ') || clean.includes('tiếng')) {
+        hours = val;
+      } else {
+        minutes = val;
+      }
     } else {
       minutes = defaultMinutes;
     }

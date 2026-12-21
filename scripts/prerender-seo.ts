@@ -391,9 +391,7 @@ function injectMeta(
 
       const prepIso = parseMinutesToIso(recipe?.prepTime, 15);
       const cookIso = parseMinutesToIso(recipe?.cookTime, 25);
-      const totalIso = recipe?.totalTime
-        ? parseMinutesToIso(recipe.totalTime, 40)
-        : calculateTotalIsoDuration(prepIso, cookIso);
+      const totalIso = calculateTotalIsoDuration(prepIso, cookIso);
 
       const recipeSchema = {
         "@context": "https://schema.org",

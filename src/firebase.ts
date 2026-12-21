@@ -155,7 +155,7 @@ let _clientPostsCacheTime = 0;
 let _clientDeletedCache: string[] | null = null;
 let _clientDeletedCacheTime = 0;
 let _clientQuotaCooldownUntil = 0;
-const CLIENT_FIRESTORE_CACHE_TTL = 10 * 60 * 1000; // 10 minutes cache in Admin session
+const CLIENT_FIRESTORE_CACHE_TTL = 30 * 60 * 1000; // 30 minutes cache in Admin session
 const CLIENT_QUOTA_COOLDOWN_MS = 15 * 60 * 1000; // 15 minutes cooldown if quota exceeded
 const ADMIN_QUOTA_COOLDOWN_KEY = 'angigio_admin_quota_cooldown_v1';
 
@@ -374,8 +374,126 @@ export async function syncBlogManifestToFirestore(
   }
 }
 
+const EXCLUDED_CLIENT_BLOG_SLUGS = new Set(['cach-lam-com-suon-nuong-mat-ong', 'com-tam-suon-bi-cha']);
+
+function mapManifestDocToCache(
+  manifestData: Record<string, any>,
+  now: number
+): { posts: BlogPost[]; deletedSlugs: string[] } {
+  const rawDeleted = Array.isArray(manifestData?.deletedSlugs) ? manifestData.deletedSlugs : [];
+  const deletedSet = new Set<string>();
+  const deletedList: string[] = [];
+  for (const s of rawDeleted) {
+    const clean = String(s || '').toLowerCase().trim().replace(/^\//, '').replace(/\/$/, '');
+    if (clean && !deletedSet.has(clean)) {
+      deletedSet.add(clean);
+      deletedList.push(clean);
+    }
+  }
+
+  const prevFullMap = new Map<string, BlogPost>();
+  if (_clientPostsCache) {
+    for (const prev of _clientPostsCache) {
+      const k = String(prev?.slug || prev?.id || '').toLowerCase().trim().replace(/^\//, '').replace(/\/$/, '');
+      if (k && !prev.isMetadataOnly && (prev.content || prev.htmlContent)) {
+        prevFullMap.set(k, prev);
+      }
+    }
+  }
+
+  const rawPosts = Array.isArray(manifestData?.posts) ? manifestData.posts : [];
+  const posts: BlogPost[] = [];
+  for (const item of rawPosts) {
+    if (!item || typeof item !== 'object') continue;
+    const pSlug = String(item.slug || item.id || '').toLowerCase().trim().replace(/^\//, '').replace(/\/$/, '');
+    const pId = String(item.id || item.slug || '').toLowerCase().trim();
+    if (!pSlug && !pId) continue;
+    if (
+      deletedSet.has(pSlug) ||
+      deletedSet.has(pId) ||
+      EXCLUDED_CLIENT_BLOG_SLUGS.has(pSlug) ||
+      EXCLUDED_CLIENT_BLOG_SLUGS.has(pId)
+    ) {
+      continue;
+    }
+
+    const mapped: BlogPost = {
+      id: item.id || pSlug,
+      slug: item.slug || pId,
+      title: String(item.title || ''),
+      excerpt: String(item.excerpt || ''),
+      content: '',
+      htmlContent: '',
+      isMetadataOnly: true,
+      coverImage:
+        item.coverImage ||
+        'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&auto=format&fit=crop&q=80',
+      category: (item.category as BlogPost['category']) || 'Gợi Ý Thực Đơn',
+      tags: typeof item.tags === 'string'
+        ? item.tags.split(',').map((t: string) => t.trim()).filter(Boolean)
+        : Array.isArray(item.tags)
+          ? item.tags
+          : [],
+      author: {
+        name: item.authorName || 'Bếp Trưởng Hôm Nay Ăn Gì',
+        role: item.authorRole || 'Bếp Trưởng & Chuyên Gia Ẩm Thực',
+        avatar:
+          item.authorAvatar ||
+          'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=160&auto=format&fit=crop&q=80',
+      },
+      publishDate: item.publishDate || '',
+      readTime: item.readTime || '5 phút đọc',
+      featured: Boolean(item.featured),
+      relatedDishIds: Array.isArray(item.relatedDishIds) ? item.relatedDishIds : [],
+      oldSlug: item.oldSlug ? String(item.oldSlug) : undefined,
+      updatedAt: item.updatedAt || new Date().toISOString(),
+      revision: Number(item.revision || 1),
+      adminSaved: true,
+      seoTitle: item.seoTitle ? String(item.seoTitle) : undefined,
+      seoDescription: item.seoDescription ? String(item.seoDescription) : undefined,
+      focusKeyword: item.focusKeyword ? String(item.focusKeyword) : undefined,
+      noIndex: Boolean(item.noIndex),
+    };
+
+    const prevFull = prevFullMap.get(pSlug) || prevFullMap.get(pId);
+    if (prevFull) {
+      const prevRev = Number(prevFull.revision || 0);
+      const nextRev = Number(mapped.revision || 0);
+      const prevTime = prevFull.updatedAt ? new Date(prevFull.updatedAt).getTime() : 0;
+      const nextTime = mapped.updatedAt ? new Date(mapped.updatedAt).getTime() : 0;
+      const newer = nextRev > prevRev || (nextRev === prevRev && nextTime > prevTime);
+      posts.push({
+        ...prevFull,
+        ...mapped,
+        content: prevFull.content,
+        htmlContent: prevFull.htmlContent,
+        isMetadataOnly: false,
+        needsBodyRefresh: newer || Boolean(prevFull.needsBodyRefresh),
+      });
+    } else {
+      posts.push(mapped);
+    }
+  }
+
+  _clientDeletedCache = deletedList;
+  _clientDeletedCacheTime = now;
+  _clientPostsCache = posts;
+  _clientPostsCacheTime = now;
+  return { posts, deletedSlugs: deletedList };
+}
+
+function clearBrowserRestCaches(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    localStorage.removeItem('angigio_rest_posts_cache_v1');
+    localStorage.removeItem('angigio_rest_deleted_cache_v1');
+    localStorage.removeItem('angigio_rest_manifest_cache_v1');
+  } catch {}
+}
+
 /**
- * Get all deleted post slugs/IDs from Cloud Firestore for global multi-device sync
+ * Get all deleted post slugs/IDs from Cloud Firestore for global multi-device sync.
+ * Reads compact /meta/blog_sync (1 doc) first to avoid scanning entire collections.
  */
 export async function getDeletedPostsFromFirestore(): Promise<string[]> {
   const now = Date.now();
@@ -385,9 +503,14 @@ export async function getDeletedPostsFromFirestore(): Promise<string[]> {
   if (now < getClientQuotaCooldownUntil()) {
     return _clientDeletedCache || [];
   }
-  const path = 'deleted_posts';
   try {
-    const snapshot = await getDocs(collection(db, path));
+    const manifestSnap = await getDoc(doc(db, 'meta', 'blog_sync'));
+    if (manifestSnap.exists()) {
+      const { deletedSlugs } = mapManifestDocToCache(manifestSnap.data() || {}, now);
+      return deletedSlugs;
+    }
+
+    const snapshot = await getDocs(collection(db, 'deleted_posts'));
     const list: string[] = [];
     snapshot.forEach((d) => {
       const data = d.data();
@@ -418,7 +541,14 @@ export async function recordDeletedPostInFirestore(slugOrId: string): Promise<bo
   const clean = String(slugOrId).toLowerCase().trim().replace(/^\//, '').replace(/\/$/, '');
   if (!clean) return false;
   const docId = clean.replace(/[^a-zA-Z0-9_\-]/g, '-').slice(0, 120);
-  invalidateClientFirestoreCache();
+  if (_clientDeletedCache) {
+    const set = new Set(_clientDeletedCache);
+    set.add(clean);
+    set.add(docId);
+    _clientDeletedCache = Array.from(set);
+    _clientDeletedCacheTime = Date.now();
+  }
+  clearBrowserRestCaches();
   try {
     await setDoc(doc(db, 'deleted_posts', docId), {
       slugOrId: clean,
@@ -438,7 +568,11 @@ export async function removeDeletedPostFromFirestore(slugOrId: string): Promise<
   const clean = String(slugOrId).toLowerCase().trim().replace(/^\//, '').replace(/\/$/, '');
   if (!clean) return;
   const docId = clean.replace(/[^a-zA-Z0-9_\-]/g, '-').slice(0, 120);
-  invalidateClientFirestoreCache();
+  if (_clientDeletedCache) {
+    _clientDeletedCache = _clientDeletedCache.filter((s) => s !== clean && s !== docId);
+    _clientDeletedCacheTime = Date.now();
+  }
+  clearBrowserRestCaches();
   try {
     await deleteDoc(doc(db, 'deleted_posts', docId)).catch(() => {});
     if (clean !== docId) {
@@ -505,14 +639,19 @@ export async function syncBlogManifestSafely(
 }
 
 /**
- * Get all posts from Cloud Firestore with read status metadata
+ * Get all posts from Cloud Firestore with read status metadata.
+ * Reads 1 compact manifest doc (/meta/blog_sync) instead of scanning the full posts collection (~98% fewer read units).
+ * Only falls back to scanning collection('posts') if /meta/blog_sync does not exist yet.
  */
-export async function getPostsFromFirestoreWithMeta(forceRefresh = false): Promise<FirestorePostsFetchMeta> {
+export async function getPostsFromFirestoreWithMeta(
+  forceRefresh = false,
+  allowFullCollectionFallback = false
+): Promise<FirestorePostsFetchMeta> {
   const now = Date.now();
   if (!forceRefresh && _clientPostsCache && now - _clientPostsCacheTime < CLIENT_FIRESTORE_CACHE_TTL) {
     return { posts: _clientPostsCache, ok: true, quotaExceeded: false };
   }
-  if (!forceRefresh && now < getClientQuotaCooldownUntil()) {
+  if (now < getClientQuotaCooldownUntil()) {
     return {
       posts: _clientPostsCache || [],
       ok: false,
@@ -520,16 +659,22 @@ export async function getPostsFromFirestoreWithMeta(forceRefresh = false): Promi
       errorMessage: 'Quota exceeded (cooldown)',
     };
   }
-  const path = 'posts';
   try {
-    const snapshot = await getDocs(collection(db, path));
+    const manifestSnap = await getDoc(doc(db, 'meta', 'blog_sync'));
+    if (manifestSnap.exists()) {
+      const { posts } = mapManifestDocToCache(manifestSnap.data() || {}, now);
+      if (posts.length > 0 || !allowFullCollectionFallback) {
+        return { posts, ok: true, quotaExceeded: false };
+      }
+    }
+
+    const snapshot = await getDocs(collection(db, 'posts'));
     const posts: BlogPost[] = [];
-    const EXCLUDED_BLOG_SLUGS = new Set(['cach-lam-com-suon-nuong-mat-ong', 'com-tam-suon-bi-cha']);
     snapshot.forEach((d) => {
       const data = d.data();
       const pSlug = (data.slug || d.id || '').toLowerCase().trim().replace(/^\//, '').replace(/\/$/, '');
       const pId = (data.id || d.id || '').toLowerCase().trim();
-      if (EXCLUDED_BLOG_SLUGS.has(pSlug) || EXCLUDED_BLOG_SLUGS.has(pId)) {
+      if (EXCLUDED_CLIENT_BLOG_SLUGS.has(pSlug) || EXCLUDED_CLIENT_BLOG_SLUGS.has(pId)) {
         return;
       }
       posts.push({
@@ -589,11 +734,11 @@ export async function getPostsFromFirestore(forceRefresh = false): Promise<BlogP
 }
 
 /**
- * Get a single post from Cloud Firestore by slug or ID (efficient: uses only 1 read unit)
+ * Get a single post from Cloud Firestore by slug or ID (efficient: fetches 1 targeted document)
  */
 export async function getSinglePostFromFirestore(slugOrId: string): Promise<BlogPost | null> {
   const clean = String(slugOrId).toLowerCase().trim().replace(/^\//, '').replace(/\/$/, '');
-  if (!clean) return null;
+  if (!clean || Date.now() < getClientQuotaCooldownUntil()) return null;
   const docId = clean.replace(/[^a-zA-Z0-9_\-]/g, '-').slice(0, 120);
 
   try {
@@ -632,13 +777,19 @@ export async function getSinglePostFromFirestore(slugOrId: string): Promise<Blog
       };
     }
   } catch (error: any) {
-    console.warn('Firestore single post fetch warning:', error?.message || error);
+    const msg = String(error?.message || error || '');
+    if (msg.includes('Quota') || error?.code === 'resource-exhausted' || msg.includes('429')) {
+      setClientQuotaCooldown();
+    } else {
+      console.warn('Firestore single post fetch warning:', msg);
+    }
   }
   return null;
 }
 
 /**
  * Delete a post from Cloud Firestore permanently and record into deleted_posts
+ * (zero collection scans — targeted doc deletes only)
  */
 export async function deletePostFromFirestore(postIdOrSlug: string, aliases: string[] = []): Promise<boolean> {
   const clean = String(postIdOrSlug).toLowerCase().trim().replace(/^\//, '').replace(/\/$/, '');
@@ -652,44 +803,22 @@ export async function deletePostFromFirestore(postIdOrSlug: string, aliases: str
   }
 
   // 2. Delete direct document IDs from posts collection
+  const deletedDocIds = new Set<string>();
   for (const id of allIdentifiers) {
     const docId = id.replace(/[^a-zA-Z0-9_\-]/g, '-').slice(0, 120);
-    try {
-      await deleteDoc(doc(db, 'posts', docId)).catch(() => {});
-      if (id !== docId) {
-        await deleteDoc(doc(db, 'posts', id)).catch(() => {});
-      }
-    } catch (error) {
-      console.warn('Firestore delete error for doc', docId, error);
-    }
-  }
-
-  // 3. Best-effort sweep query on posts collection with fast timeout (never blocks deletion if read quota is reached)
-  try {
-    const snapshot = await Promise.race([
-      getDocs(collection(db, 'posts')),
-      new Promise<never>((_, reject) => setTimeout(() => reject(new Error('Firestore sweep timeout')), 2500)),
-    ]);
-    for (const d of snapshot.docs) {
-      const data = d.data();
-      const pSlug = (data.slug || '').toLowerCase().trim().replace(/^\//, '').replace(/\/$/, '');
-      const pId = (data.id || '').toLowerCase().trim();
-      if (allIdentifiers.includes(pSlug) || allIdentifiers.includes(pId) || allIdentifiers.includes(d.id)) {
-        await deleteDoc(doc(db, 'posts', d.id)).catch(() => {});
+    for (const targetDocId of [docId, id]) {
+      if (!targetDocId || deletedDocIds.has(targetDocId)) continue;
+      deletedDocIds.add(targetDocId);
+      try {
+        await deleteDoc(doc(db, 'posts', targetDocId)).catch(() => {});
+      } catch (error) {
+        console.warn('Firestore delete error for doc', targetDocId, error);
       }
     }
-  } catch (queryErr) {
-    console.warn('Firestore sweep delete warning:', queryErr);
   }
 
   removeClientFirestorePostCache(allIdentifiers);
-  if (typeof window !== 'undefined') {
-    try {
-      localStorage.removeItem('angigio_rest_posts_cache_v1');
-      localStorage.removeItem('angigio_rest_deleted_cache_v1');
-      localStorage.removeItem('angigio_rest_manifest_cache_v1');
-    } catch {}
-  }
+  clearBrowserRestCaches();
   return deletedRecordSaved;
 }
 

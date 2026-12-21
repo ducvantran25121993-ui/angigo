@@ -78,6 +78,7 @@ import {
   getCustomBlogPosts,
   getAllBlogPosts,
   shouldReplacePost,
+  mergePostEntry,
   sortCustomPosts,
   invalidateBlogPostsMemoryCache,
 } from '../data/blogPosts';
@@ -1032,9 +1033,7 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
         serverCustomMap.set(key, p);
       }
       const existing = customOnlyMap.get(key);
-      if (shouldReplacePost(existing, p, isServerAuthoritative)) {
-        customOnlyMap.set(key, p);
-      }
+      customOnlyMap.set(key, mergePostEntry(existing, p, isServerAuthoritative));
     };
 
     // 1. Try server API (/api/admin/posts) FIRST (Authoritative live server state)
@@ -1740,6 +1739,15 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
       getSinglePostFromFirestore(post.slug || post.id)
         .then((freshPost) => {
           if (!freshPost) return;
+          setTitle(freshPost.title);
+          setExcerpt(freshPost.excerpt);
+          setCategory(freshPost.category);
+          setCoverImage(freshPost.coverImage);
+          setTags(Array.isArray(freshPost.tags) ? freshPost.tags.join(', ') : freshPost.tags);
+          setSeoTitle(freshPost.seoTitle || '');
+          setSeoDescription(freshPost.seoDescription || '');
+          setFocusKeyword(freshPost.focusKeyword || '');
+          setNoIndex(!!freshPost.noIndex);
           const freshHtml =
             freshPost.htmlContent ||
             (freshPost.content && /<[a-z][\s\S]*>/i.test(freshPost.content) && !freshPost.content.trim().startsWith('#')

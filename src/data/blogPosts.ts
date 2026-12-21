@@ -1017,19 +1017,14 @@ export async function syncDeletedPosts(forceRefresh = false): Promise<Set<string
     }
   } else if (!isAdmin) {
     try {
-      const { fetchBlogSyncManifestViaFirestoreRest, fetchDeletedPostsViaFirestoreRest } = await import('./firestoreRest');
+      const { fetchBlogSyncManifestViaFirestoreRest } = await import('./firestoreRest');
       const manifest = await Promise.race([
         fetchBlogSyncManifestViaFirestoreRest(forceRefresh),
         new Promise<{ exists: false; posts: BlogPost[]; deletedSlugs: string[] }>((resolve) =>
           setTimeout(() => resolve({ exists: false, posts: [], deletedSlugs: [] }), 2000)
         ),
       ]);
-      const cloudDeleted = manifest.exists
-        ? manifest.deletedSlugs
-        : await Promise.race([
-            fetchDeletedPostsViaFirestoreRest(forceRefresh),
-            new Promise<string[]>((resolve) => setTimeout(() => resolve([]), 2000)),
-          ]);
+      const cloudDeleted = manifest.exists ? manifest.deletedSlugs : [];
       if (Array.isArray(cloudDeleted)) {
         cloudDeleted.forEach((s) => {
           const clean = String(s).toLowerCase().trim().replace(/^\//, '').replace(/\/$/, '');
@@ -1425,7 +1420,7 @@ export async function fetchAndSyncCustomPosts(forceRefresh = false): Promise<Blo
   const isAdmin = isAdminSessionContext();
   const isDevOrAdmin = isLocalDevServer() || isAdmin;
   const now = Date.now();
-  const memoryTtlMs = isAdmin ? 5 * 60 * 1000 : 10 * 60 * 1000; // 10 minutes for normal visitors, 5 minutes for admin
+  const memoryTtlMs = isAdmin ? 15 * 60 * 1000 : 30 * 60 * 1000; // 30 minutes for normal visitors, 15 minutes for admin
   if ((!forceRefresh || !isAdmin) && _cachedFetchSyncPosts && (now - _lastFetchSyncTime < memoryTtlMs)) {
     return _cachedFetchSyncPosts;
   }
@@ -1530,19 +1525,14 @@ export async function fetchAndSyncCustomPosts(forceRefresh = false): Promise<Blo
     }
   } else {
     try {
-      const { fetchBlogSyncManifestViaFirestoreRest, fetchPostsViaFirestoreRest } = await import('./firestoreRest');
+      const { fetchBlogSyncManifestViaFirestoreRest } = await import('./firestoreRest');
       const manifest = await Promise.race([
         fetchBlogSyncManifestViaFirestoreRest(false),
         new Promise<{ exists: false; posts: BlogPost[]; deletedSlugs: string[] }>((resolve) =>
           setTimeout(() => resolve({ exists: false, posts: [], deletedSlugs: [] }), 2000)
         ),
       ]);
-      const cloudPosts = manifest.exists
-        ? manifest.posts
-        : await Promise.race([
-            fetchPostsViaFirestoreRest(false),
-            new Promise<BlogPost[]>((resolve) => setTimeout(() => resolve([]), 2000)),
-          ]);
+      const cloudPosts = manifest.exists ? manifest.posts : [];
       if (Array.isArray(cloudPosts) && cloudPosts.length > 0) {
         cloudPosts.forEach((p) => {
           mergeItem(p, true, false);

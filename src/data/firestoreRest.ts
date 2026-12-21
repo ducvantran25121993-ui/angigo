@@ -21,7 +21,7 @@ export interface BlogSyncManifestResult {
   version?: number;
 }
 
-const REST_CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes browser cache for visitors to conserve Firestore read quota
+const REST_CACHE_TTL_MS = 30 * 60 * 1000; // 30 minutes browser cache for visitors to conserve Firestore read quota
 const REST_QUOTA_COOLDOWN_MS = 15 * 60 * 1000; // 15 minutes cooldown on 429/quota
 const LS_POSTS_CACHE_KEY = 'angigio_rest_posts_cache_v1';
 const LS_DELETED_CACHE_KEY = 'angigio_rest_deleted_cache_v1';
@@ -277,6 +277,8 @@ export async function fetchBlogSyncManifestViaFirestoreRest(
         setQuotaCooldown();
         return staleManifestFallback();
       }
+      // /api/blog-sync already queried Firestore; avoid duplicate browser-side Firestore read
+      return staleManifestFallback();
     }
   } catch {
     // Fall through to direct Firestore REST if /api/blog-sync is unavailable

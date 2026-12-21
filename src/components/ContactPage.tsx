@@ -49,7 +49,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
   };
 
   return (
-    <article className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 text-stone-800">
+    <article className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 text-stone-800">
       {/* Header */}
       <header className="text-center max-w-5xl xl:max-w-6xl mx-auto mb-10 sm:mb-14">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-100/70 text-orange-700 text-xs font-bold uppercase tracking-wider mb-4 border border-orange-200/60">
@@ -93,7 +93,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                   >
                     tranduc474@gmail.com
                   </a>
-                  <p className="text-[11px] text-stone-500 mt-0.5">
+                  <p className="text-xs sm:text-sm text-stone-500 mt-0.5 leading-snug">
                     Tiếp nhận thư góp ý, hợp tác & đối tác nhà hàng 24/7
                   </p>
                 </div>
@@ -122,7 +122,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                       Gọi ngay
                     </span>
                   </a>
-                  <p className="text-[11px] text-stone-500 mt-0.5">
+                  <p className="text-xs sm:text-sm text-stone-500 mt-0.5 leading-snug">
                     Hỗ trợ nhanh qua cuộc gọi trong giờ hành chính các ngày trong tuần
                   </p>
                 </div>
@@ -153,7 +153,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                       Chat Zalo ↗
                     </span>
                   </a>
-                  <p className="text-[11px] text-stone-500 mt-0.5">
+                  <p className="text-xs sm:text-sm text-stone-500 mt-0.5 leading-snug">
                     Nhắn tin trao đổi, gửi ảnh thực đơn & đối tác nhà hàng nhanh chóng
                   </p>
                 </div>
@@ -170,7 +170,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ onNavigate }) => {
                   <span className="font-bold text-stone-900">
                     Trong vòng 2 - 4 giờ làm việc
                   </span>
-                  <p className="text-[11px] text-stone-500 mt-0.5">
+                  <p className="text-xs sm:text-sm text-stone-500 mt-0.5 leading-snug">
                     Từ Thứ Hai đến Chủ Nhật hàng tuần
                   </p>
                 </div>

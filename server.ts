@@ -863,26 +863,99 @@ function getVisitorSalt(): string {
   return cachedVisitorSalt;
 }
 
-function normalizeClientIp(req: express.Request): string {
-  const raw = String(req.ip || req.socket?.remoteAddress || "").trim();
-  if (!raw) return "unknown";
-  // Strip IPv4-mapped IPv6 prefix and normalize loopback
-  let clean = raw.toLowerCase().replace(/^::ffff:/, "");
-  if (clean === "::1" || clean === "0:0:0:0:0:0:0:1") {
-    clean = "127.0.0.1";
+function expandIpv6ToHextets(ip: string): string[] | null {
+  const clean = ip.split("%")[0].toLowerCase();
+  if (!clean.includes(":")) return null;
+  const parts = clean.split("::");
+  if (parts.length > 2) return null;
+  const left = parts[0] ? parts[0].split(":").filter(Boolean) : [];
+  const right = parts.length === 2 && parts[1] ? parts[1].split(":").filter(Boolean) : [];
+  const missing = 8 - (left.length + right.length);
+  if (missing < 0) return null;
+  const full = [...left, ...Array(missing).fill("0"), ...right];
+  if (full.length !== 8) return null;
+  return full.map((h) => h.padStart(4, "0"));
+}
+
+function isPrivateOrLocalVisitorIp(ip: string): boolean {
+  if (!ip || ip === "unknown") return true;
+  if (/^\d{1,3}(?:\.\d{1,3}){3}$/.test(ip)) {
+    const [a, b] = ip.split(".").map(Number);
+    if (a === 127 || a === 10 || a === 0) return true;
+    if (a === 169 && b === 254) return true;
+    if (a === 172 && b >= 16 && b <= 31) return true;
+    if (a === 192 && b === 168) return true;
+    if (a === 100 && b >= 64 && b <= 127) return true;
+    return false;
   }
-  // Remove port suffix if present on IPv4 (e.g. 1.2.3.4:12345)
+  const hextets = expandIpv6ToHextets(ip);
+  if (!hextets) return true;
+  const first = parseInt(hextets[0], 16);
+  if (hextets.every((h) => h === "0000") || (hextets.slice(0, 7).every((h) => h === "0000") && hextets[7] === "0001")) {
+    return true;
+  }
+  if ((first & 0xfe00) === 0xfc00) return true;
+  if ((first & 0xffc0) === 0xfe80) return true;
+  return false;
+}
+
+function cleanSingleVisitorIp(raw: string): string {
+  let clean = raw.trim().toLowerCase().replace(/^::ffff:/, "").split("%")[0];
+  if (!clean) return "";
+  if (clean === "::1" || clean === "0:0:0:0:0:0:0:1") return "127.0.0.1";
   if (/^\d{1,3}(?:\.\d{1,3}){3}:\d+$/.test(clean)) {
     clean = clean.split(":")[0];
   }
   return clean;
 }
 
-function isLikelyBot(ua: string): boolean {
-  if (!ua) return false;
-  return /bot|crawl|spider|slurp|mediapartners|facebookexternalhit|pinterest|telegrambot|whatsapp|lighthouse|headlesschrome|curl\/|wget\//i.test(
-    ua
+function normalizeClientIp(req: express.Request): string {
+  const headers = req.headers || {};
+  const candidates: string[] = [];
+  const pushHeader = (val: unknown) => {
+    if (typeof val === "string" && val.trim()) {
+      for (const part of val.split(",")) {
+        const cleaned = cleanSingleVisitorIp(part);
+        if (cleaned) candidates.push(cleaned);
+      }
+    }
+  };
+
+  pushHeader(headers["cf-connecting-ip"]);
+  pushHeader(headers["x-vercel-forwarded-for"]);
+  pushHeader(headers["x-real-ip"]);
+  pushHeader(headers["x-forwarded-for"]);
+  pushHeader(String(req.ip || req.socket?.remoteAddress || ""));
+
+  const publicIp = candidates.find((ip) => !isPrivateOrLocalVisitorIp(ip));
+  if (!publicIp) return "unknown";
+
+  const hextets = expandIpv6ToHextets(publicIp);
+  if (hextets) {
+    return `${hextets.slice(0, 4).join(":")}::/64`;
+  }
+  return publicIp;
+}
+
+function isLikelyBot(ua: string, req?: express.Request): boolean {
+  const cleanUa = String(ua || "").trim();
+  if (cleanUa.length < 15) return true;
+  const headers = req?.headers || {};
+  const purpose = String(headers["sec-purpose"] || headers["purpose"] || headers["x-moz"] || "").toLowerCase();
+  if (purpose.includes("prefetch") || purpose.includes("preview")) return true;
+
+  return /bot|crawl|spider|slurp|mediapartners|adsbot|storebot|inspectiontool|google-read-aloud|googleweblight|apis-google|duplexweb|feedfetcher|facebookexternalhit|facebot|pinterest|telegrambot|whatsapp|viber|zalo|discordbot|slackbot|linkedinbot|twitterbot|applebot|bingpreview|yandex|baidu|sogou|duckduck|petal|semrush|ahrefs|mj12|dotbot|bytespider|gptbot|oai-searchbot|chatgpt|claudebot|anthropic|perplexity|ccbot|lighthouse|chrome-lighthouse|pagespeed|gtmetrix|headless|puppeteer|playwright|selenium|phantomjs|webdriver|prerender|vercel|pingdom|uptimerobot|statuscake|datadog|newrelic|curl\/|wget\/|python|go-http-client|java\/|okhttp|axios|node-fetch|undici|postman|insomnia|http_request|libwww|scrapy/i.test(
+    cleanUa
   );
+}
+
+function isLiveProductionVisitorHost(req: express.Request): boolean {
+  const rawHost = String(req.headers["x-forwarded-host"] || req.headers.host || "")
+    .split(",")[0]
+    .trim()
+    .toLowerCase()
+    .split(":")[0];
+  return rawHost === "angigio.com" || rawHost === "www.angigio.com";
 }
 
 function rememberVisitorHash(hash: string): void {
@@ -1040,8 +1113,15 @@ app.get("/api/visitor-count", async (_req, res) => {
 
 app.post("/api/visitor-count", async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
+  if (!isLiveProductionVisitorHost(req)) {
+    const current = await readVisitorTotalFromFirestore(false);
+    if (!current.ok || current.total === null) {
+      return res.json(buildUnavailableVisitorResult(false));
+    }
+    return res.json({ total: current.total, isNew: false });
+  }
   const ua = String(req.headers["user-agent"] || "");
-  if (isLikelyBot(ua)) {
+  if (isLikelyBot(ua, req)) {
     const current = await readVisitorTotalFromFirestore(false);
     if (!current.ok || current.total === null) {
       return res.json(buildUnavailableVisitorResult(false));

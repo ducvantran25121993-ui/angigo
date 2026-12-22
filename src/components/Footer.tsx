@@ -13,6 +13,7 @@ import {
 import { TabType } from '../utils/navigation';
 import { ShareModal } from './ShareModal';
 import firebaseConfig from '../../firebase-applet-config.json';
+import { ADMIN_SESSION_STORAGE_KEY } from './AdminLogin';
 
 export interface SocialMediaItem {
   id: string;
@@ -147,16 +148,37 @@ async function readVisitorCountViaFirestoreRest(): Promise<number | null> {
   }
 }
 
+function shouldIncrementVisitorCount(): boolean {
+  if (typeof window === 'undefined') return false;
+  const host = window.location.hostname.toLowerCase();
+  if (host !== 'angigio.com' && host !== 'www.angigio.com') return false;
+  const path = window.location.pathname.toLowerCase();
+  const search = window.location.search.toLowerCase();
+  if (path.startsWith('/admin') || path.startsWith('/quan-tri') || search.includes('admin=')) {
+    return false;
+  }
+  if (typeof navigator !== 'undefined' && (navigator as any).webdriver) {
+    return false;
+  }
+  try {
+    if (localStorage.getItem(ADMIN_SESSION_STORAGE_KEY) || sessionStorage.getItem(ADMIN_SESSION_STORAGE_KEY)) {
+      return false;
+    }
+  } catch {}
+  return true;
+}
+
 function fetchUniqueVisitorCount(): Promise<number | null> {
   if (visitorCountResolved !== null && visitorCountResolved > 0) return Promise.resolve(visitorCountResolved);
   if (visitorCountInFlight) return visitorCountInFlight;
 
   visitorCountInFlight = (async () => {
     const cached = readCachedVisitorCount();
+    const shouldPost = cached === null && shouldIncrementVisitorCount();
     try {
       const res = await fetch('/api/visitor-count', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        method: shouldPost ? 'POST' : 'GET',
+        headers: shouldPost ? { 'Content-Type': 'application/json' } : undefined,
         cache: 'no-store',
       });
       if (res.ok) {

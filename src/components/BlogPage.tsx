@@ -1738,7 +1738,7 @@ ${newContent}
   }, [activePost, relatedDishes]);
 
   return (
-    <div className="min-h-screen bg-stone-50/60 pb-16 overflow-x-clip">
+    <div className="min-h-screen bg-stone-50/60 pb-4 sm:pb-6 overflow-x-clip">
       {/* 1. ARTICLE DETAIL VIEW */}
       {activePost ? (
         <article className="max-w-6xl xl:max-w-7xl mx-auto px-1.5 sm:px-6 lg:px-8 pt-4 sm:pt-8 animate-fade-in min-w-0 overflow-x-clip">
@@ -2165,7 +2165,7 @@ ${newContent}
                 activePost.reviewCount
               );
               return (
-                <div className="mt-6 sm:mt-8 mb-8 sm:mb-16 bg-gradient-to-br from-amber-50/90 via-orange-50/30 to-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-8 border border-amber-200/90 shadow-sm">
+                <div className="mt-5 sm:mt-6 mb-4 sm:mb-6 bg-gradient-to-br from-amber-50/90 via-orange-50/30 to-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-8 border border-amber-200/90 shadow-sm">
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-amber-200/60">
                     <div>
                       <div className="flex items-center gap-2 text-xs font-black uppercase text-amber-800 tracking-wider mb-1">
@@ -2308,7 +2308,7 @@ ${newContent}
 
           {/* Related Dishes / Recipes section */}
           {relatedDishes.length > 0 && (
-            <div className="bg-gradient-to-br from-orange-50/80 via-white to-amber-50/50 rounded-2xl sm:rounded-3xl p-3.5 sm:p-8 border border-orange-200/60 shadow-xs mb-8 sm:mb-16">
+            <div className="bg-gradient-to-br from-orange-50/80 via-white to-amber-50/50 rounded-2xl sm:rounded-3xl p-3.5 sm:p-8 border border-orange-200/60 shadow-xs mb-4 sm:mb-6">
               <div className="flex items-center gap-2.5 mb-2">
                 <div className="w-8 h-8 rounded-xl bg-orange-600 text-white flex items-center justify-center shadow-xs">
                   <ChefHat className="w-4 h-4" />
@@ -2364,7 +2364,7 @@ ${newContent}
           )}
 
           {/* Related Articles (topically scored & crawlable <a> links aligned with SSR) */}
-          <aside aria-label="Bài viết cùng chủ đề" className="bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-8 border border-stone-200/80 shadow-xs mb-6 sm:mb-8">
+          <aside aria-label="Bài viết cùng chủ đề" className="bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-8 border border-stone-200/80 shadow-xs mb-0">
             <h3 className="text-lg sm:text-xl font-black text-stone-900 mb-5 flex items-center gap-2">
               <BookOpen className="w-5 h-5 text-orange-600" />
               Bài Viết Cùng Chủ Đề

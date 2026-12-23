@@ -40,6 +40,7 @@ import { findDishByRecipeSlug, getRecipePath } from '../data/recipeSlugs';
 import { Dish } from '../types';
 import { NotFoundPage } from './NotFoundPage';
 import { TabType, setBlogPaginationHeadLinks } from '../utils/navigation';
+import { formatBlogSeoTitle, parseBlogPublishedIso, resolveBlogModifiedIso } from '../utils/seoHelpers';
 import {
   getCurrentNavKey,
   getOriginNavKey,
@@ -560,9 +561,19 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
     const robotsMeta = document.querySelector('meta[name="robots"]');
     if (activePost) {
       setBlogPaginationHeadLinks(null, null);
+      const setOrCreateMetaTag = (selector: string, attrName: 'name' | 'property', attrVal: string, content: string) => {
+        let el = document.querySelector(selector);
+        if (!el) {
+          el = document.createElement('meta');
+          el.setAttribute(attrName, attrVal);
+          document.head.appendChild(el);
+        }
+        el.setAttribute('content', content);
+      };
+
       const staleBlogIndexJsonLd = document.getElementById('blog-index-jsonld');
       if (staleBlogIndexJsonLd) staleBlogIndexJsonLd.remove();
-      const effectiveTitle = activePost.seoTitle?.trim() || `${activePost.title} | Blog Ẩm Thực Hôm Nay Ăn Gì`;
+      const effectiveTitle = formatBlogSeoTitle(activePost);
       const effectiveDesc = activePost.seoDescription?.trim() || activePost.excerpt;
       const canonicalUrl = `https://angigio.com/${activePost.slug}`;
       const rawCover = String(activePost.coverImage || '/images/default-dish.jpg').trim();
@@ -571,6 +582,17 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
         : rawCover.startsWith('data:')
           ? 'https://angigio.com/images/default-dish.jpg'
           : `https://angigio.com${rawCover.startsWith('/') ? '' : '/'}${rawCover}`;
+      const tagsList: string[] = Array.isArray(activePost.tags) ? [...activePost.tags.filter(Boolean)] : [];
+      if (
+        activePost.focusKeyword &&
+        !tagsList.some((t) => t.toLowerCase() === String(activePost.focusKeyword).toLowerCase())
+      ) {
+        tagsList.unshift(String(activePost.focusKeyword));
+      }
+      const keywordsStr = tagsList.join(', ');
+      const publishedTime = parseBlogPublishedIso(activePost.publishDate, activePost.updatedAt);
+      const modifiedTime = resolveBlogModifiedIso(publishedTime, activePost.updatedAt);
+      const imageAltText = activePost.title || effectiveTitle;
 
       document.title = effectiveTitle;
       if (robotsMeta) {
@@ -586,6 +608,10 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
       if (canonical) {
         canonical.setAttribute('href', canonicalUrl);
       }
+      const imageSrc = document.querySelector('link[rel="image_src"]');
+      if (imageSrc) {
+        imageSrc.setAttribute('href', fullCoverUrl);
+      }
 
       // Smoothly normalize address bar to canonical URL if opened via an alias
       if (typeof window !== 'undefined') {
@@ -595,32 +621,29 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
         }
       }
 
-      // Update description & OG/Twitter tags (always absolute URLs)
-      let metaDesc = document.querySelector('meta[name="description"]');
-      if (!metaDesc) {
-        metaDesc = document.createElement('meta');
-        metaDesc.setAttribute('name', 'description');
-        document.head.appendChild(metaDesc);
+      // Update primary meta, keywords & OG/Twitter tags (aligned 1:1 with SSR)
+      setOrCreateMetaTag('meta[name="title"]', 'name', 'title', effectiveTitle);
+      setOrCreateMetaTag('meta[name="description"]', 'name', 'description', effectiveDesc);
+      if (keywordsStr) {
+        setOrCreateMetaTag('meta[name="keywords"]', 'name', 'keywords', keywordsStr);
       }
-      metaDesc.setAttribute('content', effectiveDesc);
 
-      const ogTitle = document.querySelector('meta[property="og:title"]');
-      if (ogTitle) ogTitle.setAttribute('content', effectiveTitle);
-      const ogDesc = document.querySelector('meta[property="og:description"]');
-      if (ogDesc) ogDesc.setAttribute('content', effectiveDesc);
-      const ogUrl = document.querySelector('meta[property="og:url"]');
-      if (ogUrl) ogUrl.setAttribute('content', canonicalUrl);
-      const ogImage = document.querySelector('meta[property="og:image"]');
-      if (ogImage) ogImage.setAttribute('content', fullCoverUrl);
+      setOrCreateMetaTag('meta[property="og:type"]', 'property', 'og:type', 'article');
+      setOrCreateMetaTag('meta[property="og:title"]', 'property', 'og:title', effectiveTitle);
+      setOrCreateMetaTag('meta[property="og:description"]', 'property', 'og:description', effectiveDesc);
+      setOrCreateMetaTag('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
+      setOrCreateMetaTag('meta[property="og:image"]', 'property', 'og:image', fullCoverUrl);
+      setOrCreateMetaTag('meta[property="og:image:alt"]', 'property', 'og:image:alt', imageAltText);
+      setOrCreateMetaTag('meta[property="article:published_time"]', 'property', 'article:published_time', publishedTime);
+      setOrCreateMetaTag('meta[property="article:modified_time"]', 'property', 'article:modified_time', modifiedTime);
+      setOrCreateMetaTag('meta[property="article:author"]', 'property', 'article:author', activePost.author?.name || 'Hôm Nay Ăn Gì');
+      setOrCreateMetaTag('meta[property="article:section"]', 'property', 'article:section', activePost.category || 'Bí quyết ẩm thực');
 
-      const twTitle = document.querySelector('meta[name="twitter:title"]');
-      if (twTitle) twTitle.setAttribute('content', effectiveTitle);
-      const twDesc = document.querySelector('meta[name="twitter:description"]');
-      if (twDesc) twDesc.setAttribute('content', effectiveDesc);
-      const twUrl = document.querySelector('meta[name="twitter:url"]');
-      if (twUrl) twUrl.setAttribute('content', canonicalUrl);
-      const twImage = document.querySelector('meta[name="twitter:image"]');
-      if (twImage) twImage.setAttribute('content', fullCoverUrl);
+      setOrCreateMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', effectiveTitle);
+      setOrCreateMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', effectiveDesc);
+      setOrCreateMetaTag('meta[name="twitter:url"]', 'name', 'twitter:url', canonicalUrl);
+      setOrCreateMetaTag('meta[name="twitter:image"]', 'name', 'twitter:image', fullCoverUrl);
+      setOrCreateMetaTag('meta[name="twitter:image:alt"]', 'name', 'twitter:image:alt', imageAltText);
 
       // JSON-LD Schema for Article & Breadcrumbs (aligned 1:1 with SSR)
       const scriptId = 'blog-post-jsonld';
@@ -638,7 +661,6 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
         .trim()
         .split(/\s+/)
         .filter(Boolean).length;
-      const keywordsStr = Array.isArray(activePost.tags) ? activePost.tags.filter(Boolean).join(', ') : '';
 
       const graphNodes: any[] = [
         {
@@ -654,8 +676,8 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
           headline: activePost.title,
           description: effectiveDesc,
           image: [fullCoverUrl],
-          datePublished: '2026-09-28T08:00:00+07:00',
-          dateModified: activePost.updatedAt || '2026-10-17T08:00:00+07:00',
+          datePublished: publishedTime,
+          dateModified: modifiedTime,
           ...(plainBodyWords > 0 ? { wordCount: plainBodyWords } : {}),
           ...(keywordsStr ? { keywords: keywordsStr } : {}),
           articleSection: activePost.category || 'Bí quyết ẩm thực',
@@ -704,6 +726,23 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
         },
       ];
 
+      if (Array.isArray(activePost.faqs) && activePost.faqs.length > 0) {
+        graphNodes.push({
+          '@type': 'FAQPage',
+          '@id': `${canonicalUrl}#faq`,
+          mainEntity: activePost.faqs
+            .filter((f) => f && f.question && f.answer)
+            .map((f) => ({
+              '@type': 'Question',
+              name: String(f.question),
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: String(f.answer),
+              },
+            })),
+        });
+      }
+
       script.text = JSON.stringify({
         '@context': 'https://schema.org',
         '@graph': graphNodes,
@@ -721,6 +760,8 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
         const baseBlogDesc =
           'Khám phá Blog Ẩm Thực chia sẻ cẩm nang nấu ăn chuẩn vị, mẹo vặt nhà bếp, gợi ý thực đơn gia đình, kiến thức dinh dưỡng và văn hóa ẩm thực Việt Nam.';
         const blogIndexDesc = seoPage > 1 ? `Trang ${seoPage} - ${baseBlogDesc}` : baseBlogDesc;
+        const blogIndexImage = 'https://angigio.com/og-blog.jpg';
+        const blogIndexImageAlt = 'Blog Ẩm Thực - Cẩm Nang Món Ngon & Bí Quyết Nấu Nướng';
 
         // Normalize /blog?page=1 or out-of-bounds ?page=N cleanly in address bar
         if (typeof window !== 'undefined' && isUnfilteredView && currentPath === '/blog') {
@@ -738,18 +779,40 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
         if (metaTitle) metaTitle.setAttribute('content', blogIndexTitle);
         const metaDesc = document.querySelector('meta[name="description"]');
         if (metaDesc) metaDesc.setAttribute('content', blogIndexDesc);
+        const metaKeywords = document.querySelector('meta[name="keywords"]');
+        if (metaKeywords) {
+          metaKeywords.setAttribute(
+            'content',
+            'blog ẩm thực, cẩm nang nấu ăn, mẹo nấu ăn ngon, văn hóa ẩm thực việt nam, kiến thức dinh dưỡng, công thức món ngon, hôm nay ăn gì'
+          );
+        }
+        const ogType = document.querySelector('meta[property="og:type"]');
+        if (ogType) ogType.setAttribute('content', 'website');
+        document
+          .querySelectorAll('meta[property^="article:"]')
+          .forEach((node) => node.remove());
         const ogTitle = document.querySelector('meta[property="og:title"]');
         if (ogTitle) ogTitle.setAttribute('content', blogIndexTitle);
         const ogDesc = document.querySelector('meta[property="og:description"]');
         if (ogDesc) ogDesc.setAttribute('content', blogIndexDesc);
         const ogUrl = document.querySelector('meta[property="og:url"]');
         if (ogUrl) ogUrl.setAttribute('content', canonicalHref);
+        const ogImage = document.querySelector('meta[property="og:image"]');
+        if (ogImage) ogImage.setAttribute('content', blogIndexImage);
+        const ogImageAlt = document.querySelector('meta[property="og:image:alt"]');
+        if (ogImageAlt) ogImageAlt.setAttribute('content', blogIndexImageAlt);
+        const imageSrc = document.querySelector('link[rel="image_src"]');
+        if (imageSrc) imageSrc.setAttribute('href', blogIndexImage);
         const twTitle = document.querySelector('meta[name="twitter:title"]');
         if (twTitle) twTitle.setAttribute('content', blogIndexTitle);
         const twDesc = document.querySelector('meta[name="twitter:description"]');
         if (twDesc) twDesc.setAttribute('content', blogIndexDesc);
         const twUrl = document.querySelector('meta[name="twitter:url"]');
         if (twUrl) twUrl.setAttribute('content', canonicalHref);
+        const twImage = document.querySelector('meta[name="twitter:image"]');
+        if (twImage) twImage.setAttribute('content', blogIndexImage);
+        const twImageAlt = document.querySelector('meta[name="twitter:image:alt"]');
+        if (twImageAlt) twImageAlt.setAttribute('content', blogIndexImageAlt);
         if (robotsMeta) {
           robotsMeta.setAttribute('content', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
         }
@@ -2079,6 +2142,13 @@ ${newContent}
               }
 
               let raw = activePost.htmlContent || activePost.content || '';
+              raw = raw
+                .replace(
+                  /<h([1-6])\b[^>]*>(?:\s|&nbsp;|&#160;|<p\b[^>]*>(?:\s|&nbsp;|&#160;|<br\s*\/?>)*<\/p>|<div\b[^>]*>(?:\s|&nbsp;|&#160;|<br\s*\/?>)*<\/div>|<span\b[^>]*>(?:\s|&nbsp;|&#160;|<br\s*\/?>)*<\/span>|<br\s*\/?>)*<\/h\1>/gi,
+                  ''
+                )
+                .replace(/<h1(\b[^>]*)>/gi, '<h2$1>')
+                .replace(/<\/h1>/gi, '</h2>');
               raw = raw.replace(
                 /^>\s+(.*)$/gm,
                 '<blockquote class="border-l-4 border-orange-500 bg-orange-50/80 px-4 py-3 my-4 italic text-stone-700 rounded-r-xl shadow-2xs">$1</blockquote>'
@@ -2170,10 +2240,10 @@ ${newContent}
                     <div>
                       <div className="flex items-center gap-2 text-xs font-black uppercase text-amber-800 tracking-wider mb-1">
                         <Star className="w-4 h-4 text-amber-500 fill-amber-400" />
-                        Đánh Giá Chuẩn Google Rich Snippets
+                        Đánh Giá Từ Độc Giả
                       </div>
                       <h3 className="text-xl sm:text-2xl font-black text-stone-900">
-                        Đánh Giá Công Thức & Nhận Xét Từ Độc Giả
+                        Đánh Giá Bài Viết & Nhận Xét Từ Độc Giả
                       </h3>
                     </div>
 
@@ -2202,7 +2272,7 @@ ${newContent}
                           ✓
                         </div>
                         <div>
-                          Cảm ơn bạn đã gửi đánh giá {userRatingScore} sao! Nhận xét của bạn giúp công thức được đánh giá nổi bật hơn trên Google Search Results.
+                          Cảm ơn bạn đã gửi đánh giá {userRatingScore} sao! Nhận xét của bạn giúp cộng đồng Hôm Nay Ăn Gì có thêm góc nhìn thực tế.
                         </div>
                       </div>
                     ) : (
@@ -2246,7 +2316,7 @@ ${newContent}
                           />
                           <input
                             type="text"
-                            placeholder="Nhận xét ngắn về công thức / món ăn..."
+                            placeholder="Nhận xét ngắn về bài viết / món ăn..."
                             value={userReviewComment}
                             onChange={(e) => setUserReviewComment(e.target.value)}
                             className="px-4 py-2.5 bg-white rounded-xl border border-stone-200 text-xs sm:text-sm text-stone-900 focus:outline-none focus:border-amber-500 font-medium"
@@ -2255,14 +2325,14 @@ ${newContent}
 
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
                           <span className="text-[11px] text-stone-500 italic">
-                            * Dữ liệu được mã hóa chuẩn Schema.org JSON-LD AggregateRating cho Googlebot.
+                            * Đánh giá được ghi nhận từ độc giả trải nghiệm bài viết.
                           </span>
                           <button
                             type="submit"
                             className="px-5 py-2.5 bg-amber-600 hover:bg-amber-700 active:scale-95 text-white text-xs sm:text-sm font-bold rounded-xl shadow-xs transition-all cursor-pointer flex items-center justify-center gap-1.5"
                           >
                             <Star className="w-4 h-4 fill-white text-white" />
-                            <span>Gửi Đánh Giá Google</span>
+                            <span>Gửi Đánh Giá</span>
                           </button>
                         </div>
                       </form>

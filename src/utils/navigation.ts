@@ -369,6 +369,9 @@ function applyMetaToDOM(meta: TabMeta): void {
 
   // 3. Open Graph
   setOrCreateMeta('meta[property="og:type"]', 'property', 'og:type', 'website');
+  document
+    .querySelectorAll('meta[property^="article:"]')
+    .forEach((node) => node.remove());
   setOrCreateMeta('meta[property="og:site_name"]', 'property', 'og:site_name', 'Hôm Nay Ăn Gì');
   setOrCreateMeta('meta[property="og:locale"]', 'property', 'og:locale', 'vi_VN');
   setOrCreateMeta('meta[property="og:title"]', 'property', 'og:title', meta.title);

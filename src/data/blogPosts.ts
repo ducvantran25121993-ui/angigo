@@ -44,6 +44,7 @@ export interface BlogPost {
   seoDescription?: string;
   focusKeyword?: string;
   noIndex?: boolean;
+  faqs?: Array<{ question: string; answer: string }>;
   ratingValue?: number;
   reviewCount?: number;
 }
@@ -547,6 +548,9 @@ export const INITIAL_BLOG_POSTS: BlogPost[] = [
     "publishDate": "28/09/2026",
     "readTime": "4 phút đọc",
     "featured": false,
+    "seoTitle": "Thịt Heo Quay Giòn Bì Nướng Vàng Óng Bất Bại Tại Nhà",
+    "seoDescription": "Bí quyết làm thịt heo quay giòn bì nổ rộp rộp tại nhà bằng nồi chiên không dầu hoặc lò nướng: cách xăm da, ướp ngũ vị hương và canh nhiệt chuẩn.",
+    "focusKeyword": "Thịt Heo Quay Giòn Bì",
     "relatedDishIds": [
       "heo-quay-banh-hoi",
       "suon-nuong-bbq"
@@ -904,7 +908,19 @@ export function normalizeBlogPost(raw: any): BlogPost {
     featured: Boolean(raw.featured),
     relatedDishIds: Array.isArray(raw.relatedDishIds) ? raw.relatedDishIds : [],
     content,
-    htmlContent: raw.htmlContent ? String(raw.htmlContent) : (content && /<[a-z][\s\S]*>/i.test(content) && !content.trim().startsWith('#') ? String(content) : undefined),
+    htmlContent: (() => {
+      const rawHtml = raw.htmlContent
+        ? String(raw.htmlContent)
+        : (content && /<[a-z][\s\S]*>/i.test(content) && !content.trim().startsWith('#') ? String(content) : undefined);
+      if (!rawHtml) return undefined;
+      return rawHtml
+        .replace(
+          /<h([1-6])\b[^>]*>(?:\s|&nbsp;|&#160;|<p\b[^>]*>(?:\s|&nbsp;|&#160;|<br\s*\/?>)*<\/p>|<div\b[^>]*>(?:\s|&nbsp;|&#160;|<br\s*\/?>)*<\/div>|<span\b[^>]*>(?:\s|&nbsp;|&#160;|<br\s*\/?>)*<\/span>|<br\s*\/?>)*<\/h\1>/gi,
+          ''
+        )
+        .replace(/<h1(\b[^>]*)>/gi, '<h2$1>')
+        .replace(/<\/h1>/gi, '</h2>');
+    })(),
     oldSlug: cleanOldSlug,
     updatedAt: normalizedUpdatedAt,
     revision: normalizedRevision,
@@ -914,6 +930,11 @@ export function normalizeBlogPost(raw: any): BlogPost {
     seoDescription: raw.seoDescription ? String(raw.seoDescription).trim().slice(0, 350) : undefined,
     focusKeyword: raw.focusKeyword ? String(raw.focusKeyword).trim().slice(0, 120) : undefined,
     noIndex: Boolean(raw.noIndex),
+    faqs: Array.isArray(raw.faqs)
+      ? raw.faqs
+          .filter((f: any) => f && f.question && f.answer)
+          .map((f: any) => ({ question: String(f.question), answer: String(f.answer) }))
+      : undefined,
   };
 }
 
@@ -1162,7 +1183,15 @@ export function mergePostEntry(
     };
   }
 
-  return shouldReplacePost(existing, incoming, isIncomingAuthoritative) ? incoming : existing;
+  const winner = shouldReplacePost(existing, incoming, isIncomingAuthoritative) ? incoming : existing;
+  const fallback = winner === incoming ? existing : incoming;
+  return {
+    ...winner,
+    seoTitle: winner.seoTitle?.trim() ? winner.seoTitle : fallback.seoTitle,
+    seoDescription: winner.seoDescription?.trim() ? winner.seoDescription : fallback.seoDescription,
+    focusKeyword: winner.focusKeyword?.trim() ? winner.focusKeyword : fallback.focusKeyword,
+    faqs: Array.isArray(winner.faqs) && winner.faqs.length > 0 ? winner.faqs : fallback.faqs,
+  };
 }
 
 /**

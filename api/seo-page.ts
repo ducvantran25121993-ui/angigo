@@ -336,6 +336,10 @@ function sanitizeHtmlFragment(rawHtml: string, fallbackAlt: string): string {
     .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
     .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, '<img src="$2" alt="$1" />')
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>')
+    .replace(
+      /<h([1-6])\b[^>]*>(?:\s|&nbsp;|&#160;|<p\b[^>]*>(?:\s|&nbsp;|&#160;|<br\s*\/?>)*<\/p>|<div\b[^>]*>(?:\s|&nbsp;|&#160;|<br\s*\/?>)*<\/div>|<span\b[^>]*>(?:\s|&nbsp;|&#160;|<br\s*\/?>)*<\/span>|<br\s*\/?>)*<\/h\1>/gi,
+      ''
+    )
     .replace(/<h1(\b[^>]*)>/gi, '<h2$1>')
     .replace(/<\/h1>/gi, '</h2>');
 
@@ -527,7 +531,11 @@ function markdownToSemanticHtml(markdown: string, fallbackAlt: string): string {
   return chunks.join('\n');
 }
 
-function buildFullArticleSsrHtml(post: Record<string, any>, fullImageUrl: string): string {
+function buildFullArticleSsrHtml(
+  post: Record<string, any>,
+  fullImageUrl: string,
+  relatedPosts?: Array<{ slug: string; title: string; category?: string }>
+): string {
   const cleanTitle = String(post.title || 'Blog Ẩm Thực Hôm Nay Ăn Gì').trim();
   const desc = String(post.excerpt || '').trim();
   const hasRichHtml =
@@ -550,6 +558,24 @@ function buildFullArticleSsrHtml(post: Record<string, any>, fullImageUrl: string
     .filter(Boolean)
     .join(' • ');
 
+  const safeRelated = Array.isArray(relatedPosts)
+    ? relatedPosts.filter((rp) => rp && rp.slug && rp.title).slice(0, 6)
+    : [];
+  const relatedHtml =
+    safeRelated.length > 0
+      ? `<aside aria-label="Bài viết liên quan" style="margin-top: 2rem; padding: 1.25rem; background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 0.85rem;">
+          <h2 style="font-size: 1.15rem; font-weight: 800; margin: 0 0 0.75rem 0; color: #0c0a09;">Bài viết cùng chủ đề nên xem</h2>
+          <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem;">
+            ${safeRelated
+              .map(
+                (rp) =>
+                  `<li><a href="/${escapeHtml(String(rp.slug).replace(/^\//, ''))}" style="color: #ea580c; font-weight: 600; text-decoration: none;">${escapeHtml(rp.title)}</a></li>`
+              )
+              .join('\n            ')}
+          </ul>
+        </aside>`
+      : '';
+
   return `<article id="prerender-content" style="max-width: 56rem; margin: 2rem auto; padding: 0 1rem; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #1c1917; line-height: 1.7;">
         <nav aria-label="Breadcrumb" style="font-size: 0.85rem; color: #78716c; margin-bottom: 1rem;">
           <a href="/" style="color: #ea580c; text-decoration: none;">Trang chủ</a> &rsaquo;
@@ -569,6 +595,7 @@ function buildFullArticleSsrHtml(post: Record<string, any>, fullImageUrl: string
         <section class="article-body">
           ${bodyHtml}
         </section>
+        ${relatedHtml}
         <footer style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #e7e5e4; font-size: 0.9rem; color: #57534e;">
           ${tags.length > 0 ? `<p>Chủ đề: ${tags.map((t: string) => `#${escapeHtml(t)}`).join(', ')}</p>` : ''}
           <p><a href="/blog" style="color: #ea580c;">Xem thêm bài viết Blog Ẩm Thực</a> | <a href="/" style="color: #ea580c;">Gợi ý Hôm Nay Ăn Gì</a></p>
@@ -655,6 +682,11 @@ function mapFirestorePost(docId: string, fields: Record<string, any>): Record<st
     seoDescription: data.seoDescription ? String(data.seoDescription) : undefined,
     focusKeyword: data.focusKeyword ? String(data.focusKeyword) : undefined,
     noIndex: Boolean(data.noIndex),
+    faqs: Array.isArray(data.faqs)
+      ? data.faqs
+          .filter((f: any) => f && f.question && f.answer)
+          .map((f: any) => ({ question: String(f.question), answer: String(f.answer) }))
+      : undefined,
   };
 }
 
@@ -979,10 +1011,184 @@ async function fetchSinglePostFromFirestore(slug: string): Promise<FirestorePost
   return sawNotFound ? remember({ status: 'not_found' }) : { status: 'unavailable' };
 }
 
-function injectPostSeo(baseHtml: string, post: Record<string, any>): string {
+function formatBlogSeoTitle(post: Record<string, any> | null | undefined): string {
+  const explicit = String(post?.seoTitle || '').trim();
+  if (explicit) return explicit;
+  const rawTitle = String(post?.title || '').trim();
+  if (!rawTitle) return 'Blog Ẩm Thực | Hôm Nay Ăn Gì';
+  const shortCandidate = `${rawTitle} | Ăn Gì Giờ`;
+  if (shortCandidate.length <= 60) return shortCandidate;
+  if (rawTitle.length <= 65) return rawTitle;
+  return `${rawTitle.slice(0, 62).trimEnd()}...`;
+}
+
+function parseBlogPublishedIso(
+  publishDate?: string,
+  updatedAt?: string,
+  fallbackIso = '2026-09-28T08:00:00+07:00'
+): string {
+  const raw = String(publishDate || '').trim();
+  const dmyMatch = raw.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (dmyMatch) {
+    const day = Number(dmyMatch[1]);
+    const month = Number(dmyMatch[2]);
+    const year = Number(dmyMatch[3]);
+    if (year >= 2020 && year <= 2035 && month >= 1 && month <= 12 && day >= 1 && day <= 31) {
+      return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}T08:00:00+07:00`;
+    }
+  }
+  const ymdMatch = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (ymdMatch) {
+    return `${ymdMatch[1]}-${ymdMatch[2]}-${ymdMatch[3]}T08:00:00+07:00`;
+  }
+  const rawUpdated = String(updatedAt || '').trim();
+  if (rawUpdated && !Number.isNaN(Date.parse(rawUpdated))) {
+    return rawUpdated;
+  }
+  return fallbackIso;
+}
+
+function resolveBlogModifiedIso(publishedIso: string, updatedAt?: string): string {
+  const rawMod = String(updatedAt || '').trim();
+  if (!rawMod) return publishedIso;
+  const modTime = Date.parse(rawMod);
+  const pubTime = Date.parse(publishedIso);
+  if (Number.isNaN(modTime)) return publishedIso;
+  if (!Number.isNaN(pubTime) && modTime < pubTime) return publishedIso;
+  return rawMod;
+}
+
+function resolveLocalImageMeta(
+  rawImage: string
+): { width: number; height: number; mimeType: string } | null {
+  try {
+    let relPath = String(rawImage || '').trim();
+    if (!relPath || relPath.startsWith('data:') || relPath.startsWith('/api/')) return null;
+    if (relPath.startsWith('http://') || relPath.startsWith('https://')) {
+      try {
+        const parsed = new URL(relPath);
+        if (!parsed.hostname.includes('angigio.com')) return null;
+        relPath = parsed.pathname;
+      } catch {
+        return null;
+      }
+    }
+    relPath = relPath.split('?')[0].replace(/^\/+/, '');
+    if (!relPath || relPath.includes('..') || relPath.includes('\\')) return null;
+
+    const candidates = [
+      path.join(process.cwd(), 'dist', relPath),
+      path.join(process.cwd(), 'public', relPath),
+    ];
+    const targetFile = candidates.find((p) => fs.existsSync(p) && fs.statSync(p).isFile());
+    if (!targetFile) return null;
+
+    const fd = fs.openSync(targetFile, 'r');
+    const buf = Buffer.alloc(65536);
+    const bytesRead = fs.readSync(fd, buf, 0, buf.length, 0);
+    fs.closeSync(fd);
+    if (bytesRead < 24) return null;
+
+    // PNG: 89 50 4E 47 ... IHDR width@16, height@20
+    if (buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) {
+      const width = buf.readUInt32BE(16);
+      const height = buf.readUInt32BE(20);
+      if (width > 0 && height > 0) return { width, height, mimeType: 'image/png' };
+    }
+
+    // WEBP: RIFF....WEBP
+    if (buf.toString('ascii', 0, 4) === 'RIFF' && buf.toString('ascii', 8, 12) === 'WEBP') {
+      const chunk = buf.toString('ascii', 12, 16);
+      if (chunk === 'VP8X' && bytesRead >= 30) {
+        const width = 1 + (buf[24] | (buf[25] << 8) | (buf[26] << 16));
+        const height = 1 + (buf[27] | (buf[28] << 8) | (buf[29] << 16));
+        if (width > 0 && height > 0) return { width, height, mimeType: 'image/webp' };
+      } else if (chunk === 'VP8 ' && bytesRead >= 30) {
+        const width = buf.readUInt16LE(26) & 0x3fff;
+        const height = buf.readUInt16LE(28) & 0x3fff;
+        if (width > 0 && height > 0) return { width, height, mimeType: 'image/webp' };
+      } else if (chunk === 'VP8L' && bytesRead >= 25) {
+        const b1 = buf[21], b2 = buf[22], b3 = buf[23], b4 = buf[24];
+        const width = 1 + (((b2 & 0x3f) << 8) | b1);
+        const height = 1 + (((b4 & 0x0f) << 10) | (b3 << 2) | ((b2 & 0xc0) >> 6));
+        if (width > 0 && height > 0) return { width, height, mimeType: 'image/webp' };
+      }
+    }
+
+    // JPEG: FF D8 ... SOF0/SOF1/SOF2/etc.
+    if (buf[0] === 0xff && buf[1] === 0xd8) {
+      let offset = 2;
+      while (offset + 8 < bytesRead) {
+        if (buf[offset] !== 0xff) break;
+        const marker = buf[offset + 1];
+        if (marker === 0xd9 || marker === 0xda) break;
+        if (
+          (marker >= 0xc0 && marker <= 0xc3) ||
+          (marker >= 0xc5 && marker <= 0xc7) ||
+          (marker >= 0xc9 && marker <= 0xcb) ||
+          (marker >= 0xcd && marker <= 0xcf)
+        ) {
+          const height = buf.readUInt16BE(offset + 5);
+          const width = buf.readUInt16BE(offset + 7);
+          if (width > 0 && height > 0) return { width, height, mimeType: 'image/jpeg' };
+          break;
+        }
+        const segLen = buf.readUInt16BE(offset + 2);
+        if (segLen < 2) break;
+        offset += 2 + segLen;
+      }
+    }
+  } catch {}
+  return null;
+}
+
+function computeRelatedBlogPosts(
+  post: Record<string, any>,
+  candidates: Array<Record<string, any>>
+): Array<{ slug: string; title: string; category?: string }> {
+  if (!Array.isArray(candidates) || candidates.length === 0) return [];
+  const curSlug = String(post.slug || '').toLowerCase().trim();
+  const curTokens = new Set(
+    `${post.slug || ''} ${post.title || ''} ${Array.isArray(post.tags) ? post.tags.join(' ') : ''}`
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .split(/[^a-z0-9]+/)
+      .filter((w) => w.length >= 3 && !['mon', 'ngon', 'lam', 'cho', 'voi', 'cac', 'cach', 'nha', 'gia', 'dinh'].includes(w))
+  );
+  return candidates
+    .filter((cand) => {
+      const cs = String(cand?.slug || '').toLowerCase().trim();
+      return Boolean(cs && cs !== curSlug && !cand.noIndex && cand.title);
+    })
+    .map((cand) => {
+      const candText = `${cand.slug || ''} ${cand.title || ''}`
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+      let score = cand.category && post.category && cand.category === post.category ? 2 : 0;
+      for (const tok of curTokens) {
+        if (candText.includes(tok)) score += 3;
+      }
+      return { cand, score };
+    })
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 6)
+    .map((x) => ({
+      slug: String(x.cand.slug),
+      title: String(x.cand.title),
+      category: x.cand.category ? String(x.cand.category) : undefined,
+    }));
+}
+
+function injectPostSeo(
+  baseHtml: string,
+  post: Record<string, any>,
+  relatedPosts?: Array<{ slug: string; title: string; category?: string }>
+): string {
   const canonicalPath = `/${post.slug}`;
   const canonicalUrl = `https://angigio.com${canonicalPath}`;
-  const effectiveTitle = (post.seoTitle && post.seoTitle.trim()) || `${post.title} | Blog Ẩm Thực Hôm Nay Ăn Gì`;
+  const effectiveTitle = formatBlogSeoTitle(post);
   const effectiveDesc = (post.seoDescription && post.seoDescription.trim()) || post.excerpt || '';
   const tagsList: string[] = Array.isArray(post.tags) ? [...post.tags] : [];
   if (post.focusKeyword && !tagsList.some((t) => t.toLowerCase() === String(post.focusKeyword).toLowerCase())) {
@@ -1001,9 +1207,15 @@ function injectPostSeo(baseHtml: string, post: Record<string, any>): string {
   const safeKeywords = escapeXml(effectiveKeywords);
   const safeImageAlt = escapeXml(post.title || effectiveTitle);
 
-  const publishedTime = post.updatedAt || '2026-09-28T08:00:00+07:00';
-  const modifiedTime = post.updatedAt || '2026-09-30T00:00:00+07:00';
+  const publishedTime = parseBlogPublishedIso(post.publishDate, post.updatedAt);
+  const modifiedTime = resolveBlogModifiedIso(publishedTime, post.updatedAt);
   const cleanArtTitle = String(post.title || effectiveTitle).replace(/\s*\|\s*(?:Hôm Nay Ăn Gì|Ăn Gì Giờ|Blog.*)$/i, '').trim();
+
+  const localImgMeta = resolveLocalImageMeta(rawImage);
+  const lowerImg = fullImageUrl.toLowerCase();
+  const inferredImgType =
+    localImgMeta?.mimeType ||
+    (lowerImg.endsWith('.png') ? 'image/png' : lowerImg.endsWith('.webp') ? 'image/webp' : 'image/jpeg');
 
   const plainBodyWords = String(post.htmlContent || post.content || '')
     .replace(/<[^>]+>/g, ' ')
@@ -1036,6 +1248,16 @@ function injectPostSeo(baseHtml: string, post: Record<string, any>): string {
         .map((t) => `\n    <meta property="article:tag" content="${escapeXml(t)}" />`)
         .join('')}`
     );
+
+  if (localImgMeta) {
+    html = html
+      .replace(/<meta\s+property="og:image:type"\s+content=".*?"\s*\/?>/i, `<meta property="og:image:type" content="${inferredImgType}" />`)
+      .replace(/<meta\s+property="og:image:width"\s+content=".*?"\s*\/?>/i, `<meta property="og:image:width" content="${localImgMeta.width}" />`)
+      .replace(/<meta\s+property="og:image:height"\s+content=".*?"\s*\/?>/i, `<meta property="og:image:height" content="${localImgMeta.height}" />`);
+  } else {
+    html = html
+      .replace(/\s*<meta\s+property="og:image:(?:type|width|height)"\s+content=".*?"\s*\/?>/gi, '');
+  }
 
   if (post.noIndex) {
     html = html
@@ -1138,7 +1360,7 @@ function injectPostSeo(baseHtml: string, post: Record<string, any>): string {
   );
 
   // Full WordPress-grade semantic article HTML (<h1>, <h2>, <h3>, <p>, <ul>, <ol>, <blockquote>, <table>, <img>, <a>)
-  const fullSemanticArticleHtml = buildFullArticleSsrHtml(post, fullImageUrl);
+  const fullSemanticArticleHtml = buildFullArticleSsrHtml(post, fullImageUrl, relatedPosts);
   if (html.includes('<div id="root">')) {
     html = html.replace(/<div id="root">[\s\S]*?<\/div>/, `<div id="root">\n      ${fullSemanticArticleHtml}\n    </div>`);
   }
@@ -2150,6 +2372,7 @@ export default async function handler(req: any, res: any) {
   const slug = normalizedRoute.replace(/^\//, '').trim();
 
   if (slug) {
+    let localPostsList: Array<Record<string, any>> = [];
     let localMatched: Record<string, any> | null = null;
     const localCandidates = [
       path.join(process.cwd(), 'dist', 'custom_blog_posts.json'),
@@ -2160,6 +2383,7 @@ export default async function handler(req: any, res: any) {
         if (fs.existsSync(lp)) {
           const arr = JSON.parse(fs.readFileSync(lp, 'utf-8'));
           if (Array.isArray(arr)) {
+            localPostsList = arr;
             localMatched =
               arr.find(
                 (p: any) =>
@@ -2183,6 +2407,14 @@ export default async function handler(req: any, res: any) {
       const localTime = localMatched.updatedAt ? new Date(localMatched.updatedAt).getTime() : 0;
       if (localRev > cloudRev || (localRev === cloudRev && localTime > cloudTime)) {
         resolvedPost = localMatched;
+      } else {
+        resolvedPost = {
+          ...lookup.post,
+          seoTitle: lookup.post.seoTitle?.trim() || localMatched.seoTitle,
+          seoDescription: lookup.post.seoDescription?.trim() || localMatched.seoDescription,
+          focusKeyword: lookup.post.focusKeyword?.trim() || localMatched.focusKeyword,
+          faqs: Array.isArray(lookup.post.faqs) && lookup.post.faqs.length > 0 ? lookup.post.faqs : localMatched.faqs,
+        };
       }
     }
 
@@ -2193,7 +2425,12 @@ export default async function handler(req: any, res: any) {
         res.setHeader('Cache-Control', 'public, s-maxage=1800, stale-while-revalidate=86400');
         return res.status(301).end();
       }
-      const seoHtml = injectPostSeo(baseHtml, resolvedPost);
+      const candidatePool =
+        _warmManifestCache?.data?.posts && _warmManifestCache.data.posts.length > 0
+          ? [..._warmManifestCache.data.posts, ...localPostsList]
+          : localPostsList;
+      const relatedPosts = computeRelatedBlogPosts(resolvedPost, candidatePool);
+      const seoHtml = injectPostSeo(baseHtml, resolvedPost, relatedPosts);
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
       res.setHeader('Cache-Control', 'public, s-maxage=1800, stale-while-revalidate=86400');
       return res.status(200).send(seoHtml);

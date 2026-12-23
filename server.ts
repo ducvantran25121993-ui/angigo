@@ -14,6 +14,7 @@ import { getRecipeSlug, getRecipePath, getRecipeArticleTitle, formatRecipeSeoTit
 import { REGIONAL_CUISINES } from "./src/data/regionalCuisine";
 import { getDishImageByName } from "./src/utils/dishImageCatalog";
 import { buildFullArticleSsrHtml } from "./src/utils/ssrArticleHtml";
+import { formatBlogSeoTitle, parseBlogPublishedIso, resolveBlogModifiedIso } from "./src/utils/seoHelpers";
 import {
   buildAiAdvisorSsrHtml,
   buildAiAdvisorSchemaJsonLd,
@@ -1805,11 +1806,21 @@ function normalizePostInternalLinks(post: any): any {
       .replace(/href="(\/blog)?\/(cach-nau-long-nuong(-sa-te)?|cach-lam-long-nuong(-sa-te-(cay-gion-ben-moi|gion-cay-than-hoa-chuan-vi|cay-gion-rum-than-hoa-thom-lung-moi-nhau))?|long-nuong(-sa-te)?)"/gi, 'href="/cach-lam-long-nuong-sa-te"');
 
   const next = { ...post };
+  const cleanHtmlHeadings = (html: string) =>
+    html
+      .replace(
+        /<h([1-6])\b[^>]*>(?:\s|&nbsp;|&#160;|<p\b[^>]*>(?:\s|&nbsp;|&#160;|<br\s*\/?>)*<\/p>|<div\b[^>]*>(?:\s|&nbsp;|&#160;|<br\s*\/?>)*<\/div>|<span\b[^>]*>(?:\s|&nbsp;|&#160;|<br\s*\/?>)*<\/span>|<br\s*\/?>)*<\/h\1>/gi,
+        ''
+      )
+      .replace(/<h1(\b[^>]*)>/gi, '<h2$1>')
+      .replace(/<\/h1>/gi, '</h2>');
   if (typeof next.content === "string") next.content = rewriteText(next.content);
   if (typeof next.htmlContent === "string") {
-    next.htmlContent = rewriteText(next.htmlContent).replace(
-      /<blockquote(?:\s+style="[^"]*")?(?:\s+class="[^"]*")?[^>]*>/gi,
-      '<blockquote class="border-l-4 border-orange-500 bg-orange-50/80 px-4 py-3 my-4 italic text-stone-700 rounded-r-xl shadow-2xs">'
+    next.htmlContent = cleanHtmlHeadings(
+      rewriteText(next.htmlContent).replace(
+        /<blockquote(?:\s+style="[^"]*")?(?:\s+class="[^"]*")?[^>]*>/gi,
+        '<blockquote class="border-l-4 border-orange-500 bg-orange-50/80 px-4 py-3 my-4 italic text-stone-700 rounded-r-xl shadow-2xs">'
+      )
     );
   }
   return next;
@@ -1870,7 +1881,14 @@ function mapServerFirestorePostDoc(id: string, data: any): any {
     excerpt: data.excerpt || "",
     content: data.content || "",
     htmlContent: data.htmlContent
-      ? String(data.htmlContent).replace(/<blockquote(?:\s+style="[^"]*")?(?:\s+class="[^"]*")?[^>]*>/gi, '<blockquote class="border-l-4 border-orange-500 bg-orange-50/80 px-4 py-3 my-4 italic text-stone-700 rounded-r-xl shadow-2xs">')
+      ? String(data.htmlContent)
+          .replace(
+            /<h([1-6])\b[^>]*>(?:\s|&nbsp;|&#160;|<p\b[^>]*>(?:\s|&nbsp;|&#160;|<br\s*\/?>)*<\/p>|<div\b[^>]*>(?:\s|&nbsp;|&#160;|<br\s*\/?>)*<\/div>|<span\b[^>]*>(?:\s|&nbsp;|&#160;|<br\s*\/?>)*<\/span>|<br\s*\/?>)*<\/h\1>/gi,
+            ''
+          )
+          .replace(/<h1(\b[^>]*)>/gi, '<h2$1>')
+          .replace(/<\/h1>/gi, '</h2>')
+          .replace(/<blockquote(?:\s+style="[^"]*")?(?:\s+class="[^"]*")?[^>]*>/gi, '<blockquote class="border-l-4 border-orange-500 bg-orange-50/80 px-4 py-3 my-4 italic text-stone-700 rounded-r-xl shadow-2xs">')
       : undefined,
     coverImage: data.coverImage || "/images/an-gi-cho-do-ngan.jpg",
     category: data.category || "Gợi Ý Thực Đơn",
@@ -2446,7 +2464,7 @@ function injectSeoMeta(html: string, requestedPath: string, overrideCustomPost?:
   let meta = customMatch
     ? {
         path: `/${customMatch.slug}`,
-        title: customMatch.seoTitle?.trim() || `${customMatch.title} | Blog Ẩm Thực Hôm Nay Ăn Gì`,
+        title: formatBlogSeoTitle(customMatch),
         description: customMatch.seoDescription?.trim() || customMatch.excerpt,
         keywords: Array.isArray(customMatch.tags) ? customMatch.tags.join(', ') : (customMatch.tags || ''),
         image: customMatch.coverImage || "https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1200&auto=format&fit=crop&q=80",
@@ -2524,7 +2542,7 @@ function injectSeoMeta(html: string, requestedPath: string, overrideCustomPost?:
       .join(" ");
     meta = {
       path: cleanPath,
-      title: slugTitle ? `${slugTitle} | Blog Ẩm Thực Hôm Nay Ăn Gì` : `Blog Ẩm Thực Hôm Nay Ăn Gì`,
+      title: slugTitle ? formatBlogSeoTitle({ title: slugTitle }) : `Blog Ẩm Thực | Hôm Nay Ăn Gì`,
       description: "Khám phá cẩm nang nấu ăn chuẩn vị, bí quyết làm bếp và mẹo vặt ẩm thực gia đình trên Hôm Nay Ăn Gì.",
       keywords: "hôm nay ăn gì, blog ẩm thực, cẩm nang nấu ăn, mẹo nhà bếp, công thức món ngon",
       image: "https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1200&auto=format&fit=crop&q=80",
@@ -2620,12 +2638,23 @@ function injectSeoMeta(html: string, requestedPath: string, overrideCustomPost?:
     );
   }
 
+  const resolvedBlogForMeta =
+    !isRecipeRoute && meta.isArticle
+      ? (customMatch || INITIAL_BLOG_POSTS.find((p) => p.slug === slug || (p.id && p.id === slug)))
+      : undefined;
+
   if (isRecipeRoute || meta.isArticle) {
-    const publishedTime = '2026-09-28T08:00:00+07:00';
-    const modifiedTime = '2026-09-30T00:00:00+07:00';
+    const publishedTime = isRecipeRoute
+      ? '2026-09-28T08:00:00+07:00'
+      : parseBlogPublishedIso(resolvedBlogForMeta?.publishDate, resolvedBlogForMeta?.updatedAt);
+    const modifiedTime = isRecipeRoute
+      ? '2026-09-30T00:00:00+07:00'
+      : resolveBlogModifiedIso(publishedTime, resolvedBlogForMeta?.updatedAt, (meta as any).lastmod);
+    const authorMeta = resolvedBlogForMeta?.author?.name || "Hôm Nay Ăn Gì";
+    const sectionMeta = resolvedBlogForMeta?.category || "Bí quyết ẩm thực";
     updatedHtml = updatedHtml.replace(
       /<meta\s+property="og:type"\s+content=".*?"\s*\/?>/i,
-      `<meta property="og:type" content="article" />\n    <meta property="article:published_time" content="${publishedTime}" />\n    <meta property="article:modified_time" content="${modifiedTime}" />\n    <meta property="article:author" content="Hôm Nay Ăn Gì" />\n    <meta property="article:section" content="Bí quyết ẩm thực" />`
+      `<meta property="og:type" content="article" />\n    <meta property="article:published_time" content="${escapeXml(publishedTime)}" />\n    <meta property="article:modified_time" content="${escapeXml(modifiedTime)}" />\n    <meta property="article:author" content="${escapeXml(authorMeta)}" />\n    <meta property="article:section" content="${escapeXml(sectionMeta)}" />`
     );
 
     let targetDish: any = undefined;
@@ -2817,69 +2846,102 @@ function injectSeoMeta(html: string, requestedPath: string, overrideCustomPost?:
       );
     } else {
       const fullArtImage = meta.image?.startsWith("http") ? meta.image : `https://angigio.com${meta.image || '/images/default-dish.jpg'}`;
-      const cleanArtTitle = meta.title.replace(/\s*\|\s*(?:Hôm Nay Ăn Gì|Ăn Gì Giờ|Blog.*)$/i, '').trim();
+      const cleanArtTitle = (resolvedBlogForMeta?.title || meta.title)
+        .replace(/\s*\|\s*(?:Hôm Nay Ăn Gì|Ăn Gì Giờ|Blog.*)$/i, '')
+        .trim();
+      const plainBodyWords = resolvedBlogForMeta
+        ? String(resolvedBlogForMeta.htmlContent || resolvedBlogForMeta.content || '')
+            .replace(/<[^>]+>/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim()
+            .split(/\s+/)
+            .filter(Boolean).length
+        : 0;
+
+      const graphNodes: Record<string, any>[] = [
+        {
+          "@type": "BlogPosting",
+          "@id": `${canonicalUrl}#article`,
+          "isPartOf": {
+            "@type": "WebSite",
+            "@id": "https://angigio.com/#website",
+            "name": "Hôm Nay Ăn Gì",
+            "url": "https://angigio.com/"
+          },
+          "inLanguage": "vi-VN",
+          "headline": cleanArtTitle,
+          "description": meta.description,
+          "image": [fullArtImage],
+          "datePublished": publishedTime,
+          "dateModified": modifiedTime,
+          ...(plainBodyWords > 0 ? { "wordCount": plainBodyWords } : {}),
+          ...(meta.keywords ? { "keywords": meta.keywords } : {}),
+          "articleSection": sectionMeta,
+          "author": {
+            "@type": "Person",
+            "name": resolvedBlogForMeta?.author?.name || "Bếp Trưởng Hôm Nay Ăn Gì",
+            "jobTitle": resolvedBlogForMeta?.author?.role || "Chuyên gia ẩm thực"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Hôm Nay Ăn Gì",
+            "url": "https://angigio.com/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://angigio.com/logo.png"
+            }
+          },
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": canonicalUrl
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": `${canonicalUrl}#breadcrumb`,
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Trang chủ",
+              "item": "https://angigio.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blog Ẩm Thực",
+              "item": "https://angigio.com/blog"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": cleanArtTitle,
+              "item": canonicalUrl
+            }
+          ]
+        }
+      ];
+
+      if (Array.isArray(resolvedBlogForMeta?.faqs) && resolvedBlogForMeta.faqs.length > 0) {
+        graphNodes.push({
+          "@type": "FAQPage",
+          "@id": `${canonicalUrl}#faq`,
+          "mainEntity": resolvedBlogForMeta.faqs
+            .filter((f: any) => f && f.question && f.answer)
+            .map((f: any) => ({
+              "@type": "Question",
+              "name": String(f.question),
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": String(f.answer)
+              }
+            }))
+        });
+      }
 
       const articleSchema = {
         "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "BlogPosting",
-            "@id": `${canonicalUrl}#article`,
-            "isPartOf": {
-              "@type": "WebSite",
-              "@id": "https://angigio.com/#website",
-              "name": "Hôm Nay Ăn Gì",
-              "url": "https://angigio.com/"
-            },
-            "headline": cleanArtTitle,
-            "description": meta.description,
-            "image": [fullArtImage],
-            "datePublished": publishedTime,
-            "dateModified": modifiedTime,
-            "author": {
-              "@type": "Person",
-              "name": "Bếp Trưởng Hôm Nay Ăn Gì",
-              "jobTitle": "Chuyên gia ẩm thực"
-            },
-            "publisher": {
-              "@type": "Organization",
-              "name": "Hôm Nay Ăn Gì",
-              "url": "https://angigio.com/",
-              "logo": {
-                "@type": "ImageObject",
-                "url": "https://angigio.com/logo.png"
-              }
-            },
-            "mainEntityOfPage": {
-              "@type": "WebPage",
-              "@id": canonicalUrl
-            }
-          },
-          {
-            "@type": "BreadcrumbList",
-            "@id": `${canonicalUrl}#breadcrumb`,
-            "itemListElement": [
-              {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Trang chủ",
-                "item": "https://angigio.com/"
-              },
-              {
-                "@type": "ListItem",
-                "position": 2,
-                "name": "Blog Ẩm Thực",
-                "item": "https://angigio.com/blog"
-              },
-              {
-                "@type": "ListItem",
-                "position": 3,
-                "name": cleanArtTitle,
-                "item": canonicalUrl
-              }
-            ]
-          }
-        ]
+        "@graph": graphNodes
       };
 
       updatedHtml = updatedHtml.replace(
@@ -3104,7 +3166,29 @@ function injectSeoMeta(html: string, requestedPath: string, overrideCustomPost?:
       const bp = customMatch || INITIAL_BLOG_POSTS.find(p => p.slug === slug || (p.id && p.id === slug));
       if (bp) {
         if (bp.title) pageH1 = bp.title;
-        fullArticleHtmlWrapper = buildFullArticleSsrHtml(bp);
+        const curTokens = new Set(
+          `${bp.slug || ''} ${bp.title || ''} ${(Array.isArray(bp.tags) ? bp.tags.join(' ') : '')}`
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .split(/[^a-z0-9]+/)
+            .filter((w) => w.length >= 3 && !['mon', 'ngon', 'lam', 'cho', 'voi', 'cac', 'cach', 'nha', 'gia', 'dinh'].includes(w))
+        );
+        const activeList = getActiveMergedBlogPosts();
+        const relatedCandidates = activeList
+          .filter((cand) => cand.slug && cand.slug !== slug)
+          .map((cand) => {
+            const candText = `${cand.slug} ${cand.title}`.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            let score = cand.category && bp.category && cand.category === bp.category ? 2 : 0;
+            for (const tok of curTokens) {
+              if (candText.includes(tok)) score += 3;
+            }
+            return { cand, score };
+          })
+          .sort((a, b) => b.score - a.score)
+          .slice(0, 6)
+          .map((x) => ({ slug: x.cand.slug, title: x.cand.title, category: x.cand.category }));
+        fullArticleHtmlWrapper = buildFullArticleSsrHtml(bp, relatedCandidates);
       }
     }
   }

@@ -15,6 +15,7 @@ import {
 } from '../src/data/recipeSlugs';
 import { REGIONAL_CUISINES } from '../src/data/regionalCuisine';
 import { buildFullArticleSsrHtml } from '../src/utils/ssrArticleHtml';
+import { formatBlogSeoTitle, parseBlogPublishedIso, resolveBlogModifiedIso } from '../src/utils/seoHelpers';
 import {
   buildAiAdvisorSsrHtml,
   buildAiAdvisorSchemaJsonLd,
@@ -281,24 +282,24 @@ function injectMeta(
   }
 
   if (meta.isArticle) {
-    const publishedTime = '2026-09-28T08:00:00+07:00';
-    const rawModifiedTime = matchedCustomPost?.updatedAt
-      ? String(matchedCustomPost.updatedAt)
-      : meta.lastmod
-        ? `${meta.lastmod}T09:00:00+07:00`
-        : '2026-09-30T00:00:00+07:00';
-    const modifiedTime =
-      new Date(rawModifiedTime).getTime() < new Date(publishedTime).getTime()
-        ? publishedTime
-        : rawModifiedTime;
-    const articleSection = matchedCustomPost?.category || 'Bí quyết ẩm thực';
-    const authorName = matchedCustomPost?.author?.name || 'Hôm Nay Ăn Gì';
+    const isRecipeRoute = (meta.path.startsWith('/cach-nau-') || meta.path.startsWith('/cach-lam-')) && meta.path !== '/cach-nau-mon-ngon';
+    const blogLookupSlug = meta.path.replace(/^\//, '').replace(/^blog\//, '').toLowerCase().trim();
+    const resolvedBlogPost = !isRecipeRoute
+      ? (matchedCustomPost || INITIAL_BLOG_POSTS.find(p => p.slug === blogLookupSlug || (p.id && p.id === blogLookupSlug)))
+      : undefined;
+
+    const publishedTime = isRecipeRoute
+      ? '2026-09-28T08:00:00+07:00'
+      : parseBlogPublishedIso(resolvedBlogPost?.publishDate, resolvedBlogPost?.updatedAt);
+    const modifiedTime = isRecipeRoute
+      ? '2026-09-30T00:00:00+07:00'
+      : resolveBlogModifiedIso(publishedTime, resolvedBlogPost?.updatedAt, meta.lastmod);
+    const articleSection = resolvedBlogPost?.category || 'Bí quyết ẩm thực';
+    const authorName = resolvedBlogPost?.author?.name || 'Hôm Nay Ăn Gì';
     updatedHtml = updatedHtml.replace(
       /<meta\s+property="og:type"\s+content=".*?"\s*\/?>/i,
       `<meta property="og:type" content="article" />\n    <meta property="article:published_time" content="${escapeXml(publishedTime)}" />\n    <meta property="article:modified_time" content="${escapeXml(modifiedTime)}" />\n    <meta property="article:author" content="${escapeXml(authorName)}" />\n    <meta property="article:section" content="${escapeXml(articleSection)}" />`
     );
-
-    const isRecipeRoute = (meta.path.startsWith('/cach-nau-') || meta.path.startsWith('/cach-lam-')) && meta.path !== '/cach-nau-mon-ngon';
     let targetDish: any = undefined;
     if (isRecipeRoute) {
       targetDish = INITIAL_DISHES.find(d => `/${getRecipeSlug(d)}` === meta.path || meta.path === `/${d.id}`);
@@ -1072,7 +1073,7 @@ async function generateStaticHtmlPages() {
           if (!routes[routeKey] && !p.noIndex) {
             routes[routeKey] = {
               path: routeKey,
-              title: p.seoTitle?.trim() || `${p.title} | Blog Ẩm Thực Hôm Nay Ăn Gì`,
+              title: formatBlogSeoTitle(p),
               description: p.seoDescription?.trim() || p.excerpt || '',
               keywords: Array.isArray(p.tags) ? p.tags.join(', ') : String(p.tags || ''),
               image: p.coverImage || 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1200&auto=format&fit=crop&q=80',

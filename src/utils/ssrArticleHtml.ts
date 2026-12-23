@@ -166,8 +166,12 @@ export function sanitizeHtmlFragment(rawHtml: string, fallbackAlt: string): stri
     .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, '<img src="$2" alt="$1" />')
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>');
 
-  // Demote any <h1> in body to <h2> so page preserves a single semantic <h1>
+  // Strip empty heading tags (e.g. <h1><p></p></h1>) and demote remaining <h1> in body to <h2>
   work = work
+    .replace(
+      /<h([1-6])\b[^>]*>(?:\s|&nbsp;|&#160;|<p\b[^>]*>(?:\s|&nbsp;|&#160;|<br\s*\/?>)*<\/p>|<div\b[^>]*>(?:\s|&nbsp;|&#160;|<br\s*\/?>)*<\/div>|<span\b[^>]*>(?:\s|&nbsp;|&#160;|<br\s*\/?>)*<\/span>|<br\s*\/?>)*<\/h\1>/gi,
+      ''
+    )
     .replace(/<h1(\b[^>]*)>/gi, '<h2$1>')
     .replace(/<\/h1>/gi, '</h2>');
 

@@ -1,5 +1,21 @@
 import { KNOWN_BLOG_SLUGS } from './blogSlugs';
 import {
+  BlogCategoryName,
+  BLOG_CATEGORY_CONFIGS,
+  resolveEffectiveBlogCategory,
+} from './blogCategories';
+export type { BlogCategoryName };
+export {
+  BLOG_CATEGORY_CONFIGS,
+  BLOG_CATEGORY_BY_SLUG,
+  BLOG_CATEGORY_BY_NAME,
+  BLOG_CATEGORY_SLUGS,
+  getBlogCategoryBySlug,
+  getBlogCategoryByName,
+  getBlogCategoryPath,
+  resolveEffectiveBlogCategory,
+} from './blogCategories';
+import {
   LOCAL_STORAGE_DELETED_POSTS,
   getDeletedPostSlugs,
   recordDeletedPostSlugLocal,
@@ -25,7 +41,8 @@ export interface BlogPost {
   title: string;
   excerpt: string;
   coverImage: string;
-  category: 'Mẹo Nhà Bếp' | 'Văn Hóa Ẩm Thực' | 'Bí Quyết Nấu Ăn' | 'Dinh Dưỡng & Sức Khỏe' | 'Gợi Ý Thực Đơn';
+  category: BlogCategoryName;
+  categoryExplicit?: boolean;
   tags: string[];
   author: BlogAuthor;
   publishDate: string;
@@ -155,11 +172,7 @@ export function getPostReviewsData(title?: string, slug?: string) {
 
 export const BLOG_CATEGORIES = [
   'Tất Cả',
-  'Mẹo Nhà Bếp',
-  'Bí Quyết Nấu Ăn',
-  'Văn Hóa Ẩm Thực',
-  'Dinh Dưỡng & Sức Khỏe',
-  'Gợi Ý Thực Đơn',
+  ...BLOG_CATEGORY_CONFIGS.map((c) => c.name),
 ] as const;
 
 export const BLOG_SLUG_ALIASES: Record<string, string> = {
@@ -843,7 +856,13 @@ export function normalizeBlogPost(raw: any): BlogPost {
     raw.coverImage ||
       'https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1200&auto=format&fit=crop&q=80'
   );
-  const category = (raw.category || 'Bí Quyết Nấu Ăn') as BlogPost['category'];
+  const category = resolveEffectiveBlogCategory({
+    slug,
+    id,
+    title,
+    category: raw.category,
+    categoryExplicit: Boolean(raw.categoryExplicit),
+  });
 
   let tags: string[] = ['Ẩm Thực', 'Món Ngon'];
   if (Array.isArray(raw.tags)) {
@@ -901,6 +920,7 @@ export function normalizeBlogPost(raw: any): BlogPost {
     excerpt,
     coverImage,
     category,
+    categoryExplicit: Boolean(raw.categoryExplicit),
     tags,
     author,
     publishDate: String(raw.publishDate || '01/10/2026'),

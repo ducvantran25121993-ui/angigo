@@ -5,6 +5,7 @@ import { REGIONAL_CUISINES } from './regionalCuisine';
 import { getDishRecipe } from './recipes';
 import { getRecipeSlug, getRecipeArticleTitle, formatRecipeSeoTitle, RECIPE_SLUG_ALIASES } from './recipeSlugs';
 import { INITIAL_BLOG_POSTS, BLOG_SLUG_ALIASES } from './blogPosts';
+import { BLOG_CATEGORY_CONFIGS, resolveEffectiveBlogCategory } from './blogCategories';
 import { formatBlogSeoTitle } from '../utils/seoHelpers';
 
 export interface RouteSeoMeta {
@@ -204,6 +205,23 @@ export const BASE_SEO_ROUTES: Record<string, RouteSeoMeta> = {
     changefreq: 'daily',
     lastmod: '2026-12-17',
   },
+  ...Object.fromEntries(
+    BLOG_CATEGORY_CONFIGS.map((cat) => [
+      cat.path,
+      {
+        path: cat.path,
+        title: cat.seoTitle,
+        h1: cat.h1,
+        description: cat.seoDescription,
+        keywords: cat.keywords,
+        image: 'https://angigio.com/og-blog.jpg',
+        imageAlt: `${cat.name} - Blog Ẩm Thực Hôm Nay Ăn Gì`,
+        priority: 0.85,
+        changefreq: 'daily' as const,
+        lastmod: '2026-12-23',
+      },
+    ])
+  ),
   '/quan-ngon': {
     path: '/quan-ngon',
     title: 'Top Quán Ngon Gần Bạn - Quán Ăn Ngon 3 Miền | Ăn Gì Giờ',
@@ -479,6 +497,22 @@ export function getAllSeoRoutes(): Record<string, RouteSeoMeta> {
 
   const allMergedPosts = Array.from(blogPostMap.values());
 
+  // Set noIndex dynamically on empty category hubs so zero-post hubs never enter sitemap.xml
+  const categoryPostCounts = new Map<string, number>();
+  for (const post of allMergedPosts) {
+    if (post.noIndex) continue;
+    const catName = resolveEffectiveBlogCategory(post);
+    categoryPostCounts.set(catName, (categoryPostCounts.get(catName) || 0) + 1);
+  }
+  for (const cat of BLOG_CATEGORY_CONFIGS) {
+    if (routes[cat.path]) {
+      routes[cat.path] = {
+        ...routes[cat.path],
+        noIndex: (categoryPostCounts.get(cat.name) || 0) === 0,
+      };
+    }
+  }
+
   for (const post of allMergedPosts) {
     const postPath = `/${post.slug}`;
     const rawTags = Array.isArray(post.tags) ? post.tags.join(', ') : (post.tags || '');
@@ -496,13 +530,15 @@ export function getAllSeoRoutes(): Record<string, RouteSeoMeta> {
       canonicalPath: postPath,
     };
     routes[postPath] = postMeta;
-    // Also support /blog/:slug as alias pointing to canonical postPath
-    routes[`/blog/${post.slug}`] = {
-      ...postMeta,
-      path: `/blog/${post.slug}`,
-      canonicalPath: postPath,
-      isAlias: true,
-    };
+    // Also support /blog/:slug as alias pointing to canonical postPath (never overwrite category hubs)
+    if (!routes[`/blog/${post.slug}`]) {
+      routes[`/blog/${post.slug}`] = {
+        ...postMeta,
+        path: `/blog/${post.slug}`,
+        canonicalPath: postPath,
+        isAlias: true,
+      };
+    }
   }
 
   // 5. Blog slug aliases pointing to canonical postPath (never overwrite active canonical post routes)

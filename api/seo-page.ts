@@ -12,6 +12,184 @@ let cachedBaseHtml: string | null = null;
 let cachedBlogBaseHtml: string | null = null;
 let cachedRedirectAliases: Record<string, string> | null = null;
 
+interface SeoBlogCategoryCfg {
+  name: string;
+  slug: string;
+  path: string;
+  seoTitle: string;
+  h1: string;
+  seoDescription: string;
+  keywords: string;
+  intro: string;
+}
+
+const BLOG_CATEGORY_CONFIGS: readonly SeoBlogCategoryCfg[] = [
+  {
+    name: 'Quán Cafe',
+    slug: 'quan-cafe',
+    path: '/blog/quan-cafe',
+    seoTitle: 'Quán Cafe Đẹp & View Chill TP.HCM | Ăn Gì Giờ',
+    h1: 'Quán Cafe Đẹp, View Chill & Góc Làm Việc Đáng Thử',
+    seoDescription:
+      'Tổng hợp review quán cafe đẹp, view chill, sân vườn và góc làm việc yên tĩnh theo từng quận tại TP.HCM, kèm địa chỉ, giờ mở cửa và giá tham khảo.',
+    keywords:
+      'quán cafe đẹp, quán cafe chill, review quán cafe sài gòn, quán cafe sân vườn, quán cafe làm việc yên tĩnh, hôm nay ăn gì',
+    intro:
+      'Tuyển tập đánh giá các quán cafe đẹp, view chill, không gian sân vườn xanh mát và quán cà phê làm việc yên tĩnh khắp các quận TP.HCM kèm địa chỉ, giờ mở cửa và giá tham khảo.',
+  },
+  {
+    name: 'Quán Ăn',
+    slug: 'quan-an',
+    path: '/blog/quan-an',
+    seoTitle: 'Quán Ăn Ngon Đáng Thử & Review Thực Tế | Ăn Gì Giờ',
+    h1: 'Review Quán Ăn Ngon, Địa Chỉ Ăn Uống Đáng Trải Nghiệm',
+    seoDescription:
+      'Khám phá các quán ăn ngon, quán ăn gia đình và địa chỉ ăn uống chuẩn vị được đánh giá chi tiết theo khu vực, kèm giá tham khảo và gợi ý món đặc sắc.',
+    keywords: 'quán ăn ngon, review quán ăn, địa chỉ ăn uống ngon, quán ăn gia đình, quán ngon sài gòn, hôm nay ăn gì',
+    intro:
+      'Tổng hợp địa chỉ quán ăn ngon từ bình dân đến quán ăn gia đình ấm cúng, đánh giá thực tế món đặc sắc, không gian và mức giá tham khảo.',
+  },
+  {
+    name: 'Quán Nhậu',
+    slug: 'quan-nhau',
+    path: '/blog/quan-nhau',
+    seoTitle: 'Quán Nhậu Ngon, Mồi Bén & Chill Hội Bạn | Ăn Gì Giờ',
+    h1: 'Quán Nhậu Ngon, Mồi Bén & Không Gian Tụ Họp Đáng Ghé',
+    seoDescription:
+      'Gợi ý các quán nhậu ngon, quán nướng lẩu vỉa hè đến sân vườn thoáng mát cho hội bạn tụ họp, kèm thực đơn mồi bén, giá tham khảo và giờ mở cửa.',
+    keywords: 'quán nhậu ngon, review quán nhậu, quán nhậu chill, mồi nhậu ngon, quán nhậu bình dân, quán nướng lẩu',
+    intro:
+      'Danh sách quán nhậu ngon, mồi bén, không gian vỉa hè bình dân đến sân vườn thoáng mát phù hợp tụ họp bạn bè và đồng nghiệp cuối tuần.',
+  },
+  {
+    name: 'Gợi Ý Thực Đơn',
+    slug: 'goi-y-thuc-don',
+    path: '/blog/goi-y-thuc-don',
+    seoTitle: 'Gợi Ý Thực Đơn & Mâm Cơm Hàng Ngày | Ăn Gì Giờ',
+    h1: 'Gợi Ý Thực Đơn Hàng Ngày & Mâm Cơm Gia Đình Đủ Chất',
+    seoDescription:
+      'Tổng hợp gợi ý thực đơn ăn trưa, bữa tối, mâm cơm gia đình tiết kiệm và thực đơn cuối tuần đa dạng giúp bạn hết băn khoăn hôm nay ăn gì.',
+    keywords: 'gợi ý thực đơn, hôm nay ăn gì, mâm cơm gia đình, thực đơn hàng ngày, bữa cơm ngon tiết kiệm',
+    intro:
+      'Giải quyết nhanh câu hỏi hôm nay ăn gì với hàng loạt gợi ý thực đơn trưa, tối, mâm cơm 4 người đủ dinh dưỡng và bữa ăn tiết kiệm dễ làm mỗi ngày.',
+  },
+  {
+    name: 'Bí Quyết Nấu Ăn',
+    slug: 'bi-quyet-nau-an',
+    path: '/blog/bi-quyet-nau-an',
+    seoTitle: 'Bí Quyết Nấu Ăn & Công Thức Món Ngon | Ăn Gì Giờ',
+    h1: 'Bí Quyết Nấu Ăn Ngon & Công Thức Chế Biến Tại Nhà',
+    seoDescription:
+      'Chia sẻ công thức chế biến món ngon từ thịt heo, gà, bò, cá, trứng và bí quyết nấu ăn chuẩn vị đậm đà, dễ làm ngay tại gian bếp gia đình.',
+    keywords: 'bí quyết nấu ăn, công thức nấu ăn ngon, món ngon mỗi ngày, cách chế biến món ăn, nấu ăn tại nhà',
+    intro:
+      'Tổng hợp công thức và bí quyết biến tấu đa dạng từ các nguyên liệu quen thuộc như thịt heo, thịt gà, bò, cá, trứng cho bữa cơm gia đình thêm đưa cơm.',
+  },
+  {
+    name: 'Mẹo Nhà Bếp',
+    slug: 'meo-nha-bep',
+    path: '/blog/meo-nha-bep',
+    seoTitle: 'Mẹo Vặt Nhà Bếp & Cách Sơ Chế Sạch Ngon | Ăn Gì Giờ',
+    h1: 'Mẹo Vặt Nhà Bếp, Sơ Chế & Bảo Quản Thực Phẩm Chuẩn',
+    seoDescription:
+      'Tuyển tập mẹo vặt nhà bếp hữu ích: cách sơ chế khử mùi hôi thịt cá, mẹo luộc thịt rau giòn ngon và cách bảo quản thực phẩm tươi lâu.',
+    keywords: 'mẹo nhà bếp, mẹo vặt nấu ăn, cách sơ chế thực phẩm, khử mùi hôi thịt heo, bảo quản thực phẩm',
+    intro:
+      'Những mẹo nhỏ nhưng cực kỳ hiệu quả giúp sơ chế sạch mùi, giữ trọn hương vị giòn ngọt và bảo quản thực phẩm an toàn trong gian bếp gia đình.',
+  },
+  {
+    name: 'Văn Hóa Ẩm Thực',
+    slug: 'van-hoa-am-thuc',
+    path: '/blog/van-hoa-am-thuc',
+    seoTitle: 'Văn Hóa Ẩm Thực & Đặc Sản Vùng Miền | Ăn Gì Giờ',
+    h1: 'Văn Hóa Ẩm Thực Việt Nam & Câu Chuyện Món Ngon',
+    seoDescription:
+      'Khám phá nét đẹp văn hóa ẩm thực Việt Nam, nguồn gốc món ăn truyền thống và những trải nghiệm ẩm thực đặc sắc khắp ba miền Bắc Trung Nam.',
+    keywords: 'văn hóa ẩm thực, ẩm thực việt nam, đặc sản vùng miền, món ăn truyền thống',
+    intro:
+      'Khám phá chiều sâu văn hóa ẩm thực, phong vị đặc trưng vùng miền và những câu chuyện thú vị đằng sau từng món ăn quen thuộc.',
+  },
+  {
+    name: 'Dinh Dưỡng & Sức Khỏe',
+    slug: 'dinh-duong-suc-khoe',
+    path: '/blog/dinh-duong-suc-khoe',
+    seoTitle: 'Dinh Dưỡng & Sức Khỏe Ăn Uống Lành Mạnh | Ăn Gì Giờ',
+    h1: 'Kiến Thức Dinh Dưỡng & Ăn Uống Lành Mạnh Mỗi Ngày',
+    seoDescription:
+      'Tìm hiểu kiến thức dinh dưỡng, cách cân bằng dưỡng chất trong bữa ăn hằng ngày và thực đơn ăn uống khoa học tốt cho sức khỏe cả gia đình.',
+    keywords: 'dinh dưỡng, sức khỏe ăn uống, thực đơn lành mạnh, cân bằng dinh dưỡng gia đình',
+    intro:
+      'Kiến thức dinh dưỡng thiết thực giúp cân đối nhóm chất, lựa chọn thực phẩm lành mạnh và xây dựng thói quen ăn uống khoa học cho cả nhà.',
+  },
+];
+
+const BLOG_CATEGORY_BY_SLUG: Record<string, SeoBlogCategoryCfg> = Object.fromEntries(
+  BLOG_CATEGORY_CONFIGS.map((c) => [c.slug, c])
+);
+const BLOG_CATEGORY_BY_NAME: Record<string, SeoBlogCategoryCfg> = Object.fromEntries(
+  BLOG_CATEGORY_CONFIGS.map((c) => [c.name, c])
+);
+const BLOG_CATEGORY_ALIASES: Record<string, string> = {
+  'quán cafe': 'Quán Cafe',
+  'quan cafe': 'Quán Cafe',
+  'quán cà phê': 'Quán Cafe',
+  'quan ca phe': 'Quán Cafe',
+  'cafe': 'Quán Cafe',
+  'quán ăn': 'Quán Ăn',
+  'quan an': 'Quán Ăn',
+  'quán ăn ngon': 'Quán Ăn',
+  'quán nhậu': 'Quán Nhậu',
+  'quan nhau': 'Quán Nhậu',
+  'gợi ý thực đơn': 'Gợi Ý Thực Đơn',
+  'goi y thuc don': 'Gợi Ý Thực Đơn',
+  'bí quyết nấu ăn': 'Bí Quyết Nấu Ăn',
+  'bi quyet nau an': 'Bí Quyết Nấu Ăn',
+  'mẹo nhà bếp': 'Mẹo Nhà Bếp',
+  'meo nha bep': 'Mẹo Nhà Bếp',
+  'văn hóa ẩm thực': 'Văn Hóa Ẩm Thực',
+  'van hoa am thuc': 'Văn Hóa Ẩm Thực',
+  'dinh dưỡng & sức khỏe': 'Dinh Dưỡng & Sức Khỏe',
+  'dinh duong & suc khoe': 'Dinh Dưỡng & Sức Khỏe',
+  'dinh dưỡng': 'Dinh Dưỡng & Sức Khỏe',
+};
+
+function getBlogCategoryBySlug(rawSlugOrPath: string): SeoBlogCategoryCfg | null {
+  const cleaned = String(rawSlugOrPath || '')
+    .toLowerCase()
+    .trim()
+    .replace(/^\/?blog\//i, '')
+    .replace(/^\/+|\/+$/g, '');
+  if (!cleaned) return null;
+  return BLOG_CATEGORY_BY_SLUG[cleaned] || null;
+}
+
+function getBlogCategoryByName(rawName: string): SeoBlogCategoryCfg | null {
+  const trimmed = String(rawName || '').trim();
+  if (!trimmed) return null;
+  if (BLOG_CATEGORY_BY_NAME[trimmed]) return BLOG_CATEGORY_BY_NAME[trimmed];
+  const alias = BLOG_CATEGORY_ALIASES[trimmed.toLowerCase()];
+  return alias ? BLOG_CATEGORY_BY_NAME[alias] : null;
+}
+
+function resolveEffectiveBlogCategory(raw: {
+  slug?: string;
+  id?: string;
+  title?: string;
+  category?: string;
+  categoryExplicit?: boolean;
+}): string {
+  const direct = getBlogCategoryByName(String(raw.category || ''));
+  const resolved = direct ? direct.name : 'Bí Quyết Nấu Ăn';
+  if (
+    !raw.categoryExplicit &&
+    (resolved === 'Văn Hóa Ẩm Thực' || resolved === 'Gợi Ý Thực Đơn') &&
+    /\b(quan-cafe|quan-ca-phe|cafe|ca-phe|cà phê)\b/i.test(`${String(raw.slug || raw.id || '')} ${String(raw.title || '')}`)
+  ) {
+    return 'Quán Cafe';
+  }
+  return resolved;
+}
+
 function getFirebaseConfig(): FirebaseAppletConfig | null {
   if (cachedConfig) return cachedConfig;
   const candidates = [
@@ -549,8 +727,18 @@ function buildFullArticleSsrHtml(
   const rawImg = String(post.coverImage || '').trim();
   const showCoverImg = Boolean(rawImg && !rawImg.startsWith('data:'));
   const tags = Array.isArray(post.tags) ? post.tags.filter(Boolean) : [];
+  const effectiveCategory = resolveEffectiveBlogCategory({
+    slug: post.slug,
+    id: post.id,
+    title: cleanTitle,
+    category: post.category,
+    categoryExplicit: post.categoryExplicit,
+  });
+  const catCfg = getBlogCategoryByName(effectiveCategory);
   const metaBits = [
-    post.category ? `<span>${escapeHtml(post.category)}</span>` : '',
+    catCfg
+      ? `<a href="${escapeHtml(catCfg.path)}" style="color: #ea580c; font-weight: 600; text-decoration: none;">${escapeHtml(effectiveCategory)}</a>`
+      : `<span>${escapeHtml(effectiveCategory)}</span>`,
     post.author?.name ? `<span>Tác giả: ${escapeHtml(post.author.name)}</span>` : '',
     post.publishDate ? `<span>${escapeHtml(post.publishDate)}</span>` : '',
     post.readTime ? `<span>${escapeHtml(post.readTime)}</span>` : '',
@@ -580,6 +768,7 @@ function buildFullArticleSsrHtml(
         <nav aria-label="Breadcrumb" style="font-size: 0.85rem; color: #78716c; margin-bottom: 1rem;">
           <a href="/" style="color: #ea580c; text-decoration: none;">Trang chủ</a> &rsaquo;
           <a href="/blog" style="color: #ea580c; text-decoration: none;">Blog Ẩm Thực</a> &rsaquo;
+          ${catCfg ? `<a href="${escapeHtml(catCfg.path)}" style="color: #ea580c; text-decoration: none;">${escapeHtml(effectiveCategory)}</a> &rsaquo;` : ''}
           <span>${escapeHtml(cleanTitle)}</span>
         </nav>
         <header style="margin-bottom: 1.5rem;">
@@ -654,7 +843,14 @@ function mapFirestorePost(docId: string, fields: Record<string, any>): Record<st
     coverImage:
       data.coverImage ||
       'https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1200&auto=format&fit=crop&q=80',
-    category: data.category || 'Gợi Ý Thực Đơn',
+    category: resolveEffectiveBlogCategory({
+      slug,
+      id: data.id || docId,
+      title: data.title,
+      category: data.category,
+      categoryExplicit: data.categoryExplicit,
+    }),
+    categoryExplicit: Boolean(data.categoryExplicit),
     tags:
       typeof data.tags === 'string'
         ? data.tags
@@ -1266,6 +1462,44 @@ function injectPostSeo(
       .replace(/<meta\s+name="bingbot"\s+content=".*?"\s*\/?>/i, `<meta name="bingbot" content="noindex, nofollow" />`);
   }
 
+  const effectiveArticleCat = resolveEffectiveBlogCategory({
+    slug: post.slug,
+    id: post.id,
+    title: cleanArtTitle,
+    category: post.category,
+    categoryExplicit: post.categoryExplicit,
+  });
+  const artCatCfg = getBlogCategoryByName(effectiveArticleCat);
+
+  const breadcrumbItems: Array<Record<string, any>> = [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Trang chủ',
+      item: 'https://angigio.com/',
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Blog Ẩm Thực',
+      item: 'https://angigio.com/blog',
+    },
+  ];
+  if (artCatCfg) {
+    breadcrumbItems.push({
+      '@type': 'ListItem',
+      position: breadcrumbItems.length + 1,
+      name: artCatCfg.name,
+      item: `https://angigio.com${artCatCfg.path}`,
+    });
+  }
+  breadcrumbItems.push({
+    '@type': 'ListItem',
+    position: breadcrumbItems.length + 1,
+    name: cleanArtTitle,
+    item: canonicalUrl,
+  });
+
   const graphNodes: Record<string, any>[] = [
     {
       '@type': 'BlogPosting',
@@ -1284,7 +1518,7 @@ function injectPostSeo(
       dateModified: modifiedTime,
       wordCount: plainBodyWords > 0 ? plainBodyWords : undefined,
       keywords: effectiveKeywords || undefined,
-      articleSection: post.category || 'Bí quyết ẩm thực',
+      articleSection: effectiveArticleCat || 'Bí quyết ẩm thực',
       author: {
         '@type': 'Person',
         name: post.author?.name || 'Bếp Trưởng Hôm Nay Ăn Gì',
@@ -1307,26 +1541,7 @@ function injectPostSeo(
     {
       '@type': 'BreadcrumbList',
       '@id': `${canonicalUrl}#breadcrumb`,
-      itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: 'Trang chủ',
-          item: 'https://angigio.com/',
-        },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: 'Blog Ẩm Thực',
-          item: 'https://angigio.com/blog',
-        },
-        {
-          '@type': 'ListItem',
-          position: 3,
-          name: cleanArtTitle,
-          item: canonicalUrl,
-        },
-      ],
+      itemListElement: breadcrumbItems,
     },
   ];
 
@@ -1918,13 +2133,27 @@ function renderBlogCardLi(post: Record<string, any>): string {
     .replace(/\/$/, '');
   const title = String(post.title || cleanSlug).trim();
   const excerpt = String(post.excerpt || '').trim();
-  const category = String(post.category || 'Cẩm Nang Ẩm Thực').trim();
+  const category = resolveEffectiveBlogCategory({
+    slug: cleanSlug,
+    id: post.id,
+    title,
+    category: post.category,
+    categoryExplicit: post.categoryExplicit,
+  });
+  const catCfg = getBlogCategoryByName(category);
   const publishDate = String(post.publishDate || '').trim();
-  const metaText = [category, publishDate].filter(Boolean).join(' • ');
+  const metaHtml = [
+    catCfg
+      ? `<a href="${escapeHtml(catCfg.path)}" style="color: #ea580c; font-weight: 600; text-decoration: none;">${escapeHtml(category)}</a>`
+      : escapeHtml(category),
+    publishDate ? escapeHtml(publishDate) : '',
+  ]
+    .filter(Boolean)
+    .join(' • ');
 
-  return `<li data-blog-slug="${escapeHtml(cleanSlug)}" style="padding: 1rem 1.125rem; background: #ffffff; border: 1px solid #e7e5e4; border-radius: 0.85rem;">
+  return `<li data-blog-slug="${escapeHtml(cleanSlug)}" data-blog-category="${escapeHtml(category)}" data-blog-category-slug="${escapeHtml(catCfg?.slug || '')}" style="padding: 1rem 1.125rem; background: #ffffff; border: 1px solid #e7e5e4; border-radius: 0.85rem;">
             <article>
-              ${metaText ? `<p style="font-size: 0.78rem; color: #78716c; margin: 0 0 0.3rem 0;">${escapeHtml(metaText)}</p>` : ''}
+              ${metaHtml ? `<p style="font-size: 0.78rem; color: #78716c; margin: 0 0 0.3rem 0;">${metaHtml}</p>` : ''}
               <h3 style="font-size: 1.08rem; font-weight: 700; margin: 0 0 0.4rem 0; line-height: 1.4;">
                 <a href="/${escapeHtml(cleanSlug)}" style="color: #0c0a09; text-decoration: none;">${escapeHtml(title)}</a>
               </h3>
@@ -1936,8 +2165,8 @@ function renderBlogCardLi(post: Record<string, any>): string {
 
 const BLOG_SSR_PAGE_SIZE = 15;
 
-function buildDynamicBlogPageHref(page: number): string {
-  return page <= 1 ? '/blog' : `/blog?page=${page}`;
+function buildDynamicBlogPageHref(page: number, basePath = '/blog'): string {
+  return page <= 1 ? basePath : `${basePath}?page=${page}`;
 }
 
 function decodeBasicEntities(str: string): string {
@@ -1949,36 +2178,62 @@ function decodeBasicEntities(str: string): string {
     .replace(/&#39;/g, "'");
 }
 
-function extractBlogItemFromLi(liHtml: string): { slug: string; title: string } | null {
+function extractBlogItemFromLi(liHtml: string): { slug: string; title: string; category: string } | null {
   const slugMatch = liHtml.match(/data-blog-slug="([^"]+)"/i);
   const slug = slugMatch ? slugMatch[1].trim() : '';
   if (!slug) return null;
   const titleMatch = liHtml.match(/<h3[^>]*>\s*<a[^>]*>([\s\S]*?)<\/a>/i);
   const rawTitle = titleMatch ? titleMatch[1].replace(/<[^>]+>/g, '').trim() : slug;
-  return { slug, title: decodeBasicEntities(rawTitle) || slug };
+  const title = decodeBasicEntities(rawTitle) || slug;
+  const catAttrMatch = liHtml.match(/data-blog-category="([^"]+)"/i);
+  const rawCat = catAttrMatch ? decodeBasicEntities(catAttrMatch[1].trim()) : '';
+  const category = resolveEffectiveBlogCategory({ slug, title, category: rawCat });
+  return { slug, title, category };
 }
 
-function buildDynamicBlogIndexJsonLd(pageLis: string[], safePage: number): string {
-  const pageHref = buildDynamicBlogPageHref(safePage);
+function buildDynamicBlogIndexJsonLd(
+  pageLis: string[],
+  safePage: number,
+  categoryCfg?: SeoBlogCategoryCfg | null
+): string {
+  const basePath = categoryCfg ? categoryCfg.path : '/blog';
+  const pageHref = buildDynamicBlogPageHref(safePage, basePath);
   const pageCanonical = `https://angigio.com${pageHref}`;
+  const baseTitle = categoryCfg
+    ? categoryCfg.seoTitle
+    : 'Blog Ẩm Thực - Cẩm Nang Món Ngon & Mẹo Bếp | Ăn Gì Giờ';
   const pageName =
     safePage > 1
-      ? `Blog Ẩm Thực - Trang ${safePage} | Ăn Gì Giờ`
-      : 'Blog Ẩm Thực - Cẩm Nang Món Ngon & Mẹo Bếp | Ăn Gì Giờ';
-  const baseDesc =
-    'Khám phá Blog Ẩm Thực chia sẻ cẩm nang nấu ăn chuẩn vị, mẹo vặt nhà bếp, gợi ý thực đơn gia đình, kiến thức dinh dưỡng và văn hóa ẩm thực Việt Nam.';
+      ? `${categoryCfg ? categoryCfg.name : 'Blog Ẩm Thực'} - Trang ${safePage} | Ăn Gì Giờ`
+      : baseTitle;
+  const baseDesc = categoryCfg
+    ? categoryCfg.seoDescription
+    : 'Khám phá Blog Ẩm Thực chia sẻ cẩm nang nấu ăn chuẩn vị, mẹo vặt nhà bếp, gợi ý thực đơn gia đình, kiến thức dinh dưỡng và văn hóa ẩm thực Việt Nam.';
   const pageDesc = safePage > 1 ? `Trang ${safePage} - ${baseDesc}` : baseDesc;
 
   const items = pageLis
     .map(extractBlogItemFromLi)
-    .filter((item): item is { slug: string; title: string } => Boolean(item));
+    .filter((item): item is { slug: string; title: string; category: string } => Boolean(item));
 
   const breadcrumbItems: Array<Record<string, any>> = [
     { '@type': 'ListItem', position: 1, name: 'Trang Chủ', item: 'https://angigio.com/' },
     { '@type': 'ListItem', position: 2, name: 'Blog Ẩm Thực', item: 'https://angigio.com/blog' },
   ];
+  if (categoryCfg) {
+    breadcrumbItems.push({
+      '@type': 'ListItem',
+      position: breadcrumbItems.length + 1,
+      name: categoryCfg.name,
+      item: `https://angigio.com${categoryCfg.path}`,
+    });
+  }
   if (safePage > 1) {
-    breadcrumbItems.push({ '@type': 'ListItem', position: 3, name: `Trang ${safePage}`, item: pageCanonical });
+    breadcrumbItems.push({
+      '@type': 'ListItem',
+      position: breadcrumbItems.length + 1,
+      name: `Trang ${safePage}`,
+      item: pageCanonical,
+    });
   }
 
   const schemaObj = {
@@ -2028,7 +2283,7 @@ function buildDynamicBlogIndexJsonLd(pageLis: string[], safePage: number): strin
   return `<script id="blog-index-jsonld" type="application/ld+json">\n${JSON.stringify(schemaObj, null, 2)}\n    </script>`;
 }
 
-function buildDynamicBlogPaginationNav(safePage: number, totalPages: number): string {
+function buildDynamicBlogPaginationNav(safePage: number, totalPages: number, basePath = '/blog'): string {
   if (totalPages <= 1) return '';
   const items: Array<number | 'ellipsis'> = [];
   if (totalPages <= 7) {
@@ -2045,7 +2300,7 @@ function buildDynamicBlogPaginationNav(safePage: number, totalPages: number): st
 
   const parts: string[] = [];
   if (safePage > 1) {
-    parts.push(`<a href="${buildDynamicBlogPageHref(safePage - 1)}" rel="prev" style="padding: 0.4rem 0.75rem; border: 1px solid #e7e5e4; border-radius: 0.5rem; color: #44403c; text-decoration: none; font-weight: 600;">&larr; Trang trước</a>`);
+    parts.push(`<a href="${buildDynamicBlogPageHref(safePage - 1, basePath)}" rel="prev" style="padding: 0.4rem 0.75rem; border: 1px solid #e7e5e4; border-radius: 0.5rem; color: #44403c; text-decoration: none; font-weight: 600;">&larr; Trang trước</a>`);
   }
   for (const item of items) {
     if (item === 'ellipsis') {
@@ -2053,33 +2308,59 @@ function buildDynamicBlogPaginationNav(safePage: number, totalPages: number): st
       continue;
     }
     if (item === safePage) {
-      parts.push(`<a href="${buildDynamicBlogPageHref(item)}" aria-current="page" style="padding: 0.4rem 0.75rem; border: 1px solid #ea580c; background: #ea580c; color: #ffffff; border-radius: 0.5rem; text-decoration: none; font-weight: 700;">${item}</a>`);
+      parts.push(`<a href="${buildDynamicBlogPageHref(item, basePath)}" aria-current="page" style="padding: 0.4rem 0.75rem; border: 1px solid #ea580c; background: #ea580c; color: #ffffff; border-radius: 0.5rem; text-decoration: none; font-weight: 700;">${item}</a>`);
     } else {
-      parts.push(`<a href="${buildDynamicBlogPageHref(item)}" style="padding: 0.4rem 0.75rem; border: 1px solid #e7e5e4; background: #ffffff; color: #44403c; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">${item}</a>`);
+      parts.push(`<a href="${buildDynamicBlogPageHref(item, basePath)}" style="padding: 0.4rem 0.75rem; border: 1px solid #e7e5e4; background: #ffffff; color: #44403c; border-radius: 0.5rem; text-decoration: none; font-weight: 600;">${item}</a>`);
     }
   }
   if (safePage < totalPages) {
-    parts.push(`<a href="${buildDynamicBlogPageHref(safePage + 1)}" rel="next" style="padding: 0.4rem 0.75rem; border: 1px solid #e7e5e4; border-radius: 0.5rem; color: #44403c; text-decoration: none; font-weight: 600;">Trang sau &rarr;</a>`);
+    parts.push(`<a href="${buildDynamicBlogPageHref(safePage + 1, basePath)}" rel="next" style="padding: 0.4rem 0.75rem; border: 1px solid #e7e5e4; border-radius: 0.5rem; color: #44403c; text-decoration: none; font-weight: 600;">Trang sau &rarr;</a>`);
   }
   return `<nav id="blog-ssr-pagination" aria-label="Phân trang Blog" style="margin-top: 1.5rem; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.45rem; font-size: 0.9rem;">
             ${parts.join('\n            ')}
           </nav>`;
 }
 
+function buildBlogCategoryNavLinksHtml(
+  categoryCounts: Map<string, number>,
+  totalAllCount: number,
+  categoryCfg?: SeoBlogCategoryCfg | null
+): string {
+  const links: string[] = [
+    `<a href="/blog" style="padding: 0.35rem 0.7rem; border-radius: 0.5rem; text-decoration: none; font-weight: 700; ${!categoryCfg ? 'background: #ea580c; color: #ffffff;' : 'background: #f5f5f4; color: #44403c;'}">Tất Cả (${totalAllCount})</a>`,
+  ];
+  for (const cfg of BLOG_CATEGORY_CONFIGS) {
+    const cnt = categoryCounts.get(cfg.name) || 0;
+    if (cnt === 0 && cfg.slug !== categoryCfg?.slug) continue;
+    const isActive = categoryCfg?.slug === cfg.slug;
+    links.push(
+      `<a href="${escapeHtml(cfg.path)}" style="padding: 0.35rem 0.7rem; border-radius: 0.5rem; text-decoration: none; font-weight: 700; ${isActive ? 'background: #ea580c; color: #ffffff;' : 'background: #f5f5f4; color: #44403c;'}">${escapeHtml(cfg.name)} (${cnt})</a>`
+    );
+  }
+  return links.join('\n          ');
+}
+
 function applyBlogHeadPaginationMeta(
   html: string,
   safePage: number,
   totalPages: number,
-  pageLis: string[] = []
+  pageLis: string[] = [],
+  categoryCfg?: SeoBlogCategoryCfg | null,
+  totalCount = 1
 ): string {
-  const pageHref = buildDynamicBlogPageHref(safePage);
+  const basePath = categoryCfg ? categoryCfg.path : '/blog';
+  const pageHref = buildDynamicBlogPageHref(safePage, basePath);
   const canonicalUrl = `https://angigio.com${pageHref}`;
-  const baseDesc =
-    'Khám phá Blog Ẩm Thực chia sẻ cẩm nang nấu ăn chuẩn vị, mẹo vặt nhà bếp, gợi ý thực đơn gia đình, kiến thức dinh dưỡng và văn hóa ẩm thực Việt Nam.';
+  const baseTitle = categoryCfg
+    ? categoryCfg.seoTitle
+    : 'Blog Ẩm Thực - Cẩm Nang Món Ngon & Mẹo Bếp | Ăn Gì Giờ';
+  const baseDesc = categoryCfg
+    ? categoryCfg.seoDescription
+    : 'Khám phá Blog Ẩm Thực chia sẻ cẩm nang nấu ăn chuẩn vị, mẹo vặt nhà bếp, gợi ý thực đơn gia đình, kiến thức dinh dưỡng và văn hóa ẩm thực Việt Nam.';
   const title =
     safePage > 1
-      ? `Blog Ẩm Thực - Trang ${safePage} | Ăn Gì Giờ`
-      : 'Blog Ẩm Thực - Cẩm Nang Món Ngon & Mẹo Bếp | Ăn Gì Giờ';
+      ? `${categoryCfg ? categoryCfg.name : 'Blog Ẩm Thực'} - Trang ${safePage} | Ăn Gì Giờ`
+      : baseTitle;
   const desc = safePage > 1 ? `Trang ${safePage} - ${baseDesc}` : baseDesc;
 
   let out = html
@@ -2095,37 +2376,55 @@ function applyBlogHeadPaginationMeta(
     .replace(/<meta\s+name="twitter:url"\s+content=".*?"\s*\/?>/i, `<meta name="twitter:url" content="${canonicalUrl}" />`)
     .replace(/<link\s+rel="canonical"\s+href=".*?"\s*\/?>/i, `<link rel="canonical" href="${canonicalUrl}" />`);
 
+  if (categoryCfg) {
+    out = out.replace(
+      /<meta\s+name="keywords"\s+content=".*?"\s*\/?>/i,
+      `<meta name="keywords" content="${escapeXml(categoryCfg.keywords)}" />`
+    );
+  }
+
+  if (categoryCfg && totalCount === 0) {
+    out = out
+      .replace(/<meta\s+name="robots"\s+content=".*?"\s*\/?>/i, `<meta name="robots" content="noindex, follow" />`)
+      .replace(/<meta\s+name="googlebot"\s+content=".*?"\s*\/?>/i, `<meta name="googlebot" content="noindex, follow" />`)
+      .replace(/<meta\s+name="bingbot"\s+content=".*?"\s*\/?>/i, `<meta name="bingbot" content="noindex, follow" />`);
+  }
+
   if (totalPages > 1) {
     const prevTag =
       safePage > 1
-        ? `    <link rel="prev" href="https://angigio.com${buildDynamicBlogPageHref(safePage - 1)}" />\n`
+        ? `    <link rel="prev" href="https://angigio.com${buildDynamicBlogPageHref(safePage - 1, basePath)}" />\n`
         : '';
     const nextTag =
       safePage < totalPages
-        ? `    <link rel="next" href="https://angigio.com${buildDynamicBlogPageHref(safePage + 1)}" />\n`
+        ? `    <link rel="next" href="https://angigio.com${buildDynamicBlogPageHref(safePage + 1, basePath)}" />\n`
         : '';
     if (prevTag || nextTag) {
       out = out.replace('</head>', `${prevTag}${nextTag}  </head>`);
     }
   }
 
-  if (pageLis.length > 0) {
-    const jsonLdTag = buildDynamicBlogIndexJsonLd(pageLis, safePage);
-    if (/<script\s+id="blog-index-jsonld"[^>]*>[\s\S]*?<\/script>/i.test(out)) {
-      out = out.replace(/<script\s+id="blog-index-jsonld"[^>]*>[\s\S]*?<\/script>/i, jsonLdTag);
-    } else {
-      out = out.replace('</head>', `    ${jsonLdTag}\n  </head>`);
-    }
+  const jsonLdTag = buildDynamicBlogIndexJsonLd(pageLis, safePage, categoryCfg);
+  if (/<script\s+id="blog-index-jsonld"[^>]*>[\s\S]*?<\/script>/i.test(out)) {
+    out = out.replace(/<script\s+id="blog-index-jsonld"[^>]*>[\s\S]*?<\/script>/i, jsonLdTag);
+  } else {
+    out = out.replace('</head>', `    ${jsonLdTag}\n  </head>`);
   }
 
   return out;
 }
 
-async function renderDynamicBlogPageHtml(baseHtml: string, rawPageNum = 1): Promise<string> {
+async function renderDynamicBlogPageHtml(
+  baseHtml: string,
+  rawPageNum = 1,
+  categoryCfg?: SeoBlogCategoryCfg | null
+): Promise<string> {
   const [blogBaseHtml, manifest] = await Promise.all([
     getBlogBaseHtml(),
     fetchManifestFromFirestore(),
   ]);
+
+  const basePath = categoryCfg ? categoryCfg.path : '/blog';
 
   if (blogBaseHtml) {
     const excludedSlugs = new Set<string>(manifest.ok ? manifest.deletedSlugs : []);
@@ -2141,14 +2440,22 @@ async function renderDynamicBlogPageHtml(baseHtml: string, rawPageNum = 1): Prom
           continue;
         }
         if (excludedSlugs.has(s) || activeManifestBySlug.has(s)) continue;
-        activeManifestBySlug.set(s, { ...p, slug: s });
-        activeManifestPosts.push({ ...p, slug: s });
+        const resolvedCat = resolveEffectiveBlogCategory({
+          slug: s,
+          id: p.id,
+          title: p.title,
+          category: p.category,
+          categoryExplicit: p.categoryExplicit,
+        });
+        const normPost = { ...p, slug: s, category: resolvedCat };
+        activeManifestBySlug.set(s, normPost);
+        activeManifestPosts.push(normPost);
       }
     }
 
     const listMatch = blogBaseHtml.match(/<ul\s+id="blog-ssr-list"[^>]*>([\s\S]*?)<\/ul>/i);
     if (listMatch) {
-      const existingLis: Array<{ slug: string; html: string }> = [];
+      const existingItems: Array<{ slug: string; category: string; html: string }> = [];
       const liRegex = /<li\s+data-blog-slug="([^"]+)"[\s\S]*?<\/li>/gi;
       let m: RegExpExecArray | null;
       while ((m = liRegex.exec(listMatch[1])) !== null) {
@@ -2156,56 +2463,123 @@ async function renderDynamicBlogPageHtml(baseHtml: string, rawPageNum = 1): Prom
         if (!liSlug || excludedSlugs.has(liSlug) || activeManifestBySlug.has(liSlug)) {
           continue;
         }
-        existingLis.push({ slug: liSlug, html: m[0] });
+        const meta = extractBlogItemFromLi(m[0]);
+        existingItems.push({
+          slug: liSlug,
+          category: meta?.category || 'Bí Quyết Nấu Ăn',
+          html: m[0],
+        });
       }
 
-      const freshLis = activeManifestPosts.map(renderBlogCardLi);
-      const allLis = [...freshLis, ...existingLis.map((item) => item.html)];
-      const totalCount = allLis.length;
+      const freshItems = activeManifestPosts.map((p) => ({
+        slug: p.slug,
+        category: String(p.category || 'Bí Quyết Nấu Ăn'),
+        html: renderBlogCardLi(p),
+      }));
+      const allItems = [...freshItems, ...existingItems];
+
+      const categoryCounts = new Map<string, number>();
+      for (const item of allItems) {
+        categoryCounts.set(item.category, (categoryCounts.get(item.category) || 0) + 1);
+      }
+
+      const scopedItems = categoryCfg
+        ? allItems.filter((item) => item.category === categoryCfg.name)
+        : allItems;
+      const totalCount = scopedItems.length;
       const totalGrid = Math.max(0, totalCount - 1);
       const totalPages = totalCount <= 1 ? 1 : Math.max(1, Math.ceil(totalGrid / BLOG_SSR_PAGE_SIZE));
       const safePage = Math.min(Math.max(1, rawPageNum), totalPages);
       const pageLis =
         safePage === 1
-          ? allLis.slice(0, 1 + BLOG_SSR_PAGE_SIZE)
-          : allLis.slice(1 + (safePage - 1) * BLOG_SSR_PAGE_SIZE, 1 + safePage * BLOG_SSR_PAGE_SIZE);
-      const paginationNav = buildDynamicBlogPaginationNav(safePage, totalPages);
+          ? scopedItems.slice(0, 1 + BLOG_SSR_PAGE_SIZE).map((i) => i.html)
+          : scopedItems.slice(1 + (safePage - 1) * BLOG_SSR_PAGE_SIZE, 1 + safePage * BLOG_SSR_PAGE_SIZE).map((i) => i.html);
+      const paginationNav = buildDynamicBlogPaginationNav(safePage, totalPages, basePath);
+      const catNavHtml = buildBlogCategoryNavLinksHtml(categoryCounts, allItems.length, categoryCfg);
+
+      const listSectionReplacement =
+        pageLis.length > 0
+          ? `<ul id="blog-ssr-list" style="list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem;">\n            ${pageLis.join('\n')}\n          </ul>${paginationNav ? `\n          ${paginationNav}` : ''}`
+          : `<p style="color: #57534e;">Chuyên mục này đang được cập nhật bài viết mới. <a href="/blog" style="color: #ea580c; font-weight: 600;">Xem tất cả bài viết Blog Ẩm Thực &rarr;</a></p>`;
 
       let updated = blogBaseHtml
         .replace(/<nav\s+id="blog-ssr-pagination"[\s\S]*?<\/nav>\s*/i, '')
+        .replace(/<ul\s+id="blog-ssr-list"[^>]*>[\s\S]*?<\/ul>/i, listSectionReplacement)
         .replace(
-          /<ul\s+id="blog-ssr-list"([^>]*)>[\s\S]*?<\/ul>/i,
-          `<ul id="blog-ssr-list"$1>\n            ${pageLis.join('\n')}\n          </ul>${paginationNav ? `\n          ${paginationNav}` : ''}`
+          /<nav\s+id="blog-ssr-categories"[^>]*>[\s\S]*?<\/nav>/i,
+          `<nav id="blog-ssr-categories" aria-label="Chuyên mục Blog" style="display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.5rem; font-size: 0.85rem;">\n          ${catNavHtml}\n        </nav>`
         );
-      updated = updated.replace(
-        /Tất Cả Bài Viết &amp; Cẩm Nang Nấu Ăn \(\d+ bài viết(?:\s*-\s*Trang\s*\d+\/\d+)?\)/,
-        `Tất Cả Bài Viết &amp; Cẩm Nang Nấu Ăn (${totalCount} bài viết${totalPages > 1 ? ` - Trang ${safePage}/${totalPages}` : ''})`
-      );
-      if (safePage > 1) {
+
+      if (categoryCfg) {
         updated = updated
           .replace(
-            /(Blog Ẩm Thực - Cẩm Nang Món Ngon &amp; Bí Quyết Nấu Nướng)(<\/h1>)/i,
-            `$1 (Trang ${safePage})$2`
+            /<h1([^>]*)>[\s\S]*?<\/h1>/i,
+            `<h1$1>${escapeHtml(categoryCfg.h1)}${safePage > 1 ? ` (Trang ${safePage})` : ''}</h1>`
           )
           .replace(
-            /(<nav\s+aria-label="Breadcrumb"[^>]*>[\s\S]*?)(<span>Blog Ẩm Thực<\/span>)([\s\S]*?<\/nav>)/i,
-            `$1<a href="/blog" style="color: #ea580c; text-decoration: none;">Blog Ẩm Thực</a> &rsaquo; <span>Trang ${safePage}</span>$3`
+            /(<header[^>]*>[\s\S]*?<\/h1>\s*<p[^>]*>)[\s\S]*?(<\/p>)/i,
+            `$1\n            ${escapeHtml(categoryCfg.intro)}\n          $2`
+          )
+          .replace(
+            /(<nav\s+aria-label="Breadcrumb"[^>]*>)[\s\S]*?(<\/nav>)/i,
+            `$1\n          <a href="/" style="color: #ea580c; text-decoration: none;">Trang chủ</a> &rsaquo; <a href="/blog" style="color: #ea580c; text-decoration: none;">Blog Ẩm Thực</a> &rsaquo; ${
+              safePage > 1
+                ? `<a href="${escapeHtml(categoryCfg.path)}" style="color: #ea580c; text-decoration: none;">${escapeHtml(categoryCfg.name)}</a> &rsaquo; <span>Trang ${safePage}</span>`
+                : `<span>${escapeHtml(categoryCfg.name)}</span>`
+            }\n        $2`
+          )
+          .replace(
+            /Tất Cả Bài Viết &amp; Cẩm Nang Nấu Ăn \(\d+ bài viết(?:\s*-\s*Trang\s*\d+\/\d+)?\)/,
+            `Bài Viết Chuyên Mục ${escapeHtml(categoryCfg.name)} (${totalCount} bài viết${totalPages > 1 ? ` - Trang ${safePage}/${totalPages}` : ''})`
           );
+      } else {
+        updated = updated.replace(
+          /Tất Cả Bài Viết &amp; Cẩm Nang Nấu Ăn \(\d+ bài viết(?:\s*-\s*Trang\s*\d+\/\d+)?\)/,
+          `Tất Cả Bài Viết &amp; Cẩm Nang Nấu Ăn (${totalCount} bài viết${totalPages > 1 ? ` - Trang ${safePage}/${totalPages}` : ''})`
+        );
+        if (safePage > 1) {
+          updated = updated
+            .replace(
+              /(Blog Ẩm Thực - Cẩm Nang Món Ngon &amp; Bí Quyết Nấu Nướng)(<\/h1>)/i,
+              `$1 (Trang ${safePage})$2`
+            )
+            .replace(
+              /(<nav\s+aria-label="Breadcrumb"[^>]*>[\s\S]*?)(<span>Blog Ẩm Thực<\/span>)([\s\S]*?<\/nav>)/i,
+              `$1<a href="/blog" style="color: #ea580c; text-decoration: none;">Blog Ẩm Thực</a> &rsaquo; <span>Trang ${safePage}</span>$3`
+            );
+        }
       }
-      return applyBlogHeadPaginationMeta(updated, safePage, totalPages, pageLis);
+      return applyBlogHeadPaginationMeta(updated, safePage, totalPages, pageLis, categoryCfg, totalCount);
     }
 
-    return applyBlogHeadPaginationMeta(blogBaseHtml, 1, 1);
+    return applyBlogHeadPaginationMeta(blogBaseHtml, 1, 1, [], categoryCfg, categoryCfg ? 0 : 1);
   }
 
   // Emergency fallback if dist/blog-base.html wasn't bundled
   const excluded = new Set<string>(manifest.deletedSlugs);
-  const allFallbackLis = manifest.posts
+  const allFallbackPosts = manifest.posts
     .filter((p) => {
       const s = String(p.slug || p.id || '').toLowerCase().trim().replace(/^\//, '').replace(/\/$/, '');
       return Boolean(s && !p.noIndex && !excluded.has(s));
     })
-    .map(renderBlogCardLi);
+    .map((p) => ({
+      ...p,
+      category: resolveEffectiveBlogCategory({
+        slug: p.slug || p.id,
+        id: p.id,
+        title: p.title,
+        category: p.category,
+        categoryExplicit: p.categoryExplicit,
+      }),
+    }));
+  const categoryCounts = new Map<string, number>();
+  for (const p of allFallbackPosts) {
+    categoryCounts.set(p.category, (categoryCounts.get(p.category) || 0) + 1);
+  }
+  const scopedFallback = categoryCfg
+    ? allFallbackPosts.filter((p) => p.category === categoryCfg.name)
+    : allFallbackPosts;
+  const allFallbackLis = scopedFallback.map(renderBlogCardLi);
   const totalCount = allFallbackLis.length;
   const totalGrid = Math.max(0, totalCount - 1);
   const totalPages = totalCount <= 1 ? 1 : Math.max(1, Math.ceil(totalGrid / BLOG_SSR_PAGE_SIZE));
@@ -2214,18 +2588,28 @@ async function renderDynamicBlogPageHtml(baseHtml: string, rawPageNum = 1): Prom
     safePage === 1
       ? allFallbackLis.slice(0, 1 + BLOG_SSR_PAGE_SIZE)
       : allFallbackLis.slice(1 + (safePage - 1) * BLOG_SSR_PAGE_SIZE, 1 + safePage * BLOG_SSR_PAGE_SIZE);
-  const paginationNav = buildDynamicBlogPaginationNav(safePage, totalPages);
-  const desc =
-    'Khám phá Blog Ẩm Thực chia sẻ cẩm nang nấu ăn chuẩn vị, mẹo vặt nhà bếp, gợi ý thực đơn gia đình, kiến thức dinh dưỡng và văn hóa ẩm thực Việt Nam.';
+  const paginationNav = buildDynamicBlogPaginationNav(safePage, totalPages, basePath);
+  const catNavHtml = buildBlogCategoryNavLinksHtml(categoryCounts, allFallbackPosts.length, categoryCfg);
+  const h1Text = categoryCfg ? categoryCfg.h1 : 'Blog Ẩm Thực - Cẩm Nang Món Ngon & Bí Quyết Nấu Nướng';
+  const desc = categoryCfg
+    ? categoryCfg.intro
+    : 'Khám phá Blog Ẩm Thực chia sẻ cẩm nang nấu ăn chuẩn vị, mẹo vặt nhà bếp, gợi ý thực đơn gia đình, kiến thức dinh dưỡng và văn hóa ẩm thực Việt Nam.';
 
   const fallbackBody = `<main id="prerender-content" style="max-width: 60rem; margin: 2rem auto; padding: 0 1rem; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #1c1917; line-height: 1.7;">
-        <header style="margin-bottom: 1.75rem; padding-bottom: 1.25rem; border-bottom: 1px solid #e7e5e4;">
-          <h1 style="font-size: 1.9rem; font-weight: 800; line-height: 1.3; margin: 0 0 0.75rem 0;">Blog Ẩm Thực - Cẩm Nang Món Ngon &amp; Bí Quyết Nấu Nướng${safePage > 1 ? ` (Trang ${safePage})` : ''}</h1>
+        <header style="margin-bottom: 1.25rem; padding-bottom: 1.25rem; border-bottom: 1px solid #e7e5e4;">
+          <h1 style="font-size: 1.9rem; font-weight: 800; line-height: 1.3; margin: 0 0 0.75rem 0;">${escapeHtml(h1Text)}${safePage > 1 ? ` (Trang ${safePage})` : ''}</h1>
           <p style="color: #57534e; margin: 0;">${escapeHtml(safePage > 1 ? `Trang ${safePage} - ${desc}` : desc)}</p>
         </header>
-        <ul id="blog-ssr-list" style="list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem;">
+        <nav id="blog-ssr-categories" aria-label="Chuyên mục Blog" style="display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.5rem; font-size: 0.85rem;">
+          ${catNavHtml}
+        </nav>
+        ${
+          pageLis.length > 0
+            ? `<ul id="blog-ssr-list" style="list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem;">
           ${pageLis.join('\n')}
-        </ul>
+        </ul>`
+            : `<p style="color: #57534e;">Chuyên mục này đang được cập nhật bài viết mới. <a href="/blog" style="color: #ea580c; font-weight: 600;">Xem tất cả bài viết Blog Ẩm Thực &rarr;</a></p>`
+        }
         ${paginationNav}
         <footer style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #e7e5e4; font-size: 0.85rem; color: #57534e;">
           <nav aria-label="Liên kết chân trang" style="display: flex; flex-wrap: wrap; gap: 0.5rem 1rem;">
@@ -2238,7 +2622,14 @@ async function renderDynamicBlogPageHtml(baseHtml: string, rawPageNum = 1): Prom
         </footer>
       </main>`;
 
-  let html = applyBlogHeadPaginationMeta(replaceHomepageGraphWithSiteIdentity(baseHtml), safePage, totalPages, pageLis);
+  let html = applyBlogHeadPaginationMeta(
+    replaceHomepageGraphWithSiteIdentity(baseHtml),
+    safePage,
+    totalPages,
+    pageLis,
+    categoryCfg,
+    totalCount
+  );
 
   if (html.includes('<div id="root">')) {
     html = html.replace(/<div id="root">[\s\S]*?<\/div>/, `<div id="root">\n      ${fallbackBody}\n    </div>`);
@@ -2269,6 +2660,8 @@ export default async function handler(req: any, res: any) {
     );
   }
 
+  const catHubCfg = normalizedRoute.startsWith('/blog/') ? getBlogCategoryBySlug(normalizedRoute) : null;
+
   let rawPageStr = Array.isArray(req?.query?.page) ? req.query.page[0] : req?.query?.page;
   if (rawPageStr === undefined || rawPageStr === '') {
     try {
@@ -2280,8 +2673,8 @@ export default async function handler(req: any, res: any) {
   }
   const hasExplicitPageParam = rawPageStr !== undefined && rawPageStr !== '';
   const parsedBlogPage = parseInt(String(rawPageStr || '1'), 10);
-  if (normalizedRoute === '/blog' && hasExplicitPageParam && (!Number.isFinite(parsedBlogPage) || parsedBlogPage <= 1)) {
-    res.setHeader('Location', '/blog');
+  if ((normalizedRoute === '/blog' || Boolean(catHubCfg)) && hasExplicitPageParam && (!Number.isFinite(parsedBlogPage) || parsedBlogPage <= 1)) {
+    res.setHeader('Location', catHubCfg ? catHubCfg.path : '/blog');
     res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
     return res.status(301).end();
   }
@@ -2297,8 +2690,8 @@ export default async function handler(req: any, res: any) {
 
   const redirectAliases = getRedirectAliases();
 
-  // 301 Redirect /blog/:slug -> canonical /:slug in a single hop
-  if (normalizedRoute.startsWith('/blog/') && normalizedRoute.length > 6) {
+  // 301 Redirect /blog/:slug -> canonical /:slug in a single hop (EXCEPT category hub routes /blog/<catSlug>)
+  if (normalizedRoute.startsWith('/blog/') && normalizedRoute.length > 6 && !catHubCfg) {
     const cleanSlug = normalizedRoute.slice(6).replace(/^\/+/, '').replace(/\/$/, '');
     if (cleanSlug) {
       const candidate = `/${cleanSlug}`;
@@ -2331,8 +2724,8 @@ export default async function handler(req: any, res: any) {
 
   const baseHtml = await getBaseHtml(req);
 
-  if (normalizedRoute === '/blog') {
-    const blogHtml = await renderDynamicBlogPageHtml(baseHtml, blogPageNum);
+  if (normalizedRoute === '/blog' || Boolean(catHubCfg)) {
+    const blogHtml = await renderDynamicBlogPageHtml(baseHtml, blogPageNum, catHubCfg);
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.setHeader('Cache-Control', 'public, s-maxage=900, stale-while-revalidate=3600');
     return res.status(200).send(blogHtml);

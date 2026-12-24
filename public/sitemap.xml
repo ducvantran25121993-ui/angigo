@@ -153,6 +153,46 @@
     </image:image>
   </url>
   <url>
+    <loc>https://angigio.com/blog/quan-cafe</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://angigio.com/og-blog.jpg</image:loc>
+      <image:title>Quán Cafe - Blog Ẩm Thực Hôm Nay Ăn Gì</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://angigio.com/blog/goi-y-thuc-don</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://angigio.com/og-blog.jpg</image:loc>
+      <image:title>Gợi Ý Thực Đơn - Blog Ẩm Thực Hôm Nay Ăn Gì</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://angigio.com/blog/bi-quyet-nau-an</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://angigio.com/og-blog.jpg</image:loc>
+      <image:title>Bí Quyết Nấu Ăn - Blog Ẩm Thực Hôm Nay Ăn Gì</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://angigio.com/blog/meo-nha-bep</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://angigio.com/og-blog.jpg</image:loc>
+      <image:title>Mẹo Nhà Bếp - Blog Ẩm Thực Hôm Nay Ăn Gì</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://angigio.com/quan-ngon</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>daily</changefreq>
@@ -2184,7 +2224,7 @@
   </url>
   <url>
     <loc>https://angigio.com/goi-y-thuc-don-hang-ngay-cho-gia-dinh</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -2454,7 +2494,7 @@
   </url>
   <url>
     <loc>https://angigio.com/review-quan-ca-phe-tan-phu-dep</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -2464,7 +2504,7 @@
   </url>
   <url>
     <loc>https://angigio.com/review-cafe-quan-1-dep-chill</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -2474,7 +2514,7 @@
   </url>
   <url>
     <loc>https://angigio.com/hot-nhung-quan-cafe-quan-2-dep-view-chill-dang-ghe</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -2524,7 +2564,7 @@
   </url>
   <url>
     <loc>https://angigio.com/review-17-quan-cafe-phu-nhuan-dep-chill-hien-nay</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -2534,7 +2574,7 @@
   </url>
   <url>
     <loc>https://angigio.com/tong-hop-12-quan-cafe-binh-thanh-dep-dang-de-trai-nghiem</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -2554,7 +2594,7 @@
   </url>
   <url>
     <loc>https://angigio.com/hot-22-cafe-quan-10-dep-chill-san-vuon-va-yen-tinh-dang-thu</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -2594,7 +2634,7 @@
   </url>
   <url>
     <loc>https://angigio.com/tong-hop-19-quan-cafe-binh-tan-sieu-chill-dep-het-nac</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -2604,7 +2644,7 @@
   </url>
   <url>
     <loc>https://angigio.com/kham-pha-23-quan-cafe-tan-binh-dep-chill-hien-nay</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -2614,7 +2654,7 @@
   </url>
   <url>
     <loc>https://angigio.com/gioi-thieu-18-quan-cafe-quan-11-dang-duoc-nhieu-nguoi-yeu-thich</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -2624,7 +2664,7 @@
   </url>
   <url>
     <loc>https://angigio.com/hot-31-cafe-go-vap-sieu-dep-vibe-da-lat-dang-thu</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -2634,12 +2674,32 @@
   </url>
   <url>
     <loc>https://angigio.com/top-23-quan-cafe-quan-12-sieu-chill-rat-dang-trai-nghiem</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
       <image:loc>https://angigio.com/api/blog-sync?img=vuon-may-bac-silver-cloud-garden-1797579966164</image:loc>
-      <image:title>Top 23 Quán Cafe Quận 12 Siêu Chill Rất Đáng Trãi Nghiệm</image:title>
+      <image:title>Top 23 Quán Cafe Quận 12 Siêu Chill Rất Đáng Trải Nghiệm</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://angigio.com/nhung-quan-cafe-hoc-mon-sieu-dep-dang-de-danh-thoi-gian-kham-pha</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://angigio.com/api/blog-sync?img=ca-phe-lao-hac-quan-1797930486701</image:loc>
+      <image:title>Những Quán Cafe Hóc Môn Siêu Đẹp Đáng Để Dành Thời Gian Khám Phá</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://angigio.com/top-nhung-quan-cafe-cu-chi-chill-rat-dang-kham-pha</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://angigio.com/api/blog-sync?img=top-nhung-quan-cafe-cu-chi-chill-rat-dang-kham-pha-1797994879904</image:loc>
+      <image:title>Top Những Quán Cafe Củ Chi Chill Rất Đáng Khám Phá</image:title>
     </image:image>
   </url>
   <url>

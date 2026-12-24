@@ -126,6 +126,33 @@ async function fetchManifestFromFirestore(): Promise<{
   }
 }
 
+const SITEMAP_BLOG_CATEGORIES: ReadonlyArray<{ name: string; slug: string; title: string }> = [
+  { name: 'Quán Cafe', slug: 'quan-cafe', title: 'Quán Cafe Đẹp & View Chill TP.HCM | Ăn Gì Giờ' },
+  { name: 'Quán Ăn', slug: 'quan-an', title: 'Quán Ăn Ngon Đáng Thử & Review Thực Tế | Ăn Gì Giờ' },
+  { name: 'Quán Nhậu', slug: 'quan-nhau', title: 'Quán Nhậu Ngon, Mồi Bén & Chill Hội Bạn | Ăn Gì Giờ' },
+  { name: 'Gợi Ý Thực Đơn', slug: 'goi-y-thuc-don', title: 'Gợi Ý Thực Đơn & Mâm Cơm Hàng Ngày | Ăn Gì Giờ' },
+  { name: 'Bí Quyết Nấu Ăn', slug: 'bi-quyet-nau-an', title: 'Bí Quyết Nấu Ăn & Công Thức Món Ngon | Ăn Gì Giờ' },
+  { name: 'Mẹo Nhà Bếp', slug: 'meo-nha-bep', title: 'Mẹo Vặt Nhà Bếp & Cách Sơ Chế Sạch Ngon | Ăn Gì Giờ' },
+  { name: 'Văn Hóa Ẩm Thực', slug: 'van-hoa-am-thuc', title: 'Văn Hóa Ẩm Thực & Đặc Sản Vùng Miền | Ăn Gì Giờ' },
+  { name: 'Dinh Dưỡng & Sức Khỏe', slug: 'dinh-duong-suc-khoe', title: 'Dinh Dưỡng & Sức Khỏe Ăn Uống Lành Mạnh | Ăn Gì Giờ' },
+];
+
+function resolveSitemapBlogCategory(p: Record<string, any>): string {
+  const raw = String(p.category || '').trim().toLowerCase();
+  const matched = SITEMAP_BLOG_CATEGORIES.find(
+    (c) => c.name.toLowerCase() === raw || c.slug === raw
+  );
+  const name = matched ? matched.name : 'Bí Quyết Nấu Ăn';
+  if (
+    !p.categoryExplicit &&
+    (name === 'Văn Hóa Ẩm Thực' || name === 'Gợi Ý Thực Đơn') &&
+    /\b(quan-cafe|quan-ca-phe|cafe|ca-phe|cà phê)\b/i.test(`${String(p.slug || p.id || '')} ${String(p.title || '')}`)
+  ) {
+    return 'Quán Cafe';
+  }
+  return name;
+}
+
 function mergeManifestIntoSitemap(
   baseXml: string,
   manifestPosts: Array<Record<string, any>>,
@@ -163,12 +190,17 @@ function mergeManifestIntoSitemap(
     existingLocs.add(match[1].trim().replace(/\/+$/, ''));
   }
 
+  // Track active categories in Firestore manifest so newly populated categories enter sitemap.xml automatically
+  const activeManifestCategories = new Set<string>();
+
   // Build new <url> blocks for active manifest posts not yet in base sitemap
   const appendedEntries: string[] = [];
   for (const p of manifestPosts) {
     if (p.noIndex) continue;
     const cleanSlug = String(p.slug || p.id || '').toLowerCase().trim().replace(/^\//, '').replace(/\/$/, '');
     if (!cleanSlug || excludedSlugs.has(cleanSlug)) continue;
+
+    activeManifestCategories.add(resolveSitemapBlogCategory(p));
 
     const loc = `https://angigio.com/${cleanSlug}`;
     if (existingLocs.has(loc)) continue;
@@ -195,6 +227,24 @@ function mergeManifestIntoSitemap(
     <image:image>
       <image:loc>${escapeXml(imageLoc)}</image:loc>
       <image:title>${imageTitle}</image:title>
+    </image:image>
+  </url>`);
+  }
+
+  const todayIso = new Date().toISOString().split('T')[0];
+  for (const cat of SITEMAP_BLOG_CATEGORIES) {
+    if (!activeManifestCategories.has(cat.name)) continue;
+    const catLoc = `https://angigio.com/blog/${cat.slug}`;
+    if (existingLocs.has(catLoc)) continue;
+    existingLocs.add(catLoc);
+    appendedEntries.push(`  <url>
+    <loc>${escapeXml(catLoc)}</loc>
+    <lastmod>${todayIso}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.82</priority>
+    <image:image>
+      <image:loc>https://angigio.com/og-blog.jpg</image:loc>
+      <image:title>${escapeXml(cat.title)}</image:title>
     </image:image>
   </url>`);
   }

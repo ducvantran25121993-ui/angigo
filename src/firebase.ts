@@ -246,6 +246,7 @@ export async function savePostToFirestore(post: BlogPost, oldSlug?: string): Pro
     htmlContent: String(post.htmlContent || '').slice(0, 490000),
     coverImage: safeCover,
     category: String(post.category || 'Gợi Ý Thực Đơn').trim().slice(0, 100),
+    categoryExplicit: Boolean(post.categoryExplicit),
     tags: rawTags.slice(0, 500),
     authorName: String(post.author?.name || 'Bếp Trưởng Hôm Nay Ăn Gì').trim().slice(0, 100),
     authorRole: String(post.author?.role || 'Bếp Trưởng & Chuyên Gia Ẩm Thực').trim().slice(0, 100),
@@ -337,6 +338,7 @@ export async function syncBlogManifestToFirestore(
         excerpt: String(p.excerpt || '').slice(0, 500),
         coverImage: safeCover,
         category: String(p.category || 'Gợi Ý Thực Đơn').slice(0, 100),
+        categoryExplicit: Boolean(p.categoryExplicit),
         tags: Array.isArray(p.tags) ? p.tags.slice(0, 15).map((t) => String(t).slice(0, 60)) : [],
         authorName: String(p.author?.name || 'Bếp Trưởng Hôm Nay Ăn Gì').slice(0, 100),
         authorRole: String(p.author?.role || 'Bếp Trưởng & Chuyên Gia Ẩm Thực').slice(0, 100),
@@ -429,6 +431,7 @@ function mapManifestDocToCache(
         item.coverImage ||
         'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&auto=format&fit=crop&q=80',
       category: (item.category as BlogPost['category']) || 'Gợi Ý Thực Đơn',
+      categoryExplicit: Boolean(item.categoryExplicit),
       tags: typeof item.tags === 'string'
         ? item.tags.split(',').map((t: string) => t.trim()).filter(Boolean)
         : Array.isArray(item.tags)
@@ -686,6 +689,7 @@ export async function getPostsFromFirestoreWithMeta(
         htmlContent: data.htmlContent || data.contentHtml || '',
         coverImage: data.coverImage || 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&auto=format&fit=crop&q=80',
         category: (data.category as BlogPost['category']) || 'Gợi Ý Thực Đơn',
+        categoryExplicit: Boolean(data.categoryExplicit),
         tags: typeof data.tags === 'string' ? data.tags.split(',').map((t: string) => t.trim()) : (data.tags || []),
         author: {
           name: data.authorName || 'Bếp Trưởng Hôm Nay Ăn Gì',
@@ -758,6 +762,7 @@ export async function getSinglePostFromFirestore(slugOrId: string): Promise<Blog
         htmlContent: data.htmlContent || data.contentHtml || '',
         coverImage: data.coverImage || 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&auto=format&fit=crop&q=80',
         category: (data.category as BlogPost['category']) || 'Gợi Ý Thực Đơn',
+        categoryExplicit: Boolean(data.categoryExplicit),
         tags: typeof data.tags === 'string' ? data.tags.split(',').map((t: string) => t.trim()) : (data.tags || []),
         author: {
           name: data.authorName || 'Bếp Trưởng Hôm Nay Ăn Gì',

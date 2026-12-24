@@ -6,7 +6,9 @@ import {
   TabType,
   DiscoverSubSection,
   getDiscoverSubSectionFromUrl,
+  isBlogCategoryHubPath,
 } from '../utils/navigation';
+import { getBlogCategoryByName, getBlogCategoryBySlug } from '../data/blogCategories';
 import { getRegionFromUrl, getRegionById, isRegionPath, RegionId } from '../data/regionalCuisine';
 import { findDishByRecipeSlug, getRecipeArticleTitle, getRecipePath } from '../data/recipeSlugs';
 import { INITIAL_DISHES } from '../data/dishes';
@@ -25,26 +27,30 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
   // Force re-render on any popstate or custom locationchange events
   // Note: All hooks MUST be called unconditionally at top of component before any early return
   const [tick, setTick] = useState(0);
-  const [activeBlogPost, setActiveBlogPost] = useState<{ title: string; slug: string } | null>(null);
+  const [activeBlogPost, setActiveBlogPost] = useState<{ title: string; slug: string; category?: string } | null>(null);
 
   useEffect(() => {
     const handleUrlChange = () => setTick((t) => t + 1);
     window.addEventListener('popstate', handleUrlChange);
     window.addEventListener('locationchange', handleUrlChange);
+    window.addEventListener('custom-posts-updated', handleUrlChange);
     return () => {
       window.removeEventListener('popstate', handleUrlChange);
       window.removeEventListener('locationchange', handleUrlChange);
+      window.removeEventListener('custom-posts-updated', handleUrlChange);
     };
   }, []);
 
   useEffect(() => {
     const isBlog = activeTab === 'blog';
-    const currentPath = typeof window !== 'undefined' ? window.location.pathname : '';
-    if (isBlog && currentPath !== '/blog' && currentPath !== '') {
+    const currentPath = typeof window !== 'undefined' ? window.location.pathname.replace(/\/$/, '') : '';
+    if (isBlog && currentPath !== '/blog' && currentPath !== '' && !isBlogCategoryHubPath(currentPath)) {
       import('../data/blogPosts').then((m) => {
         const post = m.getBlogPostBySlug(currentPath);
         if (post) {
-          setActiveBlogPost({ title: post.title, slug: post.slug });
+          setActiveBlogPost({ title: post.title, slug: post.slug, category: post.category });
+        } else {
+          setActiveBlogPost(null);
         }
       });
     } else {
@@ -89,8 +95,11 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
   const stateReturnRegionId = typeof window !== 'undefined' ? (window.history.state?.returnRegion as RegionId | undefined) : undefined;
   const returnRegion = stateReturnRegionId ? getRegionById(stateReturnRegionId) : null;
 
-  // Check if currently on a specific blog post
+  // Check if currently on a specific blog category hub or blog post
   const isBlog = activeTab === 'blog';
+  const activeBlogCategoryHub = isBlog && !activeBlogPost ? getBlogCategoryBySlug(currentPathname) : null;
+  const activePostCategoryCfg =
+    isBlog && activeBlogPost?.category ? getBlogCategoryByName(activeBlogPost.category) : null;
 
   const currentLabel =
     isDiscover && discoverSubMeta ? discoverSubMeta.label : currentTabMeta?.label;
@@ -299,7 +308,83 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
                   if (e.ctrlKey || e.metaKey || e.button === 1) return;
                   e.preventDefault();
                   onNavigate('blog');
-                  window.history.pushState({ tab: 'blog' }, '', '/blog');
+                  window.history.pushState({ tab: 'blog', category: 'Tất Cả' }, '', '/blog');
+                  window.dispatchEvent(new Event('locationchange'));
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                itemProp="item"
+                className="hover:text-orange-600 transition-colors"
+              >
+                <span itemProp="name">Blog Ẩm Thực</span>
+              </a>
+              <meta itemProp="position" content="2" />
+            </li>
+
+            {activePostCategoryCfg && (
+              <li
+                className="flex items-center gap-1.5 shrink-0 whitespace-nowrap"
+                itemProp="itemListElement"
+                itemScope
+                itemType="https://schema.org/ListItem"
+              >
+                <ChevronRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
+                <a
+                  href={activePostCategoryCfg.path}
+                  onClick={(e) => {
+                    if (e.ctrlKey || e.metaKey || e.button === 1) return;
+                    e.preventDefault();
+                    onNavigate('blog');
+                    window.history.pushState(
+                      { tab: 'blog', category: activePostCategoryCfg.name },
+                      '',
+                      activePostCategoryCfg.path
+                    );
+                    window.dispatchEvent(new Event('locationchange'));
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  itemProp="item"
+                  className="hover:text-orange-600 transition-colors"
+                >
+                  <span itemProp="name">{activePostCategoryCfg.name}</span>
+                </a>
+                <meta itemProp="position" content="3" />
+              </li>
+            )}
+
+            <li
+              className="flex items-center gap-1.5 min-w-0 flex-1"
+              itemProp="itemListElement"
+              itemScope
+              itemType="https://schema.org/ListItem"
+            >
+              <ChevronRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
+              <span
+                className="text-stone-800 font-semibold truncate block min-w-0"
+                aria-current="page"
+                itemProp="name"
+              >
+                {activeBlogPost.title}
+              </span>
+              <link itemProp="item" href={`https://angigio.com/${activeBlogPost.slug}`} />
+              <meta itemProp="position" content={activePostCategoryCfg ? '4' : '3'} />
+            </li>
+          </>
+        ) : isBlog && activeBlogCategoryHub ? (
+          <>
+            <li
+              className="flex items-center gap-1.5 shrink-0 whitespace-nowrap"
+              itemProp="itemListElement"
+              itemScope
+              itemType="https://schema.org/ListItem"
+            >
+              <ChevronRight className="w-3.5 h-3.5 text-stone-400 shrink-0" />
+              <a
+                href="/blog"
+                onClick={(e) => {
+                  if (e.ctrlKey || e.metaKey || e.button === 1) return;
+                  e.preventDefault();
+                  onNavigate('blog');
+                  window.history.pushState({ tab: 'blog', category: 'Tất Cả' }, '', '/blog');
                   window.dispatchEvent(new Event('locationchange'));
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
@@ -323,9 +408,9 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
                 aria-current="page"
                 itemProp="name"
               >
-                {activeBlogPost.title}
+                {activeBlogCategoryHub.name}
               </span>
-              <link itemProp="item" href={`https://angigio.com/${activeBlogPost.slug}`} />
+              <link itemProp="item" href={`https://angigio.com${activeBlogCategoryHub.path}`} />
               <meta itemProp="position" content="3" />
             </li>
           </>

@@ -77,6 +77,7 @@ import {
   removeDeletedPostSlugLocal,
   getCustomBlogPosts,
   getAllBlogPosts,
+  normalizeBlogPost,
   shouldReplacePost,
   mergePostEntry,
   sortCustomPosts,
@@ -1095,9 +1096,9 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
 
     // 2. Local custom posts from window or localStorage (higher revision / adminSaved always preserved)
     try {
-      const localCustom = getCustomBlogPosts().filter(
-        (p) => String(p.updatedAt || '').trim() !== '2026-11-20T09:00:00.000Z'
-      );
+      const localCustom = getCustomBlogPosts()
+        .filter((p) => String(p.updatedAt || '').trim() !== '2026-11-20T09:00:00.000Z')
+        .map(normalizeBlogPost);
       localCustom.forEach((p) => mergeCustom(p, !apiLoaded, false));
     } catch {}
 
@@ -1172,7 +1173,7 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
           );
         });
         if (!isOverridden && !postMap.has(s)) {
-          postMap.set(s, p);
+          postMap.set(s, normalizeBlogPost(p));
         }
       }
     });
@@ -3364,6 +3365,7 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
       excerpt: excerpt.trim() || title.trim(),
       coverImage: coverImage.trim() || '/images/an-gi-cho-do-ngan.jpg',
       category: category || 'Gợi Ý Thực Đơn',
+      categoryExplicit: true,
       tags: (typeof tags === 'string' ? tags : '')
         .split(',')
         .map((t) => t.trim())

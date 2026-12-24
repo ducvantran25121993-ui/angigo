@@ -35,11 +35,23 @@ import {
   getPostRatingData,
   getPostReviewsData,
 } from '../data/blogPosts';
+import {
+  BlogCategoryConfig,
+  BLOG_CATEGORY_CONFIGS,
+  getBlogCategoryBySlug,
+  getBlogCategoryByName,
+  getBlogCategoryPath,
+} from '../data/blogCategories';
 import { INITIAL_DISHES } from '../data/dishes';
 import { findDishByRecipeSlug, getRecipePath } from '../data/recipeSlugs';
 import { Dish } from '../types';
 import { NotFoundPage } from './NotFoundPage';
-import { TabType, setBlogPaginationHeadLinks } from '../utils/navigation';
+import {
+  TabType,
+  setBlogPaginationHeadLinks,
+  isBlogCategoryHubPath,
+  getBlogCategoryHubFromUrl,
+} from '../utils/navigation';
 import { formatBlogSeoTitle, parseBlogPublishedIso, resolveBlogModifiedIso } from '../utils/seoHelpers';
 import {
   getCurrentNavKey,
@@ -62,14 +74,15 @@ const POSTS_PER_PAGE = 15;
 function parseBlogPageFromLocation(): number {
   if (typeof window === 'undefined') return 1;
   const pathname = window.location.pathname.replace(/\/$/, '') || '/';
-  if (pathname !== '/blog' && pathname !== '') return 1;
+  if (pathname !== '/blog' && pathname !== '' && !isBlogCategoryHubPath(pathname)) return 1;
   const params = new URLSearchParams(window.location.search);
   const parsed = parseInt(params.get('page') || '1', 10);
   return Number.isFinite(parsed) && parsed > 1 ? parsed : 1;
 }
 
-function buildBlogPageHref(page: number): string {
-  return page <= 1 ? '/blog' : `/blog?page=${page}`;
+function buildBlogPageHref(page: number, basePath = '/blog'): string {
+  const cleanBase = basePath.replace(/\/$/, '') || '/blog';
+  return page <= 1 ? cleanBase : `${cleanBase}?page=${page}`;
 }
 
 function getPaginationItems(current: number, total: number): Array<number | 'ellipsis-left' | 'ellipsis-right'> {
@@ -90,9 +103,14 @@ function getPaginationItems(current: number, total: number): Array<number | 'ell
 
 export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) => {
   const initialBlogSnap = typeof window !== 'undefined' ? getCurrentNavSnapshot()?.blog : undefined;
-  const [selectedCategory, setSelectedCategory] = useState<string>(() => initialBlogSnap?.category || 'Tất Cả');
+  const initialUrlHub = typeof window !== 'undefined' ? getBlogCategoryHubFromUrl() : null;
+  const [selectedCategory, setSelectedCategory] = useState<string>(
+    () => initialUrlHub?.name || initialBlogSnap?.category || 'Tất Cả'
+  );
   const [searchQuery, setSearchQuery] = useState<string>(() => initialBlogSnap?.search || '');
-  const [currentPage, setCurrentPage] = useState<number>(() => initialBlogSnap?.page || parseBlogPageFromLocation());
+  const [currentPage, setCurrentPage] = useState<number>(() =>
+    initialUrlHub ? parseBlogPageFromLocation() : initialBlogSnap?.page || parseBlogPageFromLocation()
+  );
   const postsListRef = useRef<HTMLDivElement>(null);
   const [customPosts, setCustomPosts] = useState<BlogPost[]>(() => {
     return getCustomBlogPosts().map(normalizeBlogPost);
@@ -125,7 +143,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
     } catch {}
 
     const pathname = window.location.pathname.replace(/\/$/, '') || '';
-    if (pathname === '/blog' || pathname === '') return null;
+    if (pathname === '/blog' || pathname === '' || isBlogCategoryHubPath(pathname)) return null;
     if (pathname.startsWith('/blog/')) {
       const slug = pathname.replace('/blog/', '');
       const found = getBlogPostBySlug(slug);
@@ -142,7 +160,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
   const [isSyncingPost, setIsSyncingPost] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
     const pathname = window.location.pathname.replace(/\/$/, '') || '';
-    if (pathname === '/blog' || pathname === '' || pathname === '/') return false;
+    if (pathname === '/blog' || pathname === '' || pathname === '/' || isBlogCategoryHubPath(pathname)) return false;
     return !activePost;
   });
 
@@ -245,6 +263,45 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
     });
   }, [allPosts, selectedCategory, searchQuery]);
 
+  const activeCategoryConfig = useMemo<BlogCategoryConfig | null>(() => {
+    if (selectedCategory === 'Tất Cả') return null;
+    return getBlogCategoryByName(selectedCategory);
+  }, [selectedCategory]);
+
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = { 'Tất Cả': allPosts.length };
+    for (const post of allPosts) {
+      counts[post.category] = (counts[post.category] || 0) + 1;
+    }
+    return counts;
+  }, [allPosts]);
+
+  // Display all categories in the Blog filter bar; 0-post links use rel="nofollow" + noindex target to stay SEO-safe
+  const visibleCategories = useMemo(() => {
+    return Array.from(new Set(BLOG_CATEGORIES));
+  }, []);
+
+  const categoryHubCards = useMemo(() => {
+    return BLOG_CATEGORY_CONFIGS.map((cfg) => {
+      const postsInCat = allPosts.filter((p) => p.category === cfg.name);
+      const latestPost = postsInCat[0];
+      const shortTags = cfg.keywords
+        .split(',')
+        .map((k) => k.trim())
+        .filter(Boolean)
+        .slice(0, 2);
+      return {
+        cfg,
+        count: postsInCat.length,
+        coverImage: latestPost?.coverImage || cfg.coverImage,
+        latestDate: latestPost?.publishDate || '',
+        shortTags,
+      };
+    });
+  }, [allPosts]);
+
+  const currentListingBasePath = activeCategoryConfig ? activeCategoryConfig.path : '/blog';
+
   const isUnfilteredView = selectedCategory === 'Tất Cả' && searchQuery.trim() === '';
 
   // Exclude featuredPost from grid when unfiltered & > 1 post so top hero isn't duplicated right below itself
@@ -278,10 +335,14 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
     setSelectedCategory(cat);
     setCurrentPage(1);
     if (typeof window !== 'undefined') {
-      const curPath = window.location.pathname.replace(/\/$/, '') || '/';
-      if (curPath === '/blog' && window.location.search) {
-        window.history.replaceState({ tab: 'blog' }, '', '/blog');
+      const nextCatCfg = cat === 'Tất Cả' ? null : getBlogCategoryByName(cat);
+      const targetUrl = nextCatCfg ? nextCatCfg.path : '/blog';
+      const curFull = (window.location.pathname.replace(/\/$/, '') || '/') + window.location.search;
+      if (curFull !== targetUrl) {
+        window.history.pushState({ tab: 'blog', category: cat, page: 1 }, '', targetUrl);
+        window.dispatchEvent(new Event('locationchange'));
       }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
@@ -290,8 +351,8 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
     setCurrentPage(1);
     if (typeof window !== 'undefined') {
       const curPath = window.location.pathname.replace(/\/$/, '') || '/';
-      if (curPath === '/blog' && window.location.search) {
-        window.history.replaceState({ tab: 'blog' }, '', '/blog');
+      if ((curPath === '/blog' || isBlogCategoryHubPath(curPath)) && window.location.search) {
+        window.history.replaceState({ tab: 'blog', category: selectedCategory }, '', curPath);
       }
     }
   };
@@ -301,10 +362,17 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
     setCurrentPage(targetPage);
     if (typeof window !== 'undefined') {
       const curPath = window.location.pathname.replace(/\/$/, '') || '/';
-      if (curPath === '/blog' || curPath === '') {
-        const targetUrl = isUnfilteredView ? buildBlogPageHref(targetPage) : '/blog';
+      if (curPath === '/blog' || curPath === '' || isBlogCategoryHubPath(curPath)) {
+        const targetUrl =
+          searchQuery.trim() === ''
+            ? buildBlogPageHref(targetPage, currentListingBasePath)
+            : currentListingBasePath;
         if (window.location.pathname + window.location.search !== targetUrl) {
-          window.history.pushState({ tab: 'blog', page: targetPage }, '', targetUrl);
+          window.history.pushState(
+            { tab: 'blog', category: selectedCategory, page: targetPage },
+            '',
+            targetUrl
+          );
           window.dispatchEvent(new Event('locationchange'));
         }
       }
@@ -323,7 +391,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
   const resolvePostFromPath = useCallback((rawPathname?: string): BlogPost | null => {
     if (typeof window === 'undefined') return null;
     const pathname = (rawPathname ?? window.location.pathname).replace(/\/$/, '') || '';
-    if (pathname === '/blog' || pathname === '') return null;
+    if (pathname === '/blog' || pathname === '' || isBlogCategoryHubPath(pathname)) return null;
     let clean = pathname.startsWith('/blog/') ? pathname.replace('/blog/', '') : pathname.replace(/^\//, '');
     try {
       clean = decodeURIComponent(clean);
@@ -462,16 +530,22 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
   useEffect(() => {
     const handleUrlChange = (ev: Event) => {
       const pathname = window.location.pathname.replace(/\/$/, '') || '';
-      if (pathname === '/blog' || pathname === '') {
+      const hubCfg = getBlogCategoryHubFromUrl();
+      if (pathname === '/blog' || pathname === '' || hubCfg) {
         setActivePost(null);
         activePostRef.current = null;
         setIsSyncingPost(false);
         const snap = ev.type === 'popstate' ? getCurrentNavSnapshot() : null;
-        if (snap?.blog) {
-          setSelectedCategory(snap.blog.category);
-          setSearchQuery(snap.blog.search);
-          setCurrentPage(snap.blog.page);
+        if (hubCfg) {
+          setSelectedCategory(hubCfg.name);
+          setSearchQuery(snap?.blog?.category === hubCfg.name ? snap.blog.search || '' : '');
+          setCurrentPage(parseBlogPageFromLocation());
+        } else if (snap?.blog) {
+          setSelectedCategory(snap.blog.category || 'Tất Cả');
+          setSearchQuery(snap.blog.search || '');
+          setCurrentPage(snap.blog.page || parseBlogPageFromLocation());
         } else {
+          setSelectedCategory('Tất Cả');
           setCurrentPage(parseBlogPageFromLocation());
         }
       } else {
@@ -532,7 +606,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
   // Auto-resolve active post if allPosts updates (e.g. after API fetch finishes)
   useEffect(() => {
     const pathname = window.location.pathname.replace(/\/$/, '') || '';
-    if (pathname !== '/blog' && pathname !== '') {
+    if (pathname !== '/blog' && pathname !== '' && !isBlogCategoryHubPath(pathname)) {
       const resolved = resolvePostFromPath(pathname);
       if (resolved) {
         const cur = activePostRef.current;
@@ -596,12 +670,12 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
 
       document.title = effectiveTitle;
       if (robotsMeta) {
-        robotsMeta.setAttribute(
-          'content',
-          activePost.noIndex
-            ? 'noindex, nofollow'
-            : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
-        );
+        const robotsVal = activePost.noIndex
+          ? 'noindex, nofollow'
+          : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+        robotsMeta.setAttribute('content', robotsVal);
+        document.querySelector('meta[name="googlebot"]')?.setAttribute('content', robotsVal);
+        document.querySelector('meta[name="bingbot"]')?.setAttribute('content', robotsVal);
       }
 
       const canonical = document.querySelector('link[rel="canonical"]');
@@ -637,7 +711,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
       setOrCreateMetaTag('meta[property="article:published_time"]', 'property', 'article:published_time', publishedTime);
       setOrCreateMetaTag('meta[property="article:modified_time"]', 'property', 'article:modified_time', modifiedTime);
       setOrCreateMetaTag('meta[property="article:author"]', 'property', 'article:author', activePost.author?.name || 'Hôm Nay Ăn Gì');
-      setOrCreateMetaTag('meta[property="article:section"]', 'property', 'article:section', activePost.category || 'Bí quyết ẩm thực');
+      setOrCreateMetaTag('meta[property="article:section"]', 'property', 'article:section', activePost.category || 'Bí Quyết Nấu Ăn');
 
       setOrCreateMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', effectiveTitle);
       setOrCreateMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', effectiveDesc);
@@ -662,6 +736,43 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
         .split(/\s+/)
         .filter(Boolean).length;
 
+      const postCatCfg = getBlogCategoryByName(activePost.category || '');
+      const articleBreadcrumbs: Array<Record<string, any>> = [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Trang chủ',
+          item: 'https://angigio.com/',
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Blog Ẩm Thực',
+          item: 'https://angigio.com/blog',
+        },
+      ];
+      if (postCatCfg) {
+        articleBreadcrumbs.push({
+          '@type': 'ListItem',
+          position: 3,
+          name: postCatCfg.name,
+          item: `https://angigio.com${postCatCfg.path}`,
+        });
+        articleBreadcrumbs.push({
+          '@type': 'ListItem',
+          position: 4,
+          name: activePost.title,
+          item: canonicalUrl,
+        });
+      } else {
+        articleBreadcrumbs.push({
+          '@type': 'ListItem',
+          position: 3,
+          name: activePost.title,
+          item: canonicalUrl,
+        });
+      }
+
       const graphNodes: any[] = [
         {
           '@type': 'BlogPosting',
@@ -680,7 +791,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
           dateModified: modifiedTime,
           ...(plainBodyWords > 0 ? { wordCount: plainBodyWords } : {}),
           ...(keywordsStr ? { keywords: keywordsStr } : {}),
-          articleSection: activePost.category || 'Bí quyết ẩm thực',
+          articleSection: activePost.category || 'Bí Quyết Nấu Ăn',
           author: {
             '@type': 'Person',
             name: activePost.author.name,
@@ -703,26 +814,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
         {
           '@type': 'BreadcrumbList',
           '@id': `${canonicalUrl}#breadcrumb`,
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: 'Trang chủ',
-              item: 'https://angigio.com/',
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: 'Blog Ẩm Thực',
-              item: 'https://angigio.com/blog',
-            },
-            {
-              '@type': 'ListItem',
-              position: 3,
-              name: activePost.title,
-              item: canonicalUrl,
-            },
-          ],
+          itemListElement: articleBreadcrumbs,
         },
       ];
 
@@ -748,28 +840,47 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
         '@graph': graphNodes,
       });
     } else {
-      // Only apply /blog index metadata when genuinely on /blog — never clobber article canonical/JSON-LD while loading
+      // Only apply /blog or /blog/<catSlug> metadata when genuinely on a listing route
       const currentPath = typeof window !== 'undefined' ? window.location.pathname.replace(/\/$/, '') : '/blog';
-      if (currentPath === '/blog' || currentPath === '') {
-        const seoPage = isUnfilteredView ? safePage : 1;
-        const canonicalHref = seoPage > 1 ? `https://angigio.com/blog?page=${seoPage}` : 'https://angigio.com/blog';
-        const blogIndexTitle =
-          seoPage > 1
+      const curHubCfg = getBlogCategoryHubFromUrl() || (currentPath.startsWith('/blog/') ? getBlogCategoryBySlug(currentPath) : null);
+      if (currentPath === '/blog' || currentPath === '' || curHubCfg) {
+        const effectiveHubCfg = curHubCfg || activeCategoryConfig;
+        const isCleanListing = searchQuery.trim() === '' && Boolean(effectiveHubCfg);
+        const seoPage = isCleanListing ? safePage : 1;
+        const baseHubPath = effectiveHubCfg ? effectiveHubCfg.path : '/blog';
+        const canonicalHref =
+          seoPage > 1 ? `https://angigio.com${baseHubPath}?page=${seoPage}` : `https://angigio.com${baseHubPath}`;
+        const blogIndexTitle = effectiveHubCfg
+          ? seoPage > 1
+            ? `${effectiveHubCfg.name} - Trang ${seoPage} | Blog Ăn Gì Giờ`
+            : effectiveHubCfg.seoTitle
+          : seoPage > 1
             ? `Blog Ẩm Thực - Trang ${seoPage} | Ăn Gì Giờ`
             : 'Blog Ẩm Thực - Cẩm Nang Món Ngon & Mẹo Bếp | Ăn Gì Giờ';
-        const baseBlogDesc =
-          'Khám phá Blog Ẩm Thực chia sẻ cẩm nang nấu ăn chuẩn vị, mẹo vặt nhà bếp, gợi ý thực đơn gia đình, kiến thức dinh dưỡng và văn hóa ẩm thực Việt Nam.';
+        const baseBlogDesc = effectiveHubCfg
+          ? effectiveHubCfg.seoDescription
+          : 'Khám phá Blog Ẩm Thực chia sẻ cẩm nang nấu ăn chuẩn vị, mẹo vặt nhà bếp, gợi ý thực đơn gia đình, kiến thức dinh dưỡng và văn hóa ẩm thực Việt Nam.';
         const blogIndexDesc = seoPage > 1 ? `Trang ${seoPage} - ${baseBlogDesc}` : baseBlogDesc;
+        const blogKeywords = effectiveHubCfg
+          ? effectiveHubCfg.keywords
+          : 'blog ẩm thực, cẩm nang nấu ăn, mẹo nấu ăn ngon, văn hóa ẩm thực việt nam, kiến thức dinh dưỡng, công thức món ngon, hôm nay ăn gì';
         const blogIndexImage = 'https://angigio.com/og-blog.jpg';
-        const blogIndexImageAlt = 'Blog Ẩm Thực - Cẩm Nang Món Ngon & Bí Quyết Nấu Nướng';
+        const blogIndexImageAlt = effectiveHubCfg
+          ? `${effectiveHubCfg.name} - Blog Ẩm Thực Hôm Nay Ăn Gì`
+          : 'Blog Ẩm Thực - Cẩm Nang Món Ngon & Bí Quyết Nấu Nướng';
+        const isNoIndexCategory = Boolean(effectiveHubCfg && filteredPosts.length === 0);
 
-        // Normalize /blog?page=1 or out-of-bounds ?page=N cleanly in address bar
-        if (typeof window !== 'undefined' && isUnfilteredView && currentPath === '/blog') {
+        // Normalize /blog?page=* or /blog/<cat>?page=1/out-of-bounds cleanly in address bar
+        if (typeof window !== 'undefined' && searchQuery.trim() === '' && (currentPath === '/blog' || curHubCfg)) {
           const urlParams = new URLSearchParams(window.location.search);
           if (urlParams.has('page')) {
-            const expectedPath = buildBlogPageHref(seoPage);
+            const expectedPath = buildBlogPageHref(seoPage, baseHubPath);
             if (window.location.pathname + window.location.search !== expectedPath) {
-              window.history.replaceState({ tab: 'blog', page: seoPage }, '', expectedPath);
+              window.history.replaceState(
+                { tab: 'blog', category: selectedCategory, page: seoPage },
+                '',
+                expectedPath
+              );
             }
           }
         }
@@ -781,10 +892,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
         if (metaDesc) metaDesc.setAttribute('content', blogIndexDesc);
         const metaKeywords = document.querySelector('meta[name="keywords"]');
         if (metaKeywords) {
-          metaKeywords.setAttribute(
-            'content',
-            'blog ẩm thực, cẩm nang nấu ăn, mẹo nấu ăn ngon, văn hóa ẩm thực việt nam, kiến thức dinh dưỡng, công thức món ngon, hôm nay ăn gì'
-          );
+          metaKeywords.setAttribute('content', blogKeywords);
         }
         const ogType = document.querySelector('meta[property="og:type"]');
         if (ogType) ogType.setAttribute('content', 'website');
@@ -813,38 +921,68 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
         if (twImage) twImage.setAttribute('content', blogIndexImage);
         const twImageAlt = document.querySelector('meta[name="twitter:image:alt"]');
         if (twImageAlt) twImageAlt.setAttribute('content', blogIndexImageAlt);
+
+        const robotsContent = isNoIndexCategory
+          ? 'noindex, follow'
+          : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
         if (robotsMeta) {
-          robotsMeta.setAttribute('content', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
+          robotsMeta.setAttribute('content', robotsContent);
         }
+        document.querySelector('meta[name="googlebot"]')?.setAttribute('content', robotsContent);
+        document.querySelector('meta[name="bingbot"]')?.setAttribute('content', robotsContent);
+
         const canonical = document.querySelector('link[rel="canonical"]');
         if (canonical) {
           canonical.setAttribute('href', canonicalHref);
         }
 
         const prevUrl =
-          isUnfilteredView && seoPage > 1
-            ? `https://angigio.com${buildBlogPageHref(seoPage - 1)}`
+          isCleanListing && seoPage > 1
+            ? `https://angigio.com${buildBlogPageHref(seoPage - 1, baseHubPath)}`
             : null;
         const nextUrl =
-          isUnfilteredView && seoPage < totalPages
-            ? `https://angigio.com${buildBlogPageHref(seoPage + 1)}`
+          isCleanListing && seoPage < totalPages
+            ? `https://angigio.com${buildBlogPageHref(seoPage + 1, baseHubPath)}`
             : null;
         setBlogPaginationHeadLinks(prevUrl, nextUrl);
 
         const existingScript = document.getElementById('blog-post-jsonld');
         if (existingScript) existingScript.remove();
 
-        // Sync #blog-index-jsonld to match current page items & canonical URL
-        const pageItemsForSchema =
-          isUnfilteredView && seoPage === 1 && featuredPost
-            ? [featuredPost, ...paginatedPosts.filter((p) => p.slug !== featuredPost.slug)]
-            : paginatedPosts;
+        // Sync #blog-index-jsonld: /blog root lists populated category hubs; /blog/<catSlug> lists its posts
+        const populatedCategoryHubs = categoryHubCards.filter((c) => c.count > 0);
+        const schemaListItems = effectiveHubCfg
+          ? paginatedPosts.map((post, idx) => ({
+              '@type': 'ListItem',
+              position: idx + 1,
+              name: post.title,
+              url: `https://angigio.com/${post.slug}`,
+            }))
+          : populatedCategoryHubs.map((item, idx) => ({
+              '@type': 'ListItem',
+              position: idx + 1,
+              name: item.cfg.name,
+              url: `https://angigio.com${item.cfg.path}`,
+            }));
         const breadcrumbItems: Array<Record<string, any>> = [
           { '@type': 'ListItem', position: 1, name: 'Trang Chủ', item: 'https://angigio.com/' },
           { '@type': 'ListItem', position: 2, name: 'Blog Ẩm Thực', item: 'https://angigio.com/blog' },
         ];
+        if (effectiveHubCfg) {
+          breadcrumbItems.push({
+            '@type': 'ListItem',
+            position: breadcrumbItems.length + 1,
+            name: effectiveHubCfg.name,
+            item: `https://angigio.com${effectiveHubCfg.path}`,
+          });
+        }
         if (seoPage > 1) {
-          breadcrumbItems.push({ '@type': 'ListItem', position: 3, name: `Trang ${seoPage}`, item: canonicalHref });
+          breadcrumbItems.push({
+            '@type': 'ListItem',
+            position: breadcrumbItems.length + 1,
+            name: `Trang ${seoPage}`,
+            item: canonicalHref,
+          });
         }
         let blogIndexScript = document.getElementById('blog-index-jsonld') as HTMLScriptElement | null;
         if (!blogIndexScript) {
@@ -881,13 +1019,8 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
             {
               '@type': 'ItemList',
               '@id': `${canonicalHref}#itemlist`,
-              numberOfItems: pageItemsForSchema.length,
-              itemListElement: pageItemsForSchema.map((post, idx) => ({
-                '@type': 'ListItem',
-                position: idx + 1,
-                name: post.title,
-                url: `https://angigio.com/${post.slug}`,
-              })),
+              numberOfItems: schemaListItems.length,
+              itemListElement: schemaListItems,
             },
             {
               '@type': 'BreadcrumbList',
@@ -898,7 +1031,18 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
         });
       }
     }
-  }, [activePost, safePage, totalPages, isUnfilteredView, featuredPost, paginatedPosts]);
+  }, [
+    activePost,
+    activeCategoryConfig,
+    selectedCategory,
+    searchQuery,
+    filteredPosts.length,
+    safePage,
+    totalPages,
+    isUnfilteredView,
+    categoryHubCards,
+    paginatedPosts,
+  ]);
 
   // Open an article detail (Concise root URL without blog/)
   const handleOpenPost = (post: BlogPost, anchorId?: string) => {
@@ -934,9 +1078,10 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
 
     setActivePost(null);
     activePostRef.current = null;
+    setSelectedCategory('Tất Cả');
     setCurrentPage(1);
     if (window.location.pathname !== '/blog' || window.location.search) {
-      window.history.pushState({ tab: 'blog' }, '', '/blog');
+      window.history.pushState({ tab: 'blog', category: 'Tất Cả' }, '', '/blog');
     }
     window.dispatchEvent(new Event('locationchange'));
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -993,6 +1138,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
         newContent.replace(/[#*`>]/g, '').slice(0, 160).trim() + '...',
       coverImage: newCoverImage.trim() || '/images/an-gi-cho-do-ngan.jpg',
       category: newCategory,
+      categoryExplicit: true,
       tags: newTags
         .split(',')
         .map((t) => t.trim())
@@ -1842,9 +1988,26 @@ ${newContent}
             <div className="bg-white md:bg-transparent rounded-2xl sm:rounded-3xl md:rounded-none p-3.5 sm:p-10 md:p-7 lg:p-10 xl:p-11 border border-stone-200/80 md:border-0 shadow-xs md:shadow-none mb-6 sm:mb-8 md:mb-0 md:col-span-7 flex flex-col justify-between min-w-0">
               <div>
                 <div className="flex flex-wrap items-center gap-2.5 mb-4">
-                  <span className="px-3 py-1 bg-orange-100 text-orange-800 text-xs font-black uppercase tracking-wider rounded-lg">
+                  <a
+                    href={getBlogCategoryPath(activePost.category)}
+                    onClick={(e) => {
+                      if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && (e.button === 0 || e.button === undefined)) {
+                        e.preventDefault();
+                        const catCfg = getBlogCategoryByName(activePost.category);
+                        setActivePost(null);
+                        activePostRef.current = null;
+                        setSelectedCategory(catCfg?.name || activePost.category || 'Tất Cả');
+                        setCurrentPage(1);
+                        const targetUrl = catCfg ? catCfg.path : '/blog';
+                        window.history.pushState({ tab: 'blog', category: catCfg?.name || activePost.category }, '', targetUrl);
+                        window.dispatchEvent(new Event('locationchange'));
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }
+                    }}
+                    className="px-3 py-1 bg-orange-100 hover:bg-orange-200 text-orange-800 text-xs font-black uppercase tracking-wider rounded-lg transition-colors"
+                  >
                     {activePost.category}
-                  </span>
+                  </a>
                   <span className="inline-flex items-center gap-1 text-xs text-stone-500">
                     <Calendar className="w-3.5 h-3.5" />
                     {activePost.publishDate}
@@ -2502,7 +2665,10 @@ ${newContent}
             </div>
           </aside>
         </article>
-      ) : typeof window !== 'undefined' && window.location.pathname.replace(/\/$/, '') !== '' && window.location.pathname.replace(/\/$/, '') !== '/blog' ? (
+      ) : typeof window !== 'undefined' &&
+        window.location.pathname.replace(/\/$/, '') !== '' &&
+        window.location.pathname.replace(/\/$/, '') !== '/blog' &&
+        !isBlogCategoryHubPath(window.location.pathname) ? (
         /* 1.5 POST NOT FOUND OR LOADING VIEW */
         isSyncingPost ? (
           <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12">
@@ -2526,39 +2692,92 @@ ${newContent}
         /* 2. BLOG LIST & DISCOVERY VIEW */
         <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 pt-4 sm:pt-6">
           {/* Hero Banner Header */}
-          <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-orange-600 via-amber-600 to-orange-700 text-white p-6 sm:p-12 mb-8 shadow-lg">
-            <div className="relative z-10 max-w-3xl lg:max-w-4xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-xs font-bold uppercase tracking-wider mb-4 border border-white/20">
-                <BookOpen className="w-3.5 h-3.5 text-amber-200" />
-                <span>Cẩm Nang Ẩm Thực & Bếp Việt</span>
-              </div>
-              <h1 className="text-xl sm:text-3xl md:text-4xl lg:text-[42px] font-black leading-tight mb-4 tracking-tight sm:whitespace-nowrap">
-                Blog Ẩm Thực Hôm Nay Ăn Gì
-              </h1>
-              <p className="text-sm sm:text-base text-orange-50 leading-relaxed font-medium mb-6 max-w-2xl">
-                Kho tàng mẹo vặt nhà bếp, kinh nghiệm đi chợ, cẩm nang nấu ăn chuẩn vị và những câu chuyện văn hóa mâm cơm ba miền Việt Nam.
-              </p>
+          <div
+            className={`relative rounded-3xl overflow-hidden bg-gradient-to-r from-orange-600 via-amber-600 to-orange-700 text-white shadow-lg ${
+              isUnfilteredView ? 'p-5 sm:p-8 lg:p-9 mb-6 sm:mb-7' : 'p-6 sm:p-10 mb-7'
+            }`}
+          >
+            <div className="relative z-10 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+              <div className="max-w-2xl">
+                <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-xs font-bold uppercase tracking-wider mb-3 border border-white/20">
+                  <BookOpen className="w-3.5 h-3.5 text-amber-200" />
+                  <span>{activeCategoryConfig ? `Chuyên mục: ${activeCategoryConfig.name}` : 'Cẩm Nang Ẩm Thực & Bếp Việt'}</span>
+                </div>
+                <h1 className="text-2xl sm:text-3xl lg:text-[38px] font-black leading-tight mb-2.5 tracking-tight">
+                  {activeCategoryConfig ? activeCategoryConfig.h1 : 'Blog Ẩm Thực Hôm Nay Ăn Gì'}
+                </h1>
+                <p className="text-sm sm:text-[15px] text-orange-50/95 leading-relaxed font-medium mb-5 max-w-xl">
+                  {activeCategoryConfig
+                    ? activeCategoryConfig.intro
+                    : 'Chọn chuyên mục để khám phá review quán cafe đẹp, gợi ý thực đơn cơm nhà, bí quyết nấu ăn chuẩn vị và mẹo vặt nhà bếp.'}
+                </p>
 
-              {/* Action buttons */}
-              <div className="flex flex-wrap items-center gap-3">
-                <button
-                  onClick={() => setIsCreateModalOpen(true)}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 bg-white text-orange-700 hover:bg-amber-50 font-extrabold text-xs sm:text-sm rounded-xl shadow-md transition-all cursor-pointer hover:scale-105 active:scale-95"
-                >
-                  <PlusCircle className="w-4 h-4 text-orange-600" />
-                  <span>Viết bài mới</span>
-                </button>
-
-                {onNavigate && (
+                {/* Action buttons */}
+                <div className="flex flex-wrap items-center gap-2.5">
+                  {activeCategoryConfig && (
+                    <a
+                      href="/blog"
+                      onClick={(e) => {
+                        if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && (e.button === 0 || e.button === undefined)) {
+                          e.preventDefault();
+                          handleCategoryChange('Tất Cả');
+                        }
+                      }}
+                      className="inline-flex items-center gap-2 px-4 py-2 bg-white text-orange-700 hover:bg-amber-50 font-extrabold text-xs sm:text-sm rounded-xl shadow-md transition-all cursor-pointer"
+                    >
+                      <ArrowLeft className="w-4 h-4 text-orange-600" />
+                      <span>Tất cả chuyên mục</span>
+                    </a>
+                  )}
                   <button
-                    onClick={() => onNavigate('discover')}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm rounded-xl border border-white/20 backdrop-blur-xs transition-all cursor-pointer"
+                    onClick={() => setIsCreateModalOpen(true)}
+                    className="inline-flex items-center gap-2 px-4 py-2 bg-white text-orange-700 hover:bg-amber-50 font-extrabold text-xs sm:text-sm rounded-xl shadow-md transition-all cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
                   >
-                    <Utensils className="w-4 h-4" />
-                    <span>Xem 211+ công thức món ngon</span>
+                    <PlusCircle className="w-4 h-4 text-orange-600" />
+                    <span>Viết bài mới</span>
                   </button>
-                )}
+
+                  {onNavigate && (
+                    <button
+                      onClick={() => onNavigate('discover')}
+                      className="inline-flex items-center gap-2 px-4 py-2 bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm rounded-xl border border-white/25 backdrop-blur-xs transition-all cursor-pointer"
+                    >
+                      <Utensils className="w-4 h-4" />
+                      <span>Xem 211+ công thức món ngon</span>
+                    </button>
+                  )}
+                </div>
               </div>
+
+              {/* Integrated Search Bar on /blog overview */}
+              {isUnfilteredView && (
+                <div className="w-full lg:w-[340px] shrink-0">
+                  <label htmlFor="blog-hero-search" className="block text-[11px] font-bold uppercase tracking-wider text-orange-100 mb-1.5">
+                    Tìm nhanh trong {allPosts.length} bài viết
+                  </label>
+                  <div className="relative">
+                    <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      id="blog-hero-search"
+                      type="text"
+                      value={searchQuery}
+                      onChange={(e) => handleSearchChange(e.target.value)}
+                      placeholder="Quán cafe, thịt heo, thực đơn..."
+                      className="w-full pl-10 pr-9 py-3 text-sm font-medium text-stone-900 placeholder:text-stone-400 bg-white rounded-2xl shadow-lg focus:outline-hidden focus:ring-2 focus:ring-amber-300"
+                    />
+                    {searchQuery && (
+                      <button
+                        type="button"
+                        onClick={() => handleSearchChange('')}
+                        aria-label="Xóa tìm kiếm"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 text-xs font-bold cursor-pointer"
+                      >
+                        ✕
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* Background decorative illustrations */}
@@ -2569,178 +2788,353 @@ ${newContent}
             </div>
           </div>
 
-          {/* Search bar & Category filters */}
-          <div className="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/80 shadow-xs mb-8 flex flex-col md:flex-row gap-4 items-center justify-between">
-            {/* Search Input */}
-            <div className="relative w-full md:w-80">
-              <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => handleSearchChange(e.target.value)}
-                placeholder="Tìm bài viết, mẹo vặt, chủ đề..."
-                className="w-full pl-9 pr-4 py-2 text-xs sm:text-sm bg-stone-50 border border-stone-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all"
-              />
-              {searchQuery && (
-                <button
-                  onClick={() => handleSearchChange('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 text-xs font-bold"
-                >
-                  ✕
-                </button>
-              )}
-            </div>
-
-            {/* Category Pills */}
-            <div className="flex flex-wrap items-center gap-1.5 w-full md:w-auto overflow-x-auto pb-1 md:pb-0">
-              {Array.from(new Set(BLOG_CATEGORIES)).map((cat, idx) => (
-                <button
-                  key={`blog-cat-${cat}-${idx}`}
-                  onClick={() => handleCategoryChange(cat)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
-                    selectedCategory === cat
-                      ? 'bg-orange-600 text-white shadow-xs'
-                      : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Featured Post Card (Show only on Page 1 when viewing "Tất Cả" and no search query) */}
-          {isUnfilteredView && safePage === 1 && featuredPost && (
-            <a
-              id={`blog-card-${featuredPost.slug}`}
-              href={`/${featuredPost.slug}`}
-              onClick={(e) => {
-                if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && (e.button === 0 || e.button === undefined)) {
-                  e.preventDefault();
-                  handleOpenPost(featuredPost);
-                }
-              }}
-              className="group bg-white rounded-3xl overflow-hidden border border-stone-200/90 shadow-sm hover:shadow-xl transition-all duration-300 mb-10 cursor-pointer grid grid-cols-1 lg:grid-cols-12"
-            >
-              <div className="lg:col-span-7 relative overflow-hidden aspect-16/10 lg:aspect-auto min-h-[260px] lg:min-h-[380px]">
-                <img
-                  src={featuredPost.coverImage}
-                  alt={featuredPost.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute top-4 left-4">
-                  <span className="px-3 py-1 bg-orange-600 text-white text-xs font-black uppercase tracking-wider rounded-lg shadow-sm">
-                    Bài viết nổi bật
+          {/* Search & Category Switcher Bar (shown inside category hubs or when searching) */}
+          {!isUnfilteredView && (
+            <div className="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/80 shadow-xs mb-8 space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex items-center gap-2">
+                  <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-orange-50 text-orange-600">
+                    <BookOpen className="w-4 h-4" />
                   </span>
+                  <div>
+                    <h2 className="text-sm sm:text-base font-black text-stone-900 leading-tight">
+                      Chuyên Mục Blog Ẩm Thực
+                    </h2>
+                    <p className="text-[11px] text-stone-500">
+                      Chuyển nhanh sang chuyên mục khác hoặc tìm kiếm bài viết
+                    </p>
+                  </div>
                 </div>
-                {(() => {
-                  const featRating = getPostRatingData(featuredPost.slug, featuredPost.ratingValue, featuredPost.reviewCount);
+
+                <div className="relative w-full sm:w-72 md:w-80">
+                  <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => handleSearchChange(e.target.value)}
+                    placeholder="Tìm bài viết, quán cafe, món ngon..."
+                    className="w-full pl-9 pr-8 py-2 text-xs sm:text-sm bg-stone-50 border border-stone-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all"
+                  />
+                  {searchQuery && (
+                    <button
+                      type="button"
+                      onClick={() => handleSearchChange('')}
+                      aria-label="Xóa tìm kiếm"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 text-xs font-bold cursor-pointer"
+                    >
+                      ✕
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-stone-100">
+                {visibleCategories.map((cat, idx) => {
+                  const catHref = cat === 'Tất Cả' ? '/blog' : getBlogCategoryPath(cat);
+                  const count = categoryCounts[cat] || 0;
+                  const isActive = selectedCategory === cat;
+                  const isEmptyCategory = cat !== 'Tất Cả' && count === 0;
                   return (
-                    <div className="absolute top-4 right-4 flex items-center gap-1.5 bg-amber-500/95 backdrop-blur-xs text-white px-3 py-1.5 rounded-xl text-xs font-bold shadow-md">
-                      <Star className="w-3.5 h-3.5 fill-white text-white" />
-                      <span>{featRating.ratingValue}</span>
-                      <span className="text-amber-100 font-normal">({featRating.reviewCount} đánh giá)</span>
-                    </div>
-                  );
-                })()}
-              </div>
-
-              <div className="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center gap-2.5 text-xs text-stone-500 mb-3 font-semibold">
-                    <span className="text-orange-600 font-extrabold uppercase">
-                      {featuredPost.category}
-                    </span>
-                    <span>•</span>
-                    <span className="flex items-center gap-1">
-                      <Calendar className="w-3.5 h-3.5" />
-                      {featuredPost.publishDate}
-                    </span>
-                    <span>•</span>
-                    <span>{featuredPost.readTime}</span>
-                  </div>
-
-                  <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-stone-900 group-hover:text-orange-600 transition-colors leading-snug mb-3">
-                    {featuredPost.title}
-                  </h2>
-
-                  <p className="text-xs sm:text-sm text-stone-600 leading-relaxed font-medium line-clamp-3 mb-4">
-                    {featuredPost.excerpt}
-                  </p>
-
-                  <div className="flex flex-wrap gap-1.5 mb-6">
-                    {(featuredPost.tags || []).slice(0, 3).map((tag, tIdx) => (
+                    <a
+                      key={`blog-cat-${cat}-${idx}`}
+                      href={catHref}
+                      rel={isEmptyCategory ? 'nofollow' : undefined}
+                      onClick={(e) => {
+                        if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && (e.button === 0 || e.button === undefined)) {
+                          e.preventDefault();
+                          handleCategoryChange(cat);
+                        }
+                      }}
+                      className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-[13px] font-bold transition-all cursor-pointer whitespace-nowrap border ${
+                        isActive
+                          ? 'bg-orange-600 border-orange-600 text-white shadow-xs'
+                          : 'bg-stone-50 border-stone-200/80 text-stone-700 hover:bg-orange-50 hover:border-orange-200 hover:text-orange-700'
+                      }`}
+                    >
+                      <span>{cat}</span>
                       <span
-                        key={tIdx}
-                        className="px-2.5 py-0.5 bg-stone-100 text-stone-600 text-[11px] font-semibold rounded-md"
+                        className={`text-[11px] px-1.5 py-0.5 rounded-full font-semibold leading-none ${
+                          isActive
+                            ? 'bg-orange-700/70 text-white'
+                            : 'bg-stone-200/80 text-stone-600'
+                        }`}
                       >
-                        #{tag}
+                        {count}
                       </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="pt-4 border-t border-stone-100 flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <img
-                      src={featuredPost.author?.avatar || 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=120&auto=format&fit=crop&q=80'}
-                      alt={featuredPost.author?.name || 'Bếp Trưởng Hôm Nay Ăn Gì'}
-                      className="w-9 h-9 rounded-full object-cover ring-2 ring-orange-100"
-                    />
-                    <div>
-                      <div className="text-xs font-bold text-stone-900">
-                        {featuredPost.author?.name || 'Bếp Trưởng Hôm Nay Ăn Gì'}
-                      </div>
-                      <div className="text-[11px] text-stone-400">
-                        {featuredPost.author?.role || 'Chuyên gia ẩm thực'}
-                      </div>
-                    </div>
-                  </div>
-
-                  <span className="inline-flex items-center gap-1 font-bold text-xs sm:text-sm text-orange-600 group-hover:translate-x-1 transition-transform">
-                    Đọc tiếp <ChevronRight className="w-4 h-4" />
-                  </span>
-                </div>
+                    </a>
+                  );
+                })}
               </div>
-            </a>
+            </div>
           )}
 
-          {/* Posts Grid */}
-          <div id="blog-posts-list" ref={postsListRef} className="flex items-center justify-between mb-6 scroll-mt-24">
-            <h2 className="text-xl sm:text-2xl font-black text-stone-900">
-              {searchQuery
-                ? `Kết quả tìm kiếm cho "${searchQuery}" (${filteredPosts.length})`
-                : selectedCategory === 'Tất Cả'
-                ? safePage > 1
-                  ? `Tất Cả Bài Viết (Trang ${safePage})`
-                  : 'Tất Cả Bài Viết'
-                : `Chuyên mục: ${selectedCategory} (${filteredPosts.length})`}
-            </h2>
-            {totalPages > 1 && gridPosts.length > 0 && (
-              <span className="hidden sm:inline-flex items-center text-xs font-semibold text-stone-500">
-                Trang {safePage} / {totalPages}
-              </span>
-            )}
-          </div>
+          {/* Editorial Bento Category Grid (Kiểu 1: Tạp chí ẩm thực hiện đại) */}
+          {isUnfilteredView && (() => {
+            const populatedHubs = categoryHubCards
+              .filter((c) => c.count > 0)
+              .sort((a, b) => b.count - a.count);
+            const upcomingHubs = categoryHubCards.filter((c) => c.count === 0);
+            const featuredHubs = populatedHubs.slice(0, 2);
+            const secondaryHubs = populatedHubs.slice(2);
 
-          {gridPosts.length === 0 && !(isUnfilteredView && safePage === 1 && featuredPost) ? (
+            return (
+              <section aria-label="Chuyên mục Blog Ẩm Thực" className="mb-10">
+                {populatedHubs.length > 0 && (
+                  <>
+                    <div className="flex items-end justify-between gap-3 mb-4 sm:mb-5">
+                      <div>
+                        <h2 className="text-xl sm:text-2xl font-black text-stone-900 tracking-tight">
+                          Chuyên Mục Nổi Bật
+                        </h2>
+                        <p className="text-xs sm:text-sm text-stone-500 mt-0.5">
+                          Khám phá bài viết theo từng chủ đề được yêu thích nhất
+                        </p>
+                      </div>
+                      <span className="hidden sm:inline-flex items-center text-xs font-semibold text-stone-500">
+                        {populatedHubs.length} chuyên mục • {allPosts.length} bài viết
+                      </span>
+                    </div>
+
+                    {/* Top Bento Asymmetric Pair (2 largest categories) */}
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+                      {featuredHubs.map(({ cfg, count, coverImage, latestDate }, idx) => {
+                        const colSpan =
+                          featuredHubs.length === 1
+                            ? 'lg:col-span-12'
+                            : idx === 0
+                            ? 'lg:col-span-7'
+                            : 'lg:col-span-5';
+                        return (
+                          <a
+                            key={`bento-top-${cfg.slug}`}
+                            href={cfg.path}
+                            onClick={(e) => {
+                              if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && (e.button === 0 || e.button === undefined)) {
+                                e.preventDefault();
+                                handleCategoryChange(cfg.name);
+                              }
+                            }}
+                            className={`group relative rounded-3xl overflow-hidden bg-stone-900 shadow-sm hover:shadow-xl transition-all duration-500 cursor-pointer flex flex-col justify-end min-h-[280px] sm:min-h-[340px] lg:min-h-[390px] ${colSpan}`}
+                          >
+                            <img
+                              src={coverImage}
+                              alt={cfg.name}
+                              loading={idx === 0 ? 'eager' : 'lazy'}
+                              decoding="async"
+                              className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/40 to-stone-950/10" />
+
+                            <div className="relative z-10 p-5 sm:p-7 lg:p-8 flex flex-col gap-2.5">
+                              <div className="flex flex-wrap items-center gap-2 text-[11px] sm:text-xs font-bold">
+                                <span className="px-2.5 py-1 bg-orange-600 text-white rounded-lg uppercase tracking-wider">
+                                  {cfg.name}
+                                </span>
+                                <span className="px-2.5 py-1 bg-white/15 backdrop-blur-md text-white rounded-lg border border-white/20">
+                                  {count} bài viết
+                                </span>
+                                {latestDate && (
+                                  <span className="text-stone-200/90 font-medium hidden sm:inline">
+                                    Cập nhật {latestDate}
+                                  </span>
+                                )}
+                              </div>
+
+                              <h3
+                                className={`font-black text-white leading-snug tracking-tight group-hover:text-amber-200 transition-colors ${
+                                  idx === 0 ? 'text-xl sm:text-2xl lg:text-[28px]' : 'text-lg sm:text-xl lg:text-2xl'
+                                }`}
+                              >
+                                {cfg.h1}
+                              </h3>
+
+                              <p className="text-xs sm:text-sm text-stone-200/95 leading-relaxed line-clamp-2 max-w-xl">
+                                {cfg.intro}
+                              </p>
+
+                              <div className="pt-1">
+                                <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-amber-300 group-hover:translate-x-1 transition-transform">
+                                  Khám phá {cfg.name} <ChevronRight className="w-4 h-4" />
+                                </span>
+                              </div>
+                            </div>
+                          </a>
+                        );
+                      })}
+                    </div>
+
+                    {/* Secondary Populated Categories Row */}
+                    {secondaryHubs.length > 0 && (
+                      <div
+                        className={`grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 mt-4 sm:mt-5 ${
+                          secondaryHubs.length >= 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2'
+                        }`}
+                      >
+                        {secondaryHubs.map(({ cfg, count, coverImage, latestDate }) => (
+                          <a
+                            key={`bento-sub-${cfg.slug}`}
+                            href={cfg.path}
+                            onClick={(e) => {
+                              if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && (e.button === 0 || e.button === undefined)) {
+                                e.preventDefault();
+                                handleCategoryChange(cfg.name);
+                              }
+                            }}
+                            className="group relative rounded-3xl overflow-hidden bg-stone-900 shadow-sm hover:shadow-lg transition-all duration-500 cursor-pointer flex flex-col justify-end min-h-[240px] sm:min-h-[270px]"
+                          >
+                            <img
+                              src={coverImage}
+                              alt={cfg.name}
+                              loading="lazy"
+                              decoding="async"
+                              className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/40 to-stone-950/10" />
+
+                            <div className="relative z-10 p-5 sm:p-6 flex flex-col gap-2">
+                              <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+                                <span className="px-2.5 py-0.5 bg-white/95 text-stone-900 rounded-md uppercase tracking-wide">
+                                  {cfg.name}
+                                </span>
+                                <span className="text-amber-200 font-semibold">
+                                  {count} bài viết{latestDate ? ` • ${latestDate}` : ''}
+                                </span>
+                              </div>
+
+                              <h3 className="text-lg sm:text-xl font-black text-white leading-snug group-hover:text-amber-200 transition-colors line-clamp-2">
+                                {cfg.h1}
+                              </h3>
+
+                              <p className="text-xs sm:text-[13px] text-stone-200/90 leading-relaxed line-clamp-2">
+                                {cfg.intro}
+                              </p>
+
+                              <div className="pt-0.5">
+                                <span className="inline-flex items-center gap-1 text-xs font-extrabold text-amber-300 group-hover:translate-x-1 transition-transform">
+                                  Xem {count} bài viết <ChevronRight className="w-3.5 h-3.5" />
+                                </span>
+                              </div>
+                            </div>
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </>
+                )}
+
+                {/* Compact Strip for Upcoming (0-post) Categories */}
+                {upcomingHubs.length > 0 && (
+                  <div className="mt-8 pt-6 border-t border-stone-200/80">
+                    <div className="flex items-center justify-between mb-3.5">
+                      <div>
+                        <h3 className="text-base sm:text-lg font-black text-stone-900">
+                          Chủ Đề Sắp Ra Mắt
+                        </h3>
+                        <p className="text-xs text-stone-500">
+                          Các chuyên mục mới đang được biên tập và cập nhật bài viết đầu tiên
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                      {upcomingHubs.map(({ cfg, coverImage }) => (
+                        <a
+                          key={`bento-upcoming-${cfg.slug}`}
+                          href={cfg.path}
+                          rel="nofollow"
+                          onClick={(e) => {
+                            if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && (e.button === 0 || e.button === undefined)) {
+                              e.preventDefault();
+                              handleCategoryChange(cfg.name);
+                            }
+                          }}
+                          className="group bg-white rounded-2xl p-3 border border-stone-200/80 hover:border-orange-300 hover:shadow-md transition-all duration-300 cursor-pointer flex items-center gap-3.5"
+                        >
+                          <img
+                            src={coverImage}
+                            alt={cfg.name}
+                            loading="lazy"
+                            decoding="async"
+                            className="w-14 h-14 rounded-xl object-cover shrink-0 bg-stone-100 group-hover:scale-105 transition-transform duration-300"
+                          />
+                          <div className="min-w-0 flex-1">
+                            <div className="text-sm font-extrabold text-stone-900 group-hover:text-orange-600 transition-colors truncate">
+                              {cfg.name}
+                            </div>
+                            <div className="text-[11px] font-medium text-stone-500 truncate mt-0.5">
+                              Đang cập nhật bài mới
+                            </div>
+                          </div>
+                          <ChevronRight className="w-4 h-4 text-stone-400 group-hover:text-orange-600 group-hover:translate-x-0.5 transition-all shrink-0" />
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </section>
+            );
+          })()}
+
+          {/* Posts Grid (only shown when viewing a specific category or searching — hidden on /blog overview) */}
+          {!isUnfilteredView && (
+            <>
+              <div id="blog-posts-list" ref={postsListRef} className="flex items-center justify-between mb-6 scroll-mt-24">
+                <h2 className="text-xl sm:text-2xl font-black text-stone-900">
+                  {searchQuery
+                    ? `Kết quả tìm kiếm cho "${searchQuery}" (${filteredPosts.length})`
+                    : `Chuyên mục: ${selectedCategory} (${filteredPosts.length})`}
+                </h2>
+                {totalPages > 1 && gridPosts.length > 0 && (
+                  <span className="hidden sm:inline-flex items-center text-xs font-semibold text-stone-500">
+                    Trang {safePage} / {totalPages}
+                  </span>
+                )}
+              </div>
+
+          {gridPosts.length === 0 ? (
             <div className="text-center py-16 bg-white rounded-3xl border border-stone-200 p-8 shadow-xs">
               <div className="w-14 h-14 rounded-2xl bg-orange-50 border border-orange-100 flex items-center justify-center mx-auto mb-4 text-orange-500">
                 <BookOpen className="w-7 h-7" />
               </div>
               <h3 className="text-lg font-black text-stone-900 mb-2">
-                Chưa có bài viết nào
+                {selectedCategory !== 'Tất Cả'
+                  ? `Chuyên mục "${selectedCategory}" đang được cập nhật`
+                  : 'Chưa có bài viết nào'}
               </h3>
               <p className="text-xs sm:text-sm text-stone-500 mb-6 max-w-md mx-auto leading-relaxed">
-                Tất cả bài viết mẫu đã được dọn sạch. Bạn hãy bấm vào nút bên dưới để viết những bài viết ẩm thực mới của riêng bạn nhé!
+                {selectedCategory !== 'Tất Cả'
+                  ? `Hiện chưa có bài viết nào trong chuyên mục ${selectedCategory}. Bạn có thể khám phá các chuyên mục khác hoặc đăng bài viết đầu tiên cho mục này.`
+                  : 'Không tìm thấy bài viết phù hợp. Bạn có thể bấm nút bên dưới để viết bài ẩm thực mới.'}
               </p>
-              <button
-                onClick={() => setIsCreateModalOpen(true)}
-                className="px-5 py-2.5 bg-orange-600 hover:bg-orange-700 text-white rounded-xl text-xs sm:text-sm font-bold shadow-md hover:scale-105 active:scale-95 transition-all cursor-pointer inline-flex items-center gap-2"
-              >
-                <PlusCircle className="w-4 h-4" />
-                <span>Bắt đầu viết bài mới</span>
-              </button>
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                {selectedCategory !== 'Tất Cả' && (
+                  <a
+                    href="/blog"
+                    onClick={(e) => {
+                      if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && (e.button === 0 || e.button === undefined)) {
+                        e.preventDefault();
+                        handleCategoryChange('Tất Cả');
+                      }
+                    }}
+                    className="px-5 py-2.5 bg-stone-100 hover:bg-stone-200 text-stone-800 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer inline-flex items-center gap-2"
+                  >
+                    <ArrowLeft className="w-4 h-4" />
+                    <span>Xem tất cả bài viết</span>
+                  </a>
+                )}
+                <button
+                  onClick={() => {
+                    if (selectedCategory !== 'Tất Cả') {
+                      setNewCategory(selectedCategory as BlogPost['category']);
+                    }
+                    setIsCreateModalOpen(true);
+                  }}
+                  className="px-5 py-2.5 bg-orange-600 hover:bg-orange-700 text-white rounded-xl text-xs sm:text-sm font-bold shadow-md hover:scale-105 active:scale-95 transition-all cursor-pointer inline-flex items-center gap-2"
+                >
+                  <PlusCircle className="w-4 h-4" />
+                  <span>{selectedCategory !== 'Tất Cả' ? `Viết bài cho ${selectedCategory}` : 'Bắt đầu viết bài mới'}</span>
+                </button>
+              </div>
             </div>
           ) : (
             <>
@@ -2845,7 +3239,7 @@ ${newContent}
                   <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
                     {safePage > 1 ? (
                       <a
-                        href={buildBlogPageHref(safePage - 1)}
+                        href={buildBlogPageHref(safePage - 1, currentListingBasePath)}
                         rel="prev"
                         aria-label="Trang trước"
                         onClick={(e) => {
@@ -2886,7 +3280,7 @@ ${newContent}
                       return (
                         <a
                           key={`blog-page-${item}`}
-                          href={buildBlogPageHref(item)}
+                          href={buildBlogPageHref(item, currentListingBasePath)}
                           aria-label={`Trang ${item}`}
                           aria-current={isActive ? 'page' : undefined}
                           onClick={(e) => {
@@ -2908,7 +3302,7 @@ ${newContent}
 
                     {safePage < totalPages ? (
                       <a
-                        href={buildBlogPageHref(safePage + 1)}
+                        href={buildBlogPageHref(safePage + 1, currentListingBasePath)}
                         rel="next"
                         aria-label="Trang tiếp theo"
                         onClick={(e) => {
@@ -2942,6 +3336,8 @@ ${newContent}
                   </p>
                 </nav>
               )}
+            </>
+          )}
             </>
           )}
         </div>
@@ -3041,11 +3437,11 @@ ${newContent}
                       }
                       className="w-full px-3.5 py-2.5 text-sm bg-stone-50 border border-stone-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 cursor-pointer"
                     >
-                      <option value="Mẹo Nhà Bếp">Mẹo Nhà Bếp</option>
-                      <option value="Bí Quyết Nấu Ăn">Bí Quyết Nấu Ăn</option>
-                      <option value="Văn Hóa Ẩm Thực">Văn Hóa Ẩm Thực</option>
-                      <option value="Dinh Dưỡng & Sức Khỏe">Dinh Dưỡng & Sức Khỏe</option>
-                      <option value="Gợi Ý Thực Đơn">Gợi Ý Thực Đơn</option>
+                      {BLOG_CATEGORY_CONFIGS.map((cfg) => (
+                        <option key={cfg.slug} value={cfg.name}>
+                          {cfg.name}
+                        </option>
+                      ))}
                     </select>
                   </div>
 

@@ -4,9 +4,23 @@ import { KNOWN_BLOG_SLUGS } from '../data/blogSlugs';
 import { getDeletedPostSlugs } from '../data/deletedPosts';
 import { INITIAL_DISHES } from '../data/dishes';
 import { findDishByRecipeSlug } from '../data/recipeSlugs';
+import { BlogCategoryConfig, getBlogCategoryBySlug } from '../data/blogCategories';
+
+export function isBlogCategoryHubPath(pathname: string): boolean {
+  const clean = String(pathname || '').toLowerCase().trim().replace(/\/+$/, '') || '/';
+  return clean.startsWith('/blog/') && Boolean(getBlogCategoryBySlug(clean));
+}
+
+export function getBlogCategoryHubFromUrl(): BlogCategoryConfig | null {
+  if (typeof window === 'undefined') return null;
+  const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
+  if (!pathname.toLowerCase().startsWith('/blog/')) return null;
+  return getBlogCategoryBySlug(pathname);
+}
 
 export function isBlogPostSlug(slug: string): boolean {
   if (!slug) return false;
+  if (isBlogCategoryHubPath(slug)) return false;
   let clean = slug.replace(/^\/?blog\//, '').replace(/^\//, '').replace(/\/$/, '').toLowerCase();
   try {
     clean = decodeURIComponent(clean);
@@ -467,6 +481,26 @@ export function updateTabSEO(tab: TabType): void {
 
   if (tab === 'blog' && typeof window !== 'undefined') {
     const currentPath = window.location.pathname.replace(/\/$/, '') || '/';
+    const catCfg = getBlogCategoryHubFromUrl();
+    if (catCfg) {
+      const params = new URLSearchParams(window.location.search);
+      const parsedPage = parseInt(params.get('page') || '1', 10);
+      const pageNum = Number.isFinite(parsedPage) && parsedPage > 1 ? parsedPage : 1;
+      applyMetaToDOM({
+        path: pageNum > 1 ? `${catCfg.path}?page=${pageNum}` : catCfg.path,
+        title: pageNum > 1 ? `${catCfg.name} - Trang ${pageNum} | Blog Ăn Gì Giờ` : catCfg.seoTitle,
+        description: pageNum > 1 ? `Trang ${pageNum} - ${catCfg.seoDescription}` : catCfg.seoDescription,
+        label: catCfg.name,
+        shortLabel: catCfg.name,
+        keywords: catCfg.keywords,
+        ogImage: 'https://angigio.com/og-blog.jpg',
+        ogImageAlt: `${catCfg.name} - Blog Ẩm Thực Hôm Nay Ăn Gì`,
+      });
+      return;
+    }
+    if (currentPath !== '/blog' && currentPath !== '/') {
+      return;
+    }
     if (currentPath === '/blog') {
       const params = new URLSearchParams(window.location.search);
       const parsedPage = parseInt(params.get('page') || '1', 10);

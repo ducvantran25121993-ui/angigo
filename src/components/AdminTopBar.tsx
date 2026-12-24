@@ -7,7 +7,7 @@ import {
   LogOut,
   ShieldCheck,
 } from 'lucide-react';
-import { TabType } from '../utils/navigation';
+import { TabType, isBlogCategoryHubPath } from '../utils/navigation';
 import { getContactMessages } from '../utils/contactStorage';
 
 export const ADMIN_SESSION_STORAGE_KEY = 'angigio_admin_session';
@@ -49,6 +49,7 @@ function getCurrentBlogPostSlug(): string | null {
   if (
     pathname === '/' ||
     pathname === '/blog' ||
+    isBlogCategoryHubPath(pathname) ||
     pathname === '/admin' ||
     pathname.startsWith('/admin/') ||
     pathname === '/quan-tri'

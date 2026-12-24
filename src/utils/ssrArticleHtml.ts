@@ -1,3 +1,5 @@
+import { getBlogCategoryByName, resolveEffectiveBlogCategory } from '../data/blogCategories';
+
 export function escapeHtml(unsafe: string): string {
   if (!unsafe) return '';
   return String(unsafe)
@@ -427,8 +429,16 @@ export function buildFullArticleSsrHtml(
       : '';
 
   const tags = Array.isArray(post.tags) ? post.tags.filter(Boolean) : [];
+  const effectiveCategory = resolveEffectiveBlogCategory({
+    slug: post.slug,
+    title: cleanTitle,
+    category: post.category,
+  });
+  const catCfg = getBlogCategoryByName(effectiveCategory);
   const metaBits = [
-    post.category ? `<span>${escapeHtml(post.category)}</span>` : '',
+    catCfg
+      ? `<a href="${escapeHtml(catCfg.path)}" style="color: #ea580c; font-weight: 600; text-decoration: none;">${escapeHtml(effectiveCategory)}</a>`
+      : `<span>${escapeHtml(effectiveCategory)}</span>`,
     post.author?.name ? `<span>Tác giả: ${escapeHtml(post.author.name)}</span>` : '',
     post.publishDate ? `<span>${escapeHtml(post.publishDate)}</span>` : '',
     post.readTime ? `<span>${escapeHtml(post.readTime)}</span>` : '',
@@ -458,6 +468,7 @@ export function buildFullArticleSsrHtml(
         <nav aria-label="Breadcrumb" style="font-size: 0.85rem; color: #78716c; margin-bottom: 1rem;">
           <a href="/" style="color: #ea580c; text-decoration: none;">Trang chủ</a> &rsaquo;
           <a href="/blog" style="color: #ea580c; text-decoration: none;">Blog Ẩm Thực</a> &rsaquo;
+          ${catCfg ? `<a href="${escapeHtml(catCfg.path)}" style="color: #ea580c; text-decoration: none;">${escapeHtml(effectiveCategory)}</a> &rsaquo;` : ''}
           <span>${escapeHtml(cleanTitle)}</span>
         </nav>
         <header style="margin-bottom: 1.5rem;">

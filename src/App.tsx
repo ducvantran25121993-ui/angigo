@@ -21,7 +21,7 @@ import {
   formatLocationDisplay,
   isAutoDetectLocationEnabled,
 } from './utils/location';
-import { getTabFromUrl, updateTabSEO, updateRegionSEO, TAB_CONFIG, TabType, isBlogPostSlug } from './utils/navigation';
+import { getTabFromUrl, updateTabSEO, updateRegionSEO, TAB_CONFIG, TabType, isBlogPostSlug, isBlogCategoryHubPath } from './utils/navigation';
 import { initNavigationHistory, restoreScrollForCurrentEntry } from './utils/navigationHistory';
 import { getRegionFromUrl, isRegionPath } from './data/regionalCuisine';
 import { findDishByRecipeSlug } from './data/recipeSlugs';
@@ -1115,7 +1115,7 @@ export default function App() {
     const currentRegionId = getRegionFromUrl();
 
     // Initial SEO update on tab change (never overwrite individual blog article canonicals to /blog)
-    const isIndividualBlogArticle = activeTab === 'blog' && pathname !== '/blog';
+    const isIndividualBlogArticle = activeTab === 'blog' && pathname !== '/blog' && !isBlogCategoryHubPath(pathname);
     if (!isCurrentPathRecipe && !currentRegionId && !isIndividualBlogArticle) {
       updateTabSEO(activeTab);
     } else if (currentRegionId) {
@@ -1154,6 +1154,9 @@ export default function App() {
       const syncBlog = async () => {
         const { fetchAndSyncCustomPosts, fetchSinglePost } = await import('./data/blogPosts');
         const syncedPosts = await fetchAndSyncCustomPosts();
+        if (isBlogCategoryHubPath(pathname)) {
+          return;
+        }
         const cleanSlug = pathname.replace(/^\/?blog\//, '').replace(/^\//, '').toLowerCase().trim();
         if (cleanSlug && cleanSlug !== '/' && cleanSlug !== 'admin' && cleanSlug !== 'blog') {
           const isCustomPost =
@@ -1201,7 +1204,7 @@ export default function App() {
         window.location.pathname.startsWith('/cach-nau-mon-ngon/');
       const popPathname = window.location.pathname.replace(/\/$/, '') || '/';
       const popRegionId = getRegionFromUrl();
-      const isPopIndividualBlog = currentTab === 'blog' && popPathname !== '/blog';
+      const isPopIndividualBlog = currentTab === 'blog' && popPathname !== '/blog' && !isBlogCategoryHubPath(popPathname);
       if (!isPopRecipe && !popRegionId && !isPopIndividualBlog) {
         updateTabSEO(currentTab);
       } else if (popRegionId) {

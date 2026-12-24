@@ -14,6 +14,7 @@ import {
   getRecipeRating,
 } from '../src/data/recipeSlugs';
 import { REGIONAL_CUISINES } from '../src/data/regionalCuisine';
+import { getBlogCategoryByName, getBlogCategoryBySlug, resolveEffectiveBlogCategory } from '../src/data/blogCategories';
 import { buildFullArticleSsrHtml } from '../src/utils/ssrArticleHtml';
 import { formatBlogSeoTitle, parseBlogPublishedIso, resolveBlogModifiedIso } from '../src/utils/seoHelpers';
 import {
@@ -224,11 +225,15 @@ function injectMeta(
     .replace(/<meta\s+name="twitter:image"\s+content=".*?"\s*\/?>/i, `<meta name="twitter:image" content="${escapeXml(absMetaImage)}" />`)
     .replace(/<meta\s+name="twitter:image:alt"\s+content=".*?"\s*\/?>/i, `<meta name="twitter:image:alt" content="${safeImageAlt}" />`);
 
+  const cleanPath = meta.path.replace(/\/$/, '') || '/';
+  const catHubCfg = cleanPath.startsWith('/blog/') ? getBlogCategoryBySlug(cleanPath) : null;
+
   if (meta.noIndex || matchedCustomPost?.noIndex) {
-    updatedHtml = updatedHtml.replace(
-      /<meta\s+name="robots"\s+content=".*?"\s*\/?>/i,
-      `<meta name="robots" content="noindex, nofollow" />`
-    );
+    const robotsDirective = catHubCfg && !matchedCustomPost?.noIndex ? 'noindex, follow' : 'noindex, nofollow';
+    updatedHtml = updatedHtml
+      .replace(/<meta\s+name="robots"\s+content=".*?"\s*\/?>/i, `<meta name="robots" content="${robotsDirective}" />`)
+      .replace(/<meta\s+name="googlebot"\s+content=".*?"\s*\/?>/i, `<meta name="googlebot" content="${robotsDirective}" />`)
+      .replace(/<meta\s+name="bingbot"\s+content=".*?"\s*\/?>/i, `<meta name="bingbot" content="${robotsDirective}" />`);
   }
 
   // On non-homepage routes, replace the homepage graph (which embeds FAQPage, WebApplication & 12-item BreadcrumbList)
@@ -294,7 +299,16 @@ function injectMeta(
     const modifiedTime = isRecipeRoute
       ? '2026-09-30T00:00:00+07:00'
       : resolveBlogModifiedIso(publishedTime, resolvedBlogPost?.updatedAt, meta.lastmod);
-    const articleSection = resolvedBlogPost?.category || 'Bí quyết ẩm thực';
+    const resolvedEffectiveBlogCat = !isRecipeRoute
+      ? resolveEffectiveBlogCategory({
+          slug: blogLookupSlug,
+          id: resolvedBlogPost?.id,
+          title: resolvedBlogPost?.title || meta.title,
+          category: resolvedBlogPost?.category,
+          categoryExplicit: resolvedBlogPost?.categoryExplicit,
+        })
+      : undefined;
+    const articleSection = resolvedEffectiveBlogCat || resolvedBlogPost?.category || 'Bí quyết ẩm thực';
     const authorName = resolvedBlogPost?.author?.name || 'Hôm Nay Ăn Gì';
     updatedHtml = updatedHtml.replace(
       /<meta\s+property="og:type"\s+content=".*?"\s*\/?>/i,
@@ -541,26 +555,38 @@ function injectMeta(
         {
           "@type": "BreadcrumbList",
           "@id": `${canonicalUrl}#breadcrumb`,
-          "itemListElement": [
-            {
+          "itemListElement": (() => {
+            const items: Array<Record<string, any>> = [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Trang chủ",
+                "item": "https://angigio.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Blog Ẩm Thực",
+                "item": "https://angigio.com/blog"
+              }
+            ];
+            const artCatCfg = getBlogCategoryByName(articleSection);
+            if (artCatCfg) {
+              items.push({
+                "@type": "ListItem",
+                "position": items.length + 1,
+                "name": artCatCfg.name,
+                "item": `https://angigio.com${artCatCfg.path}`
+              });
+            }
+            items.push({
               "@type": "ListItem",
-              "position": 1,
-              "name": "Trang chủ",
-              "item": "https://angigio.com/"
-            },
-            {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "Blog Ẩm Thực",
-              "item": "https://angigio.com/blog"
-            },
-            {
-              "@type": "ListItem",
-              "position": 3,
+              "position": items.length + 1,
               "name": cleanArtTitle,
               "item": canonicalUrl
-            }
-          ]
+            });
+            return items;
+          })()
         }
       ];
 
@@ -605,18 +631,17 @@ function injectMeta(
   }
 
   // Inject compact deleted posts list only on blog/home routes when tiny (<= 8 KB)
-  const cleanPath = meta.path.replace(/\/$/, '') || '/';
   const slug = cleanPath.replace(/^\//, '').replace(/^\/?blog\//, '').toLowerCase().trim();
   const isRecipeOrArticle = meta.isArticle || meta.path.startsWith('/cach-nau-') || meta.path.startsWith('/cach-lam-');
 
-  if (compactDeletedJson && compactDeletedJson.length <= 8192 && (cleanPath === '/' || cleanPath === '/blog' || meta.isArticle)) {
+  if (compactDeletedJson && compactDeletedJson.length <= 8192 && (cleanPath === '/' || cleanPath === '/blog' || Boolean(catHubCfg) || meta.isArticle)) {
     updatedHtml = updatedHtml.replace(
       '</head>',
       `    <script>window.__INITIAL_DELETED_POSTS__ = ${compactDeletedJson};</script>\n  </head>`
     );
   }
 
-  // Inject route-specific JSON-LD for /ai-goi-y-mon-an, /blog, trust/legal & hub routes
+  // Inject route-specific JSON-LD for /ai-goi-y-mon-an, /blog, /blog/:cat, trust/legal & hub routes
   const fullCanonicalUrl = `https://angigio.com${meta.canonicalPath || (cleanPath === '/' ? '/' : cleanPath)}`;
   if (cleanPath === '/ai-goi-y-mon-an') {
     const aiSchema = buildAiAdvisorSchemaJsonLd();
@@ -624,8 +649,8 @@ function injectMeta(
       '</head>',
       `    <script id="ai-advisor-jsonld" type="application/ld+json">\n${JSON.stringify(aiSchema, null, 2)}\n    </script>\n  </head>`
     );
-  } else if (cleanPath === '/blog') {
-    const blogSchema = buildBlogIndexSchemaJsonLd(allActiveBlogPosts || []);
+  } else if (cleanPath === '/blog' || Boolean(catHubCfg)) {
+    const blogSchema = buildBlogIndexSchemaJsonLd(allActiveBlogPosts || [], 1, catHubCfg);
     updatedHtml = updatedHtml.replace(
       '</head>',
       `    <script id="blog-index-jsonld" type="application/ld+json">\n${JSON.stringify(blogSchema, null, 2)}\n    </script>\n  </head>`
@@ -709,8 +734,8 @@ function injectMeta(
     extraContent = `<img src="/og-home.jpg" alt="${safeImageAlt}" width="1200" height="630" />`;
   } else if (cleanPath === '/ai-goi-y-mon-an') {
     fullArticleHtmlWrapper = buildAiAdvisorSsrHtml();
-  } else if (cleanPath === '/blog') {
-    fullArticleHtmlWrapper = buildBlogIndexSsrHtml(allActiveBlogPosts || []);
+  } else if (cleanPath === '/blog' || Boolean(catHubCfg)) {
+    fullArticleHtmlWrapper = buildBlogIndexSsrHtml(allActiveBlogPosts || [], catHubCfg ? 1 : undefined, catHubCfg);
   } else if (cleanPath === '/lien-he') {
     fullArticleHtmlWrapper = buildContactSsrHtml();
   } else if (cleanPath === '/gioi-thieu') {
@@ -1107,7 +1132,13 @@ async function generateStaticHtmlPages() {
         slug: s,
         title: cp.title,
         excerpt: cp.excerpt,
-        category: cp.category,
+        category: resolveEffectiveBlogCategory({
+          slug: s,
+          id,
+          title: cp.title,
+          category: cp.category,
+          categoryExplicit: cp.categoryExplicit,
+        }),
         publishDate: cp.publishDate,
         updatedAt: cp.updatedAt,
       });
@@ -1124,7 +1155,13 @@ async function generateStaticHtmlPages() {
       slug: s,
       title: p.title,
       excerpt: p.excerpt,
-      category: p.category,
+      category: resolveEffectiveBlogCategory({
+        slug: s,
+        id,
+        title: p.title,
+        category: p.category,
+        categoryExplicit: p.categoryExplicit,
+      }),
       publishDate: p.publishDate,
     });
   }
@@ -1533,7 +1570,8 @@ async function generateStaticHtmlPages() {
       continue;
     }
     const cleanSlug = routePath.replace(/^\//, '').replace(/\/$/, '').toLowerCase();
-    const matchedCustomPost = routePath !== '/' && routePath !== '/blog' ? customPostBySlug.get(cleanSlug) : undefined;
+    const isCatHubRoute = routePath.startsWith('/blog/') && Boolean(getBlogCategoryBySlug(routePath));
+    const matchedCustomPost = routePath !== '/' && routePath !== '/blog' && !isCatHubRoute ? customPostBySlug.get(cleanSlug) : undefined;
 
     if (routePath === '/') {
       const customizedHtml = injectMeta(baseHtml, meta, undefined, compactDeletedJson, mergedActiveBlogPosts, imageMetaCache);
@@ -1555,6 +1593,25 @@ async function generateStaticHtmlPages() {
         if (!fs.existsSync(subDir)) fs.mkdirSync(subDir, { recursive: true });
         fs.writeFileSync(path.join(subDir, 'index.html'), customizedBlogHtml, 'utf-8');
         fs.writeFileSync(path.join(distDir, 'blog.html'), customizedBlogHtml, 'utf-8');
+      }
+      count++;
+    } else if (isCatHubRoute) {
+      const cleanSub = routePath.replace(/^\//, '');
+      const htmlFlatPath = path.join(distDir, `${cleanSub}.html`);
+      const subDir = path.join(distDir, cleanSub);
+      if (process.env.VERCEL || process.env.VERCEL_ENV) {
+        // On Vercel, omit static dist/blog/<catSlug>.html so category hubs stay live with Firestore posts
+        try {
+          if (fs.existsSync(htmlFlatPath)) fs.unlinkSync(htmlFlatPath);
+          if (fs.existsSync(subDir)) fs.rmSync(subDir, { recursive: true, force: true });
+        } catch {}
+      } else {
+        const customizedHtml = injectMeta(baseHtml, meta, undefined, compactDeletedJson, mergedActiveBlogPosts, imageMetaCache);
+        const htmlFlatDir = path.dirname(htmlFlatPath);
+        if (!fs.existsSync(htmlFlatDir)) fs.mkdirSync(htmlFlatDir, { recursive: true });
+        fs.writeFileSync(htmlFlatPath, customizedHtml, 'utf-8');
+        if (!fs.existsSync(subDir)) fs.mkdirSync(subDir, { recursive: true });
+        fs.writeFileSync(path.join(subDir, 'index.html'), customizedHtml, 'utf-8');
       }
       count++;
     } else {

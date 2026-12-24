@@ -12,6 +12,7 @@ import { INITIAL_DISHES } from "./src/data/dishes";
 import { getDishRecipe } from "./src/data/recipes";
 import { getRecipeSlug, getRecipePath, getRecipeArticleTitle, formatRecipeSeoTitle, formatRecipeIngredientsForSchema, findDishByRecipeSlug, RECIPE_SLUG_ALIASES, CUSTOM_RECIPE_SLUGS, getRecipeRating } from "./src/data/recipeSlugs";
 import { REGIONAL_CUISINES } from "./src/data/regionalCuisine";
+import { getBlogCategoryBySlug, getBlogCategoryByName, resolveEffectiveBlogCategory } from "./src/data/blogCategories";
 import { getDishImageByName } from "./src/utils/dishImageCatalog";
 import { buildFullArticleSsrHtml } from "./src/utils/ssrArticleHtml";
 import { formatBlogSeoTitle, parseBlogPublishedIso, resolveBlogModifiedIso } from "./src/utils/seoHelpers";
@@ -1823,6 +1824,13 @@ function normalizePostInternalLinks(post: any): any {
       )
     );
   }
+  next.category = resolveEffectiveBlogCategory({
+    slug: next.slug,
+    id: next.id,
+    title: next.title,
+    category: next.category,
+    categoryExplicit: next.categoryExplicit,
+  });
   return next;
 }
 
@@ -1891,7 +1899,14 @@ function mapServerFirestorePostDoc(id: string, data: any): any {
           .replace(/<blockquote(?:\s+style="[^"]*")?(?:\s+class="[^"]*")?[^>]*>/gi, '<blockquote class="border-l-4 border-orange-500 bg-orange-50/80 px-4 py-3 my-4 italic text-stone-700 rounded-r-xl shadow-2xs">')
       : undefined,
     coverImage: data.coverImage || "/images/an-gi-cho-do-ngan.jpg",
-    category: data.category || "Gợi Ý Thực Đơn",
+    category: resolveEffectiveBlogCategory({
+      slug: data.slug || id,
+      id: data.id || id,
+      title: data.title,
+      category: data.category,
+      categoryExplicit: data.categoryExplicit,
+    }),
+    categoryExplicit: Boolean(data.categoryExplicit),
     tags: typeof data.tags === "string" ? data.tags.split(",").map((t: string) => t.trim()).filter(Boolean) : (data.tags || []),
     author: {
       name: data.authorName || "Bếp Trưởng Hôm Nay Ăn Gì",
@@ -2106,8 +2121,45 @@ function escapeXml(str: string): string {
 function generateFreshSitemapXml(): string {
   try {
     const routes = getAllSeoRoutes();
+    const deletedSet = new Set(loadDeletedPostSlugs().map((s) => s.toLowerCase().trim()));
+    const liveCustomPosts = loadCustomBlogPosts();
+    const activeBySlug = new Map<string, any>();
+    for (const cp of liveCustomPosts) {
+      const s = String(cp.slug || cp.id || "").toLowerCase().trim().replace(/^\//, "").replace(/\/$/, "");
+      if (s && !cp.noIndex && !deletedSet.has(s)) {
+        activeBySlug.set(s, cp);
+      }
+    }
+    for (const ip of INITIAL_BLOG_POSTS) {
+      const s = String(ip.slug || ip.id || "").toLowerCase().trim().replace(/^\//, "").replace(/\/$/, "");
+      if (s && !deletedSet.has(s) && !activeBySlug.has(s)) {
+        activeBySlug.set(s, ip);
+      }
+    }
+    const liveCategoryCounts = new Map<string, number>();
+    for (const p of activeBySlug.values()) {
+      const cat = resolveEffectiveBlogCategory({
+        slug: p.slug,
+        id: p.id,
+        title: p.title,
+        category: p.category,
+        categoryExplicit: p.categoryExplicit,
+      });
+      liveCategoryCounts.set(cat, (liveCategoryCounts.get(cat) || 0) + 1);
+    }
+
     const urlEntries = Object.values(routes)
-      .filter((meta: any) => !meta.isAlias)
+      .filter((meta: any) => {
+        if (meta.isAlias) return false;
+        const clean = (meta.path || "/").replace(/\/+$/, "").toLowerCase() || "/";
+        if (clean === "/admin" || clean === "/quan-tri") return false;
+        if (meta.canonicalPath && meta.canonicalPath.replace(/\/+$/, "").toLowerCase() !== clean) return false;
+        const catHub = clean.startsWith("/blog/") ? getBlogCategoryBySlug(clean) : null;
+        if (catHub) {
+          return (liveCategoryCounts.get(catHub.name) || 0) > 0;
+        }
+        return !meta.noIndex;
+      })
       .map((meta: any) => {
         const loc = `https://angigio.com${meta.path === "/" ? "/" : meta.path}`;
         const lastmod = meta.lastmod || new Date().toISOString().split("T")[0];
@@ -2272,7 +2324,14 @@ app.get(["/api/posts/:slugOrId", "/api/admin/posts/:slugOrId"], async (req, res)
           content: data.content || "",
           htmlContent: data.htmlContent || undefined,
           coverImage: data.coverImage || "/images/an-gi-cho-do-ngan.jpg",
-          category: data.category || "Gợi Ý Thực Đơn",
+          category: resolveEffectiveBlogCategory({
+            slug: data.slug || snap.id,
+            id: data.id || snap.id,
+            title: data.title,
+            category: data.category,
+            categoryExplicit: data.categoryExplicit,
+          }),
+          categoryExplicit: Boolean(data.categoryExplicit),
           tags: typeof data.tags === "string" ? data.tags.split(",").map((t: string) => t.trim()).filter(Boolean) : (data.tags || []),
           author: {
             name: data.authorName || "Bếp Trưởng Hôm Nay Ăn Gì",
@@ -2344,7 +2403,14 @@ async function fetchSinglePostFromServerFirestore(slug: string): Promise<any | n
         content: data.content || "",
         htmlContent: data.htmlContent || undefined,
         coverImage: data.coverImage || "/images/an-gi-cho-do-ngan.jpg",
-        category: data.category || "Gợi Ý Thực Đơn",
+        category: resolveEffectiveBlogCategory({
+          slug: data.slug || snap.id,
+          id: data.id || snap.id,
+          title: data.title,
+          category: data.category,
+          categoryExplicit: data.categoryExplicit,
+        }),
+        categoryExplicit: Boolean(data.categoryExplicit),
         tags: typeof data.tags === "string" ? data.tags.split(",").map((t: string) => t.trim()).filter(Boolean) : (data.tags || []),
         author: {
           name: data.authorName || "Bếp Trưởng Hôm Nay Ăn Gì",
@@ -2411,7 +2477,13 @@ function injectSeoMeta(html: string, requestedPath: string, overrideCustomPost?:
           slug: s,
           title: cp.title,
           excerpt: cp.excerpt,
-          category: cp.category,
+          category: resolveEffectiveBlogCategory({
+            slug: s,
+            id,
+            title: cp.title,
+            category: cp.category,
+            categoryExplicit: cp.categoryExplicit,
+          }),
           publishDate: cp.publishDate,
           updatedAt: cp.updatedAt,
         });
@@ -2428,26 +2500,40 @@ function injectSeoMeta(html: string, requestedPath: string, overrideCustomPost?:
         slug: s,
         title: p.title,
         excerpt: p.excerpt,
-        category: p.category,
+        category: resolveEffectiveBlogCategory({
+          slug: s,
+          id,
+          title: p.title,
+          category: p.category,
+          categoryExplicit: p.categoryExplicit,
+        }),
         publishDate: p.publishDate,
       });
     }
     return items;
   };
 
+  const catHubCfg = cleanPath.startsWith("/blog/") ? getBlogCategoryBySlug(cleanPath) : null;
   let cachedBlogPostsForSsr: BlogSsrCardItem[] | null = null;
   let blogSafePage = 1;
   let blogTotalPages = 1;
-  if (cleanPath === "/blog") {
+  let catHubPostCount = 0;
+  if (cleanPath === "/blog" || Boolean(catHubCfg)) {
     cachedBlogPostsForSsr = getActiveMergedBlogPosts();
-    const totalGridPosts = Math.max(0, cachedBlogPostsForSsr.length - 1);
-    blogTotalPages = cachedBlogPostsForSsr.length <= 1 ? 1 : Math.max(1, Math.ceil(totalGridPosts / BLOG_POSTS_PER_PAGE));
+    const scopedForCount = catHubCfg
+      ? cachedBlogPostsForSsr.filter(
+          (p) => resolveEffectiveBlogCategory({ slug: p.slug, title: p.title, category: p.category }) === catHubCfg.name
+        )
+      : cachedBlogPostsForSsr;
+    catHubPostCount = scopedForCount.length;
+    const totalGridPosts = Math.max(0, scopedForCount.length - 1);
+    blogTotalPages = scopedForCount.length <= 1 ? 1 : Math.max(1, Math.ceil(totalGridPosts / BLOG_POSTS_PER_PAGE));
     blogSafePage = Math.min(Math.max(1, requestedBlogPage), blogTotalPages);
   }
 
-  // 1. Check custom posts first so any newly published or edited admin posts take immediate effect (only for non-root paths)
+  // 1. Check custom posts first so any newly published or edited admin posts take immediate effect (only for non-root, non-category paths)
   let customMatch = overrideCustomPost || undefined;
-  if (!customMatch && slug && cleanPath !== "/" && cleanPath !== "/blog") {
+  if (!customMatch && slug && cleanPath !== "/" && cleanPath !== "/blog" && !catHubCfg) {
     const canonicalSlug = (BLOG_SLUG_ALIASES[slug] || slug).toLowerCase();
     customMatch = customPosts.find((p) => {
       const pSlug = (p.slug || '').toLowerCase().trim().replace(/^\//, '').replace(/\/$/, '');
@@ -2461,7 +2547,7 @@ function injectSeoMeta(html: string, requestedPath: string, overrideCustomPost?:
     });
   }
 
-  let meta = customMatch
+  let meta: any = customMatch
     ? {
         path: `/${customMatch.slug}`,
         title: formatBlogSeoTitle(customMatch),
@@ -2474,7 +2560,20 @@ function injectSeoMeta(html: string, requestedPath: string, overrideCustomPost?:
       }
     : SEO_ROUTES_CONFIG[cleanPath];
 
-  if (cleanPath === "/blog" && meta && blogSafePage > 1) {
+  if (catHubCfg) {
+    meta = {
+      ...(meta || {}),
+      path: blogSafePage > 1 ? `${catHubCfg.path}?page=${blogSafePage}` : catHubCfg.path,
+      canonicalPath: blogSafePage > 1 ? `${catHubCfg.path}?page=${blogSafePage}` : catHubCfg.path,
+      title: blogSafePage > 1 ? `${catHubCfg.name} - Trang ${blogSafePage} | Ăn Gì Giờ` : catHubCfg.seoTitle,
+      description: blogSafePage > 1 ? `Trang ${blogSafePage} - ${catHubCfg.seoDescription}` : catHubCfg.seoDescription,
+      keywords: catHubCfg.keywords,
+      image: meta?.image || "/og-blog.jpg",
+      imageAlt: catHubCfg.h1,
+      h1: catHubCfg.h1,
+      noIndex: catHubPostCount === 0,
+    };
+  } else if (cleanPath === "/blog" && meta && blogSafePage > 1) {
     meta = {
       ...meta,
       path: `/blog?page=${blogSafePage}`,
@@ -2583,25 +2682,27 @@ function injectSeoMeta(html: string, requestedPath: string, overrideCustomPost?:
     .replace(/<meta\s+name="twitter:image"\s+content=".*?"\s*\/?>/i, `<meta name="twitter:image" content="${safeImageUrl}" />`)
     .replace(/<meta\s+name="twitter:image:alt"\s+content=".*?"\s*\/?>/i, `<meta name="twitter:image:alt" content="${safeImageAlt}" />`);
 
-  if (cleanPath === "/blog" && blogTotalPages > 1) {
+  if ((cleanPath === "/blog" || Boolean(catHubCfg)) && blogTotalPages > 1) {
+    const blogBasePath = catHubCfg ? catHubCfg.path : "/blog";
     const prevLinkTag =
       blogSafePage > 1
-        ? `    <link rel="prev" href="https://angigio.com${blogSafePage - 1 <= 1 ? "/blog" : `/blog?page=${blogSafePage - 1}`}" />\n`
+        ? `    <link rel="prev" href="https://angigio.com${blogSafePage - 1 <= 1 ? blogBasePath : `${blogBasePath}?page=${blogSafePage - 1}`}" />\n`
         : "";
     const nextLinkTag =
       blogSafePage < blogTotalPages
-        ? `    <link rel="next" href="https://angigio.com/blog?page=${blogSafePage + 1}" />\n`
+        ? `    <link rel="next" href="https://angigio.com${blogBasePath}?page=${blogSafePage + 1}" />\n`
         : "";
     if (prevLinkTag || nextLinkTag) {
       updatedHtml = updatedHtml.replace("</head>", `${prevLinkTag}${nextLinkTag}  </head>`);
     }
   }
 
-  if (customMatch?.noIndex) {
-    updatedHtml = updatedHtml.replace(
-      /<meta\s+name="robots"\s+content=".*?"\s*\/?>/i,
-      `<meta name="robots" content="noindex, nofollow" />`
-    );
+  if (customMatch?.noIndex || Boolean(meta?.noIndex)) {
+    const robotsDirective = catHubCfg && !customMatch?.noIndex ? "noindex, follow" : "noindex, nofollow";
+    updatedHtml = updatedHtml
+      .replace(/<meta\s+name="robots"\s+content=".*?"\s*\/?>/i, `<meta name="robots" content="${robotsDirective}" />`)
+      .replace(/<meta\s+name="googlebot"\s+content=".*?"\s*\/?>/i, `<meta name="googlebot" content="${robotsDirective}" />`)
+      .replace(/<meta\s+name="bingbot"\s+content=".*?"\s*\/?>/i, `<meta name="bingbot" content="${robotsDirective}" />`);
   }
 
   if (meta.path !== '/') {
@@ -2651,7 +2752,15 @@ function injectSeoMeta(html: string, requestedPath: string, overrideCustomPost?:
       ? '2026-09-30T00:00:00+07:00'
       : resolveBlogModifiedIso(publishedTime, resolvedBlogForMeta?.updatedAt, (meta as any).lastmod);
     const authorMeta = resolvedBlogForMeta?.author?.name || "Hôm Nay Ăn Gì";
-    const sectionMeta = resolvedBlogForMeta?.category || "Bí quyết ẩm thực";
+    const sectionMeta = !isRecipeRoute
+      ? resolveEffectiveBlogCategory({
+          slug: slug,
+          id: resolvedBlogForMeta?.id,
+          title: resolvedBlogForMeta?.title || meta.title,
+          category: resolvedBlogForMeta?.category,
+          categoryExplicit: resolvedBlogForMeta?.categoryExplicit,
+        })
+      : (resolvedBlogForMeta?.category || "Bí quyết ẩm thực");
     updatedHtml = updatedHtml.replace(
       /<meta\s+property="og:type"\s+content=".*?"\s*\/?>/i,
       `<meta property="og:type" content="article" />\n    <meta property="article:published_time" content="${escapeXml(publishedTime)}" />\n    <meta property="article:modified_time" content="${escapeXml(modifiedTime)}" />\n    <meta property="article:author" content="${escapeXml(authorMeta)}" />\n    <meta property="article:section" content="${escapeXml(sectionMeta)}" />`
@@ -2899,26 +3008,38 @@ function injectSeoMeta(html: string, requestedPath: string, overrideCustomPost?:
         {
           "@type": "BreadcrumbList",
           "@id": `${canonicalUrl}#breadcrumb`,
-          "itemListElement": [
-            {
+          "itemListElement": (() => {
+            const items: Array<Record<string, any>> = [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Trang chủ",
+                "item": "https://angigio.com/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Blog Ẩm Thực",
+                "item": "https://angigio.com/blog"
+              }
+            ];
+            const artCatCfg = getBlogCategoryByName(sectionMeta);
+            if (artCatCfg) {
+              items.push({
+                "@type": "ListItem",
+                "position": items.length + 1,
+                "name": artCatCfg.name,
+                "item": `https://angigio.com${artCatCfg.path}`
+              });
+            }
+            items.push({
               "@type": "ListItem",
-              "position": 1,
-              "name": "Trang chủ",
-              "item": "https://angigio.com/"
-            },
-            {
-              "@type": "ListItem",
-              "position": 2,
-              "name": "Blog Ẩm Thực",
-              "item": "https://angigio.com/blog"
-            },
-            {
-              "@type": "ListItem",
-              "position": 3,
+              "position": items.length + 1,
               "name": cleanArtTitle,
               "item": canonicalUrl
-            }
-          ]
+            });
+            return items;
+          })()
         }
       ];
 
@@ -2963,7 +3084,7 @@ function injectSeoMeta(html: string, requestedPath: string, overrideCustomPost?:
 
   // Inject compact deleted posts list only on blog/home routes when tiny (<= 8 KB)
   updatedHtml = updatedHtml.replace(/\s*<script>window\.__INITIAL_DELETED_POSTS__\s*=[\s\S]*?<\/script>/g, '');
-  if (deletedPosts && Array.isArray(deletedPosts) && deletedPosts.length > 0 && (cleanPath === '/' || cleanPath === '/blog' || meta.isArticle)) {
+  if (deletedPosts && Array.isArray(deletedPosts) && deletedPosts.length > 0 && (cleanPath === '/' || cleanPath === '/blog' || Boolean(catHubCfg) || meta.isArticle)) {
     const serializedDeleted = JSON.stringify(deletedPosts).replace(/</g, '\\u003c');
     if (serializedDeleted.length <= 8192) {
       updatedHtml = updatedHtml.replace(
@@ -2973,17 +3094,17 @@ function injectSeoMeta(html: string, requestedPath: string, overrideCustomPost?:
     }
   }
 
-  // Inject route-specific JSON-LD for /ai-goi-y-mon-an, /blog, /lien-he and hub/trust pages
+  // Inject route-specific JSON-LD for /ai-goi-y-mon-an, /blog, /blog/:cat, /lien-he and hub/trust pages
   if (cleanPath === "/ai-goi-y-mon-an") {
     const aiSchema = buildAiAdvisorSchemaJsonLd();
     updatedHtml = updatedHtml.replace(
       "</head>",
       `    <script id="ai-advisor-jsonld" type="application/ld+json">\n${JSON.stringify(aiSchema, null, 2)}\n    </script>\n  </head>`
     );
-  } else if (cleanPath === "/blog") {
+  } else if (cleanPath === "/blog" || Boolean(catHubCfg)) {
     const blogPosts = cachedBlogPostsForSsr || getActiveMergedBlogPosts();
     cachedBlogPostsForSsr = blogPosts;
-    const blogSchema = buildBlogIndexSchemaJsonLd(blogPosts, blogSafePage);
+    const blogSchema = buildBlogIndexSchemaJsonLd(blogPosts, blogSafePage, catHubCfg);
     updatedHtml = updatedHtml.replace(
       "</head>",
       `    <script id="blog-index-jsonld" type="application/ld+json">\n${JSON.stringify(blogSchema, null, 2)}\n    </script>\n  </head>`
@@ -3032,8 +3153,8 @@ function injectSeoMeta(html: string, requestedPath: string, overrideCustomPost?:
 
   if (cleanPath === "/ai-goi-y-mon-an") {
     fullArticleHtmlWrapper = buildAiAdvisorSsrHtml();
-  } else if (cleanPath === "/blog") {
-    fullArticleHtmlWrapper = buildBlogIndexSsrHtml(cachedBlogPostsForSsr || getActiveMergedBlogPosts(), blogSafePage);
+  } else if (cleanPath === "/blog" || Boolean(catHubCfg)) {
+    fullArticleHtmlWrapper = buildBlogIndexSsrHtml(cachedBlogPostsForSsr || getActiveMergedBlogPosts(), blogSafePage, catHubCfg);
   } else if (cleanPath === "/lien-he") {
     fullArticleHtmlWrapper = buildContactSsrHtml();
   } else if (cleanPath === "/gioi-thieu") {
@@ -4205,11 +4326,14 @@ async function startServer() {
     return res.redirect(301, "/cach-nau-mon-ngon");
   });
 
-  // 301 Permanent Redirect for /blog/:slug to clean root URL /:slug (or canonical alias)
-  app.get("/blog/:slug", (req, res) => {
+  // Serve SEO category hubs under /blog/:slug (HTTP 200), while keeping 301 Permanent Redirect for legacy /blog/:postSlug -> /:postSlug
+  app.get("/blog/:slug", (req, res, next) => {
     const rawSlug = req.params.slug;
     if (rawSlug) {
       const cleanSlug = rawSlug.replace(/^\/?blog\//, "").replace(/^\//, "").replace(/\/$/, "");
+      if (getBlogCategoryBySlug(cleanSlug)) {
+        return next();
+      }
       const canonicalSlug = BLOG_SLUG_ALIASES[cleanSlug] || cleanSlug;
       return res.redirect(301, `/${canonicalSlug}`);
     }
@@ -6590,15 +6714,16 @@ async function startServer() {
       ) {
         try {
           const cleanReq = req.path.replace(/\/$/, "") || "/";
-          if (cleanReq === "/blog" && req.query.page !== undefined) {
+          const devCatHub = cleanReq.startsWith("/blog/") ? getBlogCategoryBySlug(cleanReq) : null;
+          if ((cleanReq === "/blog" || Boolean(devCatHub)) && req.query.page !== undefined) {
             const qPage = parseInt(String(req.query.page), 10);
             if (!Number.isFinite(qPage) || qPage <= 1) {
-              return res.redirect(301, "/blog");
+              return res.redirect(301, devCatHub ? devCatHub.path : "/blog");
             }
           }
           const slug = cleanReq.replace(/^\//, "").replace(/^blog\//, "").toLowerCase().trim();
           let overridePost: any = undefined;
-          if (slug && cleanReq !== "/" && cleanReq !== "/blog" && !SEO_ROUTES_CONFIG[cleanReq] && !slug.startsWith("cach-")) {
+          if (slug && cleanReq !== "/" && cleanReq !== "/blog" && !devCatHub && !SEO_ROUTES_CONFIG[cleanReq] && !slug.startsWith("cach-")) {
             const localMatch = loadCustomBlogPosts().some((p) => p.slug === slug || p.id === slug);
             if (!localMatch) {
               overridePost = await fetchSinglePostFromServerFirestore(slug);
@@ -6655,15 +6780,16 @@ async function startServer() {
       const indexPath = path.join(distPath, "index.html");
       if (fs.existsSync(indexPath)) {
         const cleanReq = req.path.replace(/\/$/, "") || "/";
-        if (cleanReq === "/blog" && req.query.page !== undefined) {
+        const prodCatHub = cleanReq.startsWith("/blog/") ? getBlogCategoryBySlug(cleanReq) : null;
+        if ((cleanReq === "/blog" || Boolean(prodCatHub)) && req.query.page !== undefined) {
           const qPage = parseInt(String(req.query.page), 10);
           if (!Number.isFinite(qPage) || qPage <= 1) {
-            return res.redirect(301, "/blog");
+            return res.redirect(301, prodCatHub ? prodCatHub.path : "/blog");
           }
         }
         const slug = cleanReq.replace(/^\//, "").replace(/^blog\//, "").toLowerCase().trim();
         let overridePost: any = undefined;
-        if (slug && cleanReq !== "/" && cleanReq !== "/blog" && !SEO_ROUTES_CONFIG[cleanReq] && !slug.startsWith("cach-")) {
+        if (slug && cleanReq !== "/" && cleanReq !== "/blog" && !prodCatHub && !SEO_ROUTES_CONFIG[cleanReq] && !slug.startsWith("cach-")) {
           const localMatch = loadCustomBlogPosts().some((p) => p.slug === slug || p.id === slug);
           if (!localMatch) {
             overridePost = await fetchSinglePostFromServerFirestore(slug);

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback, Suspense, lazy } from 'react';
 import { Navbar } from './components/Navbar';
 import { FoodTarot } from './components/FoodTarot';
-import { CrossLinkEcosystemSection } from './components/CrossLinkEcosystemSection';
+import { CrossLinkEcosystemSection, HomepageBlogCategoriesSection } from './components/CrossLinkEcosystemSection';
 import { OrderToast } from './components/OrderToast';
 import { Footer } from './components/Footer';
 import {
@@ -1626,6 +1626,10 @@ export default function App() {
 
         {/* Editorial SEO Content & FAQ Accordion (Loaded on demand as user scrolls near bottom) */}
         <DeferredSeoContentFaq activeTab={activeTab} onNavigate={handleNavigateTab} />
+
+        {activeTab === 'tarot' && (
+          <HomepageBlogCategoriesSection onNavigate={handleNavigateTab} />
+        )}
       </main>
       </ErrorBoundary>
 

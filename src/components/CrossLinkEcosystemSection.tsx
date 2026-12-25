@@ -154,6 +154,18 @@ const CATEGORY_SHORT_TAGLINES: Record<string, string> = {
   'dinh-duong-suc-khoe': 'Ăn uống khoa học, lành mạnh',
 };
 
+const handleBlogRouteLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  if (e.ctrlKey || e.metaKey || e.button === 1 || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  if (window.location.pathname !== href) {
+    window.history.pushState({ tab: 'blog' }, '', href);
+    window.dispatchEvent(new Event('locationchange'));
+  }
+  requestAnimationFrame(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  });
+};
+
 export const CrossLinkEcosystemSection: React.FC<{
   activeTab: TabType;
   onNavigate?: (tab: TabType) => void;
@@ -173,18 +185,6 @@ export const CrossLinkEcosystemSection: React.FC<{
       e.preventDefault();
       onNavigate(targetTab);
     }
-  };
-
-  const handleBlogSubRouteClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    if (e.ctrlKey || e.metaKey || e.button === 1 || e.shiftKey || e.altKey) return;
-    e.preventDefault();
-    if (window.location.pathname !== href) {
-      window.history.pushState({ tab: 'blog' }, '', href);
-      window.dispatchEvent(new Event('locationchange'));
-    }
-    requestAnimationFrame(() => {
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    });
   };
 
   const innerContent = (
@@ -270,76 +270,6 @@ export const CrossLinkEcosystemSection: React.FC<{
           );
         })}
       </div>
-
-      {activeTab === 'tarot' && (
-        <div className="pt-6 mt-6 border-t border-stone-200/80">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-4">
-            <div>
-              <h3 className="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2.5 tracking-tight">
-                <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center shrink-0 shadow-sm shadow-orange-500/20">
-                  <BookOpen className="w-4 h-4" />
-                </span>
-                <span>Chuyên Mục Blog &amp; Review Quán</span>
-              </h3>
-              <p className="text-xs sm:text-sm text-stone-500 mt-1 md:pl-[42px]">
-                Khám phá nhanh review quán cafe đẹp, địa chỉ quán ăn ngon, gợi ý thực đơn và mẹo nhà bếp.
-              </p>
-            </div>
-            <a
-              href="/blog"
-              onClick={(e) => handleLinkClick(e, 'blog')}
-              className="text-xs sm:text-sm font-semibold text-orange-600 hover:text-orange-700 hover:underline underline-offset-4 inline-flex items-center gap-1 transition-colors whitespace-nowrap shrink-0"
-            >
-              <span>Xem tất cả Blog</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </a>
-          </div>
-
-          <nav
-            aria-label="Chuyên mục Blog & Review Quán"
-            className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5"
-          >
-            {BLOG_CATEGORY_CONFIGS.map((cat) => (
-              <a
-                key={cat.slug}
-                href={cat.path}
-                onClick={(e) => handleBlogSubRouteClick(e, cat.path)}
-                className="group relative block h-24 sm:h-28 rounded-2xl overflow-hidden border border-stone-200/80 hover:border-orange-400/80 shadow-xs hover:shadow-lg transition-all duration-300 bg-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
-              >
-                <img
-                  src={cat.coverImage}
-                  alt={cat.name}
-                  width={320}
-                  height={180}
-                  loading="lazy"
-                  decoding="async"
-                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/45 to-stone-950/15 group-hover:from-stone-950/95 group-hover:via-stone-950/50 transition-colors"
-                />
-                <div className="relative z-10 h-full p-3 sm:p-3.5 flex items-end justify-between gap-2">
-                  <div className="min-w-0">
-                    <div className="font-bold text-white group-hover:text-amber-200 text-[13px] sm:text-[15px] leading-tight truncate drop-shadow-xs transition-colors">
-                      {cat.name}
-                    </div>
-                    <p className="text-[11px] text-stone-200/90 leading-snug line-clamp-1 mt-0.5">
-                      {CATEGORY_SHORT_TAGLINES[cat.slug] || cat.intro}
-                    </p>
-                  </div>
-                  <span
-                    aria-hidden="true"
-                    className="w-7 h-7 rounded-full bg-white/15 backdrop-blur-xs border border-white/25 text-white flex items-center justify-center shrink-0 group-hover:bg-orange-500 group-hover:border-orange-400 transition-all"
-                  >
-                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform duration-200" />
-                  </span>
-                </div>
-              </a>
-            ))}
-          </nav>
-        </div>
-      )}
     </section>
   );
 
@@ -354,4 +284,91 @@ export const CrossLinkEcosystemSection: React.FC<{
   }
 
   return innerContent;
+};
+
+export const HomepageBlogCategoriesSection: React.FC<{
+  onNavigate?: (tab: TabType) => void;
+}> = ({ onNavigate }) => {
+  const handleAllBlogClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.ctrlKey || e.metaKey || e.button === 1 || e.shiftKey || e.altKey) return;
+    if (onNavigate) {
+      e.preventDefault();
+      onNavigate('blog');
+    }
+  };
+
+  return (
+    <section
+      aria-label="Chuyên mục Blog & Review Quán"
+      className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 sm:mt-6 mb-6 sm:mb-8"
+    >
+      <div className="bg-white rounded-3xl border border-stone-200/90 shadow-sm p-4 sm:p-7">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-4 sm:mb-5">
+          <div>
+            <h2 className="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2.5 tracking-tight">
+              <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center shrink-0 shadow-sm shadow-orange-500/20">
+                <BookOpen className="w-4 h-4" />
+              </span>
+              <span>Chuyên Mục Blog &amp; Review Quán</span>
+            </h2>
+            <p className="text-xs sm:text-sm text-stone-500 mt-1 md:pl-[42px]">
+              Khám phá nhanh review quán cafe đẹp, địa chỉ quán ăn ngon, gợi ý thực đơn và mẹo nhà bếp.
+            </p>
+          </div>
+          <a
+            href="/blog"
+            onClick={handleAllBlogClick}
+            className="text-xs sm:text-sm font-semibold text-orange-600 hover:text-orange-700 hover:underline underline-offset-4 inline-flex items-center gap-1 transition-colors whitespace-nowrap shrink-0"
+          >
+            <span>Xem tất cả Blog</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </a>
+        </div>
+
+        <nav
+          aria-label="Danh sách chuyên mục Blog"
+          className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5"
+        >
+          {BLOG_CATEGORY_CONFIGS.map((cat) => (
+            <a
+              key={cat.slug}
+              href={cat.path}
+              onClick={(e) => handleBlogRouteLinkClick(e, cat.path)}
+              className="group relative block h-24 sm:h-28 rounded-2xl overflow-hidden border border-stone-200/80 hover:border-orange-400/80 shadow-xs hover:shadow-lg transition-all duration-300 bg-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
+            >
+              <img
+                src={cat.coverImage}
+                alt={cat.name}
+                width={320}
+                height={180}
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/45 to-stone-950/15 group-hover:from-stone-950/95 group-hover:via-stone-950/50 transition-colors"
+              />
+              <div className="relative z-10 h-full p-3 sm:p-3.5 flex items-end justify-between gap-2">
+                <div className="min-w-0">
+                  <div className="font-bold text-white group-hover:text-amber-200 text-[13px] sm:text-[15px] leading-tight truncate drop-shadow-xs transition-colors">
+                    {cat.name}
+                  </div>
+                  <p className="text-[11px] text-stone-200/90 leading-snug line-clamp-1 mt-0.5">
+                    {CATEGORY_SHORT_TAGLINES[cat.slug] || cat.intro}
+                  </p>
+                </div>
+                <span
+                  aria-hidden="true"
+                  className="w-7 h-7 rounded-full bg-white/15 backdrop-blur-xs border border-white/25 text-white flex items-center justify-center shrink-0 group-hover:bg-orange-500 group-hover:border-orange-400 transition-all"
+                >
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform duration-200" />
+                </span>
+              </div>
+            </a>
+          ))}
+        </nav>
+      </div>
+    </section>
+  );
 };

@@ -5025,16 +5025,22 @@ async function startServer() {
     return res.redirect(301, "/cach-lam-bot-chien-trung");
   });
 
-  // 301 Permanent Redirect for nui xao bo
+  // 301 Permanent Redirect for removed duplicate nui xao bo -> mem ngon
   app.get([
+    "/cach-lam-nui-xao-bo",
+    "/cach-lam-nui-xao-bo/",
     "/cach-nau-nui-xao-bo-ap-chao",
     "/cach-nau-nui-xao-bo-ap-chao/",
     "/cach-nau-nui-xao-bo",
     "/cach-nau-nui-xao-bo/",
     "/cach-lam-nui-xao-bo-ap-chao",
     "/cach-lam-nui-xao-bo-ap-chao/",
+    "/nui-xao-bo-ap-chao",
+    "/nui-xao-bo-ap-chao/",
+    "/nui-xao-bo",
+    "/nui-xao-bo/",
   ], (_req, res) => {
-    return res.redirect(301, "/cach-lam-nui-xao-bo");
+    return res.redirect(301, "/cach-lam-nui-xao-bo-mem-ngon");
   });
 
   // 301 Permanent Redirect for nui gio heo

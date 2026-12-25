@@ -918,8 +918,13 @@ export const ALL_AUTHENTIC_DISH_IMAGES: DishImageItem[] = [
     "category": "bun_pho_mi"
   },
   {
+    "image": "/images/hu_tieu_mi_hoanh_thanh.jpg",
+    "name": "Hủ Tiếu Mì Hoành Thánh Thơm Ngọt Chuẩn Vị",
+    "category": "bun_pho_mi"
+  },
+  {
     "image": "/images/mi_hoanh_thanh.jpg",
-    "name": "Hủ Tiếu Mì Hoành Thánh Xá Xíu",
+    "name": "Mì Hoành Thánh Xá Xíu Tôm Thịt Lá Hẹ",
     "category": "bun_pho_mi"
   },
   {

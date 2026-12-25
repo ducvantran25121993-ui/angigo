@@ -98,11 +98,6 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
     "difficulty": "Dễ",
     "seoTitle": "Cách Làm Bột Chiên Trứng Vàng Giòn Rụm, Thơm Ngon Bất Bại"
   },
-  "nui-xao-bo-ap-chao": {
-    "cookTime": "15 phút",
-    "difficulty": "Dễ",
-    "seoTitle": "Cách Làm Nui Xào Bò Thơm Ngon Đậm Đà Chuẩn Quán"
-  },
   "nui-gio-heo": {
     "cookTime": "60 phút",
     "difficulty": "Trung bình",
@@ -447,6 +442,11 @@ export const CURATED_RECIPE_META: Record<string, RecipeCardMeta> = {
     "cookTime": "1.5 giờ",
     "difficulty": "Trung bình",
     "seoTitle": "Cách Nấu Hủ Tiếu Sa Tế Nai Nước Dùng Thanh Ngọt Chuẩn Vị Gia Đình"
+  },
+  "hu-tieu-mi-hoanh-thanh": {
+    "cookTime": "1.5 - 2 giờ",
+    "difficulty": "Trung bình",
+    "seoTitle": "Cách Nấu Hủ Tiếu Mì Hoành Thánh Thơm Ngọt Chuẩn Vị"
   },
   "mi-hoanh-thanh-xa-xiu": {
     "cookTime": "1.5 - 2 giờ",

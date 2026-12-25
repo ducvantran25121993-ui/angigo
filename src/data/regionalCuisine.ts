@@ -130,7 +130,7 @@ export const REGIONAL_CUISINES: RegionalCuisine[] = [
       'pha-lau-bo',
       'com-ga-xoi-mo',
       'bot-chien-gion-trung-doi',
-      'nui-xao-bo-ap-chao',
+      'nui-xao-bo-sot-ca',
       'nui-gio-heo',
       'goi-cuon-tom-thit',
       'bun-thit-nuong-cha-gio',

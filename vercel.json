@@ -2080,33 +2080,43 @@
       "permanent": true
     },
     {
+      "source": "/cach-lam-nui-xao-bo",
+      "destination": "/cach-lam-nui-xao-bo-mem-ngon",
+      "permanent": true
+    },
+    {
+      "source": "/cach-lam-nui-xao-bo/",
+      "destination": "/cach-lam-nui-xao-bo-mem-ngon",
+      "permanent": true
+    },
+    {
       "source": "/cach-nau-nui-xao-bo-ap-chao",
-      "destination": "/cach-lam-nui-xao-bo",
+      "destination": "/cach-lam-nui-xao-bo-mem-ngon",
       "permanent": true
     },
     {
       "source": "/cach-nau-nui-xao-bo-ap-chao/",
-      "destination": "/cach-lam-nui-xao-bo",
+      "destination": "/cach-lam-nui-xao-bo-mem-ngon",
       "permanent": true
     },
     {
       "source": "/cach-nau-nui-xao-bo",
-      "destination": "/cach-lam-nui-xao-bo",
+      "destination": "/cach-lam-nui-xao-bo-mem-ngon",
       "permanent": true
     },
     {
       "source": "/cach-nau-nui-xao-bo/",
-      "destination": "/cach-lam-nui-xao-bo",
+      "destination": "/cach-lam-nui-xao-bo-mem-ngon",
       "permanent": true
     },
     {
       "source": "/cach-lam-nui-xao-bo-ap-chao",
-      "destination": "/cach-lam-nui-xao-bo",
+      "destination": "/cach-lam-nui-xao-bo-mem-ngon",
       "permanent": true
     },
     {
       "source": "/cach-lam-nui-xao-bo-ap-chao/",
-      "destination": "/cach-lam-nui-xao-bo",
+      "destination": "/cach-lam-nui-xao-bo-mem-ngon",
       "permanent": true
     },
     {

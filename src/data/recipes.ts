@@ -2282,117 +2282,6 @@ export const CURATED_RECIPES: Record<string, DishRecipe> = {
     recommendedSauce:
       'Nước tương (xì dầu) pha giấm đỏ ngọt dịu chua nhẹ, ăn kèm đu đủ xanh bào sợi ngâm chua ngọt.',
   },
-  'nui-xao-bo-ap-chao': {
-    dishId: 'nui-xao-bo-ap-chao',
-    dishName: 'Nui Xào Bò Áp Chảo Giòn Rụm',
-    seoTitle: 'Cách Làm Nui Xào Bò Thơm Ngon Đậm Đà Chuẩn Quán',
-    prepTime: '20 phút',
-    cookTime: '15 phút',
-    difficulty: 'Dễ',
-    servings: '2 - 3 người',
-    ingredients: [
-      {
-        category: 'Thịt bò thăn & Gia vị ướp mềm mọng',
-        items: [
-          '250g thịt thăn bò tươi ngon (thái lát mỏng ngang thớ)',
-          '1 thìa canh dầu hào Maggi & 1 thìa canh nước tương đậm đặc',
-          '1/2 thìa cà phê tiêu xay & 1/2 thìa cà phê đường cát',
-          '1 thìa cà phê nước cốt tỏi băm & 1 thìa cà phê dầu ăn',
-          '1 thìa cà phê bột năng (bí quyết khóa màng giữ nước thịt mọng ngọt)',
-        ],
-      },
-      {
-        category: 'Nui ống & Gia vị xào áo bơ thơm lừng',
-        items: [
-          '200g nui ống vàng (hoặc nui nơ/nui xoắn)',
-          '1 thìa canh bơ lạt (hoặc bơ thực vật Tường An)',
-          '1 thìa canh tương cà (ketchup) xào áo nui vàng cam óng ả',
-          '1 thìa cà phê muối tinh & 1 thìa canh dầu ăn (dùng luộc nui)',
-        ],
-      },
-      {
-        category: 'Rau củ xào kèm & Nước sốt đậm đà',
-        items: [
-          '1 củ hành tây nhỏ thái múi cau',
-          '1 củ cà rốt nhỏ thái lát mỏng',
-          '1 quả cà chua thái múi cau & 1 bó cần tây thái khúc',
-          '2 thìa canh tương cà & 1 thìa canh tương ớt Chin-su',
-          '1 thìa canh dầu hào & 1 thìa canh nước tương đậm đặc',
-          '2 tép tỏi băm nhuyễn phi thơm',
-        ],
-      },
-    ],
-    steps: [
-      {
-        step: 1,
-        title: 'Thái thịt bò mỏng ngang thớ và ướp bột năng mềm mọng',
-        time: '15 phút',
-        heat: 'Nhiệt độ phòng (Ướp 20 phút)',
-        goal: 'Lát thịt bò ngấm sâu gia vị tỏi dầu hào, mềm mọng nước không bị khô dai',
-        actionPoints: [
-          'Thịt thăn bò rửa sạch với nước muối loãng, dùng khăn thấm thật khô ráo.',
-          'Dùng dao sắc thái thịt bò thành từng lát mỏng ngang thớ (chú ý thái ngang thớ thịt để khi xào không bị dai).',
-          'Pha gia vị ướp thịt bò: Cho 1 thìa dầu hào, 1 thìa nước tương, nước cốt tỏi băm, 1/2 thìa đường, 1/2 thìa tiêu, 1 thìa dầu ăn và 1 thìa cà phê bột năng vào tô thịt bò.',
-          'Đeo găng tay bóp trộn đều tay trong 3 phút, để ướp 15 - 20 phút (lớp bột năng và dầu ăn sẽ khóa màng giữ nước thịt mềm tan khi xào lửa lớn).',
-        ],
-        description:
-          'Thái thịt bò thăn mỏng ngang thớ. Ướp với dầu hào, nước tương, nước cốt tỏi, tiêu, đường, dầu ăn và bột năng trong 20 phút cho thịt mềm mọng nước.',
-        tip: 'Cho thêm 1 thìa cà phê bột năng và dầu ăn vào tô ướp thịt bò giúp tạo lớp màng bảo vệ thịt không bị mất nước khi xào lửa lớn.',
-      },
-      {
-        step: 2,
-        title: 'Luộc nui dẻo dai vừa tới và xào áo bơ tương cà óng ả',
-        time: '15 phút',
-        heat: 'Nhiệt độ phòng / Lửa vừa',
-        goal: 'Nui chín tới dẻo dai ráo nước, khoác lớp áo bơ tương cà màu cam đỏ óng ả thơm nức',
-        actionPoints: [
-          'Đun nồi nước sôi bùng với 1 thìa cà phê muối và 1 thìa dầu ăn. Trút 200g nui vào luộc lửa vừa khoảng 8 - 10 phút.',
-          'Dùng đũa gắp thử nui vừa chín dẻo tới ruột (chín 90%) thì vớt ra ngay ngâm vào thau nước đá lạnh 3 phút.',
-          'Vớt nui ra rây để ráo nước hoàn toàn.',
-          'Bắc chảo lên bếp, cho 1 thìa canh bơ lạt đun chảy, trút nui vào xào lướt lửa vừa cùng 1 thìa canh tương cà.',
-          'Đảo nhanh tay 2 - 3 phút cho từng hạt nui ngấm bơ thơm ngậy và khoác lớp áo màu cam đỏ óng ả đẹp mắt. Trút nui ra đĩa riêng.',
-        ],
-        description:
-          'Luộc nui với nước sôi muối dầu ăn 9 phút chín dẻo tới, xả nước đá ráo nước. Xào lướt nui trên chảo với bơ lạt và tương cà 3 phút cho tơi bóng thơm lừng.',
-        tip: 'Nui sau khi xả nước đá ráo ráo nước nên xào lướt ngay với bơ lạt và tương cà giúp hạt nui không dính bết và rất bóng bẩy.',
-      },
-      {
-        step: 3,
-        title: 'Xào thịt bò lửa lớn chín tái mềm mọng',
-        time: '5 phút',
-        heat: 'Lửa cực đại (Lửa lớn)',
-        goal: 'Thịt bò xào vừa chín tái phớt hồng, dậy mùi thơm nức tỏi phi',
-        actionPoints: [
-          'Đun nóng chảo với 1 thìa canh dầu ăn, phi thơm tỏi băm nhuyễn.',
-          'Trút toàn bộ tô thịt bò đã ướp vào xào trên lửa lớn (lửa cực đại) đảo nhanh tay liên tục trong 1.5 - 2 phút.',
-          'Khi các thớ thịt bò vừa chuyển màu phớt hồng chín tái thì trút ngay thịt bò ra đĩa riêng (tuyệt đối không xào lâu bò sẽ bị dai xác).',
-        ],
-        description:
-          'Phi thơm tỏi băm, trút thịt bò vào xào xốc nhanh tay trên lửa cực lớn trong 2 phút vừa chín tái phớt hồng trút ra đĩa ngay.',
-      },
-      {
-        step: 4,
-        title: 'Xào rau củ đượm sốt, hòa quyện nui xào bò thơm lừng',
-        time: '5 phút',
-        heat: 'Lửa lớn',
-        goal: 'Đĩa nui xào bò bốc khói ngù ngù, hạt nui dẻo thơm quyện thịt bò mềm mọng và rau củ giòn ngọt',
-        actionPoints: [
-          'Vẫn dùng chảo đó, cho 1 thìa dầu ăn phi thơm tỏi băm, trút cà rốt, hành tây và cà chua vào xào lửa lớn 2 phút.',
-          'Trút hỗn hợp sốt (tương cà, tương ớt, dầu hào, nước tương, đường, tiêu) vào chảo rau củ khuấy đều cho đượm vị.',
-          'Trút toàn bộ nui xào bơ và đĩa thịt bò tái vào chảo, trút cần tây cắt khúc vào.',
-          'Đảo xốc nhanh tay trên lửa lớn 1 - 2 phút cho nui và thịt bò ngấm đẫm nước sốt sánh quyện hòa quyện hoàn hảo rồi tắt bếp.',
-          'Trình bày: Múc nui xào bò ra đĩa lớn bốc khói nghi ngút, rắc tiêu sọ đập dập và cọng ngò rí tươi lên mặt. Dọn kèm chén xì dầu tỏi ớt xắt.',
-          'Thưởng thức ngay khi còn nóng: Cắn từng hạt nui dẻo dai bùi béo vị bơ tỏi, thịt bò mềm mọng ngấm đẫm sốt đậm đà mặn ngọt chua dịu cực kỳ hấp dẫn!',
-        ],
-        description:
-          'Xào chín tới cà rốt hành tây cà chua với nước sốt. Trút nui xào bơ, thịt bò tái và cần tây vào đảo xốc lửa lớn 2 phút ngấm đẫm sốt sánh quyện rồi thưởng thức.',
-      },
-    ],
-    chefSecret:
-      'Bí quyết làm món nui xào bò ngon chuẩn vị nhà hàng nằm ở 3 điểm vàng: Thứ nhất, thịt bò thái ngang thớ mỏng và bắt buộc ướp với chút bột năng cùng dầu ăn để khóa giữ độ ngọt mọng nước khi xào lửa lớn. Thứ hai, nui sau khi luộc vừa chín tới ngâm nước đá ráo khô phải được xào lướt với bơ lạt và tương cà giúp hạt nui không bị dính bết, bóng bẩy thơm lừng. Thứ ba, thịt bò xào lửa cực đại chín tái rồi mới trút vào đảo chung với nui và rau củ ở phút cuối cùng để thịt bò mềm tan mọng nước.',
-    recommendedSauce:
-      'Chén xì dầu (nước tương) tỏi ớt tươi xắt cay nồng, rưới thêm tương ớt Chin-su.',
-  },
   'nui-gio-heo': {
     dishId: 'nui-gio-heo',
     dishName: 'Nui Giò Heo Mềm Mọng, Thanh Ngọt',
@@ -10428,6 +10317,154 @@ export const CURATED_RECIPES: Record<string, DishRecipe> = {
       '3 bí quyết độc nhất vô nhị làm nên tô Hủ Tiếu Sa Tế Nai chuẩn gốc Chợ Lớn: 1. Nước lèo sánh mịn béo bùi từ Đậu Phộng Rang giã mịn kết hợp Chao Trắng tán nhuyễn và nước cốt dừa – tạo độ ngậy bùi sâu thẳm mà không hề ngấy; 2. Ướp thịt nai với 1 thìa Bột Bắp, Dầu Mè và Rượu Mai Quế Lộ – kỹ thuật khóa ẩm giúp thịt giữ trọn độ mọng ngọt mềm tan khi xào lửa lớn; 3. Bắt buộc ăn cùng Dưa Leo thái sợi và Cà Chua tươi – sự kết hợp kinh điển của người Hoa giúp giải nhiệt, cân bằng trọn vẹn vị cay béo của nồi sa tế.',
     recommendedSauce:
       'Chấm cùng đĩa sa tế tôm đậm đà, vài lát ớt hiểm đỏ, vắt thêm miếng chanh tươi chua thanh hoặc chấm sốt tương đen pha chút giấm tiều Triều Châu.',
+  },
+
+  'hu-tieu-mi-hoanh-thanh': {
+    dishId: 'hu-tieu-mi-hoanh-thanh',
+    dishName: 'Hủ Tiếu Mì Hoành Thánh Thơm Ngọt Chuẩn Vị',
+    seoTitle: 'Cách Nấu Hủ Tiếu Mì Hoành Thánh Thơm Ngọt Chuẩn Vị',
+    description:
+      'Cách nấu hủ tiếu mì hoành thánh thơm ngọt chuẩn vị: nước dùng xương hầm khô mực trong veo, sợi hủ tiếu dai quyện mì trứng, hoành thánh tôm thịt và xá xíu.',
+    prepTime: '40 phút',
+    cookTime: '1.5 - 2 giờ',
+    difficulty: 'Trung bình',
+    servings: '4 - 5 người',
+    calories: '550 - 650 kcal',
+    ingredients: [
+      {
+        category: 'Nước dùng trong veo thơm ngọt chuẩn vị',
+        items: [
+          '1kg xương ống heo tươi (chần sạch, rửa kỹ)',
+          '500g xương gà hoặc xương sườn heo',
+          '50g tôm khô loại 1 (ngâm nước ấm rửa sạch)',
+          '1 con khô mực nhỏ (nướng thơm đập dập)',
+          '1 củ cải trắng gọt vỏ cắt khoanh dày',
+          '1 củ hành tây nướng thơm bóc vỏ',
+          '3 nhánh rễ ngò rí rửa thật sạch đất cát',
+          '2 thìa canh đường phèn nguyên chất',
+          '1.5 thìa canh muối hạt & 1 thìa nước mắm ngon',
+        ],
+      },
+      {
+        category: 'Nhân & Vỏ hoành thánh tôm thịt giòn mọng',
+        items: [
+          '35 lá vỏ hoành thánh bột mì trứng mỏng',
+          '250g thịt nạc dăm heo xay nhuyễn',
+          '200g tôm sú tươi (bóc vỏ, đập dập cắt hạt lựu)',
+          '1 thìa canh dầu hào & 1 thìa canh dầu mè',
+          '1 thìa cà phê bột bắp (hoặc bột năng)',
+          '1/2 thìa cà phê tiêu sọ trắng xay',
+          '2 củ hành tím & 3 nhánh đầu hành trắng băm',
+        ],
+      },
+      {
+        category: 'Thịt xá xíu mềm mọng & Tôm tươi ăn kèm',
+        items: [
+          '350g thịt nạc dăm heo cắt dải dài',
+          '2 thìa canh sốt ướp xá xíu & 1 thìa mật ong',
+          '1 thìa canh nước tương & 1 thìa dầu màu điều',
+          '200g tôm sú tươi (luộc chín bóc vỏ để nguyên đuôi)',
+          '100g mỡ heo hạt lựu & 4 tép tỏi băm (làm tóp mỡ)',
+        ],
+      },
+      {
+        category: 'Hai loại sợi hủ tiếu mì, Rau sống & Gia vị ăn kèm',
+        items: [
+          '300g sợi hủ tiếu dai Mỹ Tho (hoặc hủ tiếu tươi)',
+          '300g vắt mì trứng tươi sợi nhỏ vàng óng',
+          '1 bó lá hẹ tươi cắt khúc 3cm',
+          '150g giá đỗ tươi & rau xà lách / cải ngọt',
+          'Hành lá, ngò rí thái nhỏ & tiêu sọ xay',
+          'Nước tương ớt xắt lát & giấm tiều Triều Châu',
+        ],
+      },
+    ],
+    steps: [
+      {
+        step: 1,
+        title: 'Ninh nước dùng xương ống cùng khô mực nướng và tôm khô ngọt thanh',
+        time: '15 phút (ninh 1.5 - 2 giờ)',
+        heat: 'Lửa lớn đun sôi rồi hạ nhỏ lửa liu riu',
+        goal: 'Nồi nước lèo trong vắt vàng hổ phách, dậy hương khô mực nướng và có hậu vị ngọt thanh tự nhiên',
+        actionPoints: [
+          'Đun sôi nồi nước với 1 thìa muối và vài lát gừng, cho xương ống heo và xương gà vào chần 4 phút cho ra hết bọt bẩn, sau đó vớt ra xả sạch dưới vòi nước lạnh.',
+          'Nướng sơ khô mực trên lửa nhỏ cho dậy mùi thơm rồi đập dập; nướng chín vàng 1 củ hành tây bóc sạch lớp vỏ cháy bên ngoài. Tôm khô ngâm nước ấm 15 phút rồi vớt ráo.',
+          'Đun sôi 3.8 - 4 lít nước lọc, cho toàn bộ xương heo, xương gà, khô mực nướng, tôm khô, củ cải trắng, hành tây nướng và rễ ngò rí vào nồi.',
+          'Khi nước sôi bùng thì hạ ngay xuống lửa nhỏ liu riu, mở vung hoàn toàn và vớt sạch bọt nổi liên tục trong 15 phút đầu để nước lèo trong veo.',
+          'Nêm 2 thìa canh đường phèn cùng muối hạt, ninh liu riu 1.5 - 2 giờ rồi vớt bỏ xác rau củ, giữ nước lèo nóng trên bếp và nêm lại 1 thìa nước mắm ngon trước khi múc tô.',
+        ],
+        description:
+          'Chần rửa thật sạch xương ống heo và xương gà rồi ninh liu riu mở nắp cùng khô mực nướng, tôm khô, củ cải trắng, hành tây nướng và rễ ngò rí. Nêm đường phèn và hớt bọt kỹ giúp nước dùng trong vắt, ngọt sâu chuẩn vị.',
+        tip: 'Tuyệt đối không đậy kín nắp và không khuấy mạnh khi ninh xương; giữ lửa sôi lăn tăn đều đặn giúp nước lèo trong veo tự nhiên mà không cần dùng nhiều bột ngọt.',
+      },
+      {
+        step: 2,
+        title: 'Ướp rim thịt xá xíu mềm mọng & Thắng tóp mỡ tỏi phi thơm lừng',
+        time: '25 phút (ướp 30 phút)',
+        heat: 'Lửa vừa áp chảo và rim nhỏ lửa',
+        goal: 'Thịt xá xíu ngoài óng ả caramel đỏ cam, bên trong mềm ngọt; tóp mỡ giòn rụm hòa cùng dầu tỏi phi vàng',
+        actionPoints: [
+          'Thoa đều hỗn hợp sốt ướp xá xíu, mật ong, nước tương, dầu màu điều và chút tỏi băm lên từng dải thịt nạc dăm, ướp tối thiểu 30 phút cho thấm vị.',
+          'Đun nóng chảo với 1 thìa dầu ăn, áp chảo thịt nạc dăm lửa vừa cho xém thơm các mặt rồi đổ phần nước ướp pha cùng 1/2 chén nước lọc vào đậy vung rim nhỏ lửa 15 - 20 phút đến khi sốt kẹo bám quanh thịt. Gắp ra nguội bớt rồi thái lát mỏng.',
+          'Thắng tóp mỡ tỏi phi: Cho mỡ heo cắt hạt lựu vào chảo đảo lửa nhỏ cho ra hết mỡ và tóp vàng giòn, vớt tóp mỡ ra rây. Giữ lại 3 thìa mỡ nước trong chảo phi tỏi băm vừa vàng thơm rồi trút ra chén riêng (dùng xóc hủ tiếu mì).',
+        ],
+        description:
+          'Ướp nạc dăm với sốt xá xíu, mật ong, nước tương và dầu màu điều rồi áp chảo rim kẹo sốt, thái lát mỏng. Song song thắng mỡ heo lấy tóp mỡ giòn rụm và phi vàng thơm chén dầu tỏi.',
+        tip: 'Chén dầu tỏi phi thắng từ mỡ heo chính là bí quyết tạo độ bóng bẩy, mùi thơm nức mũi và giúp sợi hủ tiếu lẫn mì trứng không bị dính chùm khi xếp vào tô.',
+      },
+      {
+        step: 3,
+        title: 'Quết nhân tôm thịt giòn sần sật, gói và luộc hoành thánh',
+        time: '25 phút',
+        heat: 'Nước luộc sôi vừa',
+        goal: 'Viên hoành thánh vỏ mỏng mướt không rách, nhân tôm thịt giòn dai đậm vị và thơm mùi dầu mè',
+        actionPoints: [
+          'Cho thịt nạc dăm xay, tôm sú đập dập cắt hạt lựu, dầu hào, dầu mè, tiêu sọ trắng, bột bắp, hành tím và đầu hành trắng băm vào tô.',
+          'Dùng muỗng hoặc đũa quết mạnh tay theo một chiều trong 3 - 4 phút cho khối nhân dẻo quánh kết dính.',
+          'Đặt từng lá vỏ hoành thánh lên lòng bàn tay, múc 1 thìa cà phê nhân vào giữa, phết nhẹ nước quanh mép lá rồi túm gọn mép thành hình thỏi vàng hoặc xếp ly chắc chắn.',
+          'Đun sôi nồi nước riêng, thả hoành thánh vào luộc lửa vừa 3 - 4 phút đến khi viên nổi lên mặt và vỏ chuyển trong suốt. Vớt ra nhúng nhanh nước mát 20 giây rồi để ráo, xóc 1 thìa dầu tỏi phi tránh dính nhau. Tận dụng nồi nước sôi luộc chín tôm sú tươi rồi bóc vỏ.',
+        ],
+        description:
+          'Trộn thịt heo xay với tôm sú cắt hạt lựu, dầu mè, tiêu sọ và bột bắp rồi quết thật dẻo. Gói vào vỏ hoành thánh, luộc chín nổi rồi nhúng nước mát và xóc dầu tỏi phi cho vỏ căng bóng mịn màng.',
+        tip: 'Không nên xay nhuyễn tôm mà chỉ đập dập cắt hạt lựu to để khi cắn viên hoành thánh cảm nhận rõ độ giòn ngọt mọng nước của thịt tôm tươi.',
+      },
+      {
+        step: 4,
+        title: 'Trụng riêng sợi hủ tiếu dai và mì trứng giòn sần sật đúng kỹ thuật',
+        time: '8 phút',
+        heat: 'Nước trụng sôi bùng',
+        goal: 'Hủ tiếu dẻo dai không nát, mì trứng săn giòn sần sật, hai loại sợi hòa quyện quyến rũ trong một tô',
+        actionPoints: [
+          'Rũ tơi sợi mì trứng tươi cho rụng bớt bột áo và ngâm sơ hủ tiếu dai vào nước ấm 3 - 5 phút rồi vớt ráo.',
+          'Trụng mì trứng theo kiểu "quá lãnh": Nhúng vắt mì vào vợt trong nồi nước sôi sùng sục 15 - 20 giây, nhấc ra nhúng ngay vào thau nước nguội 5 giây rồi nhúng lại nước sôi 3 giây, rảy thật ráo nước.',
+          'Trụng sợi hủ tiếu riêng trong vợt qua nước sôi khoảng 10 - 15 giây vừa chín mềm dẻo tới (không trụng quá lâu hủ tiếu sẽ nát bở), rảy thật khô nước.',
+          'Cho cả hủ tiếu và mì trứng vào tô, rưới ngay 1 thìa canh dầu tỏi phi trộn nhẹ cho hai loại sợi bóng tơi và dậy hương thơm.',
+        ],
+        description:
+          'Trụng riêng hai loại sợi: mì trứng nhúng nước sôi rồi sốc nhanh nước nguội cho giòn sần sật, hủ tiếu dai trụng nhanh 10 - 15 giây vừa mềm dẻo. Rảy ráo nước rồi xóc chung với dầu tỏi phi.',
+        tip: 'Hủ tiếu và mì trứng có thời gian chín khác nhau nên cần trụng riêng từng loại trong vợt; nếu trụng chung hủ tiếu dễ bị bở trong khi mì chưa kịp tơi.',
+      },
+      {
+        step: 5,
+        title: 'Bày tô hủ tiếu mì hoành thánh, chan nước lèo nóng hổi & Thưởng thức',
+        time: '5 phút',
+        heat: 'Nước dùng sôi sùng sục trên bếp',
+        goal: 'Tô hủ tiếu mì hoành thánh đủ đầy sắc hương vị: sợi trắng vàng hài hòa, nước lèo trong veo thơm nức lá hẹ',
+        actionPoints: [
+          'Xếp giá đỗ chần sơ (hoặc giá sống tùy thích), cải ngọt chần và lá hẹ cắt khúc xuống một góc tô cùng hủ tiếu mì đã xóc dầu tỏi.',
+          'Bày đều lên mặt tô 4 - 5 viên hoành thánh tôm thịt, vài lát thịt xá xíu đỏ au và 2 - 3 con tôm sú tươi bóc vỏ.',
+          'Múc nước lèo đang sôi sùng sục chan ngập mặt tô, rắc thêm tóp mỡ giòn rụm, hành ngò thái nhỏ và tiêu sọ xay.',
+          'Thưởng thức ngay khi còn nóng hổi, chấm hoành thánh và xá xíu cùng nước tương dầm ớt xắt lát và vài giọt giấm tiều Triều Châu.',
+        ],
+        description:
+          'Xếp giá đỗ, lá hẹ, hoành thánh, xá xíu và tôm tươi lên tô hủ tiếu mì xóc dầu tỏi phi. Chan ngập nước dùng xương sôi sùng sục, rắc tóp mỡ hành ngò và thưởng thức ngay khi còn nóng.',
+        tip: 'Nếu thích ăn kiểu hủ tiếu mì khô, bạn chỉ cần trộn sợi với 2 thìa sốt nước tương dầu hào tỏi phi và thưởng thức cùng chén nước dùng nóng rắc hẹ để riêng.',
+      },
+    ],
+    chefSecret:
+      '4 bí quyết làm nên tô Hủ Tiếu Mì Hoành Thánh thơm ngọt chuẩn vị ngoài tiệm: 1. Nước dùng ninh xương ống + xương gà kết hợp khô mực nướng và tôm khô, mở vung hớt bọt kỹ cho nước trong veo ngọt hậu; 2. Trụng riêng từng loại sợi — mì trứng nhúng nước nguội "quá lãnh" để giòn sần sật còn hủ tiếu dai trụng nhanh 15 giây tránh nát; 3. Xóc sợi với dầu tỏi phi thắng từ mỡ heo để thơm lừng không dính bết; 4. Lá hẹ cắt khúc, tóp mỡ giòn và chén giấm tiều là điểm nhấn trọn vẹn nhất của tô hủ tiếu mì.',
+    recommendedSauce:
+      'Chén nước tương ngon dầm ớt tươi xắt lát kết hợp giấm tiều (giấm đỏ Triều Châu) hoặc tương ớt sa tế thơm cay.',
   },
 
   'mi-hoanh-thanh-xa-xiu': {

@@ -228,6 +228,11 @@ export const PRESET_FOOD_IMAGES: PresetFoodImage[] = [
     "category": "Bún, Phở, Mì"
   },
   {
+    "name": "Hủ tiếu mì hoành thánh thơm ngọt",
+    "url": "/images/hu_tieu_mi_hoanh_thanh.jpg",
+    "category": "Bún, Phở, Mì"
+  },
+  {
     "name": "Mì hoành thánh xá xíu nước trong",
     "url": "/images/mi_hoanh_thanh.jpg",
     "category": "Bún, Phở, Mì"

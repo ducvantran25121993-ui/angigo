@@ -143,42 +143,16 @@ const CROSS_LINK_TOOLS: CrossLinkToolItem[] = [
   },
 ];
 
-const FEATURED_HOMEPAGE_ARTICLES: Array<{
-  href: string;
-  title: string;
-  category: string;
-  image: string;
-  excerpt: string;
-}> = [
-  {
-    href: '/goi-y-nhung-quan-cafe-gan-day-dep-dang-ghe-tai-hcm',
-    title: 'Gợi Ý Những Quán Cafe Gần Đây - Đẹp Đáng Ghé Tại HCM',
-    category: 'Quán Cafe',
-    image: '/images/review-cafe-gan-day-hcm.jpg',
-    excerpt: 'Tổng hợp quán cafe đẹp, sân vườn và góc làm việc yên tĩnh theo từng khu vực TP.HCM.',
-  },
-  {
-    href: '/review-cafe-quan-1-dep-chill',
-    title: 'Review Cafe Quận 1 - 30 Quán Cà Phê Đẹp, Chill Và Đáng Ghé Nhất Sài Gòn',
-    category: 'Quán Cafe',
-    image: '/images/review-cafe-quan-1-dep-chill.jpg',
-    excerpt: 'Từ chung cư cũ vintage, ban công view phố đến quán specialty coffee nổi bật ở Quận 1.',
-  },
-  {
-    href: '/top-quan-cafe-quan-3-dep-chill-va-dang-trai-nghiem',
-    title: 'Top Quán Cafe Quận 3 Đẹp, Chill Và Đáng Trải Nghiệm',
-    category: 'Quán Cafe',
-    image: '/images/review-cafe-quan-3-dep.jpg',
-    excerpt: 'Những biệt thự cổ nhiều cây xanh, không gian yên tĩnh hẹn hò hoặc chạy deadline ở Quận 3.',
-  },
-  {
-    href: '/review-17-quan-cafe-phu-nhuan-dep-chill-hien-nay',
-    title: 'Review 26 Quán Cafe Phú Nhuận Đẹp Chill Hiện Nay',
-    category: 'Quán Cafe',
-    image: '/images/review-cafe-phu-nhuan-dep-chill.jpg',
-    excerpt: 'Quán cafe sân vườn, concept chụp ảnh đẹp và rooftop ngắm hoàng hôn tại Phú Nhuận.',
-  },
-];
+const CATEGORY_SHORT_TAGLINES: Record<string, string> = {
+  'quan-cafe': 'View đẹp, chill & góc làm việc',
+  'quan-an': 'Địa chỉ ngon đáng trải nghiệm',
+  'quan-nhau': 'Mồi bén, không gian tụ họp',
+  'goi-y-thuc-don': 'Mâm cơm & bữa ăn mỗi ngày',
+  'bi-quyet-nau-an': 'Công thức chuẩn vị tại nhà',
+  'meo-nha-bep': 'Sơ chế sạch & bảo quản lâu',
+  'van-hoa-am-thuc': 'Đặc sản & câu chuyện 3 miền',
+  'dinh-duong-suc-khoe': 'Ăn uống khoa học, lành mạnh',
+};
 
 export const CrossLinkEcosystemSection: React.FC<{
   activeTab: TabType;
@@ -305,10 +279,10 @@ export const CrossLinkEcosystemSection: React.FC<{
                 <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center shrink-0 shadow-sm shadow-orange-500/20">
                   <BookOpen className="w-4 h-4" />
                 </span>
-                <span>Chuyên Mục &amp; Bài Viết Nổi Bật Trên Blog</span>
+                <span>Chuyên Mục Blog &amp; Review Quán</span>
               </h3>
               <p className="text-xs sm:text-sm text-stone-500 mt-1 md:pl-[42px]">
-                Xem nhanh review quán cafe đẹp, địa chỉ quán ăn ngon, gợi ý thực đơn và mẹo nhà bếp chọn lọc.
+                Khám phá nhanh review quán cafe đẹp, địa chỉ quán ăn ngon, gợi ý thực đơn và mẹo nhà bếp.
               </p>
             </div>
             <a
@@ -321,54 +295,49 @@ export const CrossLinkEcosystemSection: React.FC<{
             </a>
           </div>
 
-          <nav aria-label="Chuyên mục Blog nổi bật" className="flex flex-wrap gap-2 mb-4">
-            {BLOG_CATEGORY_CONFIGS.slice(0, 6).map((cat) => (
+          <nav
+            aria-label="Chuyên mục Blog & Review Quán"
+            className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5"
+          >
+            {BLOG_CATEGORY_CONFIGS.map((cat) => (
               <a
                 key={cat.slug}
                 href={cat.path}
                 onClick={(e) => handleBlogSubRouteClick(e, cat.path)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-stone-50 hover:bg-orange-50 border border-stone-200/90 hover:border-orange-300 text-xs font-semibold text-stone-700 hover:text-orange-700 transition-colors"
+                className="group relative block h-24 sm:h-28 rounded-2xl overflow-hidden border border-stone-200/80 hover:border-orange-400/80 shadow-xs hover:shadow-lg transition-all duration-300 bg-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
               >
-                <span>{cat.name}</span>
+                <img
+                  src={cat.coverImage}
+                  alt={cat.name}
+                  width={320}
+                  height={180}
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/45 to-stone-950/15 group-hover:from-stone-950/95 group-hover:via-stone-950/50 transition-colors"
+                />
+                <div className="relative z-10 h-full p-3 sm:p-3.5 flex items-end justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="font-bold text-white group-hover:text-amber-200 text-[13px] sm:text-[15px] leading-tight truncate drop-shadow-xs transition-colors">
+                      {cat.name}
+                    </div>
+                    <p className="text-[11px] text-stone-200/90 leading-snug line-clamp-1 mt-0.5">
+                      {CATEGORY_SHORT_TAGLINES[cat.slug] || cat.intro}
+                    </p>
+                  </div>
+                  <span
+                    aria-hidden="true"
+                    className="w-7 h-7 rounded-full bg-white/15 backdrop-blur-xs border border-white/25 text-white flex items-center justify-center shrink-0 group-hover:bg-orange-500 group-hover:border-orange-400 transition-all"
+                  >
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform duration-200" />
+                  </span>
+                </div>
               </a>
             ))}
           </nav>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            {FEATURED_HOMEPAGE_ARTICLES.map((article) => (
-              <a
-                key={article.href}
-                href={article.href}
-                onClick={(e) => handleBlogSubRouteClick(e, article.href)}
-                className="group flex flex-col bg-stone-50/70 hover:bg-white rounded-2xl border border-stone-200/90 hover:border-orange-300 hover:shadow-md overflow-hidden transition-all duration-200"
-              >
-                <div className="aspect-[16/10] w-full overflow-hidden bg-stone-200/60">
-                  <img
-                    src={article.image}
-                    alt={article.title}
-                    width={320}
-                    height={200}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                </div>
-                <div className="p-3.5 flex-1 flex flex-col justify-between gap-2">
-                  <div>
-                    <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-orange-700 mb-1">
-                      {article.category}
-                    </span>
-                    <h4 className="font-bold text-stone-900 group-hover:text-orange-700 text-xs sm:text-[13px] leading-snug line-clamp-2 transition-colors">
-                      {article.title}
-                    </h4>
-                  </div>
-                  <p className="text-[11px] text-stone-500 leading-relaxed line-clamp-2">
-                    {article.excerpt}
-                  </p>
-                </div>
-              </a>
-            ))}
-          </div>
         </div>
       )}
     </section>

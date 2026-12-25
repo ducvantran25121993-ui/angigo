@@ -2126,10 +2126,70 @@ function escapeXml(str: string): string {
     .replace(/'/g, "&apos;");
 }
 
-function generateFreshSitemapXml(): string {
+function loadVercelRedirectSources(): Set<string> {
+  const sources = new Set<string>();
+  try {
+    const vjPath = path.resolve(process.cwd(), "vercel.json");
+    if (fs.existsSync(vjPath)) {
+      const vj = JSON.parse(fs.readFileSync(vjPath, "utf-8"));
+      if (Array.isArray(vj?.redirects)) {
+        for (const r of vj.redirects) {
+          if (r?.source && typeof r.source === "string" && !r.source.includes(":") && !r.source.includes("(")) {
+            const cleanSrc = ("/" + r.source.replace(/^\/+/, "")).replace(/\/+$/, "").toLowerCase();
+            if (cleanSrc && cleanSrc !== "/") {
+              sources.add(cleanSrc);
+            }
+          }
+        }
+      }
+    }
+  } catch {}
+  return sources;
+}
+
+function buildSitemapUrlsetXml(entries: Array<{ loc: string; lastmod: string; imageLoc?: string; imageTitle?: string }>): string {
+  const blocks = entries.map((e) => {
+    const imgBlock = e.imageLoc
+      ? `\n    <image:image>\n      <image:loc>${escapeXml(e.imageLoc)}</image:loc>\n      <image:title>${escapeXml(e.imageTitle || "")}</image:title>\n    </image:image>`
+      : "";
+    return `  <url>\n    <loc>${escapeXml(e.loc)}</loc>\n    <lastmod>${e.lastmod}</lastmod>${imgBlock}\n  </url>`;
+  });
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${blocks.join("\n")}\n</urlset>\n`;
+}
+
+function getMaxSitemapLastmod(entries: Array<{ lastmod: string }>): string {
+  let max = "";
+  for (const e of entries) {
+    if (/^\d{4}-\d{2}-\d{2}$/.test(e.lastmod) && e.lastmod > max) {
+      max = e.lastmod;
+    }
+  }
+  return max;
+}
+
+function resolveSitemapPostLastmod(post: any): string {
+  const rawUpdated = post?.updatedAt ? String(post.updatedAt).trim() : "";
+  const updMatch = rawUpdated.match(/^(\d{4}-\d{2}-\d{2})/);
+  if (updMatch) return updMatch[1];
+  const rawPub = post?.publishDate ? String(post.publishDate).trim() : "";
+  const dmy = rawPub.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (dmy) {
+    return `${dmy[3]}-${String(dmy[2]).padStart(2, "0")}-${String(dmy[1]).padStart(2, "0")}`;
+  }
+  const ymd = rawPub.match(/^(\d{4}-\d{2}-\d{2})/);
+  if (ymd) return ymd[1];
+  return "2026-10-09";
+}
+
+function generateSplitSitemapsXml(): { index: string; pages: string; recipes: string; blog: string } {
   try {
     const routes = getAllSeoRoutes();
     const deletedSet = new Set(loadDeletedPostSlugs().map((s) => s.toLowerCase().trim()));
+    const vercelRedirectSources = loadVercelRedirectSources();
+    const recipePaths = new Set<string>(
+      INITIAL_DISHES.map((d) => `/${getRecipeSlug(d)}`.replace(/\/+$/, "").toLowerCase())
+    );
+
     const liveCustomPosts = loadCustomBlogPosts();
     const activeBySlug = new Map<string, any>();
     for (const cp of liveCustomPosts) {
@@ -2144,7 +2204,10 @@ function generateFreshSitemapXml(): string {
         activeBySlug.set(s, ip);
       }
     }
+
     const liveCategoryCounts = new Map<string, number>();
+    const liveCategoryLatest = new Map<string, string>();
+    let liveBlogLatest = "";
     for (const p of activeBySlug.values()) {
       const cat = resolveEffectiveBlogCategory({
         slug: p.slug,
@@ -2154,61 +2217,100 @@ function generateFreshSitemapXml(): string {
         categoryExplicit: p.categoryExplicit,
       });
       liveCategoryCounts.set(cat, (liveCategoryCounts.get(cat) || 0) + 1);
+      const lm = resolveSitemapPostLastmod(p);
+      if (!liveBlogLatest || lm > liveBlogLatest) liveBlogLatest = lm;
+      const prevCat = liveCategoryLatest.get(cat) || "";
+      if (!prevCat || lm > prevCat) liveCategoryLatest.set(cat, lm);
     }
 
-    const urlEntries = Object.values(routes)
-      .filter((meta: any) => {
-        if (meta.isAlias) return false;
-        const clean = (meta.path || "/").replace(/\/+$/, "").toLowerCase() || "/";
-        if (clean === "/admin" || clean === "/quan-tri") return false;
-        if (meta.canonicalPath && meta.canonicalPath.replace(/\/+$/, "").toLowerCase() !== clean) return false;
-        const catHub = clean.startsWith("/blog/") ? getBlogCategoryBySlug(clean) : null;
-        if (catHub) {
-          return (liveCategoryCounts.get(catHub.name) || 0) > 0;
-        }
-        return !meta.noIndex;
-      })
-      .map((meta: any) => {
-        const loc = `https://angigio.com${meta.path === "/" ? "/" : meta.path}`;
-        const lastmod = meta.lastmod || new Date().toISOString().split("T")[0];
-        const changefreq = meta.changefreq || "weekly";
-        const priority = meta.priority !== undefined ? Number(meta.priority).toFixed(2) : "0.80";
-        const imageLoc = meta.image?.startsWith("http") ? meta.image : `https://angigio.com${meta.image}`;
-        const imageTitle = escapeXml(meta.imageAlt || meta.title || "");
+    const pagesEntries: Array<{ loc: string; lastmod: string; imageLoc?: string; imageTitle?: string }> = [];
+    const recipesEntries: Array<{ loc: string; lastmod: string; imageLoc?: string; imageTitle?: string }> = [];
+    const blogEntries: Array<{ loc: string; lastmod: string; imageLoc?: string; imageTitle?: string }> = [];
 
-        return `  <url>
-    <loc>${escapeXml(loc)}</loc>
-    <lastmod>${lastmod}</lastmod>
-    <changefreq>${changefreq}</changefreq>
-    <priority>${priority}</priority>
-    <image:image>
-      <image:loc>${escapeXml(imageLoc)}</image:loc>
-      <image:title>${imageTitle}</image:title>
-    </image:image>
-  </url>`;
-      });
+    for (const meta of Object.values(routes) as any[]) {
+      if (meta.isAlias) continue;
+      const rawPath = String(meta.path || "/");
+      if (rawPath.includes("?")) continue;
+      const clean = rawPath.replace(/\/+$/, "").toLowerCase() || "/";
+      if (clean === "/admin" || clean === "/quan-tri") continue;
+      if (deletedSet.has(clean.replace(/^\//, ""))) continue;
+      if (vercelRedirectSources.has(clean)) continue;
+      if (meta.canonicalPath && meta.canonicalPath.replace(/\/+$/, "").toLowerCase() !== clean) continue;
 
-    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n        xmlns:xhtml="http://www.w3.org/1999/xhtml"\n        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urlEntries.join("\n")}\n</urlset>\n`;
-
-    // Persist to public/sitemap.xml and dist/sitemap.xml
-    try {
-      const pubFile = path.join(process.cwd(), "public", "sitemap.xml");
-      fs.writeFileSync(pubFile, xml, "utf-8");
-      const distFile = path.join(process.cwd(), "dist", "sitemap.xml");
-      if (fs.existsSync(path.dirname(distFile))) {
-        fs.writeFileSync(distFile, xml, "utf-8");
+      const catHub = clean.startsWith("/blog/") ? getBlogCategoryBySlug(clean) : null;
+      if (catHub) {
+        if ((liveCategoryCounts.get(catHub.name) || 0) === 0) continue;
+      } else if (meta.noIndex) {
+        continue;
       }
-    } catch {}
 
-    return xml;
-  } catch (err) {
-    console.error("Error generating fresh dynamic sitemap:", err);
-    const pubFile = path.join(process.cwd(), "public", "sitemap.xml");
-    if (fs.existsSync(pubFile)) {
-      return fs.readFileSync(pubFile, "utf-8");
+      const loc = `https://angigio.com${meta.path === "/" ? "/" : meta.path}`;
+      let lastmod = meta.lastmod && /^\d{4}-\d{2}-\d{2}$/.test(meta.lastmod) ? meta.lastmod : "2026-09-24";
+      if (clean === "/blog" && liveBlogLatest) {
+        lastmod = liveBlogLatest;
+      } else if (catHub && liveCategoryLatest.get(catHub.name)) {
+        lastmod = liveCategoryLatest.get(catHub.name)!;
+      }
+
+      const imageLoc = meta.image
+        ? (meta.image.startsWith("http") ? meta.image : `https://angigio.com${meta.image}`)
+        : undefined;
+      const imageTitle = meta.imageAlt || meta.title || "";
+      const entry = { loc, lastmod, imageLoc, imageTitle };
+
+      if (recipePaths.has(clean)) {
+        recipesEntries.push(entry);
+      } else if (clean === "/blog" || clean.startsWith("/blog/") || meta.isArticle) {
+        blogEntries.push(entry);
+      } else {
+        pagesEntries.push(entry);
+      }
     }
-    return "";
+
+    const pages = buildSitemapUrlsetXml(pagesEntries);
+    const recipes = buildSitemapUrlsetXml(recipesEntries);
+    const blog = buildSitemapUrlsetXml(blogEntries);
+
+    const item = (name: string, lm: string) =>
+      lm
+        ? `  <sitemap>\n    <loc>https://angigio.com/${name}</loc>\n    <lastmod>${lm}</lastmod>\n  </sitemap>`
+        : `  <sitemap>\n    <loc>https://angigio.com/${name}</loc>\n  </sitemap>`;
+    const index = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${item("sitemap-pages.xml", getMaxSitemapLastmod(pagesEntries))}\n${item("sitemap-recipes.xml", getMaxSitemapLastmod(recipesEntries))}\n${item("sitemap-blog.xml", getMaxSitemapLastmod(blogEntries))}\n</sitemapindex>\n`;
+
+    const files: Array<[string, string]> = [
+      ["sitemap.xml", index],
+      ["sitemap-pages.xml", pages],
+      ["sitemap-recipes.xml", recipes],
+      ["sitemap-blog.xml", blog],
+    ];
+    for (const [name, content] of files) {
+      try {
+        fs.writeFileSync(path.join(process.cwd(), "public", name), content, "utf-8");
+        const distFile = path.join(process.cwd(), "dist", name);
+        if (fs.existsSync(path.dirname(distFile))) {
+          fs.writeFileSync(distFile, content, "utf-8");
+        }
+      } catch {}
+    }
+
+    return { index, pages, recipes, blog };
+  } catch (err) {
+    console.error("Error generating fresh dynamic sitemaps:", err);
+    const readSafe = (name: string) => {
+      const p = path.join(process.cwd(), "public", name);
+      return fs.existsSync(p) ? fs.readFileSync(p, "utf-8") : "";
+    };
+    return {
+      index: readSafe("sitemap.xml"),
+      pages: readSafe("sitemap-pages.xml"),
+      recipes: readSafe("sitemap-recipes.xml"),
+      blog: readSafe("sitemap-blog.xml"),
+    };
   }
+}
+
+function generateFreshSitemapXml(): string {
+  return generateSplitSitemapsXml().index;
 }
 
 function addUrlToSitemap(_slug: string) {
@@ -3625,19 +3727,9 @@ app.delete("/api/admin/posts/:slugOrId", async (req, res) => {
       }
     } catch {}
 
-    // 5. Remove from sitemap.xml
+    // 5. Regenerate split sitemaps so deleted URL is removed immediately
     try {
-      const pubFile = path.join(process.cwd(), "public", "sitemap.xml");
-      const distSitemap = path.join(process.cwd(), "dist", "sitemap.xml");
-      const targets = [pubFile, distSitemap].filter((f) => fs.existsSync(f));
-      for (const target of targets) {
-        let content = fs.readFileSync(target, "utf-8");
-        const regex = new RegExp(`\\s*<url>\\s*<loc>https:\\/\\/angigio\\.com\\/${cleanSlug}<\\/loc>[\\s\\S]*?<\\/url>`, 'g');
-        if (regex.test(content)) {
-          content = content.replace(regex, '');
-          fs.writeFileSync(target, content, "utf-8");
-        }
-      }
+      generateSplitSitemapsXml();
     } catch (smErr) {
       console.warn("Sitemap cleanup warning:", smErr);
     }
@@ -4097,16 +4189,38 @@ async function startServer() {
   });
 
   app.get("/sitemap.xml", (_req, res) => {
-    const xml = generateFreshSitemapXml();
-    if (xml) {
-      res.type("application/xml; charset=utf-8").send(xml);
+    const { index } = generateSplitSitemapsXml();
+    if (index) {
+      res.type("application/xml; charset=utf-8").send(index);
     } else {
-      const pubFile = path.join(process.cwd(), "public", "sitemap.xml");
-      if (fs.existsSync(pubFile)) {
-        res.type("application/xml").sendFile(pubFile);
-      } else {
-        res.status(404).send("Sitemap not found");
-      }
+      res.status(404).send("Sitemap not found");
+    }
+  });
+
+  app.get("/sitemap-pages.xml", (_req, res) => {
+    const { pages } = generateSplitSitemapsXml();
+    if (pages) {
+      res.type("application/xml; charset=utf-8").send(pages);
+    } else {
+      res.status(404).send("Sitemap not found");
+    }
+  });
+
+  app.get("/sitemap-recipes.xml", (_req, res) => {
+    const { recipes } = generateSplitSitemapsXml();
+    if (recipes) {
+      res.type("application/xml; charset=utf-8").send(recipes);
+    } else {
+      res.status(404).send("Sitemap not found");
+    }
+  });
+
+  app.get("/sitemap-blog.xml", (_req, res) => {
+    const { blog } = generateSplitSitemapsXml();
+    if (blog) {
+      res.type("application/xml; charset=utf-8").send(blog);
+    } else {
+      res.status(404).send("Sitemap not found");
     }
   });
 

@@ -6,13 +6,13 @@
       "includeFiles": "{dist/**/*.html,dist/custom_blog_posts.json,dist/redirect-aliases.json,firebase-applet-config.json}"
     },
     "api/sitemap.ts": {
-      "includeFiles": "{dist/sitemap-base.xml,public/sitemap.xml,firebase-applet-config.json}"
+      "includeFiles": "{dist/sitemap*-base.xml,public/sitemap*.xml,firebase-applet-config.json}"
     },
     "api/blog-sync.ts": {
       "includeFiles": "firebase-applet-config.json"
     },
     "api/indexnow.ts": {
-      "includeFiles": "{dist/sitemap-base.xml,public/sitemap.xml,public/ce0d7a94729144969b522dacce411a38.txt,firebase-applet-config.json}"
+      "includeFiles": "{dist/sitemap*-base.xml,public/sitemap*.xml,public/ce0d7a94729144969b522dacce411a38.txt,firebase-applet-config.json}"
     },
     "api/visitor-count.ts": {
       "includeFiles": "firebase-applet-config.json"
@@ -7436,7 +7436,7 @@
       ]
     },
     {
-      "source": "/sitemap.xml",
+      "source": "/(sitemap|sitemap-pages|sitemap-recipes|sitemap-blog).xml",
       "headers": [
         { "key": "Cache-Control", "value": "public, s-maxage=1800, stale-while-revalidate=86400" }
       ]
@@ -7477,7 +7477,19 @@
   "rewrites": [
     {
       "source": "/sitemap.xml",
-      "destination": "/api/sitemap"
+      "destination": "/api/sitemap?type=index"
+    },
+    {
+      "source": "/sitemap-pages.xml",
+      "destination": "/api/sitemap?type=pages"
+    },
+    {
+      "source": "/sitemap-recipes.xml",
+      "destination": "/api/sitemap?type=recipes"
+    },
+    {
+      "source": "/sitemap-blog.xml",
+      "destination": "/api/sitemap?type=blog"
     },
     {
       "source": "/((?!api/|assets/|images/|recipes/|.*\\..*).*)",

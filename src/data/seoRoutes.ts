@@ -337,7 +337,9 @@ export function getAllSeoRoutes(): Record<string, RouteSeoMeta> {
       priority: 0.85,
       changefreq: 'weekly',
       lastmod:
-        dish.id === 'banh-chuoi-nuong-nuoc-cot-dua' ||
+        dish.id === 'hu-tieu-mi-hoanh-thanh'
+          ? '2026-12-25'
+          : dish.id === 'banh-chuoi-nuong-nuoc-cot-dua' ||
         dish.id === 'che-thap-cam-ba-mien' ||
         dish.id === 'tra-sua-tran-chau-duong-den' ||
         dish.id === 'ca-phe-muoi-hue' ||
@@ -497,18 +499,44 @@ export function getAllSeoRoutes(): Record<string, RouteSeoMeta> {
 
   const allMergedPosts = Array.from(blogPostMap.values());
 
-  // Set noIndex dynamically on empty category hubs so zero-post hubs never enter sitemap.xml
+  // Helper to resolve a post's real YYYY-MM-DD modification date (no blind "today" bump)
+  const resolvePostLastmod = (post: any): string => {
+    const rawUpdated = post?.updatedAt ? String(post.updatedAt).trim() : '';
+    const updMatch = rawUpdated.match(/^(\d{4}-\d{2}-\d{2})/);
+    if (updMatch) return updMatch[1];
+    const rawPub = post?.publishDate ? String(post.publishDate).trim() : '';
+    const dmy = rawPub.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    if (dmy) {
+      return `${dmy[3]}-${String(dmy[2]).padStart(2, '0')}-${String(dmy[1]).padStart(2, '0')}`;
+    }
+    const ymd = rawPub.match(/^(\d{4}-\d{2}-\d{2})/);
+    if (ymd) return ymd[1];
+    return '2026-10-09';
+  };
+
+  // Set noIndex dynamically on empty category hubs & compute real max lastmod per hub
   const categoryPostCounts = new Map<string, number>();
+  const categoryLatestDate = new Map<string, string>();
+  let blogLatestDate = '';
   for (const post of allMergedPosts) {
     if (post.noIndex) continue;
     const catName = resolveEffectiveBlogCategory(post);
     categoryPostCounts.set(catName, (categoryPostCounts.get(catName) || 0) + 1);
+    const postDate = resolvePostLastmod(post);
+    if (!blogLatestDate || postDate > blogLatestDate) blogLatestDate = postDate;
+    const prevCat = categoryLatestDate.get(catName) || '';
+    if (!prevCat || postDate > prevCat) categoryLatestDate.set(catName, postDate);
+  }
+  if (routes['/blog'] && blogLatestDate) {
+    routes['/blog'] = { ...routes['/blog'], lastmod: blogLatestDate };
   }
   for (const cat of BLOG_CATEGORY_CONFIGS) {
     if (routes[cat.path]) {
+      const catDate = categoryLatestDate.get(cat.name);
       routes[cat.path] = {
         ...routes[cat.path],
         noIndex: (categoryPostCounts.get(cat.name) || 0) === 0,
+        ...(catDate ? { lastmod: catDate } : {}),
       };
     }
   }
@@ -525,9 +553,10 @@ export function getAllSeoRoutes(): Record<string, RouteSeoMeta> {
       imageAlt: post.title,
       priority: 0.85,
       changefreq: 'weekly',
-      lastmod: post.updatedAt ? post.updatedAt.slice(0, 10) : '2026-10-09',
+      lastmod: resolvePostLastmod(post),
       isArticle: true,
       canonicalPath: postPath,
+      noIndex: Boolean(post.noIndex),
     };
     routes[postPath] = postMeta;
     // Also support /blog/:slug as alias pointing to canonical postPath (never overwrite category hubs)

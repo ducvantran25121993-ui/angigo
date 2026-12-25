@@ -7,8 +7,10 @@ interface FirebaseAppletConfig {
   apiKey: string;
 }
 
+type SitemapKind = 'index' | 'pages' | 'recipes' | 'blog';
+
 let cachedConfig: FirebaseAppletConfig | null = null;
-let cachedBaseSitemap: string | null = null;
+const cachedBaseFiles = new Map<string, string>();
 
 function getFirebaseConfig(): FirebaseAppletConfig | null {
   if (cachedConfig) return cachedConfig;
@@ -30,25 +32,41 @@ function getFirebaseConfig(): FirebaseAppletConfig | null {
   return null;
 }
 
-function getBaseSitemapXml(): string {
-  if (cachedBaseSitemap) return cachedBaseSitemap;
-  const candidates = [
-    path.join(process.cwd(), 'dist', 'sitemap-base.xml'),
-    path.join(process.cwd(), 'public', 'sitemap.xml'),
-    path.resolve('dist', 'sitemap-base.xml'),
-    path.resolve('public', 'sitemap.xml'),
-  ];
-  for (const p of candidates) {
-    try {
-      if (fs.existsSync(p)) {
-        cachedBaseSitemap = fs.readFileSync(p, 'utf-8');
-        return cachedBaseSitemap;
-      }
-    } catch {}
+function readBaseXml(kind: SitemapKind): string {
+  const cached = cachedBaseFiles.get(kind);
+  if (cached) return cached;
+
+  const names =
+    kind === 'index'
+      ? ['dist/sitemap-base.xml', 'public/sitemap.xml']
+      : [`dist/sitemap-${kind}-base.xml`, `public/sitemap-${kind}.xml`];
+
+  for (const rel of names) {
+    for (const p of [path.join(process.cwd(), rel), path.resolve(rel)]) {
+      try {
+        if (fs.existsSync(p)) {
+          const content = fs.readFileSync(p, 'utf-8');
+          if (content && content.trim().startsWith('<?xml')) {
+            cachedBaseFiles.set(kind, content);
+            return content;
+          }
+        }
+      } catch {}
+    }
   }
+
+  if (kind === 'index') {
+    return `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap><loc>https://angigio.com/sitemap-pages.xml</loc></sitemap>
+  <sitemap><loc>https://angigio.com/sitemap-recipes.xml</loc></sitemap>
+  <sitemap><loc>https://angigio.com/sitemap-blog.xml</loc></sitemap>
+</sitemapindex>
+`;
+  }
+
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 </urlset>
 `;
@@ -85,6 +103,43 @@ function decodeFirestoreValue(val: any): any {
     return out;
   }
   return undefined;
+}
+
+function resolvePostLastmod(post: Record<string, any>): string {
+  const rawUpdated = post?.updatedAt ? String(post.updatedAt).trim() : '';
+  const updMatch = rawUpdated.match(/^(\d{4}-\d{2}-\d{2})/);
+  if (updMatch) return updMatch[1];
+
+  const rawPub = post?.publishDate ? String(post.publishDate).trim() : '';
+  const dmy = rawPub.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (dmy) {
+    return `${dmy[3]}-${String(dmy[2]).padStart(2, '0')}-${String(dmy[1]).padStart(2, '0')}`;
+  }
+  const ymd = rawPub.match(/^(\d{4}-\d{2}-\d{2})/);
+  if (ymd) return ymd[1];
+
+  return '2026-10-09';
+}
+
+function extractMaxLastmod(xml: string): string {
+  let max = '';
+  const re = /<lastmod>\s*(\d{4}-\d{2}-\d{2})\s*<\/lastmod>/gi;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(xml)) !== null) {
+    if (m[1] > max) max = m[1];
+  }
+  return max;
+}
+
+function stripLegacyTagsAndPagination(xml: string): string {
+  return xml
+    .replace(/<url>[\s\S]*?<\/url>\s*/g, (block) => {
+      if (/<loc>[^<]*[?&]page=/i.test(block)) return '';
+      return block
+        .replace(/\s*<changefreq>[^<]*<\/changefreq>/gi, '')
+        .replace(/\s*<priority>[^<]*<\/priority>/gi, '');
+    })
+    .replace(/\s*xmlns:xhtml="[^"]*"/i, '');
 }
 
 async function fetchManifestFromFirestore(): Promise<{
@@ -127,14 +182,14 @@ async function fetchManifestFromFirestore(): Promise<{
 }
 
 const SITEMAP_BLOG_CATEGORIES: ReadonlyArray<{ name: string; slug: string; title: string }> = [
-  { name: 'Quán Cafe', slug: 'quan-cafe', title: 'Quán Cafe Đẹp & View Chill TP.HCM | Ăn Gì Giờ' },
-  { name: 'Quán Ăn', slug: 'quan-an', title: 'Quán Ăn Ngon Đáng Thử & Review Thực Tế | Ăn Gì Giờ' },
-  { name: 'Quán Nhậu', slug: 'quan-nhau', title: 'Quán Nhậu Ngon, Mồi Bén & Chill Hội Bạn | Ăn Gì Giờ' },
-  { name: 'Gợi Ý Thực Đơn', slug: 'goi-y-thuc-don', title: 'Gợi Ý Thực Đơn & Mâm Cơm Hàng Ngày | Ăn Gì Giờ' },
-  { name: 'Bí Quyết Nấu Ăn', slug: 'bi-quyet-nau-an', title: 'Bí Quyết Nấu Ăn & Công Thức Món Ngon | Ăn Gì Giờ' },
-  { name: 'Mẹo Nhà Bếp', slug: 'meo-nha-bep', title: 'Mẹo Vặt Nhà Bếp & Cách Sơ Chế Sạch Ngon | Ăn Gì Giờ' },
-  { name: 'Văn Hóa Ẩm Thực', slug: 'van-hoa-am-thuc', title: 'Văn Hóa Ẩm Thực & Đặc Sản Vùng Miền | Ăn Gì Giờ' },
-  { name: 'Dinh Dưỡng & Sức Khỏe', slug: 'dinh-duong-suc-khoe', title: 'Dinh Dưỡng & Sức Khỏe Ăn Uống Lành Mạnh | Ăn Gì Giờ' },
+  { name: 'Quán Cafe', slug: 'quan-cafe', title: 'Quán Cafe - Blog Ẩm Thực Hôm Nay Ăn Gì' },
+  { name: 'Quán Ăn', slug: 'quan-an', title: 'Quán Ăn - Blog Ẩm Thực Hôm Nay Ăn Gì' },
+  { name: 'Quán Nhậu', slug: 'quan-nhau', title: 'Quán Nhậu - Blog Ẩm Thực Hôm Nay Ăn Gì' },
+  { name: 'Gợi Ý Thực Đơn', slug: 'goi-y-thuc-don', title: 'Gợi Ý Thực Đơn - Blog Ẩm Thực Hôm Nay Ăn Gì' },
+  { name: 'Bí Quyết Nấu Ăn', slug: 'bi-quyet-nau-an', title: 'Bí Quyết Nấu Ăn - Blog Ẩm Thực Hôm Nay Ăn Gì' },
+  { name: 'Mẹo Nhà Bếp', slug: 'meo-nha-bep', title: 'Mẹo Nhà Bếp - Blog Ẩm Thực Hôm Nay Ăn Gì' },
+  { name: 'Văn Hóa Ẩm Thực', slug: 'van-hoa-am-thuc', title: 'Văn Hóa Ẩm Thực - Blog Ẩm Thực Hôm Nay Ăn Gì' },
+  { name: 'Dinh Dưỡng & Sức Khỏe', slug: 'dinh-duong-suc-khoe', title: 'Dinh Dưỡng & Sức Khỏe - Blog Ẩm Thực Hôm Nay Ăn Gì' },
 ];
 
 function resolveSitemapBlogCategory(p: Record<string, any>): string {
@@ -153,36 +208,81 @@ function resolveSitemapBlogCategory(p: Record<string, any>): string {
   return name;
 }
 
-function mergeManifestIntoSitemap(
+function mergeManifestIntoBlogSitemap(
   baseXml: string,
   manifestPosts: Array<Record<string, any>>,
   deletedSlugs: string[]
 ): string {
   const excludedSlugs = new Set<string>(deletedSlugs);
+  const manifestBySlug = new Map<string, Record<string, any>>();
+  const activeCategoryLatestDate = new Map<string, string>();
+  let blogLatestDate = '';
+
   for (const p of manifestPosts) {
+    const s = String(p.slug || p.id || '').toLowerCase().trim().replace(/^\//, '').replace(/\/$/, '');
+    if (!s) continue;
     if (p.noIndex) {
-      const s = String(p.slug || p.id || '').toLowerCase().trim().replace(/^\//, '').replace(/\/$/, '');
-      if (s) excludedSlugs.add(s);
+      excludedSlugs.add(s);
+      continue;
     }
+    if (excludedSlugs.has(s)) continue;
+    manifestBySlug.set(s, p);
+
+    const postDate = resolvePostLastmod(p);
+    if (!blogLatestDate || postDate > blogLatestDate) blogLatestDate = postDate;
+
+    const catName = resolveSitemapBlogCategory(p);
+    const prevCatDate = activeCategoryLatestDate.get(catName) || '';
+    if (!prevCatDate || postDate > prevCatDate) activeCategoryLatestDate.set(catName, postDate);
   }
 
-  let xml = baseXml;
+  let xml = stripLegacyTagsAndPagination(baseXml);
 
-  // Strip deleted or noIndex URL entries from base sitemap
-  if (excludedSlugs.size > 0) {
-    xml = xml.replace(/<url>[\s\S]*?<\/url>\s*/g, (urlBlock) => {
-      const locMatch = urlBlock.match(/<loc>\s*https:\/\/angigio\.com\/([^<\s]+)\s*<\/loc>/i);
-      if (locMatch) {
-        const urlSlug = locMatch[1].toLowerCase().trim().replace(/\/$/, '');
-        if (excludedSlugs.has(urlSlug)) {
-          return '';
-        }
+  // Strip deleted / noIndex posts and update <lastmod> for existing entries when Firestore has a newer real date
+  xml = xml.replace(/<url>[\s\S]*?<\/url>\s*/g, (urlBlock) => {
+    const locMatch = urlBlock.match(/<loc>\s*https:\/\/angigio\.com\/([^<\s]+)\s*<\/loc>/i);
+    if (!locMatch) return urlBlock;
+    const pathPart = locMatch[1].toLowerCase().trim().replace(/\/$/, '');
+
+    // Keep /blog hub lastmod synced to real latest post date
+    if (pathPart === 'blog') {
+      if (blogLatestDate) {
+        return urlBlock.replace(/<lastmod>[^<]*<\/lastmod>/i, `<lastmod>${blogLatestDate}</lastmod>`);
       }
       return urlBlock;
-    });
-  }
+    }
 
-  // Collect existing <loc> URLs so we don't duplicate entries
+    // Keep /blog/<category> hub lastmod synced to real latest post date in that category
+    if (pathPart.startsWith('blog/')) {
+      const catSlug = pathPart.slice('blog/'.length);
+      const catCfg = SITEMAP_BLOG_CATEGORIES.find((c) => c.slug === catSlug);
+      if (catCfg) {
+        const catDate = activeCategoryLatestDate.get(catCfg.name);
+        if (!catDate) return urlBlock;
+        return urlBlock.replace(/<lastmod>[^<]*<\/lastmod>/i, `<lastmod>${catDate}</lastmod>`);
+      }
+    }
+
+    if (excludedSlugs.has(pathPart)) {
+      return '';
+    }
+
+    const cloudPost = manifestBySlug.get(pathPart);
+    if (cloudPost) {
+      const cloudDate = resolvePostLastmod(cloudPost);
+      const baseDateMatch = urlBlock.match(/<lastmod>\s*(\d{4}-\d{2}-\d{2})\s*<\/lastmod>/i);
+      if (!baseDateMatch || cloudDate > baseDateMatch[1]) {
+        if (baseDateMatch) {
+          return urlBlock.replace(/<lastmod>[^<]*<\/lastmod>/i, `<lastmod>${cloudDate}</lastmod>`);
+        }
+        return urlBlock.replace('</loc>', `</loc>\n    <lastmod>${cloudDate}</lastmod>`);
+      }
+    }
+
+    return urlBlock;
+  });
+
+  // Collect existing <loc> URLs to avoid duplicates
   const existingLocs = new Set<string>();
   const locRegex = /<loc>\s*([^<\s]+)\s*<\/loc>/gi;
   let match: RegExpExecArray | null;
@@ -190,29 +290,16 @@ function mergeManifestIntoSitemap(
     existingLocs.add(match[1].trim().replace(/\/+$/, ''));
   }
 
-  // Track active categories in Firestore manifest so newly populated categories enter sitemap.xml automatically
-  const activeManifestCategories = new Set<string>();
-
-  // Build new <url> blocks for active manifest posts not yet in base sitemap
+  // Append active manifest posts not yet in base XML (including newly un-noIndexed posts)
   const appendedEntries: string[] = [];
-  for (const p of manifestPosts) {
-    if (p.noIndex) continue;
-    const cleanSlug = String(p.slug || p.id || '').toLowerCase().trim().replace(/^\//, '').replace(/\/$/, '');
-    if (!cleanSlug || excludedSlugs.has(cleanSlug)) continue;
-
-    activeManifestCategories.add(resolveSitemapBlogCategory(p));
-
+  for (const [cleanSlug, p] of manifestBySlug.entries()) {
     const loc = `https://angigio.com/${cleanSlug}`;
     if (existingLocs.has(loc)) continue;
     existingLocs.add(loc);
 
-    const lastmodRaw = p.updatedAt ? String(p.updatedAt).split('T')[0] : '';
-    const lastmod = /^\d{4}-\d{2}-\d{2}$/.test(lastmodRaw)
-      ? lastmodRaw
-      : new Date().toISOString().split('T')[0];
-
+    const lastmod = resolvePostLastmod(p);
     const rawImage = String(
-      p.coverImage || 'https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1200&auto=format&fit=crop&q=80'
+      p.coverImage || 'https://angigio.com/og-blog.jpg'
     );
     const imageLoc = rawImage.startsWith('http')
       ? rawImage
@@ -222,8 +309,6 @@ function mergeManifestIntoSitemap(
     appendedEntries.push(`  <url>
     <loc>${escapeXml(loc)}</loc>
     <lastmod>${lastmod}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
     <image:image>
       <image:loc>${escapeXml(imageLoc)}</image:loc>
       <image:title>${imageTitle}</image:title>
@@ -231,17 +316,16 @@ function mergeManifestIntoSitemap(
   </url>`);
   }
 
-  const todayIso = new Date().toISOString().split('T')[0];
+  // Append newly active category hubs (if a category previously had 0 posts and now has >= 1)
   for (const cat of SITEMAP_BLOG_CATEGORIES) {
-    if (!activeManifestCategories.has(cat.name)) continue;
+    const catDate = activeCategoryLatestDate.get(cat.name);
+    if (!catDate) continue;
     const catLoc = `https://angigio.com/blog/${cat.slug}`;
     if (existingLocs.has(catLoc)) continue;
     existingLocs.add(catLoc);
     appendedEntries.push(`  <url>
     <loc>${escapeXml(catLoc)}</loc>
-    <lastmod>${todayIso}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.82</priority>
+    <lastmod>${catDate}</lastmod>
     <image:image>
       <image:loc>https://angigio.com/og-blog.jpg</image:loc>
       <image:title>${escapeXml(cat.title)}</image:title>
@@ -256,18 +340,75 @@ function mergeManifestIntoSitemap(
   return xml;
 }
 
-export default async function handler(_req: any, res: any) {
-  const baseXml = getBaseSitemapXml();
-  const manifest = await fetchManifestFromFirestore();
+function buildSitemapIndexXml(pagesLastmod: string, recipesLastmod: string, blogLastmod: string): string {
+  const entry = (loc: string, lastmod: string) =>
+    lastmod
+      ? `  <sitemap>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </sitemap>`
+      : `  <sitemap>\n    <loc>${loc}</loc>\n  </sitemap>`;
 
-  if (!manifest.ok) {
-    res.setHeader('Content-Type', 'application/xml; charset=utf-8');
-    res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=3600');
-    return res.status(200).send(baseXml);
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${entry('https://angigio.com/sitemap-pages.xml', pagesLastmod)}
+${entry('https://angigio.com/sitemap-recipes.xml', recipesLastmod)}
+${entry('https://angigio.com/sitemap-blog.xml', blogLastmod)}
+</sitemapindex>
+`;
+}
+
+function resolveKind(req: any): SitemapKind {
+  const qType = String(req?.query?.type || '').toLowerCase().trim();
+  if (qType === 'pages' || qType === 'recipes' || qType === 'blog' || qType === 'index') {
+    return qType;
+  }
+  const urlPath = String(req?.url || '').split('?')[0].toLowerCase();
+  if (urlPath.endsWith('/sitemap-pages.xml')) return 'pages';
+  if (urlPath.endsWith('/sitemap-recipes.xml')) return 'recipes';
+  if (urlPath.endsWith('/sitemap-blog.xml')) return 'blog';
+  return 'index';
+}
+
+export default async function handler(req: any, res: any) {
+  const kind = resolveKind(req);
+  res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+
+  if (kind === 'pages') {
+    const xml = stripLegacyTagsAndPagination(readBaseXml('pages'));
+    res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
+    return res.status(200).send(xml);
   }
 
-  const dynamicXml = mergeManifestIntoSitemap(baseXml, manifest.posts, manifest.deletedSlugs);
-  res.setHeader('Content-Type', 'application/xml; charset=utf-8');
-  res.setHeader('Cache-Control', 'public, s-maxage=1800, stale-while-revalidate=86400');
-  return res.status(200).send(dynamicXml);
+  if (kind === 'recipes') {
+    const xml = stripLegacyTagsAndPagination(readBaseXml('recipes'));
+    res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
+    return res.status(200).send(xml);
+  }
+
+  const baseBlogXml = readBaseXml('blog');
+  const manifest = await fetchManifestFromFirestore();
+  const blogXml = manifest.ok
+    ? mergeManifestIntoBlogSitemap(baseBlogXml, manifest.posts, manifest.deletedSlugs)
+    : stripLegacyTagsAndPagination(baseBlogXml);
+
+  if (kind === 'blog') {
+    res.setHeader(
+      'Cache-Control',
+      manifest.ok
+        ? 'public, s-maxage=1800, stale-while-revalidate=86400'
+        : 'public, s-maxage=300, stale-while-revalidate=3600'
+    );
+    return res.status(200).send(blogXml);
+  }
+
+  // kind === 'index'
+  const pagesLastmod = extractMaxLastmod(readBaseXml('pages'));
+  const recipesLastmod = extractMaxLastmod(readBaseXml('recipes'));
+  const blogLastmod = extractMaxLastmod(blogXml);
+  const indexXml = buildSitemapIndexXml(pagesLastmod, recipesLastmod, blogLastmod);
+  res.setHeader(
+    'Cache-Control',
+    manifest.ok
+      ? 'public, s-maxage=1800, stale-while-revalidate=86400'
+      : 'public, s-maxage=300, stale-while-revalidate=3600'
+  );
+  return res.status(200).send(indexXml);
 }

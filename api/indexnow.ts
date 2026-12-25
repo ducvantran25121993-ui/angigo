@@ -125,25 +125,53 @@ function normalizeAllowedUrl(raw: unknown): string | null {
 }
 
 function readSitemapUrls(): string[] {
-  const candidates = [
-    path.join(process.cwd(), 'dist', 'sitemap-base.xml'),
-    path.join(process.cwd(), 'public', 'sitemap.xml'),
-    path.resolve('dist', 'sitemap-base.xml'),
-    path.resolve('public', 'sitemap.xml'),
+  const groups = [
+    ['dist/sitemap-pages-base.xml', 'public/sitemap-pages.xml'],
+    ['dist/sitemap-recipes-base.xml', 'public/sitemap-recipes.xml'],
+    ['dist/sitemap-blog-base.xml', 'public/sitemap-blog.xml'],
   ];
 
-  for (const p of candidates) {
+  const urls = new Set<string>();
+  for (const candidates of groups) {
+    for (const rel of candidates) {
+      let found = false;
+      for (const p of [path.join(process.cwd(), rel), path.resolve(rel)]) {
+        try {
+          if (fs.existsSync(p)) {
+            const xml = fs.readFileSync(p, 'utf-8');
+            for (const match of xml.matchAll(/<loc>(.*?)<\/loc>/gi)) {
+              const safeUrl = normalizeAllowedUrl(match[1]);
+              if (safeUrl && !safeUrl.endsWith('.xml')) {
+                urls.add(safeUrl);
+              }
+            }
+            found = true;
+            break;
+          }
+        } catch {}
+      }
+      if (found) break;
+    }
+  }
+
+  if (urls.size > 0) {
+    return Array.from(urls);
+  }
+
+  // Fallback to legacy single sitemap
+  for (const p of [
+    path.join(process.cwd(), 'dist', 'sitemap-base.xml'),
+    path.join(process.cwd(), 'public', 'sitemap.xml'),
+  ]) {
     try {
       if (fs.existsSync(p)) {
         const xml = fs.readFileSync(p, 'utf-8');
-        const urls: string[] = [];
+        if (xml.includes('<sitemapindex')) continue;
         for (const match of xml.matchAll(/<loc>(.*?)<\/loc>/gi)) {
           const safeUrl = normalizeAllowedUrl(match[1]);
-          if (safeUrl) urls.push(safeUrl);
+          if (safeUrl && !safeUrl.endsWith('.xml')) urls.add(safeUrl);
         }
-        if (urls.length > 0) {
-          return Array.from(new Set(urls));
-        }
+        if (urls.size > 0) return Array.from(urls);
       }
     } catch {}
   }

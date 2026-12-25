@@ -1013,47 +1013,90 @@ function injectMeta(
   return updatedHtml;
 }
 
-function generateSitemapXml(
-  routes: Record<string, RouteSeoMeta>,
-  redirectAliases: Record<string, string> = {},
-  vercelRedirectSources: Set<string> = new Set()
-) {
-  const urlEntries = Object.values(routes)
-    .filter((meta: RouteSeoMeta) => {
-      if (meta.isAlias || meta.noIndex) return false;
-      const clean = (meta.path || '/').replace(/\/+$/, '').toLowerCase() || '/';
-      if (clean === '/admin' || clean === '/quan-tri') return false;
-      if (meta.canonicalPath && meta.canonicalPath.replace(/\/+$/, '').toLowerCase() !== clean) return false;
-      if (redirectAliases[clean] || vercelRedirectSources.has(clean)) return false;
-      return true;
-    })
-    .map((meta: RouteSeoMeta) => {
-    const loc = `https://angigio.com${meta.path === '/' ? '/' : meta.path}`;
-    const lastmod = meta.lastmod || '2026-09-24';
-    const changefreq = meta.changefreq || 'weekly';
-    const priority = meta.priority !== undefined ? meta.priority.toFixed(2) : '0.80';
-    const imageLoc = meta.image?.startsWith('http') ? meta.image : `https://angigio.com${meta.image}`;
-    const imageTitle = escapeXml(meta.imageAlt || meta.title);
-
-    return `  <url>
-    <loc>${escapeXml(loc)}</loc>
-    <lastmod>${lastmod}</lastmod>
-    <changefreq>${changefreq}</changefreq>
-    <priority>${priority}</priority>
-    <image:image>
-      <image:loc>${escapeXml(imageLoc)}</image:loc>
-      <image:title>${imageTitle}</image:title>
-    </image:image>
-  </url>`;
+function buildUrlsetXml(entries: Array<{ loc: string; lastmod: string; imageLoc?: string; imageTitle?: string }>): string {
+  const blocks = entries.map((e) => {
+    const imgBlock = e.imageLoc
+      ? `\n    <image:image>\n      <image:loc>${escapeXml(e.imageLoc)}</image:loc>\n      <image:title>${escapeXml(e.imageTitle || '')}</image:title>\n    </image:image>`
+      : '';
+    return `  <url>\n    <loc>${escapeXml(e.loc)}</loc>\n    <lastmod>${e.lastmod}</lastmod>${imgBlock}\n  </url>`;
   });
-
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${urlEntries.join('\n')}
+${blocks.join('\n')}
 </urlset>
 `;
+}
+
+function maxLastmod(entries: Array<{ lastmod: string }>): string {
+  let max = '';
+  for (const e of entries) {
+    if (/^\d{4}-\d{2}-\d{2}$/.test(e.lastmod) && e.lastmod > max) {
+      max = e.lastmod;
+    }
+  }
+  return max;
+}
+
+function generateSplitSitemaps(
+  routes: Record<string, RouteSeoMeta>,
+  redirectAliases: Record<string, string> = {},
+  vercelRedirectSources: Set<string> = new Set(),
+  deletedSlugs: Set<string> = new Set()
+) {
+  const recipePaths = new Set<string>(
+    INITIAL_DISHES.map((d) => `/${getRecipeSlug(d)}`.replace(/\/+$/, '').toLowerCase())
+  );
+
+  const pagesEntries: Array<{ loc: string; lastmod: string; imageLoc?: string; imageTitle?: string }> = [];
+  const recipesEntries: Array<{ loc: string; lastmod: string; imageLoc?: string; imageTitle?: string }> = [];
+  const blogEntries: Array<{ loc: string; lastmod: string; imageLoc?: string; imageTitle?: string }> = [];
+
+  for (const meta of Object.values(routes)) {
+    if (meta.isAlias || meta.noIndex) continue;
+    const rawPath = meta.path || '/';
+    if (rawPath.includes('?')) continue;
+    const clean = rawPath.replace(/\/+$/, '').toLowerCase() || '/';
+    if (clean === '/admin' || clean === '/quan-tri') continue;
+    if (deletedSlugs.has(clean.replace(/^\//, ''))) continue;
+    if (meta.canonicalPath && meta.canonicalPath.replace(/\/+$/, '').toLowerCase() !== clean) continue;
+    if (redirectAliases[clean] || vercelRedirectSources.has(clean)) continue;
+
+    const loc = `https://angigio.com${meta.path === '/' ? '/' : meta.path}`;
+    const lastmod = meta.lastmod && /^\d{4}-\d{2}-\d{2}$/.test(meta.lastmod) ? meta.lastmod : '2026-09-24';
+    const imageLoc = meta.image
+      ? (meta.image.startsWith('http') ? meta.image : `https://angigio.com${meta.image}`)
+      : undefined;
+    const imageTitle = meta.imageAlt || meta.title;
+    const entry = { loc, lastmod, imageLoc, imageTitle };
+
+    if (recipePaths.has(clean)) {
+      recipesEntries.push(entry);
+    } else if (clean === '/blog' || clean.startsWith('/blog/') || meta.isArticle) {
+      blogEntries.push(entry);
+    } else {
+      pagesEntries.push(entry);
+    }
+  }
+
+  const pagesXml = buildUrlsetXml(pagesEntries);
+  const recipesXml = buildUrlsetXml(recipesEntries);
+  const blogXml = buildUrlsetXml(blogEntries);
+
+  const sitemapItem = (name: string, lm: string) =>
+    lm
+      ? `  <sitemap>\n    <loc>https://angigio.com/${name}</loc>\n    <lastmod>${lm}</lastmod>\n  </sitemap>`
+      : `  <sitemap>\n    <loc>https://angigio.com/${name}</loc>\n  </sitemap>`;
+
+  const indexXml = `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemapItem('sitemap-pages.xml', maxLastmod(pagesEntries))}
+${sitemapItem('sitemap-recipes.xml', maxLastmod(recipesEntries))}
+${sitemapItem('sitemap-blog.xml', maxLastmod(blogEntries))}
+</sitemapindex>
+`;
+
+  return { indexXml, pagesXml, recipesXml, blogXml, counts: { pages: pagesEntries.length, recipes: recipesEntries.length, blog: blogEntries.length } };
 }
 
 async function generateStaticHtmlPages() {
@@ -1667,25 +1710,42 @@ async function generateStaticHtmlPages() {
     }
   } catch {}
 
-  // Generate & update sitemap.xml + sitemap-base.xml
-  const sitemapXml = generateSitemapXml(routes, redirectAliases, vercelRedirectSources);
-  fs.writeFileSync(path.join(distDir, 'sitemap-base.xml'), sitemapXml, 'utf-8');
+  // Generate & update split sitemap index + 3 child sitemaps
+  const { indexXml, pagesXml, recipesXml, blogXml, counts } = generateSplitSitemaps(
+    routes,
+    redirectAliases,
+    vercelRedirectSources,
+    deletedSet
+  );
+  fs.writeFileSync(path.join(distDir, 'sitemap-base.xml'), indexXml, 'utf-8');
+  fs.writeFileSync(path.join(distDir, 'sitemap-pages-base.xml'), pagesXml, 'utf-8');
+  fs.writeFileSync(path.join(distDir, 'sitemap-recipes-base.xml'), recipesXml, 'utf-8');
+  fs.writeFileSync(path.join(distDir, 'sitemap-blog-base.xml'), blogXml, 'utf-8');
+
   const publicDir = path.resolve(process.cwd(), 'public');
   if (fs.existsSync(publicDir)) {
-    fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemapXml, 'utf-8');
+    fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), indexXml, 'utf-8');
+    fs.writeFileSync(path.join(publicDir, 'sitemap-pages.xml'), pagesXml, 'utf-8');
+    fs.writeFileSync(path.join(publicDir, 'sitemap-recipes.xml'), recipesXml, 'utf-8');
+    fs.writeFileSync(path.join(publicDir, 'sitemap-blog.xml'), blogXml, 'utf-8');
   }
-  // On Vercel, omit static dist/sitemap.xml so /sitemap.xml always hits dynamic /api/sitemap Serverless Function
+  // On Vercel, omit static dist/sitemap*.xml so all sitemap URLs hit dynamic /api/sitemap Serverless Function
   if (process.env.VERCEL || process.env.VERCEL_ENV) {
-    const distSitemap = path.join(distDir, 'sitemap.xml');
-    if (fs.existsSync(distSitemap)) {
-      fs.unlinkSync(distSitemap);
+    for (const f of ['sitemap.xml', 'sitemap-pages.xml', 'sitemap-recipes.xml', 'sitemap-blog.xml']) {
+      const target = path.join(distDir, f);
+      if (fs.existsSync(target)) {
+        fs.unlinkSync(target);
+      }
     }
     const distAistudioAssets = path.join(distDir, 'assets', 'aistudio');
     if (fs.existsSync(distAistudioAssets)) {
       fs.rmSync(distAistudioAssets, { recursive: true, force: true });
     }
   } else {
-    fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf-8');
+    fs.writeFileSync(path.join(distDir, 'sitemap.xml'), indexXml, 'utf-8');
+    fs.writeFileSync(path.join(distDir, 'sitemap-pages.xml'), pagesXml, 'utf-8');
+    fs.writeFileSync(path.join(distDir, 'sitemap-recipes.xml'), recipesXml, 'utf-8');
+    fs.writeFileSync(path.join(distDir, 'sitemap-blog.xml'), blogXml, 'utf-8');
     const vercelJsonPath = path.resolve(process.cwd(), 'vercel.json');
     if (fs.existsSync(vercelJsonPath)) {
       fs.copyFileSync(vercelJsonPath, path.join(distDir, 'vercel.json'));
@@ -1698,7 +1758,9 @@ async function generateStaticHtmlPages() {
     fs.writeFileSync(path.join(publicDir, '_redirects'), redirectsContent, 'utf-8');
   }
 
-  console.log(`Prerender SEO HTML pages completed: generated ${count} lightweight routes and updated sitemap!`);
+  console.log(
+    `Prerender SEO HTML pages completed: generated ${count} lightweight routes and split sitemaps (pages=${counts.pages}, recipes=${counts.recipes}, blog=${counts.blog})!`
+  );
 }
 
 generateStaticHtmlPages();

@@ -285,7 +285,7 @@ export const Footer: React.FC<{
   };
 
   return (
-    <footer className="relative overflow-hidden bg-gradient-to-br from-orange-600 via-amber-600 to-orange-700 text-white border-t border-orange-500/40 shadow-inner mt-2 sm:mt-4 py-8 sm:py-10">
+    <footer className="relative overflow-hidden bg-gradient-to-br from-orange-600 via-amber-600 to-orange-700 text-white border-t border-orange-500/40 shadow-inner mt-1 sm:mt-2 py-8 sm:py-10">
       {/* Soft ambient lighting overlays for depth & premium feel */}
       <div
         className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-300/15 via-transparent to-black/10"

@@ -875,7 +875,7 @@ export const SeoContentFaq: React.FC<{
     return (
       <article
         aria-label="Cẩm nang Tarot Ẩm Thực & Bói Món Ăn Hôm Nay"
-        className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 sm:mt-8 mb-10 sm:mb-14"
+        className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 sm:mt-6 mb-4 sm:mb-4"
       >
         <div className="bg-white rounded-3xl border border-stone-200/90 shadow-sm p-6 sm:p-10 space-y-10">
           

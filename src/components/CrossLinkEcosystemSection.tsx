@@ -286,6 +286,14 @@ export const CrossLinkEcosystemSection: React.FC<{
   return innerContent;
 };
 
+const FEATURED_REVIEW_SLUGS = new Set(['quan-cafe', 'quan-an', 'quan-nhau']);
+
+const CATEGORY_EYEBROW_LABELS: Record<string, string> = {
+  'quan-cafe': 'Điểm hẹn · Cafe & Chill',
+  'quan-an': 'Review thực tế · Món ngon',
+  'quan-nhau': 'Tụ họp · Lẩu & Nướng',
+};
+
 export const HomepageBlogCategoriesSection: React.FC<{
   onNavigate?: (tab: TabType) => void;
 }> = ({ onNavigate }) => {
@@ -297,12 +305,19 @@ export const HomepageBlogCategoriesSection: React.FC<{
     }
   };
 
+  const featuredCategories = BLOG_CATEGORY_CONFIGS.filter((cat) =>
+    FEATURED_REVIEW_SLUGS.has(cat.slug)
+  );
+  const editorialCategories = BLOG_CATEGORY_CONFIGS.filter(
+    (cat) => !FEATURED_REVIEW_SLUGS.has(cat.slug)
+  );
+
   return (
     <section
       aria-label="Chuyên mục Blog & Review Quán"
-      className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 sm:mt-6 mb-6 sm:mb-8"
+      className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 sm:mt-4 mb-1 sm:mb-1.5"
     >
-      <div className="bg-white rounded-3xl border border-stone-200/90 shadow-sm p-4 sm:p-7">
+      <div className="bg-white rounded-3xl border border-stone-200/90 shadow-sm p-4 sm:p-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-4 sm:mb-5">
           <div>
             <h2 className="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2.5 tracking-tight">
@@ -325,48 +340,124 @@ export const HomepageBlogCategoriesSection: React.FC<{
           </a>
         </div>
 
-        <nav
-          aria-label="Danh sách chuyên mục Blog"
-          className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5"
-        >
-          {BLOG_CATEGORY_CONFIGS.map((cat) => (
-            <a
-              key={cat.slug}
-              href={cat.path}
-              onClick={(e) => handleBlogRouteLinkClick(e, cat.path)}
-              className="group relative block h-24 sm:h-28 rounded-2xl overflow-hidden border border-stone-200/80 hover:border-orange-400/80 shadow-xs hover:shadow-lg transition-all duration-300 bg-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
-            >
-              <img
-                src={cat.coverImage}
-                alt={cat.name}
-                width={320}
-                height={180}
-                loading="lazy"
-                decoding="async"
-                className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/45 to-stone-950/15 group-hover:from-stone-950/95 group-hover:via-stone-950/50 transition-colors"
-              />
-              <div className="relative z-10 h-full p-3 sm:p-3.5 flex items-end justify-between gap-2">
-                <div className="min-w-0">
-                  <div className="font-bold text-white group-hover:text-amber-200 text-[13px] sm:text-[15px] leading-tight truncate drop-shadow-xs transition-colors">
-                    {cat.name}
-                  </div>
-                  <p className="text-[11px] text-stone-200/90 leading-snug line-clamp-1 mt-0.5">
-                    {CATEGORY_SHORT_TAGLINES[cat.slug] || cat.intro}
-                  </p>
-                </div>
-                <span
-                  aria-hidden="true"
-                  className="w-7 h-7 rounded-full bg-white/15 backdrop-blur-xs border border-white/25 text-white flex items-center justify-center shrink-0 group-hover:bg-orange-500 group-hover:border-orange-400 transition-all"
+        <nav aria-label="Danh sách chuyên mục Blog" className="space-y-3 sm:space-y-3.5">
+          {/* Tầng trên: 3 thẻ lớn nổi bật (Quán Cafe chiếm 6 cột + Quán Ăn 3 cột + Quán Nhậu 3 cột) */}
+          <div className="grid grid-cols-2 lg:grid-cols-12 gap-2.5 sm:gap-3.5">
+            {featuredCategories.map((cat, idx) => {
+              const isHero = idx === 0;
+              return (
+                <a
+                  key={cat.slug}
+                  href={cat.path}
+                  onClick={(e) => handleBlogRouteLinkClick(e, cat.path)}
+                  className={`group relative block rounded-2xl overflow-hidden border border-stone-200/80 hover:border-orange-400/80 shadow-xs hover:shadow-lg transition-all duration-200 bg-stone-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 ${
+                    isHero
+                      ? 'col-span-2 lg:col-span-6 h-44 sm:h-48 lg:h-52'
+                      : 'col-span-1 lg:col-span-3 h-36 sm:h-44 lg:h-52'
+                  }`}
                 >
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform duration-200" />
-                </span>
-              </div>
-            </a>
-          ))}
+                  <img
+                    src={cat.coverImage}
+                    alt={cat.name}
+                    width={isHero ? 640 : 360}
+                    height={isHero ? 360 : 240}
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
+                    className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/45 to-stone-950/10 group-hover:from-stone-950/95 group-hover:via-stone-950/50 transition-colors"
+                  />
+                  <div className="relative z-10 h-full p-3.5 sm:p-5 flex items-end justify-between gap-3">
+                    <div className="min-w-0">
+                      <div className="text-[11px] font-semibold text-amber-300 leading-none mb-1.5">
+                        {CATEGORY_EYEBROW_LABELS[cat.slug] || 'Review chọn lọc'}
+                      </div>
+                      <div
+                        className={`font-bold text-white group-hover:text-amber-200 leading-tight drop-shadow-xs transition-colors ${
+                          isHero ? 'text-lg sm:text-xl' : 'text-sm sm:text-base lg:text-[17px]'
+                        }`}
+                      >
+                        {cat.name}
+                      </div>
+                      <p
+                        className={`text-stone-200/95 leading-snug mt-1 ${
+                          isHero ? 'text-xs sm:text-[13px] line-clamp-2 max-w-md' : 'text-[11px] sm:text-xs line-clamp-1'
+                        }`}
+                      >
+                        {CATEGORY_SHORT_TAGLINES[cat.slug] || cat.intro}
+                      </p>
+                    </div>
+                    {isHero ? (
+                      <span
+                        aria-hidden="true"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-orange-500/95 group-hover:bg-orange-500 text-white text-xs font-semibold shrink-0 shadow-sm transition-colors whitespace-nowrap"
+                      >
+                        <span>Khám phá</span>
+                        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform duration-200" />
+                      </span>
+                    ) : (
+                      <span
+                        aria-hidden="true"
+                        className="w-8 h-8 rounded-full bg-white/15 backdrop-blur-xs border border-white/25 text-white flex items-center justify-center shrink-0 group-hover:bg-orange-500 group-hover:border-orange-400 transition-all"
+                      >
+                        <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-200" />
+                      </span>
+                    )}
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+
+          {/* Tầng dưới: 5 thẻ ngang nền sáng ấm áp, ảnh thumbnail bo góc trái + chữ phải */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 sm:gap-3 pt-1">
+            {editorialCategories.map((cat, idx) => {
+              const spanClass =
+                idx < 3
+                  ? 'lg:col-span-2'
+                  : idx === 4
+                    ? 'sm:col-span-2 lg:col-span-3'
+                    : 'lg:col-span-3';
+              return (
+                <a
+                  key={cat.slug}
+                  href={cat.path}
+                  onClick={(e) => handleBlogRouteLinkClick(e, cat.path)}
+                  className={`group flex items-center gap-3 p-2.5 sm:p-3 rounded-2xl bg-gradient-to-br from-amber-50/60 via-stone-50/90 to-orange-50/45 hover:from-amber-50 hover:via-orange-50/75 hover:to-amber-100/50 border border-stone-200/85 hover:border-orange-300 hover:-translate-y-0.5 hover:shadow-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 ${spanClass}`}
+                >
+                  <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden shrink-0 bg-stone-200 border border-stone-200/80">
+                    <img
+                      src={cat.coverImage}
+                      alt={cat.name}
+                      width={128}
+                      height={128}
+                      loading="lazy"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="font-bold text-stone-900 group-hover:text-orange-700 text-sm sm:text-[15px] leading-snug truncate transition-colors">
+                      {cat.name}
+                    </div>
+                    <p className="text-xs text-stone-500 leading-snug line-clamp-1 sm:line-clamp-2 mt-0.5">
+                      {CATEGORY_SHORT_TAGLINES[cat.slug] || cat.intro}
+                    </p>
+                  </div>
+                  <span
+                    aria-hidden="true"
+                    className="w-7 h-7 rounded-full bg-white border border-stone-200/90 text-stone-400 group-hover:bg-orange-500 group-hover:border-orange-500 group-hover:text-white flex items-center justify-center shrink-0 transition-all duration-200"
+                  >
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform duration-200" />
+                  </span>
+                </a>
+              );
+            })}
+          </div>
         </nav>
       </div>
     </section>

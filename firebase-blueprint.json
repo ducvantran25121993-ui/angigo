@@ -45,6 +45,10 @@
           "description": "Chuyên mục bài viết",
           "maxLength": 100
         },
+        "categoryExplicit": {
+          "type": "boolean",
+          "description": "Đánh dấu chuyên mục được quản trị viên chỉ định rõ"
+        },
         "tags": {
           "type": "string",
           "description": "Danh sách thẻ bài viết cách nhau bởi dấu phẩy",
@@ -250,6 +254,69 @@
         }
       },
       "required": ["ipHash", "firstSeenAt"]
+    },
+    "PostRating": {
+      "title": "PostRating",
+      "description": "Tổng hợp đánh giá sao thực tế của độc giả theo từng bài viết blog",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "description": "Slug bài viết được đánh giá",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "totalStars": {
+          "type": "integer",
+          "description": "Tổng số sao tích lũy từ các lượt đánh giá hợp lệ"
+        },
+        "ratingCount": {
+          "type": "integer",
+          "description": "Tổng số lượt đánh giá hợp lệ"
+        },
+        "lastVoteHash": {
+          "type": "string",
+          "description": "Mã băm SHA-256 của lượt bình chọn mới nhất để đồng bộ nguyên tử",
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Thời gian cập nhật máy chủ (request.time)"
+        }
+      },
+      "required": ["slug", "totalStars", "ratingCount", "lastVoteHash", "updatedAt"]
+    },
+    "PostRatingVote": {
+      "title": "PostRatingVote",
+      "description": "Bản ghi ẩn danh chống bình chọn trùng lặp cho mỗi thiết bị trên từng bài viết",
+      "type": "object",
+      "properties": {
+        "voteHash": {
+          "type": "string",
+          "description": "Mã băm SHA-256 duy nhất của cặp bài viết và định danh trình duyệt",
+          "maxLength": 64,
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "postId": {
+          "type": "string",
+          "description": "Mã bài viết được bình chọn",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "stars": {
+          "type": "integer",
+          "description": "Số sao bình chọn (từ 1 đến 5)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Thời gian tạo máy chủ (request.time)"
+        }
+      },
+      "required": ["voteHash", "postId", "stars", "createdAt"]
     }
   },
   "firestore": {
@@ -280,6 +347,14 @@
     "/visitor_ips/{ipHash}": {
       "schema": "VisitorIpRecord",
       "description": "Kho mã băm SHA-256 IP ẩn danh, không cho phép đọc/sửa/xóa để bảo vệ quyền riêng tư và chống đếm trùng"
+    },
+    "/post_ratings/{postId}": {
+      "schema": "PostRating",
+      "description": "Tổng hợp điểm và lượt đánh giá sao thực tế theo từng bài viết blog"
+    },
+    "/post_rating_votes/{voteHash}": {
+      "schema": "PostRatingVote",
+      "description": "Bản ghi bình chọn ẩn danh chống trùng lặp, không cho phép đọc/sửa/xóa"
     }
   }
 }

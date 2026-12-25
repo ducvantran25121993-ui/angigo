@@ -9,8 +9,10 @@ import {
   CupSoda,
   Compass,
   ArrowRight,
+  BookOpen,
 } from 'lucide-react';
 import { TabType } from '../utils/navigation';
+import { BLOG_CATEGORY_CONFIGS } from '../data/blogCategories';
 
 interface CrossLinkToolItem {
   tab: TabType;
@@ -141,6 +143,43 @@ const CROSS_LINK_TOOLS: CrossLinkToolItem[] = [
   },
 ];
 
+const FEATURED_HOMEPAGE_ARTICLES: Array<{
+  href: string;
+  title: string;
+  category: string;
+  image: string;
+  excerpt: string;
+}> = [
+  {
+    href: '/goi-y-nhung-quan-cafe-gan-day-dep-dang-ghe-tai-hcm',
+    title: 'Gợi Ý Những Quán Cafe Gần Đây - Đẹp Đáng Ghé Tại HCM',
+    category: 'Quán Cafe',
+    image: '/images/review-cafe-gan-day-hcm.jpg',
+    excerpt: 'Tổng hợp quán cafe đẹp, sân vườn và góc làm việc yên tĩnh theo từng khu vực TP.HCM.',
+  },
+  {
+    href: '/review-cafe-quan-1-dep-chill',
+    title: 'Review Cafe Quận 1 - 30 Quán Cà Phê Đẹp, Chill Và Đáng Ghé Nhất Sài Gòn',
+    category: 'Quán Cafe',
+    image: '/images/review-cafe-quan-1-dep-chill.jpg',
+    excerpt: 'Từ chung cư cũ vintage, ban công view phố đến quán specialty coffee nổi bật ở Quận 1.',
+  },
+  {
+    href: '/top-quan-cafe-quan-3-dep-chill-va-dang-trai-nghiem',
+    title: 'Top Quán Cafe Quận 3 Đẹp, Chill Và Đáng Trải Nghiệm',
+    category: 'Quán Cafe',
+    image: '/images/review-cafe-quan-3-dep.jpg',
+    excerpt: 'Những biệt thự cổ nhiều cây xanh, không gian yên tĩnh hẹn hò hoặc chạy deadline ở Quận 3.',
+  },
+  {
+    href: '/review-17-quan-cafe-phu-nhuan-dep-chill-hien-nay',
+    title: 'Review 26 Quán Cafe Phú Nhuận Đẹp Chill Hiện Nay',
+    category: 'Quán Cafe',
+    image: '/images/review-cafe-phu-nhuan-dep-chill.jpg',
+    excerpt: 'Quán cafe sân vườn, concept chụp ảnh đẹp và rooftop ngắm hoàng hôn tại Phú Nhuận.',
+  },
+];
+
 export const CrossLinkEcosystemSection: React.FC<{
   activeTab: TabType;
   onNavigate?: (tab: TabType) => void;
@@ -155,10 +194,23 @@ export const CrossLinkEcosystemSection: React.FC<{
   const items = CROSS_LINK_TOOLS.filter((item) => item.tab !== activeTab).slice(0, 6);
 
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, targetTab: TabType) => {
+    if (e.ctrlKey || e.metaKey || e.button === 1 || e.shiftKey || e.altKey) return;
     if (onNavigate) {
       e.preventDefault();
       onNavigate(targetTab);
     }
+  };
+
+  const handleBlogSubRouteClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (e.ctrlKey || e.metaKey || e.button === 1 || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (window.location.pathname !== href) {
+      window.history.pushState({ tab: 'blog' }, '', href);
+      window.dispatchEvent(new Event('locationchange'));
+    }
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    });
   };
 
   const innerContent = (
@@ -194,7 +246,7 @@ export const CrossLinkEcosystemSection: React.FC<{
             onClick={(e) => handleLinkClick(e, 'blog')}
             className="text-orange-600 hover:text-orange-700 hover:underline underline-offset-4 inline-flex items-center gap-1 transition-colors whitespace-nowrap shrink-0"
           >
-            <span>Cẩm Nang Bếp Ngon</span>
+            <span>Blog &amp; Review Quán</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </a>
         </div>
@@ -244,6 +296,81 @@ export const CrossLinkEcosystemSection: React.FC<{
           );
         })}
       </div>
+
+      {activeTab === 'tarot' && (
+        <div className="pt-6 mt-6 border-t border-stone-200/80">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-4">
+            <div>
+              <h3 className="text-base sm:text-lg font-bold text-stone-900 flex items-center gap-2.5 tracking-tight">
+                <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white flex items-center justify-center shrink-0 shadow-sm shadow-orange-500/20">
+                  <BookOpen className="w-4 h-4" />
+                </span>
+                <span>Chuyên Mục &amp; Bài Viết Nổi Bật Trên Blog</span>
+              </h3>
+              <p className="text-xs sm:text-sm text-stone-500 mt-1 md:pl-[42px]">
+                Xem nhanh review quán cafe đẹp, địa chỉ quán ăn ngon, gợi ý thực đơn và mẹo nhà bếp chọn lọc.
+              </p>
+            </div>
+            <a
+              href="/blog"
+              onClick={(e) => handleLinkClick(e, 'blog')}
+              className="text-xs sm:text-sm font-semibold text-orange-600 hover:text-orange-700 hover:underline underline-offset-4 inline-flex items-center gap-1 transition-colors whitespace-nowrap shrink-0"
+            >
+              <span>Xem tất cả Blog</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
+
+          <nav aria-label="Chuyên mục Blog nổi bật" className="flex flex-wrap gap-2 mb-4">
+            {BLOG_CATEGORY_CONFIGS.slice(0, 6).map((cat) => (
+              <a
+                key={cat.slug}
+                href={cat.path}
+                onClick={(e) => handleBlogSubRouteClick(e, cat.path)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-stone-50 hover:bg-orange-50 border border-stone-200/90 hover:border-orange-300 text-xs font-semibold text-stone-700 hover:text-orange-700 transition-colors"
+              >
+                <span>{cat.name}</span>
+              </a>
+            ))}
+          </nav>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {FEATURED_HOMEPAGE_ARTICLES.map((article) => (
+              <a
+                key={article.href}
+                href={article.href}
+                onClick={(e) => handleBlogSubRouteClick(e, article.href)}
+                className="group flex flex-col bg-stone-50/70 hover:bg-white rounded-2xl border border-stone-200/90 hover:border-orange-300 hover:shadow-md overflow-hidden transition-all duration-200"
+              >
+                <div className="aspect-[16/10] w-full overflow-hidden bg-stone-200/60">
+                  <img
+                    src={article.image}
+                    alt={article.title}
+                    width={320}
+                    height={200}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                </div>
+                <div className="p-3.5 flex-1 flex flex-col justify-between gap-2">
+                  <div>
+                    <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-orange-700 mb-1">
+                      {article.category}
+                    </span>
+                    <h4 className="font-bold text-stone-900 group-hover:text-orange-700 text-xs sm:text-[13px] leading-snug line-clamp-2 transition-colors">
+                      {article.title}
+                    </h4>
+                  </div>
+                  <p className="text-[11px] text-stone-500 leading-relaxed line-clamp-2">
+                    {article.excerpt}
+                  </p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
     </section>
   );
 

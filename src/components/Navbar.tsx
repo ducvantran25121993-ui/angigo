@@ -12,7 +12,6 @@ import {
   Coffee,
   Store,
   BookOpen,
-  ChefHat,
 } from 'lucide-react';
 import { UserLocation } from '../types';
 import { TAB_CONFIG, TabType } from '../utils/navigation';
@@ -255,10 +254,10 @@ export const Navbar: React.FC<NavbarProps> = ({
       icon: <Store className="w-3.5 h-3.5" />,
     },
     {
-      id: 'discover',
-      shortLabel: 'Ẩm Thực',
-      path: TAB_CONFIG.discover.path,
-      icon: <ChefHat className="w-3.5 h-3.5" />,
+      id: 'blog',
+      shortLabel: 'Blog',
+      path: TAB_CONFIG.blog.path,
+      icon: <BookOpen className="w-3.5 h-3.5" />,
     },
   ];
 
@@ -555,8 +554,8 @@ export const Navbar: React.FC<NavbarProps> = ({
               onMouseLeave={handleDiscoverMouseLeave}
             >
               <a
-                href={activeTab === 'blog' ? TAB_CONFIG.blog.path : TAB_CONFIG.discover.path}
-                onClick={(e) => handleNavClick(activeTab === 'blog' ? 'blog' : 'discover', e)}
+                href={activeTab === 'discover' ? TAB_CONFIG.discover.path : TAB_CONFIG.blog.path}
+                onClick={(e) => handleNavClick(activeTab === 'discover' ? 'discover' : 'blog', e)}
                 className={`relative flex items-center gap-1.5 px-3 lg:px-4 py-2 rounded-xl text-[13px] font-bold whitespace-nowrap transition-all duration-200 select-none cursor-pointer group ${
                   isDiscoverGroupActive
                     ? 'bg-gradient-to-b from-orange-500 to-orange-600 text-white border border-orange-500 shadow-[0_3px_0_0_rgba(194,65,12,0.85),0_6px_14px_rgba(234,88,12,0.26)] -translate-y-0.5'
@@ -566,11 +565,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <span className={`relative z-10 transition-transform duration-200 group-hover:scale-110 ${
                   isDiscoverGroupActive ? 'text-white' : 'text-amber-600'
                 }`}>
-                  {activeTab === 'blog' ? <BookOpen className="w-[18px] h-[18px]" /> : <Compass className="w-[18px] h-[18px]" />}
+                  {activeTab === 'discover' ? <Compass className="w-[18px] h-[18px]" /> : <BookOpen className="w-[18px] h-[18px]" />}
                 </span>
 
                 <span className="relative z-10 tracking-tight">
-                  {activeTab === 'blog' ? 'Blog Ẩm Thực' : 'Ẩm Thực'}
+                  {activeTab === 'discover' ? 'Ẩm Thực' : 'Blog Ẩm Thực'}
                 </span>
 
                 <ChevronDown className={`relative z-10 w-3.5 h-3.5 transition-transform duration-200 ${
@@ -666,8 +665,8 @@ export const Navbar: React.FC<NavbarProps> = ({
               ? (activeTab === 'catalog' || activeTab === 'snacks' || activeTab === 'planner') 
               : item.id === 'wheel'
               ? (activeTab === 'wheel' || activeTab === 'ai')
-              : item.id === 'discover'
-              ? (activeTab === 'discover' || activeTab === 'blog')
+              : item.id === 'blog'
+              ? (activeTab === 'blog' || activeTab === 'discover')
               : (activeTab === item.id);
             const inactiveIconColor =
               item.id === 'tarot'

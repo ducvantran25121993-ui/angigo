@@ -1,4 +1,5 @@
 import { getBlogCategoryByName, resolveEffectiveBlogCategory } from '../data/blogCategories';
+import { resolveDisplayBlogAuthor, formatBlogUpdatedDateVi } from './seoHelpers';
 
 export function escapeHtml(unsafe: string): string {
   if (!unsafe) return '';
@@ -411,9 +412,10 @@ export function buildFullArticleSsrHtml(
     coverImage?: string;
     category?: string;
     publishDate?: string;
+    updatedAt?: string;
     readTime?: string;
     tags?: string[];
-    author?: { name?: string };
+    author?: { name?: string; role?: string; avatar?: string };
   },
   relatedPosts?: SsrRelatedArticleLink[]
 ): string {
@@ -435,12 +437,15 @@ export function buildFullArticleSsrHtml(
     category: post.category,
   });
   const catCfg = getBlogCategoryByName(effectiveCategory);
+  const displayAuthor = resolveDisplayBlogAuthor(post.author, effectiveCategory);
+  const updatedDateText = formatBlogUpdatedDateVi(post.publishDate, post.updatedAt);
+  const displayDateText = updatedDateText || post.publishDate || '';
   const metaBits = [
     catCfg
       ? `<a href="${escapeHtml(catCfg.path)}" style="color: #ea580c; font-weight: 600; text-decoration: none;">${escapeHtml(effectiveCategory)}</a>`
       : `<span>${escapeHtml(effectiveCategory)}</span>`,
-    post.author?.name ? `<span>Tác giả: ${escapeHtml(post.author.name)}</span>` : '',
-    post.publishDate ? `<span>${escapeHtml(post.publishDate)}</span>` : '',
+    `<span>Tác giả: ${escapeHtml(displayAuthor.name)}</span>`,
+    displayDateText ? `<span>Cập nhật: ${escapeHtml(displayDateText)}</span>` : '',
     post.readTime ? `<span>${escapeHtml(post.readTime)}</span>` : '',
   ]
     .filter(Boolean)

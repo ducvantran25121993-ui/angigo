@@ -21,6 +21,7 @@ import {
   recordDeletedPostSlugLocal,
   removeDeletedPostSlugLocal,
 } from './deletedPosts';
+import { resolveDisplayBlogAuthor } from '../utils/seoHelpers';
 
 export {
   LOCAL_STORAGE_DELETED_POSTS,
@@ -66,109 +67,124 @@ export interface BlogPost {
   reviewCount?: number;
 }
 
-export function getPostRatingData(slug?: string, storedRating?: number, storedCount?: number) {
-  const s = String(slug || 'blog-post').toLowerCase().trim();
+export interface RealPostRatingSummary {
+  ratingValue: number;
+  ratingCount: number;
+  totalStars?: number;
+  updatedAtMs?: number;
+}
 
-  // 1. Check if user submitted a local rating for this post
-  if (typeof window !== 'undefined') {
-    try {
-      const raw = localStorage.getItem(`angigio_rating_${s}`);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed.rating === 'number') {
-          const baseHash = Math.abs(s.split('').reduce((acc, char) => (acc << 5) - acc + char.charCodeAt(0), 0));
-          const baseCount = storedCount || (88 + ((baseHash * 13) % 277));
-          const baseScore = storedRating || parseFloat(['4.7', '4.8', '4.9', '4.6', '4.8', '4.9', '4.7', '5.0', '4.8', '4.9', '4.7'][baseHash % 11]);
-          const newCount = baseCount + 1;
-          const newScore = ((baseScore * baseCount + parsed.rating) / newCount).toFixed(1);
-          return {
-            ratingValue: newScore,
-            reviewCount: newCount.toString(),
-            bestRating: "5",
-            worstRating: "1",
-            userSubmitted: parsed,
-          };
-        }
-      }
-    } catch {}
-  }
+const FIRESTORE_RATING_CACHE_PREFIX = 'angigio_firestore_rating_';
 
-  if (storedRating && storedCount) {
+export function getCachedPostRatingSummary(slug?: string): RealPostRatingSummary | null {
+  const s = String(slug || '').toLowerCase().trim().replace(/^\//, '').replace(/\/$/, '');
+  if (!s || typeof window === 'undefined') return null;
+  try {
+    const raw = localStorage.getItem(`${FIRESTORE_RATING_CACHE_PREFIX}${s}`);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (
+      parsed &&
+      typeof parsed.ratingCount === 'number' &&
+      parsed.ratingCount >= 0 &&
+      typeof parsed.ratingValue === 'number'
+    ) {
+      return parsed;
+    }
+  } catch {}
+  return null;
+}
+
+export function saveCachedPostRatingSummary(
+  slug: string,
+  summary: { ratingValue: number; ratingCount: number; totalStars?: number }
+): void {
+  const s = String(slug || '').toLowerCase().trim().replace(/^\//, '').replace(/\/$/, '');
+  if (!s || typeof window === 'undefined') return;
+  try {
+    localStorage.setItem(
+      `${FIRESTORE_RATING_CACHE_PREFIX}${s}`,
+      JSON.stringify({
+        ratingValue: Number(summary.ratingValue) || 0,
+        ratingCount: Math.max(0, Math.floor(Number(summary.ratingCount) || 0)),
+        totalStars: Math.max(0, Math.floor(Number(summary.totalStars) || 0)),
+        updatedAtMs: Date.now(),
+      })
+    );
+  } catch {}
+}
+
+export function getUserLocalPostVote(slug?: string): number | null {
+  const s = String(slug || '').toLowerCase().trim().replace(/^\//, '').replace(/\/$/, '');
+  if (!s || typeof window === 'undefined') return null;
+  try {
+    const raw = localStorage.getItem(`angigio_rating_${s}`);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed.rating === 'number' && parsed.rating >= 1 && parsed.rating <= 5) {
+      return Math.round(parsed.rating);
+    }
+  } catch {}
+  return null;
+}
+
+export function getPostRatingData(
+  slug?: string,
+  storedRating?: number,
+  storedCount?: number,
+  liveSummary?: RealPostRatingSummary | null
+) {
+  const s = String(slug || '').toLowerCase().trim().replace(/^\//, '').replace(/\/$/, '');
+  const userVote = getUserLocalPostVote(s);
+  const cached = liveSummary ?? getCachedPostRatingSummary(s);
+
+  if (cached && cached.ratingCount > 0 && cached.ratingValue > 0) {
     return {
-      ratingValue: storedRating.toFixed(1),
-      reviewCount: storedCount.toString(),
-      bestRating: "5",
-      worstRating: "1",
+      ratingValue: cached.ratingValue.toFixed(1),
+      reviewCount: String(cached.ratingCount),
+      numericCount: cached.ratingCount,
+      hasRatings: true,
+      userVote,
+      bestRating: '5',
+      worstRating: '1',
     };
   }
 
-  // 2. Deterministic hashing for varied, realistic ratings & counts across every single article
-  let hash = 0;
-  for (let i = 0; i < s.length; i++) {
-    hash = (hash << 5) - hash + s.charCodeAt(i);
-    hash |= 0;
+  if (typeof storedCount === 'number' && storedCount > 0 && typeof storedRating === 'number' && storedRating > 0) {
+    return {
+      ratingValue: storedRating.toFixed(1),
+      reviewCount: String(storedCount),
+      numericCount: storedCount,
+      hasRatings: true,
+      userVote,
+      bestRating: '5',
+      worstRating: '1',
+    };
   }
-  const absHash = Math.abs(hash);
-  const ratingList = ['4.7', '4.8', '4.9', '4.6', '4.8', '4.9', '4.7', '5.0', '4.8', '4.9', '4.7'];
-  const ratingValue = ratingList[absHash % ratingList.length];
-  const reviewCount = String(88 + ((absHash * 13) % 277));
+
+  if (userVote !== null) {
+    return {
+      ratingValue: userVote.toFixed(1),
+      reviewCount: '1',
+      numericCount: 1,
+      hasRatings: true,
+      userVote,
+      bestRating: '5',
+      worstRating: '1',
+    };
+  }
 
   return {
-    ratingValue,
-    reviewCount,
-    bestRating: "5",
-    worstRating: "1",
+    ratingValue: '0.0',
+    reviewCount: '0',
+    numericCount: 0,
+    hasRatings: false,
+    userVote: null,
+    bestRating: '5',
+    worstRating: '1',
   };
 }
 
-export function getPostReviewsData(title?: string, slug?: string) {
-  const s = String(slug || title || 'mon-ngon').toLowerCase().trim();
-  let hash = 0;
-  for (let i = 0; i < s.length; i++) {
-    hash = (hash << 5) - hash + s.charCodeAt(i);
-    hash |= 0;
-  }
-  const absHash = Math.abs(hash);
-
-  const authorNames1 = ['Nguyễn Minh Thu', 'Lê Hoài Nam', 'Phạm Thị Lan', 'Trần Vân Anh', 'Hoàng Đức Trọng', 'Vũ Quỳnh Chi', 'Đặng Nhật Minh'];
-  const authorNames2 = ['Đặng Quốc Bảo', 'Vũ Thị Ngọc', 'Bùi Thanh Hà', 'Phan Văn Đức', 'Ngô Thu Trang', 'Lê Gia Khánh', 'Đỗ Phương Anh'];
-
-  const commentsList1 = [
-    'Công thức rất chi tiết, tỉ lệ nêm nếm gia vị cực kỳ vừa vặn cho mâm cơm gia đình!',
-    'Hướng dẫn từng bước rất dễ hiểu, mình làm theo và món ăn thơm lừng chuẩn vị.',
-    'Hình ảnh minh họa thực tế đẹp mắt, các bé nhà mình thích mê và ăn hết sạch bát.',
-    'Bí quyết sơ chế và bí quyết canh lửa rất hữu ích, tiết kiệm nhiều thời gian đứng bếp.',
-    'Món ăn đậm đà thanh ngọt tự nhiên, món ăn này sẽ vào thực đơn cố định hàng tuần.',
-  ];
-
-  const commentsList2 = [
-    'Cảm ơn tác giả đã chia sẻ bài viết cẩm nang cực kỳ tâm huyết và chi tiết này!',
-    'Gia đình mình vừa nấu thử tối qua, hương vị ngon tuyệt không kém gì mua ngoài hàng.',
-    'Thông tin dinh dưỡng và mẹo chọn mua nguyên liệu tươi sạch rất thực tế.',
-    'Đã lưu bài viết vào trang cá nhân để cuối tuần mua nguyên liệu thực hiện ngay.',
-    'Nấu nhanh gọn dưới 30 phút mà thành phẩm vô cùng bắt mắt, ngon miệng.',
-  ];
-
-  const author1 = authorNames1[absHash % authorNames1.length];
-  const author2 = authorNames2[(absHash + 2) % authorNames2.length];
-  const comment1 = commentsList1[absHash % commentsList1.length];
-  const comment2 = commentsList2[(absHash + 3) % commentsList2.length];
-
-  return [
-    {
-      author: author1,
-      rating: 5,
-      date: '05/10/2026',
-      comment: comment1,
-    },
-    {
-      author: author2,
-      rating: 5,
-      date: '12/10/2026',
-      comment: comment2,
-    },
-  ];
-}
 
 export const BLOG_CATEGORIES = [
   'Tất Cả',
@@ -872,14 +888,7 @@ export function normalizeBlogPost(raw: any): BlogPost {
     tags = raw.tags.split(',').map((t: string) => t.trim()).filter(Boolean);
   }
 
-  const author = {
-    name: String(raw.author?.name || 'Bếp Trưởng Hôm Nay Ăn Gì'),
-    role: String(raw.author?.role || 'Chuyên gia ẩm thực'),
-    avatar: String(
-      raw.author?.avatar ||
-        'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=120&auto=format&fit=crop&q=80'
-    ),
-  };
+  const author = resolveDisplayBlogAuthor(raw.author, category);
 
   const oldSlugRaw = raw.oldSlug || raw.previousSlug;
   let cleanOldSlug: string | undefined;

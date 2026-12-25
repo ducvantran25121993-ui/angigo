@@ -16,7 +16,6 @@ import {
   MapPin,
   Sparkle,
   Share2,
-  BookOpen,
 } from 'lucide-react';
 import { INITIAL_DISHES } from '../data/dishes';
 import { TAROT_REALMS, TarotRealmId, isDishInRealm } from '../data/tarotRealms';
@@ -1443,30 +1442,9 @@ export const FoodTarot: React.FC<FoodTarotProps> = ({
               <span className="text-amber-300 font-black shrink-0">✦ Cõi {currentRealmObj.name}:</span>
               <span className="text-stone-200 italic truncate">{currentRealmObj.oracleFlavor}</span>
             </div>
-            <div className="flex items-center gap-2.5 shrink-0 self-end sm:self-auto">
-              <span className="hidden md:inline-block text-[11px] font-bold text-amber-300/90">
-                {currentRealmObj.tagline}
-              </span>
-              <a
-                href="/blog"
-                onClick={(e) => {
-                  if (e.ctrlKey || e.metaKey || e.button === 1) return;
-                  e.preventDefault();
-                  if (onNavigate) {
-                    onNavigate('blog');
-                  } else {
-                    window.history.pushState({ tab: 'blog' }, '', '/blog');
-                    window.dispatchEvent(new Event('locationchange'));
-                  }
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white font-bold text-[11px] sm:text-xs shadow-md transition-all cursor-pointer hover:scale-105 active:scale-95 shrink-0"
-                title="Khám phá Blog Ẩm Thực & Cẩm Nang Món Ngon"
-              >
-                <BookOpen className="w-3.5 h-3.5 text-white" />
-                <span>Blog Ẩm Thực</span>
-              </a>
-            </div>
+            <span className="hidden md:inline-block text-[11px] font-bold text-amber-300/90 shrink-0">
+              {currentRealmObj.tagline}
+            </span>
           </div>
         </div>
 

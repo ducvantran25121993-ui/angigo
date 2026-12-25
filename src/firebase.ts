@@ -18,6 +18,8 @@ import {
   getDoc,
   deleteDoc,
   getDocFromServer,
+  runTransaction,
+  serverTimestamp,
 } from 'firebase/firestore';
 
 setLogLevel('silent');
@@ -70,7 +72,13 @@ if (typeof process !== 'undefined' && process.stderr && typeof process.stderr.wr
 }
 
 import firebaseConfig from '../firebase-applet-config.json';
-import { BlogPost } from './data/blogPosts';
+import {
+  BlogPost,
+  RealPostRatingSummary,
+  getCachedPostRatingSummary,
+  saveCachedPostRatingSummary,
+} from './data/blogPosts';
+import { resolveDisplayBlogAuthor } from './utils/seoHelpers';
 
 // Initialize Firebase App
 export const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
@@ -691,11 +699,14 @@ export async function getPostsFromFirestoreWithMeta(
         category: (data.category as BlogPost['category']) || 'Gợi Ý Thực Đơn',
         categoryExplicit: Boolean(data.categoryExplicit),
         tags: typeof data.tags === 'string' ? data.tags.split(',').map((t: string) => t.trim()) : (data.tags || []),
-        author: {
-          name: data.authorName || 'Bếp Trưởng Hôm Nay Ăn Gì',
-          role: data.authorRole || 'Bếp Trưởng & Chuyên Gia Ẩm Thực',
-          avatar: data.authorAvatar || 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=160&auto=format&fit=crop&q=80',
-        },
+        author: resolveDisplayBlogAuthor(
+          {
+            name: data.authorName,
+            role: data.authorRole,
+            avatar: data.authorAvatar,
+          },
+          data.category
+        ),
         publishDate: data.publishDate || '',
         readTime: data.readTime || '5 phút đọc',
         featured: Boolean(data.featured),
@@ -764,11 +775,14 @@ export async function getSinglePostFromFirestore(slugOrId: string): Promise<Blog
         category: (data.category as BlogPost['category']) || 'Gợi Ý Thực Đơn',
         categoryExplicit: Boolean(data.categoryExplicit),
         tags: typeof data.tags === 'string' ? data.tags.split(',').map((t: string) => t.trim()) : (data.tags || []),
-        author: {
-          name: data.authorName || 'Bếp Trưởng Hôm Nay Ăn Gì',
-          role: data.authorRole || 'Bếp Trưởng & Chuyên Gia Ẩm Thực',
-          avatar: data.authorAvatar || 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=160&auto=format&fit=crop&q=80',
-        },
+        author: resolveDisplayBlogAuthor(
+          {
+            name: data.authorName,
+            role: data.authorRole,
+            avatar: data.authorAvatar,
+          },
+          data.category
+        ),
         publishDate: data.publishDate || '',
         readTime: data.readTime || '5 phút đọc',
         featured: Boolean(data.featured),
@@ -889,6 +903,192 @@ export async function deleteBlogImageFromFirestore(imageId: string): Promise<boo
     console.warn('Firestore deleteBlogImage error:', error);
     handleFirestoreError(error, OperationType.DELETE, docPath);
     return false;
+  }
+}
+
+const POST_RATING_CACHE_TTL_MS = 15 * 60 * 1000;
+const POST_VOTER_ID_KEY = 'angigio_voter_id_v1';
+
+function toValidRatingPostId(slug: string): string {
+  return String(slug || '')
+    .toLowerCase()
+    .trim()
+    .replace(/^\//, '')
+    .replace(/\/$/, '')
+    .replace(/[^a-zA-Z0-9_\-]/g, '-')
+    .slice(0, 128);
+}
+
+function getOrCreateAnonymousVoterId(): string {
+  if (typeof window === 'undefined') return 'server';
+  try {
+    const existing = localStorage.getItem(POST_VOTER_ID_KEY);
+    if (existing && existing.length >= 8) return existing;
+    const created =
+      typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+        ? crypto.randomUUID()
+        : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+    localStorage.setItem(POST_VOTER_ID_KEY, created);
+    return created;
+  } catch {
+    return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+  }
+}
+
+async function computeSha256Hex(input: string): Promise<string> {
+  if (typeof crypto !== 'undefined' && crypto.subtle) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input));
+    return Array.from(new Uint8Array(buf))
+      .map((b) => b.toString(16).padStart(2, '0'))
+      .join('');
+  }
+  // Fallback deterministic 64-hex digest if SubtleCrypto is unavailable
+  let h1 = 0xdeadbeef;
+  let h2 = 0x41c6ce57;
+  for (let i = 0; i < input.length; i++) {
+    const ch = input.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  const part =
+    ((h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0')).repeat(4);
+  return part.slice(0, 64);
+}
+
+export async function getPostRatingFromFirestore(
+  slug: string,
+  forceRefresh = false
+): Promise<RealPostRatingSummary> {
+  const cleanSlug = String(slug || '').toLowerCase().trim().replace(/^\//, '').replace(/\/$/, '').slice(0, 150);
+  const postId = toValidRatingPostId(cleanSlug);
+  if (!postId) return { ratingValue: 0, ratingCount: 0, totalStars: 0 };
+
+  const cached = getCachedPostRatingSummary(cleanSlug);
+  if (
+    !forceRefresh &&
+    cached &&
+    typeof cached.updatedAtMs === 'number' &&
+    Date.now() - cached.updatedAtMs < POST_RATING_CACHE_TTL_MS
+  ) {
+    return cached;
+  }
+
+  if (Date.now() < getClientQuotaCooldownUntil()) {
+    return cached || { ratingValue: 0, ratingCount: 0, totalStars: 0 };
+  }
+
+  try {
+    const snap = await getDoc(doc(db, 'post_ratings', postId));
+    if (snap.exists()) {
+      const data = snap.data();
+      const totalStars = Math.max(0, Math.floor(Number(data?.totalStars) || 0));
+      const ratingCount = Math.max(0, Math.floor(Number(data?.ratingCount) || 0));
+      const avg = ratingCount > 0 ? Number((totalStars / ratingCount).toFixed(1)) : 0;
+      const summary: RealPostRatingSummary = { ratingValue: avg, ratingCount, totalStars };
+      saveCachedPostRatingSummary(cleanSlug, summary);
+      return summary;
+    }
+    const empty: RealPostRatingSummary = { ratingValue: 0, ratingCount: 0, totalStars: 0 };
+    saveCachedPostRatingSummary(cleanSlug, empty);
+    return empty;
+  } catch (error: any) {
+    const msg = String(error?.message || error || '');
+    if (msg.includes('Quota') || error?.code === 'resource-exhausted' || msg.includes('429')) {
+      setClientQuotaCooldown();
+      return cached || { ratingValue: 0, ratingCount: 0, totalStars: 0 };
+    }
+    if (msg.includes('permission') || error?.code === 'permission-denied') {
+      handleFirestoreError(error, OperationType.GET, `post_ratings/${postId}`);
+    }
+    return cached || { ratingValue: 0, ratingCount: 0, totalStars: 0 };
+  }
+}
+
+export async function submitPostRatingToFirestore(
+  slug: string,
+  stars: number
+): Promise<{ summary: RealPostRatingSummary; alreadyVoted: boolean }> {
+  const cleanSlug = String(slug || '').toLowerCase().trim().replace(/^\//, '').replace(/\/$/, '').slice(0, 150);
+  const postId = toValidRatingPostId(cleanSlug);
+  const validStars = Math.min(5, Math.max(1, Math.round(Number(stars) || 5)));
+  if (!postId) {
+    throw new Error('Mã bài viết không hợp lệ.');
+  }
+
+  const voterId = getOrCreateAnonymousVoterId();
+  const voteHash = await computeSha256Hex(`${postId}:${voterId}`);
+  const ratingRef = doc(db, 'post_ratings', postId);
+  const voteRef = doc(db, 'post_rating_votes', voteHash);
+
+  try {
+    const result = await runTransaction(db, async (tx) => {
+      const ratingSnap = await tx.get(ratingRef);
+      tx.set(voteRef, {
+        voteHash,
+        postId,
+        stars: validStars,
+        createdAt: serverTimestamp(),
+      });
+
+      if (!ratingSnap.exists()) {
+        tx.set(ratingRef, {
+          slug: cleanSlug,
+          totalStars: validStars,
+          ratingCount: 1,
+          lastVoteHash: voteHash,
+          updatedAt: serverTimestamp(),
+        });
+        return {
+          totalStars: validStars,
+          ratingCount: 1,
+          ratingValue: Number(validStars.toFixed(1)),
+        };
+      }
+
+      const cur = ratingSnap.data();
+      const prevStars = Math.max(0, Math.floor(Number(cur?.totalStars) || 0));
+      const prevCount = Math.max(0, Math.floor(Number(cur?.ratingCount) || 0));
+      const nextStars = prevStars + validStars;
+      const nextCount = prevCount + 1;
+      tx.update(ratingRef, {
+        totalStars: nextStars,
+        ratingCount: nextCount,
+        lastVoteHash: voteHash,
+        updatedAt: serverTimestamp(),
+      });
+      return {
+        totalStars: nextStars,
+        ratingCount: nextCount,
+        ratingValue: Number((nextStars / nextCount).toFixed(1)),
+      };
+    });
+
+    saveCachedPostRatingSummary(cleanSlug, result);
+    if (typeof window !== 'undefined') {
+      try {
+        localStorage.setItem(
+          `angigio_rating_${cleanSlug}`,
+          JSON.stringify({
+            rating: validStars,
+            date: new Date().toLocaleDateString('vi-VN'),
+          })
+        );
+      } catch {}
+    }
+    return { summary: result, alreadyVoted: false };
+  } catch (error: any) {
+    const code = String(error?.code || '');
+    const msg = String(error?.message || '');
+    if (code.includes('permission-denied') || code.includes('already-exists') || msg.includes('PERMISSION_DENIED')) {
+      const latest = await getPostRatingFromFirestore(cleanSlug, true).catch(() => ({
+        ratingValue: validStars,
+        ratingCount: 1,
+        totalStars: validStars,
+      }));
+      return { summary: latest, alreadyVoted: true };
+    }
+    handleFirestoreError(error, OperationType.WRITE, `post_ratings/${postId}`);
+    throw error;
   }
 }
 

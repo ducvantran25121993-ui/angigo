@@ -16,7 +16,12 @@ import {
 import { REGIONAL_CUISINES } from '../src/data/regionalCuisine';
 import { getBlogCategoryByName, getBlogCategoryBySlug, resolveEffectiveBlogCategory } from '../src/data/blogCategories';
 import { buildFullArticleSsrHtml } from '../src/utils/ssrArticleHtml';
-import { formatBlogSeoTitle, parseBlogPublishedIso, resolveBlogModifiedIso } from '../src/utils/seoHelpers';
+import {
+  formatBlogSeoTitle,
+  parseBlogPublishedIso,
+  resolveBlogModifiedIso,
+  resolveDisplayBlogAuthor,
+} from '../src/utils/seoHelpers';
 import {
   buildAiAdvisorSsrHtml,
   buildAiAdvisorSchemaJsonLd,
@@ -309,7 +314,8 @@ function injectMeta(
         })
       : undefined;
     const articleSection = resolvedEffectiveBlogCat || resolvedBlogPost?.category || 'Bí quyết ẩm thực';
-    const authorName = resolvedBlogPost?.author?.name || 'Hôm Nay Ăn Gì';
+    const resolvedPrerenderAuthor = resolveDisplayBlogAuthor(resolvedBlogPost?.author, articleSection);
+    const authorName = resolvedPrerenderAuthor.name;
     updatedHtml = updatedHtml.replace(
       /<meta\s+property="og:type"\s+content=".*?"\s*\/?>/i,
       `<meta property="og:type" content="article" />\n    <meta property="article:published_time" content="${escapeXml(publishedTime)}" />\n    <meta property="article:modified_time" content="${escapeXml(modifiedTime)}" />\n    <meta property="article:author" content="${escapeXml(authorName)}" />\n    <meta property="article:section" content="${escapeXml(articleSection)}" />`
@@ -535,8 +541,8 @@ function injectMeta(
           "articleSection": articleSection,
           "author": {
             "@type": "Person",
-            "name": matchedCustomPost?.author?.name || "Bếp Trưởng Hôm Nay Ăn Gì",
-            "jobTitle": matchedCustomPost?.author?.role || "Chuyên gia ẩm thực"
+            "name": resolvedPrerenderAuthor.name,
+            "jobTitle": resolvedPrerenderAuthor.role
           },
           "publisher": {
             "@type": "Organization",
@@ -860,8 +866,8 @@ function injectMeta(
             },
             {
               href: '/review-cafe-quan-1-dep-chill',
-              label: 'Review Cafe Quận 1 - 25 Quán Cà Phê Đẹp, Chill Và Đáng Ghé Nhất Sài Gòn',
-              desc: 'Danh sách 25 quán cafe trung tâm Quận 1 nổi bật về thiết kế, góc chụp ảnh và đồ uống ngon.',
+              label: 'Review Cafe Quận 1 - 30 Quán Cà Phê Đẹp, Chill Và Đáng Ghé Nhất Sài Gòn',
+              desc: 'Danh sách 30 quán cafe trung tâm Quận 1 nổi bật về thiết kế, góc chụp ảnh và đồ uống ngon.',
             },
             {
               href: '/top-quan-cafe-quan-3-dep-chill-va-dang-trai-nghiem',
@@ -987,7 +993,7 @@ function injectMeta(
     }
   }
 
-  const staticTrustFooterSrOnly = `<footer class="sr-only"><nav aria-label="Liên kết chân trang"><a href="/blog">Blog Ẩm Thực</a> <a href="/gioi-thieu">Giới Thiệu</a> <a href="/lien-he">Liên Hệ</a> <a href="/chinh-sach-bao-mat">Chính Sách Bảo Mật</a> <a href="/dieu-khoan-su-dung">Điều Khoản Sử Dụng</a> <a href="/chinh-sach-bien-tap">Chính Sách Biên Tập</a> <a href="https://www.facebook.com/homnayanmongigio/" rel="noopener noreferrer">Facebook</a> <a href="https://www.tiktok.com/@gocnhacuaduc" rel="noopener noreferrer">TikTok</a> <a href="https://www.pinterest.com/homnayangigio/" rel="noopener noreferrer">Pinterest</a> <a href="https://www.instagram.com/homnayangigio/" rel="noopener noreferrer">Instagram</a> <a href="https://zalo.me/0385522474" rel="noopener noreferrer">Zalo</a></nav><p>Liên hệ: <a href="mailto:tranduc474@gmail.com">tranduc474@gmail.com</a></p></footer>`;
+  const staticTrustFooterSrOnly = `<footer class="sr-only"><nav aria-label="Liên kết chân trang"><a href="/blog">Blog Ẩm Thực</a> <a href="/blog/quan-cafe">Quán Cafe</a> <a href="/blog/quan-an">Quán Ăn</a> <a href="/blog/quan-nhau">Quán Nhậu</a> <a href="/blog/goi-y-thuc-don">Gợi Ý Thực Đơn</a> <a href="/blog/bi-quyet-nau-an">Bí Quyết Nấu Ăn</a> <a href="/blog/meo-nha-bep">Mẹo Nhà Bếp</a> <a href="/goi-y-nhung-quan-cafe-gan-day-dep-dang-ghe-tai-hcm">Gợi Ý Những Quán Cafe Gần Đây - Đẹp Đáng Ghé Tại HCM</a> <a href="/review-cafe-quan-1-dep-chill">Review Cafe Quận 1 - 30 Quán Cà Phê Đẹp, Chill Và Đáng Ghé Nhất Sài Gòn</a> <a href="/top-quan-cafe-quan-3-dep-chill-va-dang-trai-nghiem">Top Quán Cafe Quận 3 Đẹp, Chill Và Đáng Trải Nghiệm</a> <a href="/review-17-quan-cafe-phu-nhuan-dep-chill-hien-nay">Review 26 Quán Cafe Phú Nhuận Đẹp Chill Hiện Nay</a> <a href="/gioi-thieu">Giới Thiệu</a> <a href="/lien-he">Liên Hệ</a> <a href="/chinh-sach-bao-mat">Chính Sách Bảo Mật</a> <a href="/dieu-khoan-su-dung">Điều Khoản Sử Dụng</a> <a href="/chinh-sach-bien-tap">Chính Sách Biên Tập</a> <a href="https://www.facebook.com/homnayanmongigio/" rel="noopener noreferrer">Facebook</a> <a href="https://www.tiktok.com/@gocnhacuaduc" rel="noopener noreferrer">TikTok</a> <a href="https://www.pinterest.com/homnayangigio/" rel="noopener noreferrer">Pinterest</a> <a href="https://www.instagram.com/homnayangigio/" rel="noopener noreferrer">Instagram</a> <a href="https://zalo.me/0385522474" rel="noopener noreferrer">Zalo</a></nav><p>Liên hệ: <a href="mailto:tranduc474@gmail.com">tranduc474@gmail.com</a></p></footer>`;
   const staticTrustFooterVisible = `<footer style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #e7e5e4; font-size: 0.85rem; color: #57534e;"><nav aria-label="Liên kết chân trang" style="display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem;"><a href="/" style="color: #ea580c;">Trang Chủ</a><a href="/blog" style="color: #ea580c;">Blog Ẩm Thực</a><a href="/gioi-thieu" style="color: #ea580c;">Giới Thiệu</a><a href="/lien-he" style="color: #ea580c;">Liên Hệ</a><a href="/chinh-sach-bao-mat" style="color: #ea580c;">Chính Sách Bảo Mật</a><a href="/dieu-khoan-su-dung" style="color: #ea580c;">Điều Khoản Sử Dụng</a><a href="/chinh-sach-bien-tap" style="color: #ea580c;">Chính Sách Biên Tập</a></nav></footer>`;
 
   const pageDesc = effectiveDesc || '';

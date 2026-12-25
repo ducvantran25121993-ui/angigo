@@ -33,8 +33,13 @@ import {
   fetchAndSyncCustomPosts,
   normalizeBlogPost,
   getPostRatingData,
-  getPostReviewsData,
+  getUserLocalPostVote,
+  RealPostRatingSummary,
 } from '../data/blogPosts';
+import {
+  getPostRatingFromFirestore,
+  submitPostRatingToFirestore,
+} from '../firebase';
 import {
   BlogCategoryConfig,
   BLOG_CATEGORY_CONFIGS,
@@ -52,7 +57,13 @@ import {
   isBlogCategoryHubPath,
   getBlogCategoryHubFromUrl,
 } from '../utils/navigation';
-import { formatBlogSeoTitle, parseBlogPublishedIso, resolveBlogModifiedIso } from '../utils/seoHelpers';
+import {
+  formatBlogSeoTitle,
+  parseBlogPublishedIso,
+  resolveBlogModifiedIso,
+  resolveDisplayBlogAuthor,
+  formatBlogUpdatedDateVi,
+} from '../utils/seoHelpers';
 import {
   getCurrentNavKey,
   getOriginNavKey,
@@ -169,27 +180,62 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
   const [copiedCode, setCopiedCode] = useState(false);
   const [copiedShareLink, setCopiedShareLink] = useState(false);
 
-  // User Rating & Review state for active post
+  // Real Star Rating state for active post (persisted in Cloud Firestore)
   const [userRatingScore, setUserRatingScore] = useState<number>(5);
   const [hoverRatingScore, setHoverRatingScore] = useState<number>(0);
-  const [userReviewComment, setUserReviewComment] = useState<string>('');
-  const [userReviewAuthor, setUserReviewAuthor] = useState<string>('');
   const [hasSubmittedReview, setHasSubmittedReview] = useState<boolean>(false);
+  const [livePostRating, setLivePostRating] = useState<RealPostRatingSummary | null>(null);
+  const [isSubmittingRating, setIsSubmittingRating] = useState<boolean>(false);
+  const [ratingFeedback, setRatingFeedback] = useState<string>('');
 
-  const handleUserSubmitReview = (e: React.FormEvent) => {
+  useEffect(() => {
+    if (!activePost?.slug) {
+      setLivePostRating(null);
+      setHasSubmittedReview(false);
+      setRatingFeedback('');
+      return;
+    }
+    let cancelled = false;
+    const existingVote = getUserLocalPostVote(activePost.slug);
+    setHasSubmittedReview(existingVote !== null);
+    setUserRatingScore(existingVote ?? 5);
+    setHoverRatingScore(0);
+    setRatingFeedback('');
+    setLivePostRating(null);
+
+    getPostRatingFromFirestore(activePost.slug)
+      .then((summary) => {
+        if (!cancelled) {
+          setLivePostRating(summary);
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      cancelled = true;
+    };
+  }, [activePost?.slug]);
+
+  const handleUserSubmitReview = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!activePost) return;
+    if (!activePost || isSubmittingRating) return;
+    setIsSubmittingRating(true);
+    setRatingFeedback('');
     try {
-      const key = `angigio_rating_${activePost.slug}`;
-      const reviewObj = {
-        rating: userRatingScore,
-        author: userReviewAuthor.trim() || 'Độc giả Hôm Nay Ăn Gì',
-        comment: userReviewComment.trim() || 'Công thức rất chuẩn vị gia đình, món ăn ngon!',
-        date: new Date().toLocaleDateString('vi-VN'),
-      };
-      localStorage.setItem(key, JSON.stringify(reviewObj));
+      const { summary, alreadyVoted } = await submitPostRatingToFirestore(
+        activePost.slug,
+        userRatingScore
+      );
+      setLivePostRating(summary);
       setHasSubmittedReview(true);
-    } catch {}
+      if (alreadyVoted) {
+        setRatingFeedback('Bạn đã đánh giá bài viết này trước đó rồi.');
+      }
+    } catch {
+      setRatingFeedback('Không thể lưu đánh giá lúc này, vui lòng thử lại sau.');
+    } finally {
+      setIsSubmittingRating(false);
+    }
   };
 
   // Form state for creating new post
@@ -199,8 +245,8 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
   const [newCoverImage, setNewCoverImage] = useState(
     'https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1200&auto=format&fit=crop&q=80'
   );
-  const [newAuthorName, setNewAuthorName] = useState('Bếp Trưởng Hôm Nay Ăn Gì');
-  const [newAuthorRole, setNewAuthorRole] = useState('Chuyên gia ẩm thực');
+  const [newAuthorName, setNewAuthorName] = useState('Đức Trần');
+  const [newAuthorRole, setNewAuthorRole] = useState('Biên tập viên Ẩm thực • Hôm Nay Ăn Gì');
   const [newTags, setNewTags] = useState('Món ngon, Mẹo nhà bếp, Nấu ăn ngon');
   const [newReadTime, setNewReadTime] = useState('5 phút đọc');
   const [newContent, setNewContent] = useState('');
@@ -712,8 +758,9 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
       setOrCreateMetaTag('meta[property="og:image"]', 'property', 'og:image', fullCoverUrl);
       setOrCreateMetaTag('meta[property="og:image:alt"]', 'property', 'og:image:alt', imageAltText);
       setOrCreateMetaTag('meta[property="article:published_time"]', 'property', 'article:published_time', publishedTime);
+      const resolvedMetaAuthor = resolveDisplayBlogAuthor(activePost.author, activePost.category);
       setOrCreateMetaTag('meta[property="article:modified_time"]', 'property', 'article:modified_time', modifiedTime);
-      setOrCreateMetaTag('meta[property="article:author"]', 'property', 'article:author', activePost.author?.name || 'Hôm Nay Ăn Gì');
+      setOrCreateMetaTag('meta[property="article:author"]', 'property', 'article:author', resolvedMetaAuthor.name);
       setOrCreateMetaTag('meta[property="article:section"]', 'property', 'article:section', activePost.category || 'Bí Quyết Nấu Ăn');
 
       setOrCreateMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', effectiveTitle);
@@ -797,8 +844,8 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
           articleSection: activePost.category || 'Bí Quyết Nấu Ăn',
           author: {
             '@type': 'Person',
-            name: activePost.author.name,
-            jobTitle: activePost.author.role,
+            name: resolvedMetaAuthor.name,
+            jobTitle: resolvedMetaAuthor.role,
           },
           publisher: {
             '@type': 'Organization',
@@ -1147,8 +1194,8 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
         .map((t) => t.trim())
         .filter(Boolean),
       author: {
-        name: newAuthorName.trim() || 'Bếp Trưởng Hôm Nay Ăn Gì',
-        role: newAuthorRole.trim() || 'Người yêu ẩm thực',
+        name: newAuthorName.trim() || 'Đức Trần',
+        role: newAuthorRole.trim() || 'Biên tập viên Ẩm thực • Hôm Nay Ăn Gì',
         avatar:
           'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80',
       },
@@ -2011,10 +2058,28 @@ ${newContent}
                   >
                     {activePost.category}
                   </a>
-                  <span className="inline-flex items-center gap-1 text-xs text-stone-500">
-                    <Calendar className="w-3.5 h-3.5" />
-                    {activePost.publishDate}
-                  </span>
+                  {(() => {
+                    const updatedDateText = formatBlogUpdatedDateVi(
+                      activePost.publishDate,
+                      activePost.updatedAt
+                    );
+                    const displayDate = updatedDateText || activePost.publishDate;
+                    return (
+                      <span
+                        className="inline-flex items-center gap-1 text-xs font-medium text-stone-600"
+                        title={
+                          activePost.publishDate &&
+                          updatedDateText &&
+                          updatedDateText !== activePost.publishDate
+                            ? `Đăng ngày ${activePost.publishDate} • Cập nhật ${updatedDateText}`
+                            : undefined
+                        }
+                      >
+                        <Calendar className="w-3.5 h-3.5 text-stone-400" />
+                        <span>Cập nhật: {displayDate}</span>
+                      </span>
+                    );
+                  })()}
                   <span className="text-stone-300">•</span>
                   <span className="inline-flex items-center gap-1 text-xs text-stone-500">
                     <Clock className="w-3.5 h-3.5" />
@@ -2031,43 +2096,65 @@ ${newContent}
                 </p>
               </div>
 
-              {/* Author & Star Rating Info */}
+              {/* Author & Real Star Rating Info */}
               {(() => {
                 const ratingData = getPostRatingData(
                   activePost.slug,
                   activePost.ratingValue,
-                  activePost.reviewCount
+                  activePost.reviewCount,
+                  livePostRating
+                );
+                const filledStars = Math.round(Number(ratingData.ratingValue) || 0);
+                const displayAuthor = resolveDisplayBlogAuthor(
+                  activePost.author,
+                  activePost.category
                 );
                 return (
                   <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-stone-100">
                     <div className="flex items-center gap-3.5">
                       <img
-                        src={activePost.author?.avatar || 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=120&auto=format&fit=crop&q=80'}
-                        alt={activePost.author?.name || 'Bếp Trưởng Hôm Nay Ăn Gì'}
+                        src={displayAuthor.avatar}
+                        alt={displayAuthor.name}
+                        width={44}
+                        height={44}
+                        decoding="async"
                         className="w-11 h-11 rounded-full object-cover ring-2 ring-orange-500/20 shadow-2xs"
                       />
                       <div>
-                        <div className="font-extrabold text-stone-900 text-sm">
-                          {activePost.author?.name || 'Bếp Trưởng Hôm Nay Ăn Gì'}
+                        <div className="text-[11px] font-bold uppercase tracking-wider text-stone-400">
+                          Tác giả &amp; Biên tập
                         </div>
-                        <div className="text-xs text-stone-500">{activePost.author?.role || 'Chuyên gia ẩm thực'}</div>
+                        <div className="font-extrabold text-stone-900 text-sm">
+                          {displayAuthor.name}
+                        </div>
+                        <div className="text-xs text-stone-500">
+                          {displayAuthor.role}
+                        </div>
                       </div>
                     </div>
 
-                    {/* Google Star Rating snippet badge */}
-                    <div className="flex items-center gap-2 bg-amber-50/90 border border-amber-200/90 px-3.5 py-2 rounded-2xl shadow-2xs">
-                      <div className="flex items-center text-amber-500 gap-0.5">
-                        {[1, 2, 3, 4, 5].map((star) => (
-                          <Star key={star} className="w-4 h-4 fill-amber-400 text-amber-500" />
-                        ))}
+                    {ratingData.hasRatings && (
+                      <div className="flex items-center gap-2 bg-amber-50/90 border border-amber-200/90 px-3.5 py-2 rounded-2xl shadow-2xs">
+                        <div className="flex items-center text-amber-500 gap-0.5">
+                          {[1, 2, 3, 4, 5].map((star) => (
+                            <Star
+                              key={star}
+                              className={`w-4 h-4 ${
+                                star <= filledStars
+                                  ? 'fill-amber-400 text-amber-500'
+                                  : 'text-stone-300'
+                              }`}
+                            />
+                          ))}
+                        </div>
+                        <span className="text-xs font-black text-amber-950">
+                          {ratingData.ratingValue} / 5.0
+                        </span>
+                        <span className="text-[11px] text-amber-800/80 font-semibold">
+                          ({ratingData.reviewCount} lượt đánh giá)
+                        </span>
                       </div>
-                      <span className="text-xs font-black text-amber-950">
-                        {ratingData.ratingValue} / 5.0
-                      </span>
-                      <span className="text-[11px] text-amber-800/80 font-semibold">
-                        ({ratingData.reviewCount} đánh giá từ độc giả)
-                      </span>
-                    </div>
+                    )}
                   </div>
                 );
               })()}
@@ -2114,7 +2201,13 @@ ${newContent}
                 'review-cafe-quan-1-dep-chill': {
                   ariaLabel: 'Bản đồ các quán cà phê Quận 1',
                   heading: 'Bản đồ các quán cà phê Quận 1',
-                  subheading: 'Khám phá 25 địa điểm cà phê đẹp, chill tại Quận 1, TP.HCM',
+                  subheading: (() => {
+                    const countMatch = String(activePost.title || '').match(
+                      /(\d+)\s*(?:quán|địa\s*điểm|cà\s*phê|cafe)/i
+                    );
+                    const countLabel = countMatch ? countMatch[1] : '30';
+                    return `Khám phá ${countLabel} địa điểm cà phê đẹp, chill tại Quận 1, TP.HCM`;
+                  })(),
                   embedSrc:
                     'https://www.google.com/maps?q=qu%C3%A1n+c%C3%A0+ph%C3%AA+Qu%E1%BA%ADn+1,+TP.+H%E1%BB%93+Ch%C3%AD+Minh&output=embed',
                   iframeTitle: 'Bản đồ các quán cà phê Quận 1, TP.HCM',
@@ -2418,69 +2511,96 @@ ${newContent}
             </div>
           </div>
 
-            {/* Google Rich Snippet Rating & Reader Review Section */}
+            {/* Real Reader Star Rating Section (No Fake Comments) */}
             {(() => {
               const ratingData = getPostRatingData(
                 activePost.slug,
                 activePost.ratingValue,
-                activePost.reviewCount
+                activePost.reviewCount,
+                livePostRating
               );
+              const filledStars = Math.round(Number(ratingData.ratingValue) || 0);
               return (
-                <div className="mt-5 sm:mt-6 mb-4 sm:mb-6 bg-gradient-to-br from-amber-50/90 via-orange-50/30 to-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-8 border border-amber-200/90 shadow-sm">
-                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-amber-200/60">
+                <div className="mt-5 sm:mt-6 mb-4 sm:mb-6 bg-gradient-to-br from-amber-50/90 via-orange-50/30 to-white rounded-2xl sm:rounded-3xl p-4 sm:p-7 border border-amber-200/90 shadow-sm">
+                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-amber-200/60">
                     <div>
                       <div className="flex items-center gap-2 text-xs font-black uppercase text-amber-800 tracking-wider mb-1">
                         <Star className="w-4 h-4 text-amber-500 fill-amber-400" />
                         Đánh Giá Từ Độc Giả
                       </div>
                       <h3 className="text-xl sm:text-2xl font-black text-stone-900">
-                        Đánh Giá Bài Viết & Nhận Xét Từ Độc Giả
+                        Bài Viết Này Có Hữu Ích Với Bạn Không?
                       </h3>
                     </div>
 
-                    <div className="flex items-center gap-3.5 bg-white px-5 py-3 rounded-2xl border border-amber-200 shadow-2xs self-start md:self-auto">
-                      <div className="text-3xl sm:text-4xl font-black text-amber-600 leading-none">
-                        {ratingData.ratingValue}
+                    {ratingData.hasRatings ? (
+                      <div className="flex items-center gap-3.5 bg-white px-5 py-3 rounded-2xl border border-amber-200 shadow-2xs self-start md:self-auto">
+                        <div className="text-3xl sm:text-4xl font-black text-amber-600 leading-none">
+                          {ratingData.ratingValue}
+                        </div>
+                        <div>
+                          <div className="flex items-center text-amber-400 gap-0.5">
+                            {[1, 2, 3, 4, 5].map((star) => (
+                              <Star
+                                key={star}
+                                className={`w-4 h-4 sm:w-5 sm:h-5 ${
+                                  star <= filledStars
+                                    ? 'fill-amber-400 text-amber-500'
+                                    : 'text-stone-300'
+                                }`}
+                              />
+                            ))}
+                          </div>
+                          <div className="text-xs font-bold text-amber-950 mt-1">
+                            Xếp hạng {ratingData.ratingValue}/5.0 • {ratingData.reviewCount} lượt đánh giá
+                          </div>
+                        </div>
                       </div>
-                      <div>
-                        <div className="flex items-center text-amber-400 gap-0.5">
+                    ) : (
+                      <div className="flex items-center gap-3 bg-white px-4 py-2.5 rounded-2xl border border-stone-200/90 shadow-2xs self-start md:self-auto">
+                        <div className="flex items-center text-stone-300 gap-0.5">
                           {[1, 2, 3, 4, 5].map((star) => (
-                            <Star key={star} className="w-4 h-4 sm:w-5 sm:h-5 fill-amber-400 text-amber-500" />
+                            <Star key={star} className="w-4 h-4" />
                           ))}
                         </div>
-                        <div className="text-xs font-bold text-amber-950 mt-1">
-                          Xếp hạng {ratingData.ratingValue}/5.0 • {ratingData.reviewCount} lượt đánh giá
-                        </div>
+                        <span className="text-xs font-bold text-stone-600">
+                          Chưa có đánh giá
+                        </span>
                       </div>
-                    </div>
+                    )}
                   </div>
 
                   {/* Interactive Star Voting Widget */}
-                  <div className="pt-6">
+                  <div className="pt-5">
                     {hasSubmittedReview ? (
                       <div className="bg-emerald-50 border border-emerald-200 text-emerald-900 p-4 rounded-2xl flex items-center gap-3 text-xs sm:text-sm font-bold">
                         <div className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">
                           ✓
                         </div>
                         <div>
-                          Cảm ơn bạn đã gửi đánh giá {userRatingScore} sao! Nhận xét của bạn giúp cộng đồng Hôm Nay Ăn Gì có thêm góc nhìn thực tế.
+                          {ratingFeedback ||
+                            `Cảm ơn bạn đã chấm ${userRatingScore} sao! Đánh giá của bạn đã được ghi nhận vào điểm xếp hạng thực tế của bài viết.`}
                         </div>
                       </div>
                     ) : (
                       <form onSubmit={handleUserSubmitReview} className="space-y-4">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                           <span className="text-xs sm:text-sm font-extrabold text-stone-800">
-                            Chạm vào sao để bình chọn mức độ hài lòng của bạn:
+                            {ratingData.hasRatings
+                              ? 'Chạm vào sao để chấm điểm bài viết này:'
+                              : 'Hãy là người đầu tiên chấm sao cho bài viết này:'}
                           </span>
-                          <div className="flex items-center gap-1 bg-white px-3.5 py-1.5 rounded-xl border border-amber-200 shadow-2xs">
+                          <div className="flex items-center gap-1 bg-white px-3.5 py-1.5 rounded-xl border border-amber-200 shadow-2xs self-start sm:self-auto">
                             {[1, 2, 3, 4, 5].map((star) => (
                               <button
                                 key={star}
                                 type="button"
+                                disabled={isSubmittingRating}
                                 onClick={() => setUserRatingScore(star)}
                                 onMouseEnter={() => setHoverRatingScore(star)}
                                 onMouseLeave={() => setHoverRatingScore(0)}
-                                className="p-1 hover:scale-125 transition-transform cursor-pointer"
+                                aria-label={`Chấm ${star} sao`}
+                                className="p-1 hover:scale-125 transition-transform cursor-pointer disabled:opacity-60"
                               >
                                 <Star
                                   className={`w-6 h-6 transition-colors ${
@@ -2497,72 +2617,28 @@ ${newContent}
                           </div>
                         </div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                          <input
-                            type="text"
-                            placeholder="Họ tên hoặc biệt danh của bạn (VD: Minh Thu)"
-                            value={userReviewAuthor}
-                            onChange={(e) => setUserReviewAuthor(e.target.value)}
-                            className="px-4 py-2.5 bg-white rounded-xl border border-stone-200 text-xs sm:text-sm text-stone-900 focus:outline-none focus:border-amber-500 font-medium"
-                          />
-                          <input
-                            type="text"
-                            placeholder="Nhận xét ngắn về bài viết / món ăn..."
-                            value={userReviewComment}
-                            onChange={(e) => setUserReviewComment(e.target.value)}
-                            className="px-4 py-2.5 bg-white rounded-xl border border-stone-200 text-xs sm:text-sm text-stone-900 focus:outline-none focus:border-amber-500 font-medium"
-                          />
-                        </div>
+                        {ratingFeedback && (
+                          <div className="text-xs font-semibold text-red-600">
+                            {ratingFeedback}
+                          </div>
+                        )}
 
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
-                          <span className="text-[11px] text-stone-500 italic">
-                            * Đánh giá được ghi nhận từ độc giả trải nghiệm bài viết.
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+                          <span className="text-[11px] text-stone-500">
+                            Điểm đánh giá được tổng hợp hoàn toàn từ lượt bình chọn thực tế của độc giả.
                           </span>
                           <button
                             type="submit"
-                            className="px-5 py-2.5 bg-amber-600 hover:bg-amber-700 active:scale-95 text-white text-xs sm:text-sm font-bold rounded-xl shadow-xs transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                            disabled={isSubmittingRating}
+                            className="px-5 py-2.5 bg-amber-600 hover:bg-amber-700 active:scale-95 disabled:opacity-60 text-white text-xs sm:text-sm font-bold rounded-xl shadow-xs transition-all cursor-pointer flex items-center justify-center gap-1.5 shrink-0"
                           >
                             <Star className="w-4 h-4 fill-white text-white" />
-                            <span>Gửi Đánh Giá</span>
+                            <span>{isSubmittingRating ? 'Đang lưu...' : 'Gửi Đánh Giá'}</span>
                           </button>
                         </div>
                       </form>
                     )}
                   </div>
-
-                  {/* Sample Reader Reviews List */}
-                  {(() => {
-                    const sampleReviews = getPostReviewsData(activePost.title, activePost.slug);
-                    return (
-                      <div className="mt-6 pt-6 border-t border-amber-200/60">
-                        <div className="text-xs font-black uppercase text-amber-900 tracking-wider mb-3">
-                          Nhận xét nổi bật gần đây từ độc giả
-                        </div>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                          {sampleReviews.map((rev, rIdx) => (
-                            <div key={rIdx} className="bg-white/90 p-3.5 rounded-2xl border border-amber-100 shadow-2xs">
-                              <div className="flex items-center justify-between gap-2 mb-1.5">
-                                <span className="font-extrabold text-stone-900 text-xs sm:text-sm">
-                                  {rev.author}
-                                </span>
-                                <div className="flex items-center text-amber-400 gap-0.5">
-                                  {[1, 2, 3, 4, 5].map((st) => (
-                                    <Star key={st} className="w-3 h-3 fill-amber-400 text-amber-500" />
-                                  ))}
-                                </div>
-                              </div>
-                              <p className="text-xs text-stone-600 font-medium italic leading-relaxed">
-                                "{rev.comment}"
-                              </p>
-                              <div className="mt-2 text-[10px] text-stone-400">
-                                Đánh giá ngày {rev.date}
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    );
-                  })()}
                 </div>
               );
             })()}
@@ -3214,6 +3290,7 @@ ${newContent}
                       </div>
                       {(() => {
                         const cardRating = getPostRatingData(post.slug, post.ratingValue, post.reviewCount);
+                        if (!cardRating.hasRatings) return null;
                         return (
                           <div className="absolute top-3 right-3 flex items-center gap-1 bg-amber-500/95 backdrop-blur-xs text-white px-2 py-0.5 rounded-lg text-[11px] font-bold shadow-2xs">
                             <Star className="w-3 h-3 fill-white text-white" />
@@ -3229,7 +3306,12 @@ ${newContent}
                       <div className="flex items-center gap-2 text-xs text-stone-400 mb-2 font-medium">
                         <span className="flex items-center gap-1">
                           <Calendar className="w-3.5 h-3.5" />
-                          {post.publishDate}
+                          {(() => {
+                            const updatedStr = formatBlogUpdatedDateVi(post.publishDate, post.updatedAt);
+                            return updatedStr && updatedStr !== post.publishDate
+                              ? `Cập nhật ${updatedStr}`
+                              : post.publishDate;
+                          })()}
                         </span>
                         <span>•</span>
                         <span>{post.readTime}</span>
@@ -3258,16 +3340,25 @@ ${newContent}
 
                   {/* Card Footer */}
                   <div className="p-5 sm:p-6 pt-0 border-t border-stone-50 flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <img
-                        src={post.author?.avatar || 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=120&auto=format&fit=crop&q=80'}
-                        alt={post.author?.name || 'Bếp Trưởng Hôm Nay Ăn Gì'}
-                        className="w-7 h-7 rounded-full object-cover ring-1 ring-orange-100"
-                      />
-                      <span className="text-xs font-bold text-stone-800 truncate max-w-[120px]">
-                        {post.author?.name || 'Bếp Trưởng Hôm Nay Ăn Gì'}
-                      </span>
-                    </div>
+                    {(() => {
+                      const cardAuthor = resolveDisplayBlogAuthor(post.author, post.category);
+                      return (
+                        <div className="flex items-center gap-2">
+                          <img
+                            src={cardAuthor.avatar}
+                            alt={cardAuthor.name}
+                            width={28}
+                            height={28}
+                            loading="lazy"
+                            decoding="async"
+                            className="w-7 h-7 rounded-full object-cover ring-1 ring-orange-100"
+                          />
+                          <span className="text-xs font-bold text-stone-800 truncate max-w-[160px]">
+                            {cardAuthor.name}
+                          </span>
+                        </div>
+                      );
+                    })()}
 
                     <span className="inline-flex items-center gap-1 text-xs font-bold text-orange-600 group-hover:translate-x-0.5 transition-transform">
                       Đọc tiếp <ChevronRight className="w-3.5 h-3.5" />

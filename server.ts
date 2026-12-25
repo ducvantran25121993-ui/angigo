@@ -15,7 +15,12 @@ import { REGIONAL_CUISINES } from "./src/data/regionalCuisine";
 import { getBlogCategoryBySlug, getBlogCategoryByName, resolveEffectiveBlogCategory } from "./src/data/blogCategories";
 import { getDishImageByName } from "./src/utils/dishImageCatalog";
 import { buildFullArticleSsrHtml } from "./src/utils/ssrArticleHtml";
-import { formatBlogSeoTitle, parseBlogPublishedIso, resolveBlogModifiedIso } from "./src/utils/seoHelpers";
+import {
+  formatBlogSeoTitle,
+  parseBlogPublishedIso,
+  resolveBlogModifiedIso,
+  resolveDisplayBlogAuthor,
+} from "./src/utils/seoHelpers";
 import {
   buildAiAdvisorSsrHtml,
   buildAiAdvisorSchemaJsonLd,
@@ -1908,11 +1913,14 @@ function mapServerFirestorePostDoc(id: string, data: any): any {
     }),
     categoryExplicit: Boolean(data.categoryExplicit),
     tags: typeof data.tags === "string" ? data.tags.split(",").map((t: string) => t.trim()).filter(Boolean) : (data.tags || []),
-    author: {
-      name: data.authorName || "Bếp Trưởng Hôm Nay Ăn Gì",
-      role: data.authorRole || "Chuyên gia Ẩm thực & Dinh dưỡng",
-      avatar: data.authorAvatar || "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=120&auto=format&fit=crop&q=80",
-    },
+    author: resolveDisplayBlogAuthor(
+      {
+        name: data.authorName,
+        role: data.authorRole,
+        avatar: data.authorAvatar,
+      },
+      data.category
+    ),
     publishDate: data.publishDate || "",
     readTime: data.readTime || "5 phút đọc",
     featured: Boolean(data.featured),
@@ -2333,11 +2341,14 @@ app.get(["/api/posts/:slugOrId", "/api/admin/posts/:slugOrId"], async (req, res)
           }),
           categoryExplicit: Boolean(data.categoryExplicit),
           tags: typeof data.tags === "string" ? data.tags.split(",").map((t: string) => t.trim()).filter(Boolean) : (data.tags || []),
-          author: {
-            name: data.authorName || "Bếp Trưởng Hôm Nay Ăn Gì",
-            role: data.authorRole || "Chuyên gia Ẩm thực & Dinh dưỡng",
-            avatar: data.authorAvatar || "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=120&auto=format&fit=crop&q=80",
-          },
+          author: resolveDisplayBlogAuthor(
+            {
+              name: data.authorName,
+              role: data.authorRole,
+              avatar: data.authorAvatar,
+            },
+            data.category
+          ),
           publishDate: data.publishDate || "",
           readTime: data.readTime || "5 phút đọc",
           featured: Boolean(data.featured),
@@ -2412,11 +2423,14 @@ async function fetchSinglePostFromServerFirestore(slug: string): Promise<any | n
         }),
         categoryExplicit: Boolean(data.categoryExplicit),
         tags: typeof data.tags === "string" ? data.tags.split(",").map((t: string) => t.trim()).filter(Boolean) : (data.tags || []),
-        author: {
-          name: data.authorName || "Bếp Trưởng Hôm Nay Ăn Gì",
-          role: data.authorRole || "Chuyên gia Ẩm thực & Dinh dưỡng",
-          avatar: data.authorAvatar || "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=120&auto=format&fit=crop&q=80",
-        },
+        author: resolveDisplayBlogAuthor(
+          {
+            name: data.authorName,
+            role: data.authorRole,
+            avatar: data.authorAvatar,
+          },
+          data.category
+        ),
         publishDate: data.publishDate || "",
         readTime: data.readTime || "5 phút đọc",
         featured: Boolean(data.featured),
@@ -2751,7 +2765,6 @@ function injectSeoMeta(html: string, requestedPath: string, overrideCustomPost?:
     const modifiedTime = isRecipeRoute
       ? '2026-09-30T00:00:00+07:00'
       : resolveBlogModifiedIso(publishedTime, resolvedBlogForMeta?.updatedAt, (meta as any).lastmod);
-    const authorMeta = resolvedBlogForMeta?.author?.name || "Hôm Nay Ăn Gì";
     const sectionMeta = !isRecipeRoute
       ? resolveEffectiveBlogCategory({
           slug: slug,
@@ -2761,6 +2774,11 @@ function injectSeoMeta(html: string, requestedPath: string, overrideCustomPost?:
           categoryExplicit: resolvedBlogForMeta?.categoryExplicit,
         })
       : (resolvedBlogForMeta?.category || "Bí quyết ẩm thực");
+    const resolvedServerAuthor = resolveDisplayBlogAuthor(
+      resolvedBlogForMeta?.author,
+      sectionMeta
+    );
+    const authorMeta = resolvedServerAuthor.name;
     updatedHtml = updatedHtml.replace(
       /<meta\s+property="og:type"\s+content=".*?"\s*\/?>/i,
       `<meta property="og:type" content="article" />\n    <meta property="article:published_time" content="${escapeXml(publishedTime)}" />\n    <meta property="article:modified_time" content="${escapeXml(modifiedTime)}" />\n    <meta property="article:author" content="${escapeXml(authorMeta)}" />\n    <meta property="article:section" content="${escapeXml(sectionMeta)}" />`
@@ -2988,8 +3006,8 @@ function injectSeoMeta(html: string, requestedPath: string, overrideCustomPost?:
           "articleSection": sectionMeta,
           "author": {
             "@type": "Person",
-            "name": resolvedBlogForMeta?.author?.name || "Bếp Trưởng Hôm Nay Ăn Gì",
-            "jobTitle": resolvedBlogForMeta?.author?.role || "Chuyên gia ẩm thực"
+            "name": resolvedServerAuthor.name,
+            "jobTitle": resolvedServerAuthor.role
           },
           "publisher": {
             "@type": "Organization",
@@ -3237,8 +3255,8 @@ function injectSeoMeta(html: string, requestedPath: string, overrideCustomPost?:
             },
             {
               href: '/review-cafe-quan-1-dep-chill',
-              label: 'Review Cafe Quận 1 - 25 Quán Cà Phê Đẹp, Chill Và Đáng Ghé Nhất Sài Gòn',
-              desc: 'Danh sách 25 quán cafe trung tâm Quận 1 nổi bật về thiết kế, góc chụp ảnh và đồ uống ngon.',
+              label: 'Review Cafe Quận 1 - 30 Quán Cà Phê Đẹp, Chill Và Đáng Ghé Nhất Sài Gòn',
+              desc: 'Danh sách 30 quán cafe trung tâm Quận 1 nổi bật về thiết kế, góc chụp ảnh và đồ uống ngon.',
             },
             {
               href: '/top-quan-cafe-quan-3-dep-chill-va-dang-trai-nghiem',
@@ -3316,10 +3334,11 @@ function injectSeoMeta(html: string, requestedPath: string, overrideCustomPost?:
 
   const pageDesc = meta.description || '';
   const isRecipeOrArticle = isRecipeRoute || meta.isArticle;
+  const homeSrOnlyFooter = `<footer class="sr-only"><nav aria-label="Liên kết chân trang"><a href="/blog">Blog Ẩm Thực</a> <a href="/blog/quan-cafe">Quán Cafe</a> <a href="/blog/quan-an">Quán Ăn</a> <a href="/blog/quan-nhau">Quán Nhậu</a> <a href="/blog/goi-y-thuc-don">Gợi Ý Thực Đơn</a> <a href="/blog/bi-quyet-nau-an">Bí Quyết Nấu Ăn</a> <a href="/blog/meo-nha-bep">Mẹo Nhà Bếp</a> <a href="/goi-y-nhung-quan-cafe-gan-day-dep-dang-ghe-tai-hcm">Gợi Ý Những Quán Cafe Gần Đây - Đẹp Đáng Ghé Tại HCM</a> <a href="/review-cafe-quan-1-dep-chill">Review Cafe Quận 1 - 30 Quán Cà Phê Đẹp, Chill Và Đáng Ghé Nhất Sài Gòn</a> <a href="/top-quan-cafe-quan-3-dep-chill-va-dang-trai-nghiem">Top Quán Cafe Quận 3 Đẹp, Chill Và Đáng Trải Nghiệm</a> <a href="/review-17-quan-cafe-phu-nhuan-dep-chill-hien-nay">Review 26 Quán Cafe Phú Nhuận Đẹp Chill Hiện Nay</a> <a href="/gioi-thieu">Giới Thiệu</a> <a href="/lien-he">Liên Hệ</a> <a href="/chinh-sach-bao-mat">Chính Sách Bảo Mật</a> <a href="/dieu-khoan-su-dung">Điều Khoản Sử Dụng</a> <a href="/chinh-sach-bien-tap">Chính Sách Biên Tập</a> <a href="https://www.facebook.com/homnayanmongigio/" rel="noopener noreferrer">Facebook</a> <a href="https://www.tiktok.com/@gocnhacuaduc" rel="noopener noreferrer">TikTok</a> <a href="https://www.pinterest.com/homnayangigio/" rel="noopener noreferrer">Pinterest</a> <a href="https://www.instagram.com/homnayangigio/" rel="noopener noreferrer">Instagram</a> <a href="https://zalo.me/0385522474" rel="noopener noreferrer">Zalo</a></nav><p>Liên hệ: <a href="mailto:tranduc474@gmail.com">tranduc474@gmail.com</a></p></footer>`;
   const crawlerHeader = fullArticleHtmlWrapper
     ? fullArticleHtmlWrapper
     : cleanPath === '/'
-      ? `<header class="sr-only"><h1>${escapeXml(pageH1)}</h1><p>${escapeXml(pageDesc)}</p>${extraContent}</header>`
+      ? `<header class="sr-only"><h1>${escapeXml(pageH1)}</h1><p>${escapeXml(pageDesc)}</p>${extraContent}</header>${homeSrOnlyFooter}`
       : `<header id="prerender-content" style="max-width: 56rem; margin: 2rem auto; padding: 0 1rem; font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #1c1917;"><h1 style="font-size: 1.75rem; font-weight: 800; line-height: 1.3; margin-bottom: 0.75rem; color: #0c0a09;">${escapeXml(pageH1)}</h1><p style="color: #57534e; font-size: 0.95rem; line-height: 1.6; margin-bottom: 1.25rem;">${escapeXml(pageDesc)}</p>${extraContent}</header>`;
 
   if (updatedHtml.includes('<div id="root">')) {

@@ -83,6 +83,7 @@ import {
   sortCustomPosts,
   invalidateBlogPostsMemoryCache,
 } from '../data/blogPosts';
+import { resolveDisplayBlogAuthor } from '../utils/seoHelpers';
 import {
   savePostToFirestore,
   deletePostFromFirestore,
@@ -324,8 +325,12 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
   const [category, setCategory] = useState<BlogPost['category']>('Gợi Ý Thực Đơn');
   const [coverImage, setCoverImage] = useState('/images/an-gi-cho-do-ngan.jpg');
   const [tags, setTags] = useState('Món ngon, Bữa cơm gia đình, Đổi vị');
-  const [authorName, setAuthorName] = useState('Bếp Trưởng Hôm Nay Ăn Gì');
-  const [authorRole, setAuthorRole] = useState('Chuyên gia Ẩm thực & Dinh dưỡng');
+  const DEFAULT_AUTHOR_AVATAR_URL =
+    'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=160&auto=format&fit=crop&q=80';
+  const [authorName, setAuthorName] = useState('Đức Trần');
+  const [authorRole, setAuthorRole] = useState('Biên tập viên Ẩm thực • Hôm Nay Ăn Gì');
+  const [authorAvatar, setAuthorAvatar] = useState(DEFAULT_AUTHOR_AVATAR_URL);
+  const [isUploadingAuthorAvatar, setIsUploadingAuthorAvatar] = useState(false);
   const [publishDate, setPublishDate] = useState(() =>
     new Date().toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' })
   );
@@ -397,7 +402,7 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
 
   // Insert Image Modal / Image Picker
   const [isImagePickerOpen, setIsImagePickerOpen] = useState(false);
-  const [imagePickerMode, setImagePickerMode] = useState<'cover' | 'editor'>('editor');
+  const [imagePickerMode, setImagePickerMode] = useState<'cover' | 'editor' | 'authorAvatar'>('editor');
   const [imagePickerTab, setImagePickerTab] = useState<'preset' | 'upload' | 'url'>('preset');
   const [imagePickerCategory, setImagePickerCategory] = useState<string>('Tất Cả');
   const [imageSearchQuery, setImageSearchQuery] = useState<string>('');
@@ -419,6 +424,7 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
   });
   const fileUploadInputRef = useRef<HTMLInputElement>(null);
   const sidebarFileInputRef = useRef<HTMLInputElement>(null);
+  const authorAvatarFileInputRef = useRef<HTMLInputElement>(null);
   const [isDraggingUpload, setIsDraggingUpload] = useState(false);
 
   // Combine preset food images with user-uploaded images
@@ -1664,8 +1670,9 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
     setCategory('Gợi Ý Thực Đơn');
     setCoverImage('/images/an-gi-cho-do-ngan.jpg');
     setTags('Món ngon, Bữa cơm gia đình, Đổi vị');
-    setAuthorName('Bếp Trưởng Hôm Nay Ăn Gì');
-    setAuthorRole('Chuyên gia Ẩm thực & Dinh dưỡng');
+    setAuthorName('Đức Trần');
+    setAuthorRole('Biên tập viên Ẩm thực • Hôm Nay Ăn Gì');
+    setAuthorAvatar(DEFAULT_AUTHOR_AVATAR_URL);
     setPublishDate(new Date().toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' }));
     setReadTime('6 phút đọc');
     setFeatured(true);
@@ -1696,8 +1703,10 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
     setCategory(post.category);
     setCoverImage(post.coverImage);
     setTags(Array.isArray(post.tags) ? post.tags.join(', ') : post.tags);
-    setAuthorName(post.author?.name || 'Bếp Trưởng Hôm Nay Ăn Gì');
-    setAuthorRole(post.author?.role || 'Chuyên gia Ẩm thực & Dinh dưỡng');
+    const resolvedEditAuthor = resolveDisplayBlogAuthor(post.author, post.category);
+    setAuthorName(resolvedEditAuthor.name);
+    setAuthorRole(resolvedEditAuthor.role);
+    setAuthorAvatar(resolvedEditAuthor.avatar || DEFAULT_AUTHOR_AVATAR_URL);
     setPublishDate(post.publishDate || new Date().toLocaleDateString('vi-VN'));
     setReadTime(post.readTime || '5 phút đọc');
     setFeatured(!!post.featured);
@@ -2907,9 +2916,9 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
         .map((t) => t.trim())
         .filter(Boolean),
       author: {
-        name: authorName.trim() || 'Bếp Trưởng Hôm Nay Ăn Gì',
-        role: authorRole.trim() || 'Chuyên gia Ẩm thực & Dinh dưỡng',
-        avatar: 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=120&auto=format&fit=crop&q=80',
+        name: authorName.trim() || 'Đức Trần',
+        role: authorRole.trim() || 'Biên tập viên Ẩm thực • Hôm Nay Ăn Gì',
+        avatar: authorAvatar.trim() || DEFAULT_AUTHOR_AVATAR_URL,
       },
       publishDate:
         publishDate.trim() ||
@@ -3211,6 +3220,15 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
         if (autoSetCover) {
           setIsImagePickerOpen(false);
         }
+      } else if (imagePickerMode === 'authorAvatar') {
+        setAuthorAvatar(uploadedUrl);
+        setIsImagePickerOpen(false);
+        showToast(
+          uploadSucceeded
+            ? `Đã tải ảnh tác giả lên Cloud (${finalSizeKb} KB)! Hãy bấm Lưu Bài để hoàn tất.`
+            : `Đã tối ưu ảnh tác giả (${finalSizeKb} KB). Hãy bấm Lưu Bài để cập nhật!`,
+          'success'
+        );
       } else {
         showToast(
           uploadSucceeded
@@ -3224,6 +3242,157 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
       setUploadError('Lỗi xử lý hình ảnh. Vui lòng thử lại.');
     } finally {
       setIsUploadingImage(false);
+    }
+  };
+
+  // Dedicated square-cropped upload handler for Author Avatar (fast, tiny ~12-20KB, Core Web Vitals friendly)
+  const handleUploadAuthorAvatarFile = async (file: File) => {
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      showToast('Vui lòng chọn tệp hình ảnh hợp lệ (PNG, JPG, WebP)', 'error');
+      return;
+    }
+    if (file.size > 25 * 1024 * 1024) {
+      showToast('Dung lượng ảnh vượt quá 25MB. Vui lòng chọn ảnh nhỏ hơn.', 'error');
+      return;
+    }
+
+    setIsUploadingAuthorAvatar(true);
+    try {
+      const objectUrl = URL.createObjectURL(file);
+      const compressed = await new Promise<{
+        dataUrl: string;
+        base64: string;
+        mimeType: 'image/jpeg';
+        width: number;
+        height: number;
+        byteSize: number;
+      }>((resolve, reject) => {
+        const img = new Image();
+        const cleanup = () => {
+          try {
+            URL.revokeObjectURL(objectUrl);
+          } catch {}
+        };
+        img.onerror = () => {
+          cleanup();
+          reject(new Error('Không thể giải mã hình ảnh.'));
+        };
+        img.onload = () => {
+          try {
+            const natW = img.naturalWidth || img.width || 240;
+            const natH = img.naturalHeight || img.height || 240;
+            const side = Math.min(natW, natH);
+            const sx = Math.max(0, Math.round((natW - side) / 2));
+            const sy = Math.max(0, Math.round((natH - side) / 2));
+            const targetSize = 240;
+
+            const canvas = document.createElement('canvas');
+            canvas.width = targetSize;
+            canvas.height = targetSize;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) throw new Error('Không hỗ trợ Canvas 2D.');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, targetSize, targetSize);
+            ctx.drawImage(img, sx, sy, side, side, 0, 0, targetSize, targetSize);
+
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.86);
+            const commaIdx = dataUrl.indexOf(',');
+            const base64 = commaIdx >= 0 ? dataUrl.slice(commaIdx + 1) : '';
+            const padding = base64.endsWith('==') ? 2 : base64.endsWith('=') ? 1 : 0;
+            const byteSize = Math.max(0, Math.floor((base64.length * 3) / 4) - padding);
+            cleanup();
+            resolve({
+              dataUrl,
+              base64,
+              mimeType: 'image/jpeg',
+              width: targetSize,
+              height: targetSize,
+              byteSize,
+            });
+          } catch (err) {
+            cleanup();
+            reject(err);
+          }
+        };
+        img.src = objectUrl;
+      });
+
+      const rawBaseName = file.name
+        .replace(/\.[^/.]+$/, '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[đĐ]/g, 'd')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/-+/g, '-')
+        .replace(/^-|-$/g, '')
+        .slice(0, 45);
+      const imageId = `author-${rawBaseName || 'avatar'}-${Date.now()}`;
+      const sizeKbStr = (compressed.byteSize / 1024).toFixed(1);
+
+      let uploadedUrl = '';
+      if (auth.currentUser && isAllowedAdminEmail(auth.currentUser.email)) {
+        try {
+          uploadedUrl = await saveBlogImageToFirestore({
+            id: imageId,
+            mimeType: compressed.mimeType,
+            dataBase64: compressed.base64,
+            width: compressed.width,
+            height: compressed.height,
+            byteSize: compressed.byteSize,
+          });
+        } catch (fsErr) {
+          console.warn('Cloud author avatar upload fallback:', fsErr);
+        }
+      }
+
+      if (!uploadedUrl) {
+        try {
+          const res = await fetch('/api/admin/upload-image', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              data: compressed.dataUrl,
+              filename: `author-${rawBaseName || 'avatar'}`,
+            }),
+          });
+          const data = await res.json().catch(() => null);
+          if (data?.success && data.url) {
+            uploadedUrl = data.url;
+          }
+        } catch {}
+      }
+
+      if (!uploadedUrl) {
+        uploadedUrl = compressed.dataUrl.length <= 9500 ? compressed.dataUrl : DEFAULT_AUTHOR_AVATAR_URL;
+      }
+
+      setAuthorAvatar(uploadedUrl);
+      if (!uploadedUrl.startsWith('data:')) {
+        const newImg: PresetFoodImage = {
+          name: `Tác giả: ${authorName.trim() || file.name.replace(/\.[^/.]+$/, '')}`,
+          url: uploadedUrl,
+          category: 'Ảnh Của Bạn',
+        };
+        setUserUploadedImages((prev) => {
+          const updated = [newImg, ...prev.filter((x) => x.url !== uploadedUrl)];
+          try {
+            localStorage.setItem('angigio_user_uploaded_images', JSON.stringify(updated));
+          } catch {}
+          return updated;
+        });
+      }
+
+      showToast(
+        `Đã tải ảnh tác giả (${sizeKbStr} KB)! Hãy bấm "Lưu Bài" để cập nhật bài viết.`,
+        'success'
+      );
+    } catch (err) {
+      console.error('Author avatar upload error:', err);
+      showToast('Không thể tải ảnh tác giả lúc này. Vui lòng thử ảnh khác.', 'error');
+    } finally {
+      setIsUploadingAuthorAvatar(false);
     }
   };
 
@@ -3371,9 +3540,9 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
         .map((t) => t.trim())
         .filter(Boolean),
       author: {
-        name: authorName.trim() || 'Bếp Trưởng Hôm Nay Ăn Gì',
-        role: authorRole.trim() || 'Chuyên gia Ẩm thực & Dinh dưỡng',
-        avatar: 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=120&auto=format&fit=crop&q=80',
+        name: authorName.trim() || 'Đức Trần',
+        role: authorRole.trim() || 'Biên tập viên Ẩm thực • Hôm Nay Ăn Gì',
+        avatar: authorAvatar.trim() || DEFAULT_AUTHOR_AVATAR_URL,
       },
       publishDate: publishDate.trim() || new Date().toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' }),
       readTime: readTime.trim() || '6 phút đọc',
@@ -3570,7 +3739,7 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [viewMode, saving, title, slug, excerpt, coverImage, category, tags, authorName, authorRole, publishDate, readTime, featured, seoTitle, seoDescription, focusKeyword, noIndex, posts]);
+  }, [viewMode, saving, title, slug, excerpt, coverImage, category, tags, authorName, authorRole, authorAvatar, publishDate, readTime, featured, seoTitle, seoDescription, focusKeyword, noIndex, posts]);
 
   // Open Delete Confirmation Modal
   const handleDeletePost = (post: BlogPost) => {
@@ -3736,9 +3905,9 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
         .map((t) => t.trim())
         .filter(Boolean),
       author: {
-        name: authorName.trim() || 'Bếp Trưởng Hôm Nay Ăn Gì',
-        role: authorRole.trim() || 'Chuyên gia Ẩm thực & Dinh dưỡng',
-        avatar: 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=120&auto=format&fit=crop&q=80',
+        name: authorName.trim() || 'Đức Trần',
+        role: authorRole.trim() || 'Biên tập viên Ẩm thực • Hôm Nay Ăn Gì',
+        avatar: authorAvatar.trim() || DEFAULT_AUTHOR_AVATAR_URL,
       },
       publishDate: publishDate.trim() || new Date().toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' }),
       readTime: readTime.trim() || '6 phút đọc',
@@ -3776,7 +3945,7 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
     }
 
     return draftPayload;
-  }, [slug, title, excerpt, coverImage, category, tags, authorName, authorRole, publishDate, readTime, featured, seoTitle, seoDescription, focusKeyword, noIndex, editingPostId]);
+  }, [slug, title, excerpt, coverImage, category, tags, authorName, authorRole, authorAvatar, publishDate, readTime, featured, seoTitle, seoDescription, focusKeyword, noIndex, editingPostId]);
 
   // Open Preview Modal directly from Editor
   const handleOpenPreview = useCallback(() => {
@@ -4053,7 +4222,7 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
                           coverImage,
                           category,
                           tags: [],
-                          author: { name: authorName, role: authorRole, avatar: '' },
+                          author: { name: authorName, role: authorRole, avatar: authorAvatar },
                           publishDate,
                           readTime,
                         });
@@ -5764,7 +5933,78 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
                   <span>Tác Giả & Xuất Bản</span>
                 </h3>
 
-                <div className="space-y-2">
+                <div className="space-y-3">
+                  {/* Ảnh đại diện tác giả */}
+                  <div className="p-3 bg-stone-50/90 border border-stone-200/80 rounded-xl space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <label className="text-[11px] font-bold text-stone-700">
+                        Ảnh đại diện tác giả:
+                      </label>
+                      {authorAvatar !== DEFAULT_AUTHOR_AVATAR_URL && (
+                        <button
+                          type="button"
+                          onClick={() => setAuthorAvatar(DEFAULT_AUTHOR_AVATAR_URL)}
+                          className="text-[10px] font-semibold text-stone-500 hover:text-orange-600 cursor-pointer"
+                        >
+                          Đặt lại mặc định
+                        </button>
+                      )}
+                    </div>
+
+                    <input
+                      type="file"
+                      ref={authorAvatarFileInputRef}
+                      onChange={(e) => {
+                        const f = e.target.files?.[0];
+                        if (f) handleUploadAuthorAvatarFile(f);
+                        e.target.value = '';
+                      }}
+                      accept="image/*"
+                      className="hidden"
+                    />
+
+                    <div className="flex items-center gap-3">
+                      <img
+                        src={authorAvatar || DEFAULT_AUTHOR_AVATAR_URL}
+                        alt={authorName || 'Ảnh đại diện tác giả'}
+                        className="w-12 h-12 rounded-full object-cover ring-2 ring-orange-500/20 bg-white shrink-0 shadow-2xs"
+                      />
+                      <div className="flex flex-wrap gap-1.5 flex-1">
+                        <button
+                          type="button"
+                          disabled={isUploadingAuthorAvatar}
+                          onClick={() => authorAvatarFileInputRef.current?.click()}
+                          className="px-2.5 py-1.5 bg-orange-600 hover:bg-orange-500 disabled:opacity-60 text-white rounded-lg text-[11px] font-bold flex items-center gap-1 shadow-2xs transition-colors cursor-pointer"
+                        >
+                          <Upload className="w-3 h-3" />
+                          <span>{isUploadingAuthorAvatar ? 'Đang tải...' : 'Tải ảnh lên'}</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setImagePickerMode('authorAvatar');
+                            setImagePickerTab(userUploadedImages.length > 0 ? 'preset' : 'upload');
+                            setImagePickerCategory(userUploadedImages.length > 0 ? 'Ảnh Của Bạn' : 'Tất Cả');
+                            setImageSearchQuery('');
+                            setIsImagePickerOpen(true);
+                          }}
+                          className="px-2.5 py-1.5 bg-white hover:bg-stone-100 text-stone-700 border border-stone-200 rounded-lg text-[11px] font-bold flex items-center gap-1 transition-colors cursor-pointer"
+                        >
+                          <ImageIcon className="w-3 h-3" />
+                          <span>Thư viện</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <input
+                      type="text"
+                      value={authorAvatar}
+                      onChange={(e) => setAuthorAvatar(e.target.value)}
+                      placeholder="https://... hoặc /api/blog-sync?img=..."
+                      className="w-full text-[11px] p-1.5 bg-white border border-stone-200 rounded-lg font-mono text-stone-600 focus:outline-none focus:ring-1 focus:ring-orange-500"
+                    />
+                  </div>
+
                   <div>
                     <label className="block text-[11px] text-stone-500 font-medium">Tên tác giả:</label>
                     <input
@@ -5772,6 +6012,16 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
                       value={authorName}
                       onChange={(e) => setAuthorName(e.target.value)}
                       className="w-full text-xs p-2 bg-stone-50 border border-stone-200 rounded-lg font-semibold focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] text-stone-500 font-medium">Vai trò / Chức danh:</label>
+                    <input
+                      type="text"
+                      value={authorRole}
+                      onChange={(e) => setAuthorRole(e.target.value)}
+                      className="w-full text-xs p-2 bg-stone-50 border border-stone-200 rounded-lg focus:outline-none"
                     />
                   </div>
 
@@ -6000,12 +6250,16 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
                   <h3 className="font-extrabold text-stone-900 text-sm sm:text-base">
                     {imagePickerMode === 'cover'
                       ? 'Chọn & Đổi Ảnh Đại Diện Cho Bài Viết'
-                      : 'Chèn Hình Ảnh Minh Họa Vào Bài Viết'}
+                      : imagePickerMode === 'authorAvatar'
+                        ? 'Chọn Ảnh Đại Diện Tác Giả'
+                        : 'Chèn Hình Ảnh Minh Họa Vào Bài Viết'}
                   </h3>
                   <p className="text-[11px] sm:text-xs text-stone-500">
                     {imagePickerMode === 'cover'
                       ? 'Chọn từ thư viện 260+ món ăn ngon hoặc tải ảnh mới lên chuẩn SEO 50-60KB'
-                      : 'Hình ảnh chuẩn kích thước, tự động nén tối ưu SEO 50-60KB'}
+                      : imagePickerMode === 'authorAvatar'
+                        ? 'Chọn ảnh từ thư viện đã tải hoặc tải ảnh chân dung / logo tác giả mới'
+                        : 'Hình ảnh chuẩn kích thước, tự động nén tối ưu SEO 50-60KB'}
                   </p>
                 </div>
               </div>
@@ -6139,7 +6393,9 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
                   ) : (
                     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
                       {filteredPickerImages.map((img) => {
-                        const isCurrentCover = imagePickerMode === 'cover' && coverImage === img.url;
+                        const isCurrentCover =
+                          (imagePickerMode === 'cover' && coverImage === img.url) ||
+                          (imagePickerMode === 'authorAvatar' && authorAvatar === img.url);
                         const isUserUploaded = img.category === 'Ảnh Của Bạn' || userUploadedImages.some((u) => u.url === img.url);
                         return (
                           <div
@@ -6150,6 +6406,13 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
                                 applyAndSaveCoverImage(
                                   img.url,
                                   `Đã đổi và lưu ảnh đại diện: "${img.name}"!`
+                                );
+                              } else if (imagePickerMode === 'authorAvatar') {
+                                setAuthorAvatar(img.url);
+                                closeImagePicker();
+                                showToast(
+                                  `Đã chọn ảnh tác giả "${img.name}"! Hãy bấm Lưu Bài để cập nhật.`,
+                                  'success'
                                 );
                               } else {
                                 handleInsertImage(img.url, img.name);
@@ -6171,7 +6434,9 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
                               {isCurrentCover && (
                                 <span className="absolute top-1 right-1 bg-orange-600 text-white p-1 rounded-md shadow-xs flex items-center gap-1 text-[10px] font-bold z-10">
                                   <Check className="w-3 h-3" />
-                                  <span className="hidden sm:inline">Ảnh bìa</span>
+                                  <span className="hidden sm:inline">
+                                    {imagePickerMode === 'authorAvatar' ? 'Đang chọn' : 'Ảnh bìa'}
+                                  </span>
                                 </span>
                               )}
                               {isUserUploaded && (
@@ -6189,7 +6454,11 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
                               )}
                               <div className="absolute inset-0 bg-stone-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                                 <span className="bg-white text-stone-900 font-bold text-[11px] px-2.5 py-1 rounded-lg shadow-md">
-                                  {imagePickerMode === 'cover' ? 'Chọn làm ảnh bìa' : 'Chèn vào bài'}
+                                  {imagePickerMode === 'cover'
+                                    ? 'Chọn làm ảnh bìa'
+                                    : imagePickerMode === 'authorAvatar'
+                                      ? 'Chọn làm ảnh tác giả'
+                                      : 'Chèn vào bài'}
                                 </span>
                               </div>
                             </div>
@@ -6342,6 +6611,10 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
                                     uploadedResult.url,
                                     'Đã đặt và lưu làm ảnh đại diện bài viết!'
                                   );
+                                } else if (imagePickerMode === 'authorAvatar') {
+                                  setAuthorAvatar(uploadedResult.url);
+                                  closeImagePicker();
+                                  showToast('Đã chọn ảnh đại diện tác giả! Hãy bấm Lưu Bài để cập nhật.', 'success');
                                 } else {
                                   handleInsertImage(uploadedResult.url, imageCaption);
                                 }
@@ -6350,7 +6623,9 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
                             >
                               {imagePickerMode === 'cover'
                                 ? '✓ Đặt Làm Ảnh Đại Diện Ngay'
-                                : '＋ Chèn Ảnh Này Vào Bài Viết'}
+                                : imagePickerMode === 'authorAvatar'
+                                  ? '✓ Chọn Làm Ảnh Tác Giả'
+                                  : '＋ Chèn Ảnh Này Vào Bài Viết'}
                             </button>
                             <button
                               type="button"
@@ -6384,6 +6659,10 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
                                 img.url,
                                 `Đã đổi và lưu ảnh đại diện: "${img.name}"!`
                               );
+                            } else if (imagePickerMode === 'authorAvatar') {
+                              setAuthorAvatar(img.url);
+                              closeImagePicker();
+                              showToast(`Đã chọn ảnh tác giả "${img.name}"! Hãy bấm Lưu Bài để cập nhật.`, 'success');
                             } else {
                               handleInsertImage(img.url, img.name);
                             }
@@ -6409,7 +6688,11 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
                             </button>
                             <div className="absolute inset-0 bg-stone-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                               <span className="bg-white text-stone-900 font-bold text-[10px] px-2 py-0.5 rounded shadow-sm">
-                                {imagePickerMode === 'cover' ? 'Chọn làm bìa' : 'Chèn vào bài'}
+                                {imagePickerMode === 'cover'
+                                  ? 'Chọn làm bìa'
+                                  : imagePickerMode === 'authorAvatar'
+                                    ? 'Ảnh tác giả'
+                                    : 'Chèn vào bài'}
                               </span>
                             </div>
                           </div>
@@ -6506,13 +6789,21 @@ export const AdminBlogPage: React.FC<AdminBlogPageProps> = ({ onNavigate }) => {
                         customImageUrl.trim(),
                         'Đã đặt và lưu ảnh đại diện từ liên kết tùy chỉnh!'
                       );
+                    } else if (imagePickerMode === 'authorAvatar') {
+                      setAuthorAvatar(customImageUrl.trim());
+                      closeImagePicker();
+                      showToast('Đã đặt ảnh tác giả từ liên kết! Hãy bấm Lưu Bài để cập nhật.', 'success');
                     } else {
                       handleInsertImage(customImageUrl, imageCaption);
                     }
                   }}
                   className="text-xs px-4 py-2 rounded-xl font-bold bg-orange-600 hover:bg-orange-500 text-white cursor-pointer shadow-xs transition-colors"
                 >
-                  {imagePickerMode === 'cover' ? 'Đặt Làm Ảnh Đại Diện' : 'Chèn Ảnh Này'}
+                  {imagePickerMode === 'cover'
+                    ? 'Đặt Làm Ảnh Đại Diện'
+                    : imagePickerMode === 'authorAvatar'
+                      ? 'Đặt Ảnh Tác Giả'
+                      : 'Chèn Ảnh Này'}
                 </button>
               )}
             </div>

@@ -66,3 +66,83 @@ export function resolveBlogModifiedIso(
   if (!Number.isNaN(pubTime) && modTime < pubTime) return publishedIso;
   return rawMod;
 }
+
+const DEFAULT_BLOG_AUTHOR_NAME = 'Đức Trần';
+const DEFAULT_BLOG_AUTHOR_AVATAR =
+  'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=160&auto=format&fit=crop&q=80';
+
+const GENERIC_AUTHOR_NAMES = new Set([
+  '',
+  'review',
+  'admin',
+  'bếp trưởng hôm nay ăn gì',
+  'hôm nay ăn gì',
+  'biên tập viên',
+]);
+
+const GENERIC_AUTHOR_ROLES = new Set([
+  '',
+  'chuyên gia ẩm thực',
+  'chuyên gia ẩm thực & dinh dưỡng',
+  'bếp trưởng & chuyên gia ẩm thực',
+]);
+
+export function resolveDisplayBlogAuthor(
+  author?: { name?: string; role?: string; avatar?: string } | null,
+  category?: string
+): { name: string; role: string; avatar: string } {
+  const rawName = String(author?.name || '').trim();
+  const normalizedNameKey = rawName.toLowerCase();
+  const name = GENERIC_AUTHOR_NAMES.has(normalizedNameKey)
+    ? DEFAULT_BLOG_AUTHOR_NAME
+    : rawName;
+
+  const rawRole = String(author?.role || '').trim();
+  const normalizedRoleKey = rawRole.toLowerCase();
+  const catLower = String(category || '').toLowerCase().trim();
+  const isVenueCategory =
+    catLower.includes('cafe') ||
+    catLower.includes('quán ăn') ||
+    catLower.includes('quán nhậu');
+
+  const role = !GENERIC_AUTHOR_ROLES.has(normalizedRoleKey)
+    ? rawRole
+    : isVenueCategory
+      ? 'Biên tập viên Ẩm thực & Điểm đến'
+      : 'Biên tập viên Ẩm thực • Hôm Nay Ăn Gì';
+
+  const avatar = String(author?.avatar || '').trim() || DEFAULT_BLOG_AUTHOR_AVATAR;
+
+  return { name, role, avatar };
+}
+
+export function formatBlogUpdatedDateVi(publishDate?: string, updatedAt?: string): string {
+  const rawPublish = String(publishDate || '').trim();
+  const rawUpdated = String(updatedAt || '').trim();
+  const isSyntheticBaseline = rawUpdated.startsWith('2020-01-01');
+  if (!rawUpdated || isSyntheticBaseline) {
+    return rawPublish;
+  }
+
+  const publishedIso = parseBlogPublishedIso(rawPublish, rawUpdated);
+  const modifiedIso = resolveBlogModifiedIso(publishedIso, rawUpdated);
+  const modMs = Date.parse(modifiedIso);
+  if (Number.isNaN(modMs)) {
+    return rawPublish;
+  }
+
+  try {
+    return new Intl.DateTimeFormat('vi-VN', {
+      timeZone: 'Asia/Ho_Chi_Minh',
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+    }).format(new Date(modMs));
+  } catch {
+    const d = new Date(modMs);
+    const dd = String(d.getDate()).padStart(2, '0');
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    return `${dd}/${mm}/${d.getFullYear()}`;
+  }
+}
+

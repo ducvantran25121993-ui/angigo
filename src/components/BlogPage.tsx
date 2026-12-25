@@ -2338,6 +2338,31 @@ ${newContent}
                   '<h3 class="text-xl sm:text-2xl font-bold text-stone-900 mt-8 mb-3 text-stone-800">$1</h3>'
                 );
 
+              raw = raw.replace(
+                /<table\b[^>]*>[\s\S]*?<\/table>/gi,
+                (tableTag, offset, fullStr) => {
+                  const before = fullStr.slice(Math.max(0, offset - 60), offset);
+                  const cleanedTable = tableTag
+                    .replace(/<colgroup\b[^>]*>[\s\S]*?<\/colgroup>/gi, '')
+                    .replace(/<(table|tr|th|td)\b([^>]*?)>/gi, (_m: string, tag: string, attrs: string) => {
+                      const cleanedAttrs = attrs
+                        .replace(/\swidth\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+                        .replace(/\sstyle\s*=\s*(?:"([^"]*)"|'([^']*)')/gi, (_sm: string, s1: string, s2: string) => {
+                          const styleVal = (s1 ?? s2 ?? '')
+                            .replace(/(?:^|;)\s*(?:min-|max-)?width\s*:[^;]+;?/gi, '')
+                            .replace(/(?:^|;)\s*(?:word-break|overflow-wrap)\s*:[^;]+;?/gi, '')
+                            .trim();
+                          return styleVal ? ` style="${styleVal}"` : '';
+                        });
+                      return `<${tag}${cleanedAttrs}>`;
+                    });
+                  if (/class="[^"]*blog-table-wrap[^"]*"[^>]*>\s*$/i.test(before)) {
+                    return cleanedTable;
+                  }
+                  return `<div class="blog-table-wrap not-prose">${cleanedTable}</div>`;
+                }
+              );
+
               const inlineMatch = mapConfig?.inlineBeforeRegex
                 ? raw.match(mapConfig.inlineBeforeRegex)
                 : null;

@@ -276,10 +276,13 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate, onSelectDish }) 
     return counts;
   }, [allPosts]);
 
-  // Display all categories in the Blog filter bar; 0-post links use rel="nofollow" + noindex target to stay SEO-safe
+  // Show 'Tất Cả' + populated categories (plus current selectedCategory if viewing an empty hub directly)
   const visibleCategories = useMemo(() => {
-    return Array.from(new Set(BLOG_CATEGORIES));
-  }, []);
+    const populated = Array.from(new Set(BLOG_CATEGORIES))
+      .filter((cat) => cat !== 'Tất Cả' && ((categoryCounts[cat] || 0) > 0 || cat === selectedCategory))
+      .sort((a, b) => (categoryCounts[b] || 0) - (categoryCounts[a] || 0));
+    return ['Tất Cả', ...populated];
+  }, [categoryCounts, selectedCategory]);
 
   const categoryHubCards = useMemo(() => {
     return BLOG_CATEGORY_CONFIGS.map((cfg) => {
@@ -2788,82 +2791,101 @@ ${newContent}
             </div>
           </div>
 
-          {/* Search & Category Switcher Bar (shown inside category hubs or when searching) */}
+          {/* Visual Category Strip with Circular Thumbnails & Integrated Search */}
           {!isUnfilteredView && (
-            <div className="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/80 shadow-xs mb-8 space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="flex items-center gap-2">
-                  <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-orange-50 text-orange-600">
-                    <BookOpen className="w-4 h-4" />
-                  </span>
-                  <div>
-                    <h2 className="text-sm sm:text-base font-black text-stone-900 leading-tight">
-                      Chuyên Mục Blog Ẩm Thực
-                    </h2>
-                    <p className="text-[11px] text-stone-500">
-                      Chuyển nhanh sang chuyên mục khác hoặc tìm kiếm bài viết
-                    </p>
-                  </div>
-                </div>
-
-                <div className="relative w-full sm:w-72 md:w-80">
-                  <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => handleSearchChange(e.target.value)}
-                    placeholder="Tìm bài viết, quán cafe, món ngon..."
-                    className="w-full pl-9 pr-8 py-2 text-xs sm:text-sm bg-stone-50 border border-stone-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all"
-                  />
-                  {searchQuery && (
-                    <button
-                      type="button"
-                      onClick={() => handleSearchChange('')}
-                      aria-label="Xóa tìm kiếm"
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 text-xs font-bold cursor-pointer"
-                    >
-                      ✕
-                    </button>
-                  )}
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-stone-100">
-                {visibleCategories.map((cat, idx) => {
-                  const catHref = cat === 'Tất Cả' ? '/blog' : getBlogCategoryPath(cat);
-                  const count = categoryCounts[cat] || 0;
-                  const isActive = selectedCategory === cat;
-                  const isEmptyCategory = cat !== 'Tất Cả' && count === 0;
-                  return (
-                    <a
-                      key={`blog-cat-${cat}-${idx}`}
-                      href={catHref}
-                      rel={isEmptyCategory ? 'nofollow' : undefined}
-                      onClick={(e) => {
-                        if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && (e.button === 0 || e.button === undefined)) {
-                          e.preventDefault();
-                          handleCategoryChange(cat);
-                        }
-                      }}
-                      className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-[13px] font-bold transition-all cursor-pointer whitespace-nowrap border ${
-                        isActive
-                          ? 'bg-orange-600 border-orange-600 text-white shadow-xs'
-                          : 'bg-stone-50 border-stone-200/80 text-stone-700 hover:bg-orange-50 hover:border-orange-200 hover:text-orange-700'
-                      }`}
-                    >
-                      <span>{cat}</span>
-                      <span
-                        className={`text-[11px] px-1.5 py-0.5 rounded-full font-semibold leading-none ${
+            <div className="mb-7">
+              <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+                <nav
+                  aria-label="Chuyên mục Blog Ẩm Thực"
+                  className="flex items-center gap-2.5 overflow-x-auto no-scrollbar py-0.5"
+                >
+                  {visibleCategories.map((cat, idx) => {
+                    const catHref = cat === 'Tất Cả' ? '/blog' : getBlogCategoryPath(cat);
+                    const count = categoryCounts[cat] || 0;
+                    const isActive = selectedCategory === cat;
+                    const isEmptyCategory = cat !== 'Tất Cả' && count === 0;
+                    const hubMatch = cat === 'Tất Cả' ? null : categoryHubCards.find((h) => h.cfg.name === cat);
+                    const thumbSrc = hubMatch?.coverImage || '';
+                    return (
+                      <a
+                        key={`blog-cat-${cat}-${idx}`}
+                        href={catHref}
+                        rel={isEmptyCategory ? 'nofollow' : undefined}
+                        onClick={(e) => {
+                          if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && (e.button === 0 || e.button === undefined)) {
+                            e.preventDefault();
+                            handleCategoryChange(cat);
+                          }
+                        }}
+                        className={`group inline-flex items-center gap-2.5 p-1.5 pr-3.5 rounded-2xl border shrink-0 transition-all cursor-pointer ${
                           isActive
-                            ? 'bg-orange-700/70 text-white'
-                            : 'bg-stone-200/80 text-stone-600'
+                            ? 'bg-orange-50/95 border-orange-400 text-orange-900 shadow-xs ring-1 ring-orange-400/25'
+                            : 'bg-white border-stone-200/90 text-stone-700 hover:border-orange-300 hover:bg-orange-50/40 shadow-2xs'
                         }`}
                       >
-                        {count}
-                      </span>
-                    </a>
-                  );
-                })}
+                        {thumbSrc ? (
+                          <img
+                            src={thumbSrc}
+                            alt={cat}
+                            loading="lazy"
+                            className={`w-9 h-9 rounded-full object-cover shrink-0 ring-2 transition-transform duration-300 group-hover:scale-105 ${
+                              isActive ? 'ring-orange-300' : 'ring-stone-100'
+                            }`}
+                          />
+                        ) : (
+                          <span
+                            className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ring-2 ${
+                              isActive
+                                ? 'bg-orange-600 text-white ring-orange-200'
+                                : 'bg-gradient-to-br from-orange-100 to-amber-100 text-orange-600 ring-stone-100'
+                            }`}
+                          >
+                            <BookOpen className="w-4 h-4" />
+                          </span>
+                        )}
+                        <div className="leading-tight whitespace-nowrap">
+                          <span
+                            className={`block text-xs sm:text-[13px] ${
+                              isActive ? 'font-extrabold text-orange-800' : 'font-bold text-stone-800 group-hover:text-orange-700'
+                            }`}
+                          >
+                            {cat}
+                          </span>
+                          <span
+                            className={`block text-[11px] font-medium mt-0.5 tabular-nums ${
+                              isActive ? 'text-orange-600/90' : 'text-stone-400'
+                            }`}
+                          >
+                            {count} bài viết
+                          </span>
+                        </div>
+                      </a>
+                    );
+                  })}
+                </nav>
+
+                <div className="w-full xl:w-64 shrink-0">
+                  <div className="relative">
+                    <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      type="text"
+                      value={searchQuery}
+                      onChange={(e) => handleSearchChange(e.target.value)}
+                      placeholder="Tìm bài viết, quán cafe..."
+                      className="w-full pl-9 pr-8 py-2.5 text-xs sm:text-sm bg-white border border-stone-200/90 rounded-2xl text-stone-800 placeholder:text-stone-400 shadow-2xs focus:outline-hidden focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all"
+                    />
+                    {searchQuery && (
+                      <button
+                        type="button"
+                        onClick={() => handleSearchChange('')}
+                        aria-label="Xóa tìm kiếm"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 text-xs font-bold cursor-pointer"
+                      >
+                        ✕
+                      </button>
+                    )}
+                  </div>
+                </div>
               </div>
             </div>
           )}

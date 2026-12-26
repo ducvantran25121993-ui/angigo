@@ -8,7 +8,6 @@ import {
   CalendarDays,
   ChevronDown,
   Check,
-  Camera,
   Coffee,
   Store,
   BookOpen,
@@ -38,46 +37,12 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [isWheelDropdownOpen, setIsWheelDropdownOpen] = useState(false);
   const [isFoodDropdownOpen, setIsFoodDropdownOpen] = useState(false);
   const [isDiscoverDropdownOpen, setIsDiscoverDropdownOpen] = useState(false);
-  const [logoSrc, setLogoSrc] = useState<string>('/logo.webp?v=8');
-  const [uploadingLogo, setUploadingLogo] = useState(false);
-  const [logoToast, setLogoToast] = useState<string | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
   const wheelDropdownRef = useRef<HTMLDivElement>(null);
   const foodDropdownRef = useRef<HTMLDivElement>(null);
   const discoverDropdownRef = useRef<HTMLDivElement>(null);
   const wheelTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const foodTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const discoverTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-
-  const handleLogoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    setUploadingLogo(true);
-    try {
-      const reader = new FileReader();
-      reader.onload = async () => {
-        const base64 = reader.result as string;
-        const res = await fetch('/api/upload-logo', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ imageBase64: base64 }),
-        });
-        const data = await res.json();
-        if (res.ok) {
-          setLogoSrc(`/logo.png?t=${Date.now()}`);
-          setLogoToast('Đã tải và lưu logo gốc thành công!');
-          setTimeout(() => setLogoToast(null), 3500);
-        } else {
-          alert(data.error || 'Không thể lưu logo');
-        }
-        setUploadingLogo(false);
-      };
-      reader.readAsDataURL(file);
-    } catch {
-      setUploadingLogo(false);
-    }
-  };
 
   const handleNavClick = (tab: TabType, e: React.MouseEvent<HTMLAnchorElement>) => {
     if (e.ctrlKey || e.metaKey || e.button === 1) return;
@@ -268,55 +233,31 @@ export const Navbar: React.FC<NavbarProps> = ({
           
           {/* Brand logo & Identity */}
           <div className="relative flex items-center gap-2 sm:gap-3 group min-w-0 shrink select-none">
-            <input 
-              type="file" 
-              ref={fileInputRef} 
-              onChange={handleLogoUpload} 
-              accept="image/png,image/jpeg,image/webp,image/svg+xml" 
-              className="hidden" 
-              id="brand-logo-file-input"
-              aria-label="Tải lên tệp logo thương hiệu"
-            />
-            <div className="relative">
-              <a 
-                href={TAB_CONFIG.tarot.path}
-                onClick={(e) => handleNavClick('tarot', e)}
-                className="block cursor-pointer"
-                aria-label="Về trang chủ Hôm Nay Ăn Gì"
-              >
-                <picture>
-                  <source srcSet="/logo.webp?v=8" type="image/webp" />
-                  <img 
-                    src={logoSrc} 
-                    onError={(e) => {
-                      const target = e.currentTarget;
-                      if (!target.src.includes('/logo.svg')) {
-                        target.src = '/logo.svg?v=8';
-                      }
-                    }}
-                    alt="Logo Hôm Nay Ăn Gì" 
-                    width="44"
-                    height="44"
-                    fetchPriority="high"
-                    decoding="async"
-                    className="w-10 h-10 sm:w-11 sm:h-11 object-contain drop-shadow-xs group-hover:scale-105 transition-transform duration-200 shrink-0" 
-                  />
-                </picture>
-              </a>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  fileInputRef.current?.click();
-                }}
-                disabled={uploadingLogo}
-                aria-label="Tải lên hình ảnh logo thương hiệu"
-                title="Bấm để chọn file logo gốc (.png, .svg)"
-                className="absolute -bottom-1 -right-1 p-1 bg-stone-900/80 hover:bg-orange-600 text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity shadow-xs cursor-pointer"
-              >
-                <Camera className="w-3 h-3" aria-hidden="true" />
-              </button>
-            </div>
+            <a 
+              href={TAB_CONFIG.tarot.path}
+              onClick={(e) => handleNavClick('tarot', e)}
+              className="block cursor-pointer"
+              aria-label="Về trang chủ Hôm Nay Ăn Gì"
+            >
+              <picture>
+                <source srcSet="/logo.webp?v=8" type="image/webp" />
+                <img 
+                  src="/logo.webp?v=8" 
+                  onError={(e) => {
+                    const target = e.currentTarget;
+                    if (!target.src.includes('/logo.svg')) {
+                      target.src = '/logo.svg?v=8';
+                    }
+                  }}
+                  alt="Logo Hôm Nay Ăn Gì" 
+                  width="44"
+                  height="44"
+                  fetchPriority="high"
+                  decoding="async"
+                  className="w-10 h-10 sm:w-11 sm:h-11 object-contain drop-shadow-xs group-hover:scale-105 transition-transform duration-200 shrink-0" 
+                />
+              </picture>
+            </a>
 
             <a 
               href={TAB_CONFIG.tarot.path}
@@ -711,14 +652,6 @@ export const Navbar: React.FC<NavbarProps> = ({
           })}
         </nav>
       </div>
-
-      {/* Toast message for logo upload */}
-      {logoToast && (
-        <div className="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-stone-900 text-white px-4 py-2 rounded-full shadow-lg text-xs font-semibold flex items-center gap-2 border border-orange-500/30 animate-fade-in">
-          <Check className="w-4 h-4 text-orange-400" />
-          <span>{logoToast}</span>
-        </div>
-      )}
     </header>
   );
 };
